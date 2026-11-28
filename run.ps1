@@ -41,11 +41,17 @@ $ErrorActionPreference = 'Stop'
 # The override block: every key is optional; delete what you don't need. See deploy-lib.ps1's header for each key.
 # Gadfly runs locally only (LocalDB 'Gadfly'): both runs are Development.
 # Run Debug is mock mode; seed with a pass-through flag, last: .\run.ps1 -RunDebug --seed-demo (or --seed-classroom).
+# Run Release is the pilot host (GAD-T831): live AI panel and live voice (real ElevenLabs/OpenAI/Claude calls, billed),
+# a voice id until an exam or org picks its own, and a DataProtection key ring outside Debug/Release so a redeploy
+# (which replaces both folders) does not invalidate it.
 # Gadfly.Worker.exe and the CLI (gadfly.exe) deploy beside the server; the tour runs from source (docs/TOUR.md).
 $Override = @{
     Exe         = 'Gadfly.Server.exe'
     DebugArgs   = @('--environment', 'Development', '--urls', 'https://localhost:7311;http://localhost:5311', '--Gadfly:AiMode=mock')
-    ReleaseArgs = @('--environment', 'Development', '--urls', 'https://localhost:7311;http://localhost:5311')
+    ReleaseArgs = @('--environment', 'Development', '--urls', 'https://localhost:7311;http://localhost:5311',
+        '--Gadfly:AiMode=live', '--Gadfly:Voice:Mode=live',
+        '--MindAttic:Avatar:ElevenLabs:VoiceId=pqHfZKP75CvOlQylNhV4',
+        '--DataProtection:KeysPath=R:\MindAttic\Apps\Gadfly\DataProtection-Keys')
     Plan        = @{ Kind = 'dotnet'; Projects = @(
             "$PSScriptRoot\Gadfly.Server\Gadfly.Server.csproj",
             "$PSScriptRoot\Gadfly.Worker\Gadfly.Worker.csproj",

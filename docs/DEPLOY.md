@@ -50,8 +50,13 @@ it from there with `--environment Development --Gadfly:AiMode=mock`, and start t
 Gadfly.Server, Gadfly.Worker and the CLI (`gadfly.exe`) into `R:\MindAttic\Apps\Gadfly\Debug` and `\Release`, `2` Run
 Debug starts the Debug server in this console, `3` Run Release starts the Release one on its own, and `13` redeploys
 then runs Release. Both runs are Development on `https://localhost:7311` against LocalDB (database `Gadfly`, migrated
-on start); Run Debug also passes `--Gadfly:AiMode=mock`, so no provider is called. Arguments after the switches go to
-the Debug server, so a seed flag goes last:
+on start). Run Debug passes `--Gadfly:AiMode=mock`, so no provider is called and nothing is billed. **Run Release is
+the pilot host (GAD-T831)**: it passes `--Gadfly:AiMode=live --Gadfly:Voice:Mode=live`, a voice id
+(`MindAttic:Avatar:ElevenLabs:VoiceId`, until an exam or org picks its own) and a `DataProtection:KeysPath` outside
+`\Debug`/`\Release` so a redeploy does not invalidate the key ring — every exam taken against it calls the real LLM
+and ElevenLabs providers and is billed; the keys it needs (`MindAttic:Vault:LLM:{elevenlabs,openai,claude,...}:apiKey`)
+come from MindAttic.Vault's `LLM` bucket on this machine, already loaded by `AddMindAtticVaultFiles`. Arguments after
+the switches go to the Debug server, so a seed flag goes last:
 
 ```powershell
 .\run.ps1                                  # the menu
