@@ -16,9 +16,9 @@ grade. Underneath sit the Socratic engine and the original personal-introspectio
 ## 2. The milestone: Gadfly local pilot with Erin {#milestone}
 - **Milestone:** MS-7, "Gadfly local pilot with Erin". It follows MS-2 ("Text-only Socratic exam in the CLI",
   all 15 members closed) and takes over the earlier "Production and pilot" plan, whose Azure hosting is gone.
-- **Published means:** not a public release. Gadfly runs locally from `R:\MindAttic\Apps\Gadfly\Release`
-  (`run.ps1`), on local SQL Server, reachable by Erin for the pilot. Azure was decommissioned on 2026-11-26
-  (MAT-T297) and no cloud host replaces it.
+- **Published means:** not a public release. Gadfly is reachable by Erin for the pilot, hosted on the
+  MindAttic Hetzner server (owner override, 2026-11-28, GAD-T784..T786 reopened) rather than from
+  `R:\MindAttic\Apps\Gadfly\Release` as originally planned post-Azure-decommission (MAT-T297).
 - **The natural stopping point:** the product is built (docs/MASTER-PLAN-STATUS.md, docs/DESIGN.md mark almost
   every part "built"); what is missing is a real teacher using it. When Erin has built an exam from her own
   material, run at least five real voice sessions, and her feedback is filed as tickets, Gadfly has answered the
@@ -33,12 +33,13 @@ grade. Underneath sit the Socratic engine and the original personal-introspectio
 ## 4. Epics, in priority order
 | Priority | Epic (ticket) | What it delivers | Features |
 |---|---|---|---|
+| 950 | GAD-T784 Move Gadfly to Hetzner | Gadfly hosted on the MindAttic Hetzner server instead of the local pilot host | GAD-T785 Move Gadfly database, GAD-T786 Host Gadfly on Hetzner |
 | 900 | GAD-T826 Pilot readiness | A local pilot host and the owner's pilot decisions | GAD-T827 Local pilot host (990), GAD-T828 Owner pilot decisions (980) |
 | 800 | GAD-T829 Pilot with Erin | The pilot run end to end and the grading-quality evidence it yields | GAD-T66 Pilot with Erin (890: T664 demo org, T665 course, T666 five sessions, T667 feedback), GAD-T830 Grading quality evidence (880: T670 fast-model agreement, T614 Spanish tester validation) |
 
 ## 5. Out of scope (not before this milestone)
-- Cloud hosting of any kind (Azure, Hetzner): Azure is decommissioned and apps run locally (GAD-T784..T786
-  closed wont-do).
+- Azure hosting: decommissioned 2026-11-26 (MAT-T297) and not coming back. Hetzner hosting (GAD-T784..T786)
+  is in scope as of 2026-11-28 (owner override; see Decision record).
 - Public launch, billing and marketing site work: wait for the pilot's verdict.
 - New exam languages beyond English, Korean and Spanish; Spanish stays human-approved until a native tester
   validates it (GAD-T614).
@@ -63,3 +64,6 @@ grade. Underneath sit the Socratic engine and the original personal-introspectio
   published exam open to every student with a type-to-filter list, exams always spoken (Text mode removed), five
   screenshot refinement passes (GAD-T848, T850, T852, T853, T854).
 - Triage: 13 open (plus this job ticket) → done 2 (GAD-T806, GAD-T596), duplicate 1 (GAD-T514 of GAD-T670), wont-do 3 (GAD-T784..T786, Hetzner hosting), kept 7, new tasks 2 (GAD-T831, GAD-T832).
+- 2026-11-28 — owner override: reopened GAD-T784..T786 (and the portfolio-wide MAT-T221/T222/T223/T227/T228/T246)
+  to host Gadfly on a new Hetzner server, ahead of the local pilot milestone this charter had scoped it against.
+  Direct owner instruction, not a Legion vote.
