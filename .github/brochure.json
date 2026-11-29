@@ -1,0 +1,63 @@
+{
+  "$schema": "https://raw.githubusercontent.com/mindattic/MindAttic.Agency/main/shared/brochure/brochure.schema.json",
+  "name": "Gadfly Exams",
+  "kind": "web",
+  "tagline": "Oral exams that follow up on what the student said.",
+  "summary": "Gadfly Exams runs a spoken Socratic exam over an instructor's own course material: a talking examiner asks, listens and follows up on the student's own words, an AI panel and a blind human grader score it, and a person approves every grade.",
+  "pitchTitle": "When anyone can paste an answer, ask the next question",
+  "pitch": [
+    "A correct answer proves very little when an AI can write one in seconds. Gadfly asks the way a good examiner does in person: it starts with \"what is it?\", then follows up on what the student actually said, asking why, what if, what would change, and whether two of their claims can both be true. Each follow-up is written from the previous answer, so it cannot be looked up or rehearsed.",
+    "Instructors upload their own material (text, Markdown, PDF, DOCX, EPUB or HTML). Gadfly turns it into an editable concept map and versioned rubrics with citations to the passages, and every question and judgment stays grounded in that material. Nothing is published until a person approves the rubric.",
+    "The exam is a conversation, not a form. A talking examiner asks each question aloud and starts speaking the next one while it is still being written. Students can sit the exam in English, Korean or Spanish, and second-language speakers are graded on what they understand, not on accent, grammar or fluency.",
+    "Grading keeps people accountable. A panel of models from different families scores each objective, a human examiner grades blind, large disagreements go to reconciliation, and nothing reaches a student until an authorized person approves it. Integrity signals are notes for a reviewer, never a verdict, and video never leaves the student's device."
+  ],
+  "audience": [
+    { "title": "Instructors and course teams", "text": "Turn your own course material into a spoken exam with objectives, rubrics and citations you can edit and approve." },
+    { "title": "Schools and universities", "text": "A multi-tenant platform with organizations, roles, seat-limited plans, LTI 1.3 for the major learning systems and a full audit trail." },
+    { "title": "Certification bodies and corporate training", "text": "Check that candidates can reason about the material, with transcripts anyone can verify and a human approving every result." },
+    { "title": "Developers", "text": "Use the Socratic engine or the platform API v1 (with an OpenAPI document and signed webhooks) from your own application." }
+  ],
+  "features": [
+    { "title": "A conversational examiner", "text": "A fast model words each follow-up and leak-checks it sentence by sentence, so the examiner starts speaking within moments. She can repeat a question or **say it another way**, and a reworded question never counts against the student." },
+    { "title": "Grounded in your material", "text": "Upload course material and get learning objectives, rubric criteria with 0 to 5 level descriptors and a concept map, every one citing the passages it came from." },
+    { "title": "People accountable for every grade", "text": "AI preliminary grades per objective, blind human grading, combined scoring, reconciliation, separation of duties, final approval, appeals and amendments." },
+    { "title": "English, Korean and Spanish", "text": "Each language gets its own recognizer, voice, lip-sync and examiner prompts. Every score on a Korean or Spanish attempt is approved by a person until calibration shows the panel agrees with human graders." },
+    { "title": "Fair to students who think differently", "text": "Looking away to think is never penalized, pauses and speech rate never enter the grade, and fairness views break results down by group and by language." },
+    { "title": "Integrity notes, never verdicts", "text": "Focus loss, a second voice or answers that sound read out are low-confidence notes for a reviewer, hidden from blind graders and never part of the grade. Nothing is cancelled automatically." },
+    { "title": "Checking the AI", "text": "Blind double marking, per-exam panel calibration that can hold the AI's weight at zero until accepted, bias probes for the panel and for human graders, and a self-preference check." },
+    { "title": "Verifiable transcripts", "text": "An official transcript per session in PDF, Word, HTML, text, WebVTT, SRT or JSON, each with a verification code anyone can check at `/transcripts/verify`." },
+    { "title": "Built-in integrations", "text": "LTI 1.3 for Canvas, Moodle, Blackboard Learn and D2L Brightspace with roster sync and grade passback, plus organization API keys, signed launch links and signed webhooks." }
+  ],
+  "stepsTitle": "From course material to an approved grade",
+  "steps": [
+    { "title": "Upload the material", "text": "An instructor adds their course files; Gadfly drafts objectives, a concept map and cited rubrics for them to edit and approve." },
+    { "title": "Publish the exam", "text": "Set the grading policy, languages, windows, attempts and accommodations, then preview it with the real examiner logic on the practice panel." },
+    { "title": "The student talks it through", "text": "After a get-ready studio and an optional free practice run, the examiner asks aloud and follows up on each spoken answer." },
+    { "title": "People sign off", "text": "The AI panel and a blind human grader score each objective, disagreements are reconciled, and an authorized person approves before the student sees a result." }
+  ],
+  "quickstart": {
+    "title": "Run it locally in mock mode",
+    "text": "Needs the .NET 10 SDK and SQL Server Express LocalDB. In Development the AI panel is a clearly labelled mock, so no provider key or credit is needed. Sign-in reads its secrets from MindAttic.Vault and fails closed without them.",
+    "lang": "powershell",
+    "code": "git clone https://github.com/mindattic/Gadfly.git\ncd Gadfly\ndotnet build Gadfly.slnx\ndotnet run --project Gadfly.Server\n# then open https://localhost:7311"
+  },
+  "stack": ["C#", ".NET 10", "Blazor Server", "SQL Server", "MindAttic.Legion"],
+  "ecosystem": {
+    "text": [
+      "Gadfly's judging runs on MindAttic.Legion's multi-LLM panel, sign-in comes from MindAttic.Authentication (Argon2id, MFA for every staff role), and settings and secrets resolve through MindAttic.Vault.",
+      "The same repo carries the original personal introspection CLI, `gadfly`, which ingests your own Claude Code transcripts and claude.ai export into a local corpus and cross-examines you about them until you reach *Aporia*."
+    ],
+    "related": [
+      { "name": "MindAttic.Legion", "text": "The multi-LLM voting panel that judges every answer" },
+      { "name": "MindAttic.Authentication", "text": "Sign-in, roles and MFA" },
+      { "name": "MindAttic.Vault", "text": "Settings and secrets for every app" }
+    ]
+  },
+  "status": {
+    "stage": "Pilot",
+    "headline": "Built; now in a local pilot with a real teacher",
+    "text": "The exam room, grading, calibration, integrity, privacy and admin parts are built, with exams in English, Korean and Spanish, and the terminal Socratic exam milestone is closed. What remains is a real instructor using it: building an exam from her own material, running real voice sessions and filing her feedback. Gadfly makes no validity claims until that pilot measures them.",
+    "milestone": "Gadfly local pilot: a real instructor's course and exam, five or more reviewed voice sessions, and her feedback filed as tickets."
+  },
+  "callToAction": "See how a Socratic exam works"
+}
