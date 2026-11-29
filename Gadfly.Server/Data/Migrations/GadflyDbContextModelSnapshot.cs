@@ -3067,6 +3067,27 @@ namespace Gadfly.Server.Data.Migrations
                     b.ToTable("UsageEntries", "gadfly");
                 });
 
+            modelBuilder.Entity("Gadfly.Server.Data.UserPreference", b =>
+                {
+                    b.Property<Guid>("UserId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("UiLanguage")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(16)
+                        .HasColumnType("nvarchar(16)")
+                        .HasDefaultValue("en");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("datetimeoffset");
+
+                    b.HasKey("UserId");
+
+                    b.ToTable("UserPreferences", "gadfly");
+                });
+
             modelBuilder.Entity("Gadfly.Server.Data.Webhook", b =>
                 {
                     b.Property<Guid>("Id")
