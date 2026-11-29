@@ -4,6 +4,7 @@
 @using Gadfly.Server.Help
 @inject ITenantContext Tenant
 @inject HelpLibrary Library
+@inject Gadfly.Server.Localization.UiText T
 
 @* Help search results (GAD-T292): only topics this reader may open are searched. *@
 <HeadContent><link rel="stylesheet" href="help.css" /></HeadContent>
@@ -61,6 +62,8 @@
     {
         viewer = HelpViewer.For(Tenant);
         var q = Q is { Length: > 200 } ? Q[..200] : Q;
-        results = Library.Search(q, viewer);
+        // Only topics in the reader's language, or English where it has none (GAD-T877).
+        var shown = HelpCatalog.VisibleTo(viewer, T.Language).Select(t => t.Slug).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        results = Library.Search(q, viewer).Where(r => shown.Contains(r.Topic.Slug)).ToList();
     }
 }

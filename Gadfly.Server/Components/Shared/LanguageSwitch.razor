@@ -1,31 +1,57 @@
 @using Gadfly.Server.Localization
-@implements IDisposable
 @inject UiText T
 @inject IJSRuntime JS
 @inject NavigationManager Nav
+@inject IServiceScopeFactory Scopes
+@inject ITenantContext Tenant
+@inject TimeProvider Clock
+@inject UserLanguage Languages
 
-@* The student's UI language switch (GAD-T543): English or 한국어. Remembers the choice in the culture cookie and reloads the page
-   in it, so every part of the page (top bar, page, help links) changes together. Each option names itself in its own language,
-   with its own lang attribute (WCAG 3.1.2). A page that switches language live (get-ready, GAD-T546) updates this too. *@
-<label class="language-switch">
-    <span class="visually-hidden">@T["language.switchLabel"]</span>
-    <select @onchange="OnChangeAsync" aria-label="@T["language.switchLabel"]">
-        @foreach (var lang in UiCatalog.Languages)
-        {
-            <option value="@lang" lang="@lang" selected="@(lang == T.Language)">@UiCatalog.NativeName(lang)</option>
-        }
-    </select>
-</label>
+@* The person's language (GAD-T543, GAD-T877), on Settings: English, 한국어 or Español, saved on their account so every page they
+   open, help included, is in it, in every organization they belong to. Saving also writes the culture cookie (so the public site
+   and the sign-in page follow) and reloads the page in the new language. Each option names itself in its own language, with its
+   own lang attribute (WCAG 3.1.2); nothing changes until Save, so choosing an option never moves the page (WCAG 3.2.2). *@
+<div class="language-switch field">
+    <label for="ui-language">@T["settings.language.label"]</label>
+    <div class="language-switch-row">
+        <select id="ui-language" @bind="choice" aria-describedby="ui-language-hint">
+            @foreach (var lang in UiCatalog.Languages)
+            {
+                <option value="@lang" lang="@lang">@UiCatalog.NativeName(lang)</option>
+            }
+        </select>
+        <button type="button" disabled="@(busy || choice == T.Language)" @onclick="SaveAsync">@T["settings.language.save"]</button>
+    </div>
+    <p class="field-hint" id="ui-language-hint">@T["settings.language.hint"]</p>
+    @if (failed)
+    {
+        <p class="field-error" role="alert">@T["settings.language.failed"]</p>
+    }
+</div>
 
 @code {
-    protected override void OnInitialized() => T.Changed += OnLanguageChanged;
+    private string choice = UiCatalog.English;
+    private bool busy, failed;
 
-    private void OnLanguageChanged() => _ = InvokeAsync(StateHasChanged);
+    protected override void OnInitialized() => choice = T.Language;
 
-    private async Task OnChangeAsync(ChangeEventArgs e)
+    private async Task SaveAsync()
     {
-        var lang = UiCatalog.Normalize(e.Value as string);
-        if (lang == T.Language) return;
+        if (busy || Tenant.UserId is not { } me) return;
+        busy = true;
+        failed = false;
+        var lang = UiCatalog.Normalize(choice);
+        try
+        {
+            await using var scope = Scopes.CreateAsyncScopeFor(TenantSnapshot.Of(Tenant));
+            await Languages.SetAsync(scope.ServiceProvider.GetRequiredService<Gadfly.Server.Data.GadflyDbContext>(), me, lang, Clock.GetUtcNow());
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            failed = true;
+            busy = false;
+            return;
+        }
         await RememberAsync(JS, lang);
         Nav.NavigateTo(Nav.Uri, forceLoad: true);
     }
@@ -40,6 +66,4 @@
         }
         catch (Exception ex) when (ex is JSException or JSDisconnectedException or TaskCanceledException or ObjectDisposedException or InvalidOperationException) { }
     }
-
-    public void Dispose() => T.Changed -= OnLanguageChanged;
 }

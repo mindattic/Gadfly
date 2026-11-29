@@ -83,11 +83,7 @@
                                 {
                                     <span class="org">@orgNames[0].Name · @orgNames[0].Role</span>
                                 }
-                                @if (Tenant.Role == OrgRoles.Student && !InExamRoom)
-                                {
-                                    @* Students choose their UI language (GAD-T543); in the exam room the attempt's own language rules, so it isn't offered there. *@
-                                    <LanguageSwitch />
-                                }
+                                @* The language is chosen once, in Settings (GAD-T877), and every page follows it; no switch here. *@
                                 <a class="nav-help" href="settings">@T["layout.settings"]</a>
                                 <a class="nav-help" href="help">@T["layout.help"]</a>
                                 <form method="post" action="/_ma-auth/logout" data-enhance="false">

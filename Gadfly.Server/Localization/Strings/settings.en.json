@@ -6,5 +6,16 @@
   "settings.name": "Name",
   "settings.email": "Email",
   "settings.dataWhat": "Everything this organization keeps about you, as a JSON file.",
-  "layout.settings": "Settings"
+  "layout.settings": "Settings",
+  "settings.language.heading": "Language",
+  "settings.language.label": "The language Gadfly speaks to you in",
+  "settings.language.hint": "Every page, help and the exams you start use it, in every organization you belong to. English until you change it.",
+  "settings.language.save": "Save language",
+  "settings.language.failed": "Your language couldn't be saved. Please try again.",
+  "settings.spoken.save": "Save my languages",
+  "settings.spoken.saved": "Saved. Your next exam uses these answers.",
+  "settings.spoken.failed": "Your languages couldn't be saved. Please try again.",
+  "getReady.profileLanguage": "This exam will be in {0}, the language set in your Settings.",
+  "getReady.profileLanguageFallback": "This exam isn't offered in {0}, the language set in your Settings, so it will be in {1}.",
+  "getReady.profileLanguageChange": "Change your language in Settings"
 }

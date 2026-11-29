@@ -58,7 +58,7 @@ else
     {
         <p class="hint ready-intro">@T["getReady.intro"]</p>
         <ol class="steps" data-tour="ready-steps">
-            <li class="@(spoken.Count > 0 ? "done" : "")">@T["getReady.step.language"]</li>
+            <li class="done">@T["getReady.step.language"]</li>
             <li class="@(Done(1) ? "done" : "")">@T["getReady.step.check"]</li>
             <li class="@(Done(2) ? "done" : "")">@T["getReady.step.examiner"]</li>
             <li class="@(Done(3) ? "done" : "")">@T["getReady.step.how"]</li>
@@ -66,53 +66,19 @@ else
         </ol>
 
         <section class="panel wide language-panel" data-tour="ready-language" aria-labelledby="ready-language-title">
-            @* The language questions (GAD-T552): asked, never inferred; prefilled from the saved profile; saved when the exam begins. *@
+            @* The exam's language comes from the student's own language in Settings (GAD-T877): nothing to choose here. When the exam
+               isn't offered in it, the fallback is said in the student's own language. The languages they speak (GAD-T552) are
+               answered in Settings too; the saved answers are read below and copied onto the attempt when it begins. *@
             <h2 id="ready-language-title">@T["getReady.language.title"]</h2>
-            <p class="hint">@T["getReady.language.why"]</p>
-            <fieldset>
-                <legend>@T["getReady.language.spoken"]</legend>
-                <div class="language-options">
-                    @foreach (var l in StudentLanguages.Choices)
-                    {
-                        <label lang="@l.Tag">
-                            <input type="checkbox" checked="@spoken.Contains(l.Tag)" @onchange="e => ToggleSpoken(l.Tag, e)" />
-                            @l.NativeName
-                        </label>
-                    }
-                </div>
-            </fieldset>
-            <label class="language-primary">
-                @T["getReady.language.primary"]
-                <select @bind="primary" @bind:after="OnPrimaryChanged">
-                    @foreach (var l in StudentLanguages.Choices.Where(c => spoken.Count == 0 || spoken.Contains(c.Tag)))
-                    {
-                        <option value="@l.Tag" lang="@l.Tag">@l.NativeName</option>
-                    }
-                </select>
-            </label>
-            <p class="hint">@T["getReady.language.editable"]</p>
-            @* The exam language (GAD-T546): only languages this exam is offered in. Choosing one switches this page, the rules, the
-               notice and the examiner's preview to it at once; it is fixed for the attempt when the exam begins. *@
-            @if (offered.Count > 1)
+            @if (examLanguage != profileLanguage)
             {
-                <fieldset class="exam-language">
-                    <legend>@T["getReady.language.exam"]</legend>
-                    <div class="language-options">
-                        @foreach (var l in offered)
-                        {
-                            <label lang="@l">
-                                <input type="radio" name="exam-language" value="@l" checked="@(l == examLanguage)" @onchange="() => ChooseExamLanguageAsync(l)" />
-                                @StudentLanguages.NativeName(l)
-                            </label>
-                        }
-                    </div>
-                </fieldset>
-                <p class="hint exam-language-lock">@T["getReady.language.lock"]</p>
+                <p class="notice info exam-language-lock" lang="@profileLanguage">@T.For(profileLanguage)["getReady.profileLanguageFallback", UiCatalog.NativeName(profileLanguage), StudentLanguages.NativeName(examLanguage)]</p>
             }
             else
             {
-                <p class="exam-language-lock">@T["getReady.language.only"] <span lang="@examLanguage">@StudentLanguages.NativeName(examLanguage)</span></p>
+                <p class="exam-language-lock">@T["getReady.profileLanguage", StudentLanguages.NativeName(examLanguage)]</p>
             }
+            <p><a href="settings#language" lang="@profileLanguage">@T.For(profileLanguage)["getReady.profileLanguageChange"]</a></p>
             @* Voice calibration (GAD-T594): optional, short, redoable. The student reads a known sentence three times through the real
                recognizer in that language; only derived numbers are stored on their language profile, never audio or words. *@
             @if (VoiceConfig.Available && !TypedAnswers)
@@ -366,9 +332,12 @@ else
             </label>
             @* The optional research question (GAD-T452): separate from the notice above and never needed to begin. *@
             <ResearchConsentPanel @ref="research" AssignmentId="AssignmentId" />
-            <button type="button" @onclick="BeginAsync" disabled="@(!agreed || !ChecksPass || starting)">
-                @(starting ? T["getReady.begin.starting"] : assignment.ActiveSessionId is null ? T["getReady.begin.begin"] : T["getReady.begin.continue"])
-            </button>
+            @* Begin exam is the page's confirm action, so it sits on the right like every other (GAD-T875). *@
+            <div class="actions">
+                <button type="button" @onclick="BeginAsync" disabled="@(!agreed || !ChecksPass || starting)">
+                    @(starting ? T["getReady.begin.starting"] : assignment.ActiveSessionId is null ? T["getReady.begin.begin"] : T["getReady.begin.continue"])
+                </button>
+            </div>
             @if (error is not null)
             {
                 <p class="error" role="alert">@error</p>
@@ -475,24 +444,12 @@ else
     private List<string> spoken = [];
     private string primary = "en";
 
-    /// <summary>The languages this exam is offered in, and the one chosen for this attempt (GAD-T546).</summary>
+    /// <summary>The languages this exam is offered in, and the one this attempt is in (GAD-T546): the student's own language from
+    /// Settings when offered (GAD-T877), else English, else the first offered.</summary>
     private IReadOnlyList<string> offered = ["en"];
     private string examLanguage = "en";
-    private bool rememberLanguage;
-
-    /// <summary>The student chose the exam language: the page, the rules, the notice and the preview switch to it now.</summary>
-    private async Task ChooseExamLanguageAsync(string language)
-    {
-        if (!offered.Contains(language)) return;
-        examLanguage = language;
-        if (previewModule is not null)
-        {
-            try { await previewModule.InvokeVoidAsync("stop"); }
-            catch (Exception ex) when (ex is JSException or JSDisconnectedException or TaskCanceledException or ObjectDisposedException) { }
-        }
-        T.Use(language);
-        await LanguageSwitch.RememberAsync(JS, T.Language);
-    }
+    /// <summary>The student's own language (Settings, GAD-T877); the page speaks the exam's while it is open, then gives it back.</summary>
+    private string profileLanguage = "en";
 
     /// <summary>Voice calibration (GAD-T594): the languages calibrated already, and the reading in progress.</summary>
     private IReadOnlyCollection<string> calibrated = [];
@@ -579,31 +536,17 @@ else
         calibrationGrant = null;
     }
 
-    private void ToggleSpoken(string tag, ChangeEventArgs e)
-    {
-        if (e.Value is true) { if (!spoken.Contains(tag)) spoken.Add(tag); }
-        else spoken.Remove(tag);
-        if (spoken.Count > 0 && !spoken.Contains(primary)) primary = spoken[0];
-    }
-
-    private void OnPrimaryChanged()
-    {
-        if (!spoken.Contains(primary)) spoken.Add(primary);
-    }
-
     /// <summary>Loads the saved answers; a student who hasn't answered yet starts with the page's language ticked.</summary>
     private async Task LoadLanguagesAsync(Guid org, Guid user)
     {
         var saved = await StudentLanguages.LoadAsync(Scopes, org, user);
         offered = await StudentLanguages.OfferedAsync(Scopes, org, AssignmentId);
         calibrated = await StudentLanguages.CalibratedAsync(Scopes, org, user);
-        examLanguage = StudentLanguages.DefaultExamLanguage(offered, saved?.Primary, T.Language);
-        // The page speaks the exam language from the start, so what the student reads is what the exam will be in.
-        if (examLanguage != T.Language && UiCatalog.Languages.Contains(examLanguage))
-        {
-            T.Use(examLanguage);
-            rememberLanguage = true;
-        }
+        profileLanguage = T.Language;
+        examLanguage = StudentLanguages.DefaultExamLanguage(offered, profileLanguage, profileLanguage);
+        // The page speaks the exam language from the start, so what the student reads (the rules, the notice) is what the exam will
+        // be in; only on this page: their own language in Settings is left as it is and comes back when they leave.
+        if (examLanguage != T.Language && UiCatalog.Languages.Contains(examLanguage)) T.Use(examLanguage);
         if (saved is not null)
         {
             spoken = saved.Spoken.ToList();
@@ -632,6 +575,7 @@ else
     protected override async Task OnInitializedAsync()
     {
         T.Changed += OnLanguageChanged;
+        profileLanguage = T.Language;
         var examiners = ExaminerCatalog.For(VoiceConfig, Env.WebRootPath);
         examiner = ExaminerCatalog.Pick(examiners, null);
         if (ExamId is { } examId && Tenant.OrganizationId is { } eorg && Tenant.UserId is { } euser)
@@ -681,7 +625,6 @@ else
     {
         if (firstRender && assignment is { CanStart: true, CanResumeDirectly: false })
         {
-            if (rememberLanguage) await LanguageSwitch.RememberAsync(JS, T.Language);
             await RunChecksAsync();
             StateHasChanged();
             return;
@@ -960,6 +903,7 @@ else
     public async ValueTask DisposeAsync()
     {
         T.Changed -= OnLanguageChanged;
+        T.Use(profileLanguage);   // the circuit's pages after this one are in the student's own language again (GAD-T877)
         await EndCalibrationAsync();
         if (calibrationModule is not null)
         {

@@ -1,0 +1,84 @@
+@using Gadfly.Server.Student
+@inject IServiceScopeFactory Scopes
+@inject ITenantContext Tenant
+@inject TimeProvider Clock
+@inject Gadfly.Server.Localization.UiText T
+
+@* The languages a student speaks (GAD-T552), answered on Settings now (GAD-T877) instead of on every get-ready page: asked, never
+   inferred, used only so the examiner can be fair to someone not taking the exam in their first language, never to grade them.
+   Kept per organization, as before; the get-ready page reads the saved answers. *@
+<p class="hint">@T["getReady.language.why"]</p>
+<fieldset>
+    <legend>@T["getReady.language.spoken"]</legend>
+    <div class="language-options">
+        @foreach (var l in StudentLanguages.Choices)
+        {
+            <label lang="@l.Tag" class="check">
+                <input type="checkbox" checked="@spoken.Contains(l.Tag)" @onchange="e => ToggleSpoken(l.Tag, e)" />
+                @l.NativeName
+            </label>
+        }
+    </div>
+</fieldset>
+<div class="field">
+    <label for="primary-language">@T["getReady.language.primary"]</label>
+    <select id="primary-language" @bind="primary" @bind:after="OnPrimaryChanged">
+        @foreach (var l in StudentLanguages.Choices.Where(c => spoken.Count == 0 || spoken.Contains(c.Tag)))
+        {
+            <option value="@l.Tag" lang="@l.Tag">@l.NativeName</option>
+        }
+    </select>
+</div>
+<div class="actions">
+    <button type="button" disabled="@busy" @onclick="SaveAsync">@T["settings.spoken.save"]</button>
+</div>
+@if (message is not null)
+{
+    <p role="status" class="notice @(ok ? "ok" : "error")">@message</p>
+}
+
+@code {
+    private List<string> spoken = [];
+    private string primary = "en";
+    private bool busy, ok;
+    private string? message;
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (Tenant.OrganizationId is not { } org || Tenant.UserId is not { } me) return;
+        var saved = await StudentLanguages.LoadAsync(Scopes, org, me);
+        if (saved is not null) { spoken = saved.Spoken.ToList(); primary = saved.Primary; }
+        else { primary = T.Language; spoken = [primary]; }
+    }
+
+    private void ToggleSpoken(string tag, ChangeEventArgs e)
+    {
+        if (e.Value is true) { if (!spoken.Contains(tag)) spoken.Add(tag); }
+        else spoken.Remove(tag);
+        if (spoken.Count > 0 && !spoken.Contains(primary)) primary = spoken[0];
+    }
+
+    private void OnPrimaryChanged()
+    {
+        if (!spoken.Contains(primary)) spoken.Add(primary);
+    }
+
+    private async Task SaveAsync()
+    {
+        if (busy || Tenant.OrganizationId is not { } org || Tenant.UserId is not { } me) return;
+        busy = true;
+        message = null;
+        try
+        {
+            await StudentLanguages.SaveAsync(Scopes, org, me, new LanguageAnswers(spoken, primary), Clock.GetUtcNow());
+            ok = true;
+            message = T["settings.spoken.saved"];
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            ok = false;
+            message = T["settings.spoken.failed"];
+        }
+        finally { busy = false; }
+    }
+}

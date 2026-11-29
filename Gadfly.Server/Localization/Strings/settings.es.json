@@ -6,5 +6,16 @@
   "settings.name": "Nombre",
   "settings.email": "Correo electrónico",
   "settings.dataWhat": "Todo lo que esta organización guarda sobre usted, en un archivo JSON.",
-  "layout.settings": "Configuración"
+  "layout.settings": "Configuración",
+  "settings.language.heading": "Idioma",
+  "settings.language.label": "El idioma en que Gadfly se dirige a usted",
+  "settings.language.hint": "Todas las páginas, la ayuda y los exámenes que empiece lo usan, en todas las organizaciones a las que pertenece. Es inglés hasta que lo cambie.",
+  "settings.language.save": "Guardar idioma",
+  "settings.language.failed": "No se pudo guardar su idioma. Inténtelo de nuevo.",
+  "settings.spoken.save": "Guardar mis idiomas",
+  "settings.spoken.saved": "Guardado. Su próximo examen usará estas respuestas.",
+  "settings.spoken.failed": "No se pudieron guardar sus idiomas. Inténtelo de nuevo.",
+  "getReady.profileLanguage": "Este examen será en {0}, el idioma de su Configuración.",
+  "getReady.profileLanguageFallback": "Este examen no se ofrece en {0}, el idioma de su Configuración, así que será en {1}.",
+  "getReady.profileLanguageChange": "Cambiar su idioma en Configuración"
 }

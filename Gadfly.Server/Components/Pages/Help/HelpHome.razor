@@ -4,38 +4,38 @@
 @using Gadfly.Server.Help
 @inject ITenantContext Tenant
 @inject HelpLibrary Library
+@inject Gadfly.Server.Localization.UiText T
 
 @* The help center's home (GAD-T292). Static and readable signed out: a student whose microphone won't work may never get
    past the sign-in page, so the public topics (how the exam works, troubleshooting, privacy) need no account. *@
 <HeadContent><link rel="stylesheet" href="help.css" /></HeadContent>
-<PageTitle>Help · Gadfly Exams</PageTitle>
+<PageTitle>@T["helpCenter.pageTitle"]</PageTitle>
 
 <div class="help">
     <header class="help-hero">
-        <h1>Help</h1>
+        <h1>@T["helpCenter.title"]</h1>
         <p class="subtitle">@Intro</p>
         <HelpSearchBox />
     </header>
 
     @if (!viewer.SignedIn)
     {
-        <p class="notice">You're not signed in, so you see the topics that are open to everyone: how the exam works, fixing microphone,
-            camera and browser problems, and privacy. <a href="login?ReturnUrl=%2Fhelp">Sign in</a> to see the help written for your role.</p>
+        <p class="notice">@T["helpCenter.signedOut"] <a href="login?ReturnUrl=%2Fhelp">@T["helpCenter.signIn"]</a> @T["helpCenter.signedOutAfter"]</p>
     }
 
     <a class="help-start card" href="@HelpPaths.Topic(start.Slug)">
-        <span class="help-kicker">Start here</span>
+        <span class="help-kicker">@T["helpCenter.startHere"]</span>
         <h2>@start.Title</h2>
         <p>@start.Summary</p>
     </a>
 
-    @foreach (var (id, title, blurb) in HelpCatalog.Sections)
+    @foreach (var (id, _, _) in HelpCatalog.Sections)
     {
         var topics = visible.Where(t => t.Section == id && t.Slug != start.Slug).ToList();
         if (topics.Count == 0) continue;
         <section class="help-section" aria-labelledby="help-@id">
-            <h2 id="help-@id">@title</h2>
-            <p class="hint">@blurb</p>
+            <h2 id="help-@id">@T[$"helpCenter.section.{id}.title"]</h2>
+            <p class="hint">@T[$"helpCenter.section.{id}.blurb"]</p>
             <div class="cards">
                 @foreach (var t in topics)
                 {
@@ -56,8 +56,7 @@
         </section>
     }
 
-    <p class="hint help-foot">Can't find what you need? Students: ask your instructor or your organization's administrator.
-        Staff: ask your organization's administrator, or your MindAttic contact.</p>
+    <p class="hint help-foot">@T["helpCenter.foot"]</p>
 </div>
 
 @code {
@@ -65,16 +64,13 @@
     private List<HelpTopic> visible = [];
     private HelpTopic start = null!;
 
-    private string Intro => !viewer.SignedIn
-        ? "How Gadfly exams work, and how to fix the usual problems before and during one."
-        : viewer.IsStaff
-            ? "Guides for your role, and the student topics you can point a student to."
-            : "How your spoken exam works, how to get ready, and what to do if something goes wrong.";
+    private string Intro => T[!viewer.SignedIn ? "helpCenter.intro.signedOut" : viewer.IsStaff ? "helpCenter.intro.staff" : "helpCenter.intro.student"];
 
     protected override void OnInitialized()
     {
         viewer = HelpViewer.For(Tenant);
-        visible = HelpCatalog.VisibleTo(viewer).ToList();
-        start = HelpCatalog.StartFor(viewer);
+        // One language only (GAD-T877): the reader's own, with English for the topics not translated into it.
+        visible = HelpCatalog.VisibleTo(viewer, T.Language).ToList();
+        start = HelpCatalog.StartFor(viewer, T.Language);
     }
 }

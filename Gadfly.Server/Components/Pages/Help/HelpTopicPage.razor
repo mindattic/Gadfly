@@ -4,19 +4,21 @@
 @using Gadfly.Server.Help
 @inject ITenantContext Tenant
 @inject HelpLibrary Library
+@inject Gadfly.Server.Localization.UiText T
+@inject NavigationManager Nav
 
 @* One help topic (GAD-T292): the guide's Markdown from docs/guides, rendered with a table of contents. Static, so a signed-out
    student can read the public topics. A topic for another role says who it is for instead of "not found". *@
 <HeadContent><link rel="stylesheet" href="help.css" /></HeadContent>
-<PageTitle>@(loaded?.Topic.Title ?? "Help") · Gadfly Exams</PageTitle>
+<PageTitle>@(loaded?.Topic.Title ?? T["helpCenter.title"].Value) · Gadfly Exams</PageTitle>
 
 <div class="help">
     <nav class="help-crumbs" aria-label="Breadcrumb">
-        <a href="help">Help</a>
+        <a href="help">@T["helpCenter.title"]</a>
         @if (loaded is not null)
         {
             <span aria-hidden="true">›</span>
-            <span>@SectionTitle(loaded.Topic.Section)</span>
+            <span>@T[$"helpCenter.section.{loaded.Topic.Section}.title"]</span>
         }
     </nav>
 
@@ -52,7 +54,7 @@
             {
                 <aside class="help-toc" aria-labelledby="help-toc-title">
                     <details open>
-                        <summary id="help-toc-title">On this page</summary>
+                        <summary id="help-toc-title">@T["helpCenter.onThisPage"]</summary>
                         <ol>
                             @foreach (var h in toc)
                             {
@@ -90,7 +92,7 @@
                 @if (related.Count > 0)
                 {
                     <footer class="help-related">
-                        <h2>Related topics</h2>
+                        <h2>@T["helpCenter.related"]</h2>
                         <ul>
                             @foreach (var r in related)
                             {
@@ -118,14 +120,20 @@
     protected override void OnParametersSet()
     {
         viewer = HelpViewer.For(Tenant);
+        // The reader's language (GAD-T877): a topic that has a version in it opens that version, whichever one was linked.
+        if (HelpCatalog.Find(Slug) is { } asked && HelpCatalog.InLanguage(asked, T.Language) is { } own
+            && !string.Equals(own.Slug, asked.Slug, StringComparison.OrdinalIgnoreCase))
+        {
+            var fragment = Nav.Uri.IndexOf('#') is var hash and >= 0 ? Nav.Uri[hash..] : "";
+            Nav.NavigateTo(HelpPaths.Topic(own.Slug) + fragment, replace: true);
+            return;
+        }
         loaded = Library.GetFor(Slug, viewer, out forbidden);
         if (loaded is null && Http is not null && !Http.Response.HasStarted)
             Http.Response.StatusCode = forbidden ? (viewer.SignedIn ? StatusCodes.Status403Forbidden : StatusCodes.Status401Unauthorized) : StatusCodes.Status404NotFound;
-        related = loaded is null ? [] : HelpCatalog.VisibleTo(viewer)
+        related = loaded is null ? [] : HelpCatalog.VisibleTo(viewer, T.Language)
             .Where(t => t.Section == loaded.Topic.Section && t.Slug != loaded.Topic.Slug && !t.IsStub).Take(5).ToList();
     }
-
-    private static string SectionTitle(HelpSectionId id) => HelpCatalog.Sections.First(s => s.Id == id).Title;
 
     private static string AudienceWords(HelpAudience a) => a switch
     {

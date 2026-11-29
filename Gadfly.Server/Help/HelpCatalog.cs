@@ -26,7 +26,7 @@ public enum HelpSectionId { StartHere, TakingAnExam, FixingProblems, PrivacyAndR
 /// for a feature another ticket is still building; the page says so and the final docs pass fills it in.
 /// </summary>
 public sealed record HelpTopic(string Slug, string File, HelpAudience Audience, HelpSectionId Section, string Title, string Summary,
-    string Keywords = "", string? PendingTicket = null)
+    string Keywords = "", string? PendingTicket = null, string Language = "en", string? Translates = null)
 {
     public bool IsStub => PendingTicket is not null;
 }
@@ -160,11 +160,13 @@ public static class HelpCatalog
         // The student essentials in Korean (GAD-T544): sign-in to result, the get-ready page, eye contact, what to do if something goes wrong.
         new(HelpTopics.QuickStartStudentKorean, "quick-start-student-ko.md", HelpAudience.Student, HelpSectionId.StartHere,
             "학생 빠른 시작(한국어)", "로그인부터 결과까지 다섯 단계, 시험 준비, 시선 맞추기, 문제가 생겼을 때 (Quick start for students, in Korean).",
-            "korean 한국어 학생 시작 quick start getting started"),
+            "korean 한국어 학생 시작 quick start getting started",
+            Language: "ko", Translates: HelpTopics.QuickStartStudent),
         // The student essentials in Spanish (GAD-T613), the same as the Korean.
         new(HelpTopics.QuickStartStudentSpanish, "quick-start-student-es.md", HelpAudience.Student, HelpSectionId.StartHere,
             "Inicio rápido para estudiantes (español)", "Cinco pasos del inicio de sesión al resultado, la preparación, el contacto visual y qué hacer si algo falla (Quick start for students, in Spanish).",
-            "spanish español estudiante inicio comenzar quick start getting started"),
+            "spanish español estudiante inicio comenzar quick start getting started",
+            Language: "es", Translates: HelpTopics.QuickStartStudent),
         new(HelpTopics.QuickStartInstructor, "quick-start-instructor.md", HelpAudience.Instructor, HelpSectionId.StartHere,
             "Quick start for instructors", "From your notes to a graded exam: upload, build, assign, review, grade.",
             "getting started begin first time teacher"),
@@ -195,28 +197,34 @@ public static class HelpCatalog
             "get ready language korean english primary second language esl camera microphone device calibration examiner male female customize personalize voice skin tone hair clothing framing practice notice"),
         new(HelpTopics.GetReadyKorean, "get-ready-and-languages-ko.md", HelpAudience.Public, HelpSectionId.TakingAnExam,
             "시험 준비와 언어(한국어)", "사용 언어, 카메라와 마이크, 목소리 맞추기, 시험관 고르기와 꾸미기(목소리, 피부색, 머리 색, 옷차림, 화면 구도), 무료 연습 시험 (Getting ready, in Korean).",
-            "korean 한국어 시험 준비 언어 카메라 마이크 목소리 맞추기 시험관 꾸미기 피부색 머리 색 옷차림 화면 구도 연습 get ready customize examiner"),
+            "korean 한국어 시험 준비 언어 카메라 마이크 목소리 맞추기 시험관 꾸미기 피부색 머리 색 옷차림 화면 구도 연습 get ready customize examiner",
+            Language: "ko", Translates: HelpTopics.GetReady),
         new(HelpTopics.GetReadySpanish, "get-ready-and-languages-es.md", HelpAudience.Public, HelpSectionId.TakingAnExam,
             "Prepararse para el examen y sus idiomas (español)", "Sus idiomas, cámara y micrófono, ajuste de voz, elegir y personalizar la IA examinadora (voz, tono de piel, cabello, vestimenta, encuadre) y el examen de práctica gratuito (Getting ready, in Spanish).",
-            "spanish español preparación idioma cámara micrófono ajuste de voz examinadora personalizar voz tono de piel cabello vestimenta encuadre práctica get ready customize examiner"),
+            "spanish español preparación idioma cámara micrófono ajuste de voz examinadora personalizar voz tono de piel cabello vestimenta encuadre práctica get ready customize examiner",
+            Language: "es", Translates: HelpTopics.GetReady),
         new(HelpTopics.EyeContact, "eye-contact-and-the-screen-fade.md", HelpAudience.Public, HelpSectionId.TakingAnExam,
             "Eye contact and gentle reminders", "Looking away to think is normal; only a long look off the screen while you speak gets a gentle reminder, never part of your grade.",
             "gaze looking away thinking dim fade screen examiner eyes camera reminder self-view"),
         new(HelpTopics.EyeContactKorean, "eye-contact-ko.md", HelpAudience.Public, HelpSectionId.TakingAnExam,
             "시선 맞추기와 부드러운 알림(한국어)", "생각하느라 시선을 돌려도 괜찮아요. 알림은 언제 나오고 무엇을 뜻하지 않는지 (Eye contact, in Korean).",
-            "korean 한국어 시선 맞추기 알림 카메라 eye contact gaze"),
+            "korean 한국어 시선 맞추기 알림 카메라 eye contact gaze",
+            Language: "ko", Translates: HelpTopics.EyeContact),
         new(HelpTopics.EyeContactSpanish, "eye-contact-es.md", HelpAudience.Public, HelpSectionId.TakingAnExam,
             "Contacto visual y recordatorios amables (español)", "Apartar la mirada para pensar es normal: cuándo aparece un recordatorio y qué no significa (Eye contact, in Spanish).",
-            "spanish español contacto visual mirada recordatorio cámara eye contact gaze"),
+            "spanish español contacto visual mirada recordatorio cámara eye contact gaze",
+            Language: "es", Translates: HelpTopics.EyeContact),
         new(HelpTopics.LeavingTheWindow, "leaving-the-exam-window.md", HelpAudience.Public, HelpSectionId.TakingAnExam,
             "Leaving the exam window", "The exam pauses and your words are kept; a person, never the computer, decides whether anything needs following up.",
             "window tab focus switch leave away pause absence review cancel explanation accommodation"),
         new(HelpTopics.LeavingTheWindowKorean, "leaving-the-exam-window-ko.md", HelpAudience.Public, HelpSectionId.TakingAnExam,
             "시험 창을 벗어나면(한국어)", "시험이 일시 정지되고 하던 말은 남아요. 판단은 컴퓨터가 아니라 사람이 해요 (Leaving the exam window, in Korean).",
-            "korean 한국어 시험 창 탭 일시 정지 검토 window focus"),
+            "korean 한국어 시험 창 탭 일시 정지 검토 window focus",
+            Language: "ko", Translates: HelpTopics.LeavingTheWindow),
         new(HelpTopics.LeavingTheWindowSpanish, "leaving-the-exam-window-es.md", HelpAudience.Public, HelpSectionId.TakingAnExam,
             "Si sale de la ventana del examen (español)", "El examen se pausa y lo que dijo se conserva; una persona, nunca la computadora, decide si algo necesita seguimiento (Leaving the exam window, in Spanish).",
-            "spanish español ventana pestaña pausa revisión window focus"),
+            "spanish español ventana pestaña pausa revisión window focus",
+            Language: "es", Translates: HelpTopics.LeavingTheWindow),
         new(HelpTopics.Accommodations, "accommodations.md", HelpAudience.Public, HelpSectionId.TakingAnExam,
             "Accommodations", "Typed answers, eye-contact changes and other adjustments, and how to ask for them.",
             "accessibility disability typing typed extra time adjustment speech hearing"),
@@ -307,7 +315,33 @@ public static class HelpCatalog
     /// <summary>The topics a reader may open, in catalogue order.</summary>
     public static IEnumerable<HelpTopic> VisibleTo(HelpViewer viewer) => Topics.Where(viewer.CanRead);
 
+    /// <summary>
+    /// The topics a reader may open, in one language only (GAD-T877): a topic written in <paramref name="language"/>, or the English
+    /// one when that language has no version of it. So a Korean reader sees the Korean quick start instead of the English, Korean
+    /// and Spanish ones side by side, and English topics nobody has translated yet.
+    /// </summary>
+    public static IEnumerable<HelpTopic> VisibleTo(HelpViewer viewer, string language)
+    {
+        var lang = Gadfly.Server.Localization.UiCatalog.Normalize(language);
+        return VisibleTo(viewer).Where(t => t.Language == lang || (t.Language == "en" && TranslationOf(t.Slug, lang) is null));
+    }
+
+    /// <summary>The version of an English topic written in <paramref name="language"/>, if there is one.</summary>
+    public static HelpTopic? TranslationOf(string slug, string language) =>
+        Topics.FirstOrDefault(t => t.Language == language && string.Equals(t.Translates, slug, StringComparison.OrdinalIgnoreCase));
+
+    /// <summary>The topic to show for <paramref name="topic"/> in a language: its translation there, else itself.</summary>
+    public static HelpTopic InLanguage(HelpTopic topic, string language)
+    {
+        var lang = Gadfly.Server.Localization.UiCatalog.Normalize(language);
+        var english = topic.Translates is { } of ? Find(of) ?? topic : topic;
+        if (lang == "en") return english;
+        return TranslationOf(english.Slug, lang) ?? (topic.Language == lang ? topic : english);
+    }
+
     /// <summary>The first topic to send a reader to: the quick start for their role, or how the exam works.</summary>
+    public static HelpTopic StartFor(HelpViewer viewer, string language) => InLanguage(StartFor(viewer), language);
+
     public static HelpTopic StartFor(HelpViewer viewer)
     {
         var slug = viewer.Audiences.Contains(HelpAudience.Admin) ? HelpTopics.QuickStartAdmin

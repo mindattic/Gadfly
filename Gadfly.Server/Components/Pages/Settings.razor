@@ -1,4 +1,4 @@
-@page "/settings"
+﻿@page "/settings"
 @attribute [Authorize]
 @using Gadfly.Server.Components.Pages.Student
 @using Microsoft.EntityFrameworkCore
@@ -29,6 +29,20 @@
             }
         </dl>
     </section>
+
+    @* The person's language (GAD-T877): the one place it is chosen; the app, help and the exams they start follow it. *@
+    <section class="panel settings-section" id="language" aria-labelledby="settings-language">
+        <h2 id="settings-language">@T["settings.language.heading"]</h2>
+        <LanguageSwitch />
+    </section>
+
+    @if (IsStudent)
+    {
+        <section class="panel settings-section" id="languages-spoken" aria-labelledby="settings-spoken">
+            <h2 id="settings-spoken">@T["getReady.language.title"]</h2>
+            <StudentLanguagesPanel />
+        </section>
+    }
 
     @if (IsStudent)
     {

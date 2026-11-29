@@ -3,8 +3,9 @@ using Microsoft.AspNetCore.Localization;
 namespace Gadfly.Server.Localization;
 
 /// <summary>
-/// UI localization wiring (GAD-T543, docs/LOCALIZATION.md). A request's culture comes from the language cookie the language
-/// switch writes, then a <c>?culture=</c> query value; never from the browser's Accept-Language, so a visitor who has not
+/// UI localization wiring (GAD-T543, docs/LOCALIZATION.md). A signed-in person's culture is their account's language (GAD-T877,
+/// <see cref="UserLanguage"/>); a visitor's comes from the language cookie the public site's language links write, then a
+/// <c>?culture=</c> query value; never from the browser's Accept-Language, so a visitor who has not
 /// chosen a language keeps today's English experience. The Blazor circuit is opened by a request carrying the same cookie, so
 /// it starts in the same language. Dates and numbers follow the language (en-US, ko-KR).
 /// </summary>
@@ -21,6 +22,8 @@ public static class LocalizationSetup
         services.AddLocalization();
         services.AddSingleton(_ => UiCatalog.Embedded);
         services.AddScoped<UiText>();
+        services.AddMemoryCache();
+        services.AddSingleton<UserLanguage>();   // a signed-in person's language from their account (GAD-T877)
         return services;
     }
 
@@ -35,9 +38,11 @@ public static class LocalizationSetup
             FallBackToParentCultures = true,
             FallBackToParentUICultures = true,
         };
-        // Cookie first, then the query string; Accept-Language is deliberately left out (English stays the default).
+        // A signed-in person's own language first (GAD-T877, set in Settings, English until they change it); then, for visitors
+        // who aren't signed in, the cookie and the query string. Accept-Language is deliberately left out (English stays the default).
         options.RequestCultureProviders =
         [
+            new UserLanguageCultureProvider(),
             new CookieRequestCultureProvider(),
             new QueryStringRequestCultureProvider(),
         ];
