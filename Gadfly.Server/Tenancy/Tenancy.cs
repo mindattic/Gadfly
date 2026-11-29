@@ -24,8 +24,16 @@ public static class OrgRoles
     /// <summary>The roles a person can hold.</summary>
     public static readonly IReadOnlyList<string> All = [Owner, Admin, Instructor, Examiner, SecondReviewer, Student];
 
-    /// <summary>Roles that must use MFA (staff): everyone but students.</summary>
-    public static bool RequiresMfa(string role) => role is Owner or Admin or Instructor or Examiner or SecondReviewer;
+    /// <summary>
+    /// Roles that must use MFA: only Owner and (org) Admin, the two roles that reach
+    /// <see cref="GadflyPolicies.OrgAdmin"/> pages -- including org API key management
+    /// (<c>OrgApiKeys.razor</c>) and the password-reset-relevant member admin pages. Instructor,
+    /// Examiner and SecondReviewer grade and review exams but never see organization secrets, so they
+    /// are not forced into MFA (owner decision, GAD-T861). The platform's own <c>MaRoles.Admin</c> (the
+    /// single super-admin account) requires MFA separately and unconditionally via the library's
+    /// <c>MfaOptions.RequireForAdmin</c> -- unaffected by this app-level role scoping.
+    /// </summary>
+    public static bool RequiresMfa(string role) => role is Owner or Admin;
 
     public static bool IsValid(string role) => All.Contains(role, StringComparer.Ordinal) || role == Api;
 }
