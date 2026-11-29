@@ -21,7 +21,7 @@
   <ItemGroup>
     <PackageReference Include="MindAttic.Vault" Version="7.0.0" />
     <PackageReference Include="MindAttic.Log" Version="3.0.0" />
-    <PackageReference Include="MindAttic.Authentication" Version="9.2.1" />
+    <PackageReference Include="MindAttic.Authentication" Version="9.2.2" />
     <!-- Voice exam room (GAD-T53): streaming speech-to-text relay and the talking-head avatar's TTS hub. -->
     <PackageReference Include="MindAttic.SpeechRecognition.AspNetCore" Version="1.1.0" />
     <PackageReference Include="MindAttic.Avatar.AspNetCore" Version="1.0.0" />
