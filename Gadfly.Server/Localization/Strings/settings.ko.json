@@ -17,5 +17,7 @@
   "settings.spoken.failed": "언어를 저장하지 못했어요. 다시 시도해 주세요.",
   "getReady.profileLanguage": "이 시험은 설정에서 고른 언어인 {0}(으)로 진행돼요.",
   "getReady.profileLanguageFallback": "이 시험은 설정에서 고른 언어인 {0}(으)로는 제공되지 않아서 {1}(으)로 진행돼요.",
-  "getReady.profileLanguageChange": "설정에서 언어 바꾸기"
+  "getReady.profileLanguageChange": "설정에서 언어 바꾸기",
+  "settings.organization": "기관",
+  "settings.organization.switch": "기관 바꾸기"
 }

@@ -17,5 +17,7 @@
   "settings.spoken.failed": "Your languages couldn't be saved. Please try again.",
   "getReady.profileLanguage": "This exam will be in {0}, the language set in your Settings.",
   "getReady.profileLanguageFallback": "This exam isn't offered in {0}, the language set in your Settings, so it will be in {1}.",
-  "getReady.profileLanguageChange": "Change your language in Settings"
+  "getReady.profileLanguageChange": "Change your language in Settings",
+  "settings.organization": "Organization",
+  "settings.organization.switch": "Switch organization"
 }

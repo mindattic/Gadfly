@@ -61,34 +61,18 @@
                                     }
                                 </NavLink>
                             }
+                            @* Help (GAD-T292), out of the user menu and into the navigation (GAD-T878), so it is one click from anywhere. *@
+                            <NavLink href="help" class="nav-help-link">@T["layout.help"]</NavLink>
                         </nav>
-                        @* The account controls sit under the user's name (GAD-T720): organization and role, the language
-                           switch, Help and Sign out. *@
+                        @* The menu under the user's name holds exactly two things (GAD-T878): Settings (their language, organization,
+                           email preferences, research choice and data, GAD-T876) and Sign out. Help is in the navigation beside it. *@
                         <details class="who user-menu">
                             <summary class="user-menu-toggle"><span class="user">@context.User.Identity?.Name</span><span class="user-menu-caret" aria-hidden="true"></span></summary>
                             <div class="user-menu-body">
-                                @if (Tenant.Memberships.Count > 1)
-                                {
-                                    <form method="post" action="/org/switch" class="org-switch" data-enhance="false">
-                                        <AntiforgeryToken />
-                                        <select name="organizationId" onchange="this.form.submit()" aria-label="Organization">
-                                            @foreach (var m in orgNames)
-                                            {
-                                                <option value="@m.Id" selected="@(m.Id == Tenant.OrganizationId)">@m.Name (@m.Role)</option>
-                                            }
-                                        </select>
-                                    </form>
-                                }
-                                else if (orgNames.Count == 1)
-                                {
-                                    <span class="org">@orgNames[0].Name · @orgNames[0].Role</span>
-                                }
-                                @* The language is chosen once, in Settings (GAD-T877), and every page follows it; no switch here. *@
                                 <a class="nav-help" href="settings">@T["layout.settings"]</a>
-                                <a class="nav-help" href="help">@T["layout.help"]</a>
                                 <form method="post" action="/_ma-auth/logout" data-enhance="false">
                                     <AntiforgeryToken />
-                                    <button type="submit" class="link">@T["layout.signOut"]</button>
+                                    <button type="submit" class="link user-menu-item">@T["layout.signOut"]</button>
                                 </form>
                             </div>
                         </details>
@@ -111,10 +95,6 @@
 </div>
 
 @code {
-    private List<(Guid Id, string Name, string Role)> orgNames = [];
-
-    private bool InExamRoom => Nav.ToBaseRelativePath(Nav.Uri).StartsWith("exam/", StringComparison.OrdinalIgnoreCase);
-
     // A page that switches the UI language live (get-ready, GAD-T546) re-renders the top bar with it.
     protected override void OnInitialized()
     {
@@ -171,13 +151,6 @@
 
     protected override async Task OnInitializedAsync()
     {
-        // Its own scope: the page below shares the circuit's DbContext and may be querying it right now.
-        if (Tenant.UserId is { } uid)
-        {
-            using var scope = Scopes.CreateScopeFor(TenantSnapshot.Of(Tenant));
-            var directory = scope.ServiceProvider.GetRequiredService<IOrganizationDirectory>();
-            orgNames = (await directory.MembershipsOfAsync(uid)).Select(m => (m.Org.Id, m.Org.Name, m.Role)).ToList();
-        }
         await CountUnreadAsync();
     }
 }

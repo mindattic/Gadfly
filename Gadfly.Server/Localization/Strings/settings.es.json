@@ -17,5 +17,7 @@
   "settings.spoken.failed": "No se pudieron guardar sus idiomas. Inténtelo de nuevo.",
   "getReady.profileLanguage": "Este examen será en {0}, el idioma de su Configuración.",
   "getReady.profileLanguageFallback": "Este examen no se ofrece en {0}, el idioma de su Configuración, así que será en {1}.",
-  "getReady.profileLanguageChange": "Cambiar su idioma en Configuración"
+  "getReady.profileLanguageChange": "Cambiar su idioma en Configuración",
+  "settings.organization": "Organización",
+  "settings.organization.switch": "Cambiar de organización"
 }

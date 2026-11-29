@@ -1,4 +1,4 @@
-﻿@page "/settings"
+@page "/settings"
 @attribute [Authorize]
 @using Gadfly.Server.Components.Pages.Student
 @using Microsoft.EntityFrameworkCore
@@ -8,7 +8,8 @@
 
 @* Settings (GAD-T876): the one place for what is about the signed-in person rather than an exam: their account, their email
    preferences and research choice (a student's, shown in place from the pages that own them), and the download of everything
-   their organization keeps about them. Opened from the menu under their name. *@
+   their organization keeps about them. Opened from the menu under their name, which holds only Settings and Sign out (GAD-T878):
+   the organization (and switching between organizations) is here too. *@
 
 <HeadContent><link rel="stylesheet" href="student.css" /><link rel="stylesheet" href="settings.css" /></HeadContent>
 <PageTitle>@T["settings.pageTitle"]</PageTitle>
@@ -27,7 +28,30 @@
                 <dt>@T["settings.email"]</dt>
                 <dd>@email</dd>
             }
+            @if (orgs.Count == 1)
+            {
+                <dt>@T["settings.organization"]</dt>
+                <dd>@orgs[0].Name · @orgs[0].Role</dd>
+            }
         </dl>
+        @* Someone in more than one organization switches here (GAD-T878; it used to sit in the menu under their name). A plain
+           post, as before: the switch reloads every page in the chosen organization. *@
+        @if (orgs.Count > 1)
+        {
+            <form method="post" action="/org/switch" class="org-switch field" data-enhance="false">
+                <AntiforgeryToken />
+                <label for="settings-org">@T["settings.organization"]</label>
+                <div class="language-switch-row">
+                    <select id="settings-org" name="organizationId">
+                        @foreach (var m in orgs)
+                        {
+                            <option value="@m.Id" selected="@(m.Id == Tenant.OrganizationId)">@m.Name (@m.Role)</option>
+                        }
+                    </select>
+                    <button type="submit" class="secondary">@T["settings.organization.switch"]</button>
+                </div>
+            </form>
+        }
     </section>
 
     @* The person's language (GAD-T877): the one place it is chosen; the app, help and the exams they start follow it. *@
@@ -70,6 +94,7 @@
 
 @code {
     private string? name, email;
+    private List<(Guid Id, string Name, string Role)> orgs = [];
 
     private bool IsStudent => Tenant.Role == OrgRoles.Student;
 
@@ -82,5 +107,7 @@
             .Select(u => new { u.UserName, u.DisplayName, u.Email }).FirstOrDefaultAsync();
         name = string.IsNullOrWhiteSpace(user?.DisplayName) ? user?.UserName : user.DisplayName;
         email = user?.Email;
+        orgs = (await scope.ServiceProvider.GetRequiredService<IOrganizationDirectory>().MembershipsOfAsync(me))
+            .Select(m => (m.Org.Id, m.Org.Name, m.Role)).ToList();
     }
 }
