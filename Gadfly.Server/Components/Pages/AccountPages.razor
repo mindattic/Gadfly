@@ -25,7 +25,12 @@
         default:
             <h1>Set up two-step verification</h1>
             <p>Staff accounts (owners, admins, instructors) sign in with an authenticator app.</p>
-            <MaMfaSetup />
+            @* The rest of this page is static SSR (see the class comment), but MaMfaSetup's "Enable
+               two-factor" button is a @onclick C# handler, not a <form> post -- it needs a live circuit
+               to do anything at all. This is the one interactive island on an otherwise-static page
+               (GAD-T866); MindAttic.Authentication's AddCascadingAuthenticationState() gives it the real
+               signed-in principal despite the surrounding page being static. *@
+            <MaMfaSetup @rendermode="InteractiveServer" />
             break;
     }
 </section>
