@@ -279,6 +279,8 @@
   "myExams.filter.clear": "필터 지우기",
   "myExams.filter.count": "{1}개 중 {0}개",
   "myExams.filter.none": "일치하는 시험이 없어요.",
+  "myExams.category.label": "분류로 필터",
+  "myExams.category.all": "전체",
   "myExams.attempts": "응시 {0}/{1}회",
   "myExams.typed": "질문은 말로, 답변은 입력(편의 지원)",
   "myExams.archivedInProgress": "담당 교수자가 이 시험의 새 응시를 마감했어요. 이미 시작한 응시는 끝까지 마칠 수 있어요.",

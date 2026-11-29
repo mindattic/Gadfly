@@ -279,6 +279,8 @@
   "myExams.filter.clear": "Borrar filtro",
   "myExams.filter.count": "{0} de {1}",
   "myExams.filter.none": "Ningún examen coincide.",
+  "myExams.category.label": "Filtrar por categoría",
+  "myExams.category.all": "Todas",
   "myExams.attempts": "Intentos usados: {0} de {1}",
   "myExams.typed": "Preguntas habladas, respuestas escritas (su adaptación)",
   "myExams.archivedInProgress": "Su docente cerró este examen a nuevos intentos. Aún puede terminar el intento que comenzó.",

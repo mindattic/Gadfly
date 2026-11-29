@@ -112,6 +112,20 @@ else
                 <option value="All">All</option>
             </select>
         </label>
+        @if (categories.Count > 0)
+        {
+            @* GAD-T871: the catalog has well over a hundred exams; narrow by category too. Kept in the URL (?category=slug). *@
+            <label>Category
+                <select value="@categoryFilter" @onchange="e => ChooseCategory(e.Value as string)">
+                    <option value="">All categories (@(rows.Count))</option>
+                    @foreach (var c in categories)
+                    {
+                        <option value="@c.Slug">@c.Name (@c.Exams)</option>
+                    }
+                    <option value="@NoCategory">No category (@rows.Count(r => !examCategories.ContainsKey(r.Id)))</option>
+                </select>
+            </label>
+        }
     </div>
 
     var shown = Shown().ToList();
@@ -334,7 +348,11 @@ else
     private IReadOnlyList<CourseOption> courses = [];
     private string? error, message;
     private bool messageOk, loading, busy, importing;
-    private string search = "", statusFilter = "";
+    private string search = "", statusFilter = "", categoryFilter = "";
+    private IReadOnlyList<ExamCategoryRow> categories = [];
+    private IReadOnlyDictionary<Guid, Guid> examCategories = new Dictionary<Guid, Guid>();
+    private const string NoCategory = "-";
+    [SupplyParameterFromQuery(Name = "category")] public string? CategoryQuery { get; set; }
     private Guid? selected;
     private ExamAdminRow? archiving, windowFor;
     private ExamSettingsView? settings;
@@ -369,6 +387,9 @@ else
         try
         {
             rows = await WithServiceAsync(s => s.ListAsync(includeArchived: true));
+            categories = await WithServiceAsync(s => s.CategoriesAsync());
+            examCategories = await WithServiceAsync(s => s.ExamCategoryIdsAsync());
+            ApplyCategoryQuery();
         }
         catch (Exception ex)
         {
@@ -387,6 +408,8 @@ else
             "All" => q,
             _ => q.Where(r => r.Status.ToString() == statusFilter),
         };
+        if (categoryFilter == NoCategory) q = q.Where(r => !examCategories.ContainsKey(r.Id));
+        else if (categories.FirstOrDefault(c => c.Slug == categoryFilter) is { } cat) q = q.Where(r => examCategories.GetValueOrDefault(r.Id) == cat.Id);
         var term = search.Trim();
         if (term.Length > 0)
             q = q.Where(r => r.Title.Contains(term, StringComparison.OrdinalIgnoreCase) || (r.CourseTitle?.Contains(term, StringComparison.OrdinalIgnoreCase) ?? false)
@@ -398,6 +421,22 @@ else
     {
         search = "";
         statusFilter = "All";
+        ChooseCategory(null);
+    }
+
+    protected override void OnParametersSet() => ApplyCategoryQuery();
+
+    // A slug that names no category (renamed, or typed by hand) falls back to all categories.
+    private void ApplyCategoryQuery()
+    {
+        var q = CategoryQuery?.Trim() ?? "";
+        categoryFilter = q == NoCategory || categories.Any(c => c.Slug == q) ? q : "";
+    }
+
+    private void ChooseCategory(string? value)
+    {
+        categoryFilter = value ?? "";
+        Nav.NavigateTo(Nav.GetUriWithQueryParameter("category", categoryFilter.Length == 0 ? null : categoryFilter), replace: true);
     }
 
     private void Say(string text, bool ok)

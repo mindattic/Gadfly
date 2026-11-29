@@ -125,4 +125,11 @@ textarea { width: 100%; resize: vertical; }
 @media (max-width: 40rem) { .exam-filter { width: 100%; } }
 .exam-filter-clear { position: absolute; right: var(--space-1); min-height: 0; width: var(--target-min); height: var(--target-min); padding: 0; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--muted); font-size: var(--text-xl); line-height: 1; cursor: pointer; }
 .exam-filter-clear:hover, .exam-filter-clear:focus-visible { background: var(--accent-tint); color: var(--ink); }
+/* Category filter chips (GAD-T871): toggle buttons with aria-pressed; at least the 24px target, the app's focus ring. */
+.exam-categories { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: var(--space-3) 0; }
+.exam-category { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--target-min); padding: var(--space-1) var(--space-3); border: var(--border-strong); border-radius: var(--radius-pill); background: var(--panel); color: var(--ink); font-size: var(--text-sm); }
+.exam-category:hover { background: var(--accent-tint); }
+.exam-category[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.exam-category-count { min-width: 1.5em; padding: 0 var(--space-1); border-radius: var(--radius-pill); background: var(--bg-deep); color: var(--ink); font-size: var(--text-xs); text-align: center; }
+.exam-category[aria-pressed="true"] .exam-category-count { background: var(--accent-ink); color: var(--accent); }
 .exam-item .actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }

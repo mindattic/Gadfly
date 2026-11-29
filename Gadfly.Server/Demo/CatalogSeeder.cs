@@ -188,7 +188,10 @@ public static class CatalogSeeder
         log.LogWarning("Exam catalog: {Categories} categories, {Created} exams created and {Existing} already there.", catalog.Categories.Count, created, existing);
     }
 
-    /// <summary>The target organization and the member who seeds as its author (admin if a member, else an Owner or Admin).</summary>
+    /// <summary>
+    /// The target organization and the account recorded as its author: admin if a member, else an Owner or Admin, else (an
+    /// organization of Students only) the platform admin account (GAD-T871).
+    /// </summary>
     private static async Task<(Guid Org, Guid Actor)> TargetAsync(GadflyDbContext db, string? orgName, CancellationToken ct)
     {
         var normalized = LiveAccounts.Select(IUserStore.Normalize).ToList();
@@ -212,9 +215,13 @@ public static class CatalogSeeder
         }
         var members = await db.OrganizationMembers.AsNoTracking().Where(m => m.OrganizationId == orgId && m.IsActive)
             .Select(m => new { m.UserId, m.Role }).ToListAsync(ct);
-        var admin = live.FirstOrDefault(u => u.NormalizedUserName == IUserStore.Normalize("admin") && members.Any(m => m.UserId == u.Id));
+        var platformAdmin = live.FirstOrDefault(u => u.NormalizedUserName == IUserStore.Normalize("admin"));
+        var admin = platformAdmin is not null && members.Any(m => m.UserId == platformAdmin.Id) ? platformAdmin : null;
+        // GAD-T871: an organization whose members are all Students (the live pilot) has no Owner or Admin; the platform admin account
+        // AuthBootstrapper seeds is then recorded as the actor, so the catalog can still be seeded there.
         var actor = admin?.Id ?? members.Where(m => m.Role is OrgRoles.Owner or OrgRoles.Admin).Select(m => (Guid?)m.UserId).FirstOrDefault()
-            ?? throw new InvalidOperationException("The target organization has no Owner or Admin to seed as.");
+            ?? platformAdmin?.Id
+            ?? throw new InvalidOperationException("The target organization has no Owner or Admin to seed as, and there is no platform admin account.");
         return (orgId, actor);
     }
 

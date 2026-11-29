@@ -8,9 +8,11 @@ namespace Gadfly.Server.Student;
 
 /// <summary>
 /// One exam on the student's list (GAD-T845): its title in the student's language, its category's name in that language
-/// (empty when uncategorized) and its offered languages.
+/// (empty when uncategorized), its offered languages and the category's slug, the stable key the list's category filter keeps in
+/// the URL (GAD-T871; empty when uncategorized).
 /// </summary>
-public sealed record CatalogExam(Guid ExamId, string Title, Guid? CategoryId, string CategoryName, IReadOnlyList<string> Languages);
+public sealed record CatalogExam(Guid ExamId, string Title, Guid? CategoryId, string CategoryName, IReadOnlyList<string> Languages,
+    string CategorySlug = "");
 
 /// <summary>
 /// Every published exam in the organization (GAD-T845): none is assigned to anyone, any student can take any of them, and the
@@ -54,7 +56,7 @@ public static class StudentCatalog
             {
                 var category = e.CategoryId is { } c ? categories.FirstOrDefault(x => x.Id == c) : null;
                 return new CatalogExam(e.Id, titles.GetValueOrDefault(e.Id) ?? e.Title, category?.Id,
-                    category is null ? "" : DisplayName(category, lang), ExamLanguage.ParseList(e.Languages));
+                    category is null ? "" : DisplayName(category, lang), ExamLanguage.ParseList(e.Languages), category?.Slug ?? "");
             })
             .OrderBy(r => r.CategoryId is { } c ? order[c] : int.MaxValue)
             .ThenBy(r => r.Title, comparer)

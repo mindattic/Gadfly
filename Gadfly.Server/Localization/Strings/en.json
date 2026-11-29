@@ -279,6 +279,8 @@
   "myExams.filter.clear": "Clear filter",
   "myExams.filter.count": "{0} of {1}",
   "myExams.filter.none": "No exams match.",
+  "myExams.category.label": "Filter by category",
+  "myExams.category.all": "All",
   "myExams.attempts": "Attempts used {0} of {1}",
   "myExams.typed": "Spoken questions, typed answers (your accommodation)",
   "myExams.archivedInProgress": "Your instructor has closed this exam to new attempts. You can still finish the attempt you started.",

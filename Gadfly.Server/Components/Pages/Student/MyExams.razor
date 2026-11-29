@@ -7,6 +7,7 @@
 @inject TimeProvider Clock
 @inject Gadfly.Server.Localization.UiText T
 @inject IJSRuntime JS
+@inject NavigationManager Nav
 
 <HeadContent><link rel="stylesheet" href="student.css" /><link rel="stylesheet" href="practice.css" /></HeadContent>
 <PageTitle>@T["myExams.pageTitle"]</PageTitle>
@@ -43,7 +44,7 @@ else
             <h2 id="exam-list-heading">@T["myExams.list.heading"]</h2>
             @if (cards.Count > 0)
             {
-                <span id="exam-filter-count" class="hint" role="status">@(filter.Trim().Length > 0 ? T["myExams.filter.count", Visible().Count, cards.Count] : "")</span>
+                <span id="exam-filter-count" class="hint" role="status">@(filter.Trim().Length > 0 || category is not null ? T["myExams.filter.count", Visible().Count, cards.Count] : "")</span>
                 <div class="exam-list-tools exam-filter" role="search">
                     <label for="exam-filter-input" class="visually-hidden">@T["myExams.filter.label"]</label>
                     <input id="exam-filter-input" type="search" autocomplete="off" spellcheck="false" data-slash-focus
@@ -56,6 +57,23 @@ else
                 </div>
             }
         </div>
+        @* The category filter (GAD-T871): All plus each category that has exams, with how many match the text filter; it narrows the
+           list together with the text filter, and the chosen one stays in the URL (?category=slug) so a refresh or Back keeps it. *@
+        @if (categories.Count > 1)
+        {
+            var matching = TextMatches();
+            <div class="exam-categories" role="group" aria-label="@T["myExams.category.label"]">
+                <button type="button" class="exam-category" aria-pressed="@(category is null ? "true" : "false")" @onclick="() => ChooseCategory(null)">
+                    @T["myExams.category.all"] <span class="exam-category-count">@matching.Count</span>
+                </button>
+                @foreach (var (slug, name) in categories)
+                {
+                    <button type="button" class="exam-category" aria-pressed="@(category == slug ? "true" : "false")" @onclick="() => ChooseCategory(slug)">
+                        @name <span class="exam-category-count">@matching.Count(c => c.CategorySlug == slug)</span>
+                    </button>
+                }
+            </div>
+        }
         @if (cards.Count == 0)
         {
             <p class="notice info" role="status" data-tour="my-exams-empty">@T["myExams.empty"]</p>
@@ -133,19 +151,44 @@ else
 
 @code {
     /// <summary>One card: a published exam, or an attempt record on an exam no longer published, with the student's attempt record when they have one.</summary>
-    private sealed record Card(Guid ExamId, string Title, string Category, IReadOnlyList<string> Languages, StudentAssignmentView? Row);
+    private sealed record Card(Guid ExamId, string Title, string Category, IReadOnlyList<string> Languages, StudentAssignmentView? Row,
+        string CategorySlug = "");
+
+    /// <summary>The chosen category's slug (GAD-T871), kept in the URL; null is All.</summary>
+    [SupplyParameterFromQuery(Name = "category")] public string? CategoryQuery { get; set; }
 
     private IReadOnlyList<Card>? cards;
+    private IReadOnlyList<(string Slug, string Name)> categories = [];
     private IReadOnlyList<Gadfly.Server.Grading.StudentResultRow> published = [];
     private string filter = "";
+    private string? category;
     private ElementReference filterInput;
     private bool slashBound;
 
+    // The text filter and the category filter together (AND).
+    private List<Card> Visible() => category is null ? TextMatches() : TextMatches().Where(c => c.CategorySlug == category).ToList();
+
     // Every word typed must appear somewhere in the card's title, category or languages (GAD-T846).
-    private List<Card> Visible()
+    private List<Card> TextMatches()
     {
         var words = filter.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
         return words.Length == 0 ? cards!.ToList() : cards!.Where(c => words.All(w => Haystack(c).Contains(w, StringComparison.CurrentCultureIgnoreCase))).ToList();
+    }
+
+    protected override void OnParametersSet() => ApplyCategoryQuery();
+
+    // A slug in the URL that names no category with exams (renamed, or typed by hand) falls back to All.
+    private void ApplyCategoryQuery()
+    {
+        var q = CategoryQuery?.Trim();
+        category = string.IsNullOrEmpty(q) || (cards is not null && categories.All(c => c.Slug != q)) ? null : q;
+    }
+
+    private void ChooseCategory(string? slug)
+    {
+        category = slug;
+        // Replace, not push: the chosen category survives a refresh and coming Back to the page without a history entry per click.
+        Nav.NavigateTo(Nav.GetUriWithQueryParameter("category", slug), replace: true);
     }
 
     private string Haystack(Card c) => string.Join(' ',
@@ -191,7 +234,9 @@ else
         published = await Gadfly.Server.Grading.GradingDb.RunAsync(Scopes, Tenant, g => g.MyResultsAsync());
 
         var byExam = rows.GroupBy(r => r.ExamId).ToDictionary(g => g.Key, g => g.First());
-        var listed = exams.Select(e => new Card(e.ExamId, e.Title, e.CategoryName, e.Languages, byExam.GetValueOrDefault(e.ExamId))).ToList();
+        var listed = exams.Select(e => new Card(e.ExamId, e.Title, e.CategoryName, e.Languages, byExam.GetValueOrDefault(e.ExamId), e.CategorySlug)).ToList();
+        // The catalog comes ordered by the organization's categories, so first appearance is the category order.
+        categories = exams.Where(e => e.CategorySlug.Length > 0).Select(e => (e.CategorySlug, e.CategoryName)).Distinct().ToList();
         // An exam archived or withdrawn after the student started it stays on their list while it has an attempt to finish or a result.
         var shown = exams.Select(e => e.ExamId).ToHashSet();
         var retired = rows.Where(r => !shown.Contains(r.ExamId)
@@ -200,6 +245,7 @@ else
         cards = listed.Concat(retired)
             .OrderBy(c => c.Row?.Standing == AssignmentStanding.InProgress ? 0 : 1)
             .ToList();
+        ApplyCategoryQuery();
     }
 
     private string Window(StudentAssignmentView r) => (r.OpensAt, r.ClosesAt) switch
