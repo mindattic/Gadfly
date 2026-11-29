@@ -3,8 +3,8 @@
 > Read in English: [Eye contact and gentle reminders](eye-contact-and-the-screen-fade.md)
 > 한국어로 읽기: [시선 맞추기와 부드러운 알림](eye-contact-ko.md)
 
-En un examen oral con una persona, usted la miraría mientras habla. Gadfly le pide lo mismo, como lo haría una persona amable:
-**apartar la mirada para pensar es completamente normal**, y solo una mirada larga fuera de la pantalla mientras usted habla
+En un examen oral, usted mira a quien le examina mientras habla. En Gadfly, la IA examinadora es una esfera luminosa en su
+pantalla, así que mirarla es mirar la pantalla. Gadfly lo hace de forma amable: **apartar la mirada para pensar es completamente normal**, y solo una mirada larga fuera de la pantalla mientras usted habla
 recibe un recordatorio, y siempre uno amable. Esta página explica exactamente cuándo ocurre, qué se guarda y qué **no**
 significa.
 
@@ -16,8 +16,8 @@ responder, y lo hacen más a menudo cuanto más difícil es la pregunta. Gadfly 
 La comprobación de contacto visual se hace en los exámenes que tienen activadas las notas de integridad (la mayoría; su aviso
 lo indica). Solo funciona **mientras usted responde**. Mientras la IA examinadora habla o piensa, puede mirar adonde quiera.
 
-En la página de preparación o al comenzar el examen, es posible que se le pida seguir un punto con los ojos, o mirar la cara de
-la IA examinadora un momento, para que la cámara aprenda dónde está la IA examinadora en su pantalla. Si después mueve la
+En la página de preparación o al comenzar el examen, es posible que se le pida seguir un punto con los ojos, o mirar a la IA
+examinadora un momento, para que la cámara aprenda dónde está la IA examinadora en su pantalla. Si después mueve la
 pantalla o la silla, presione **Configurar de nuevo el contacto visual**.
 
 ## Qué cuenta y qué no
@@ -32,10 +32,12 @@ pantalla o la silla, presione **Configurar de nuevo el contacto visual**.
 
 ## Los recordatorios, del más suave al menos suave
 
-1. **La IA examinadora reacciona.** Inclina un poco la cabeza y levanta las cejas, como lo haría una persona.
+1. **La esfera crece un poco.** Por un momento, la esfera de la IA examinadora se agranda muy ligeramente, sin ningún sonido
+   ni otro cambio en la pantalla. Si su dispositivo pide movimiento reducido, en este paso no se ve nada.
 2. **El entorno se oscurece un poco.** Si sigue mirando fuera de la pantalla, todo excepto la IA examinadora se oscurece y se
-   difumina un poco. La cara de la IA examinadora queda nítida y luminosa, para que sea fácil volver a mirarla, y todo se
-   aclara en cuanto lo hace. La pantalla nunca se pone en blanco, y no hay sonidos ni mensajes de advertencia.
+   difumina un poco (como máximo un 35 % más oscuro y 4 px de desenfoque). La IA examinadora queda nítida y luminosa, para que
+   sea fácil volver a mirarla, y todo se aclara en cuanto lo hace. La pantalla nunca se pone en blanco ni parpadea, y no hay
+   sonidos ni mensajes de advertencia.
 3. **Una frase breve y amable.** Si hace falta, la IA examinadora dice una frase breve y amable en una pausa de lo que usted
    está diciendo. Nunca habla encima de usted, nunca dice "míreme", y lo hace como máximo una vez por pregunta y tres veces en
    todo el examen.

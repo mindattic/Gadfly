@@ -100,8 +100,9 @@ public class ExamRoomLocalizationTests
             Assert.That(Regex.IsMatch(Catalog.Find("en", key)!, @"\b(she|her|hers|herself)\b", RegexOptions.IgnoreCase), Is.False, key);
         }
         var en = new UiText(Catalog, "en");
-        Assert.That(new ExamRoomText(en)["examRoom.gaze.note"], Does.Contain("the screen around her"));
-        Assert.That(new ExamRoomText(en, maleExaminer: true)["examRoom.gaze.note"], Does.Contain("the screen around him").And.Contain("he may say"));
+        // GAD-T874: the examiner is an orb, so the note calls it "it" for either voice.
+        Assert.That(new ExamRoomText(en)["examRoom.gaze.note"], Does.Contain("the screen around it").And.Contain("the examiner may say"));
+        Assert.That(new ExamRoomText(en, maleExaminer: true)["examRoom.gaze.note"], Is.EqualTo(new ExamRoomText(en)["examRoom.gaze.note"]));
         // A sentence with no pronoun has no variant: the same text for either examiner.
         Assert.That(new ExamRoomText(en, maleExaminer: true)["examRoom.voice.done"], Is.EqualTo("Done answering"));
         // Korean names the examiner 시험관: the same sentence for either.

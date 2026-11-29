@@ -38,7 +38,7 @@ it straight away. You can change your mind until you press **Begin exam**; then 
 change it after ticking the notice, the notice is rebuilt in the new language and you tick it again, so you always agree to the
 words you read.)
 
-**An exam in Korean.** The examiner asks the questions in Korean, listens in Korean and the lips move with the Korean sounds.
+**An exam in Korean.** The examiner asks the questions in Korean, and listens in Korean.
 You answer in Korean; English technical terms in a Korean answer are fine. Your course material and the grading rubric stay as
 your instructor wrote them, and your answers are judged against the same standard as an English attempt. If your instructor
 hasn't checked the Korean title and instructions yet, the page says they were machine-translated. The exam room is in Korean
@@ -85,23 +85,10 @@ English, it is folded away as optional.
 Your examiner is an AI. The examiner speaks each question, listens to your answer, and asks a follow-up built from your own
 words.
 
-- **Choose your examiner.** There are two examiners, a female one and a male one. They ask questions in exactly the same way,
-  with the same rules; only the look and the voice differ, and both speak English, Korean and Spanish. Pick the one you prefer; your
-  choice is remembered on this device for the exam room. If your instructor or organization has set the examiner for this
-  exam, the page shows only that one.
-- **Hear a hello.** The preview uses your browser's own voice, with the words lighting up as they are said. In the exam the
-  examiner speaks with their own voice.
-- **Make the examiner your own (optional).** Under the preview you can change the examiner's **voice**, **skin tone**, **hair
-  colour**, **clothing** and **framing** (head and shoulders, close, or seated), so you sit the exam with someone you are
-  comfortable talking to. Pick from the choices shown; **Reset to default** puts everything back. When you pick a voice the
-  hello plays again, still in your browser's voice: the voice you chose is heard in the exam room and the practice run. Your
-  choices are remembered on this device with your examiner and **never affect your grade**; graders don't see them.
-  - **What stays the same, and why.** Only the skin, hair and clothing colours change. The examiner's eyes, eyebrows, lips and
-    mouth are never changed, and every framing keeps the face and eyes in full view, so you can always look the examiner in the
-    eye and the eye-contact check works exactly as usual. There are no masks, hats, glasses or anything that covers the face,
-    and every voice is one Gadfly has checked in English, Korean and Spanish.
-  - If your instructor or organization has set the examiner for this exam, the examiner appears exactly as they set it and
-    this panel is not shown. If the exam has its own voice, that voice is used instead of the one you chose.
+- **What it looks like.** The examiner is a glowing orb that pulses with each spoken word and breathes gently when it is
+  silent. It is the same for everyone and speaks English, Korean and Spanish; there is nothing to choose or set up.
+- **Hear a hello.** Press **Hear the examiner say hello**. The preview uses your browser's own voice, with the words lighting
+  up as they are said. In the exam the examiner speaks with its own voice.
 - **Try a free practice run.** The link opens the [practice interview](practice-interview.md) with this exam's own examiner
   voice. It is ungraded, unlimited and nothing from it is kept. A full rehearsal is the best way to calm nerves.
 

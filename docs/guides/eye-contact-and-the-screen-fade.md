@@ -3,9 +3,9 @@
 > 한국어로 읽기: [시선 맞추기와 부드러운 알림](eye-contact-ko.md)
 > Leer en español: [Contacto visual y recordatorios amables](eye-contact-es.md)
 
-In a spoken exam with a person, you'd look at them while you talk. Gadfly asks the same, the way a friendly person would:
-**looking away to think is completely normal**, and only a long look away from the screen while you are speaking gets a
-reminder, a gentle one. This page explains exactly when that happens, what is kept, and what it does **not** mean.
+In a spoken exam you look at the examiner while you talk; in Gadfly the examiner is a glowing orb on your screen, so
+looking at it means looking at the screen. Gadfly keeps this friendly: **looking away to think is completely normal**, and
+only a long look away from the screen while you are speaking gets a reminder, a gentle one. This page explains exactly when that happens, what is kept, and what it does **not** mean.
 
 The rules follow the research on attention and gaze: people look away to think, it helps them answer, and it gets more
 frequent the harder the question is. Gadfly is built so that this never counts against you.
@@ -15,7 +15,7 @@ frequent the harder the question is. Gadfly is built so that this never counts a
 The eye-contact check runs on exams with integrity notes switched on (most exams; your notice says so). It runs only while
 **you are answering**. While the examiner is speaking or thinking, look wherever you like.
 
-On the get-ready page or at the start of the exam you may be asked to follow a dot, or to look at the examiner's face for a
+On the get-ready page or at the start of the exam you may be asked to follow a dot, or to look at the examiner for a
 moment, so the camera learns where the examiner is on your screen. If you move your screen or your chair later, press **Set up eye
 contact again**.
 
@@ -31,10 +31,11 @@ contact again**.
 
 ## The reminders, gentlest first
 
-1. **The examiner reacts.** A small tilt of the head and raised brows, as a person would.
+1. **The orb swells slightly.** For a moment the examiner's orb grows very slightly, with no sound and no other change on
+   the screen. If your device asks for reduced motion, this step shows nothing at all.
 2. **The room dims a little.** If you are still looking off the screen, everything except the examiner softly dims and blurs a
-   little. The examiner's face stays sharp and bright, so it is easy to look back. It clears quickly when you do. There is no white-out,
-   no warning sound and no warning text.
+   little (at most 35% darker and 4 px of blur). The examiner stays sharp and bright, so it is easy to look back. It clears as soon
+   as you do. There is no white-out, no flash, no warning sound and no warning text.
 3. **One short, warm line.** If needed, the examiner says one short, kind line at a pause in your speech, never over you and never
    "look at me", at most once per question and three times in a whole exam.
 

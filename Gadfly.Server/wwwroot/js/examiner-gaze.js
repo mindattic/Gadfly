@@ -238,8 +238,8 @@ const epochOf = (perf) => Date.now() - (performance.now() - perf);
 const TEXT = {
     off: "",
     loading: "Starting the eye-contact check…",
-    calibrating: "Look at the examiner's face for a moment, so the camera learns where it is.",
-    "calibrating-simple": "Eye tracking couldn't be set up precisely, so a simpler check of where your head and eyes point is used. That's fine. Now look at the examiner's face for a moment.",
+    calibrating: "Look at the examiner for a moment, so the camera learns where it is.",
+    "calibrating-simple": "Eye tracking couldn't be set up precisely, so a simpler check of where your head and eyes point is used. That's fine. Now look at the examiner for a moment.",
     setup: "Follow the dot with your eyes and keep your head still. It takes about 10 seconds.",
     // No "away" state is shown (GAD-T561): a running red "looking away" line is a standing threat cue, and looking away to think is fine.
     on: "Eye contact check on. Looking away to think is fine.",

@@ -58,22 +58,22 @@ public sealed class PracticeInterview
         ], true),
         new(AsHeard, "Your answer is taken as heard",
         [
-            "The examiner doesn't read your answer back. Once it is sent it is taken as heard, and the exam moves on, like a conversation with a person.",
+            "The examiner doesn't read your answer back. Once it is sent it is taken as heard, and the exam moves on to the next question.",
             "You can't change an answer afterwards, so say what you mean before the countdown ends. Until then you can keep talking, or press \"Clear and answer again\" to start over.",
             "If a word is misheard, you don't need to do anything: the person who grades your exam sees which words the recognizer was unsure of.",
             "Try it: start answering, press \"Clear and answer again\", then answer again.",
         ], true),
         new(DontKnow, "Saying \"I don't know\"",
         [
-            "After each answer the examiner takes a moment. You may see the examiner glance aside, as people do when they think, and hear a short line such as \"Let me think\". It says nothing about how your answer went.",
+            "After each answer the examiner takes a moment to work out the next question. You may hear a short line such as \"Let me think\". It says nothing about how your answer went.",
             "\"I don't know\" is a real, honest answer. It never fails you on its own: the examiner tries another angle or moves on.",
             "Try it: if you don't know the answer to this one, just say \"I don't know\".",
         ], true),
         new(EyeContact, "Eye contact and gentle reminders",
         [
-            "While you answer, look at the examiner, as you would with a person; there's no need to stare. Your camera checks this on your device only; no video is recorded or sent.",
+            "While you answer, keep your eyes on the screen, where the examiner is; there's no need to stare. Your camera checks this on your device only; no video is recorded or sent.",
             "Looking away to think is normal: nothing happens before you start speaking, short glances while you speak are fine, and anywhere on the screen counts as looking at it.",
-            "Only a long look off the screen while you speak (about 8 seconds) brings a reminder, gentlest first: the examiner tilts their head a little; then the screen around the examiner dims slightly and clears as soon as you look back; at most, one short, friendly line at a pause. Nothing flashes and there is no warning text.",
+            "Only a long look off the screen while you speak (about 8 seconds) brings a reminder, gentlest first: the examiner's orb swells slightly for a moment; then the screen around the examiner dims slightly and clears as soon as you look back; at most, one short, friendly line at a pause. Nothing flashes and there is no warning text.",
             "Try it if you like: describe the room, and keep talking while you look away from the screen for about 15 seconds, then look back.",
         ], true),
         new(Pause, "If the microphone or camera stops",
@@ -98,20 +98,20 @@ public sealed class PracticeInterview
             + "I ask each question out loud, and you answer out loud, in your own words. Let's try one. "
             + "In a sentence or two, what are you studying at the moment? When you stop talking, a short countdown sends your answer.",
         [AsHeard] = "Thank you. Notice that I didn't read your answer back. In the exam, once your answer is sent, it is taken as I heard it, "
-            + "and we move on, just like talking with a person. You can't change it afterwards, so say what you mean before the countdown ends. "
+            + "and we move on to the next question. You can't change it afterwards, so say what you mean before the countdown ends. "
             + "Until then you can keep talking, or press Clear and answer again to start over. Let's try that. "
             + "Tell me about something you enjoy doing, and partway through, press Clear and answer again, then start over.",
-        [DontKnow] = "Thank you. While I was thinking just now, you may have seen me glance aside and heard me say something short. "
-            + "That's just me taking a moment, the way people do. It says nothing about how your answer went. "
+        [DontKnow] = "Thank you. While I was working out what to ask next, you may have heard me say something short. "
+            + "That's just me taking a moment. It says nothing about how your answer went. "
             + "Next: not knowing. Sometimes I'll ask something you can't answer. Saying I don't know is honest, and it's fine. "
             + "Try it now. What is the capital city of Burkina Faso? If you're not sure, just say I don't know.",
-        [EyeContact] = "Now, eye contact. While you answer, just talk to me the way you would with a person. There's no need to stare. "
+        [EyeContact] = "Now, eye contact. While you answer, keep your eyes on the screen, where I am. There's no need to stare. "
             + "Your camera checks this on your device only. No video is recorded or sent. "
             + "Looking away to think is normal: nothing happens while you work out your answer, and short glances while you talk are fine. "
-            + "Only if you look off the screen for a long time while you speak, I tilt my head a little, the screen around me dims slightly "
+            + "Only if you look off the screen for a long time while you speak, my orb swells slightly for a moment, then the screen around me dims slightly "
             + "and clears as soon as you look back, and at a pause I may say one short, friendly line. "
             + "Try it: describe the room you're in. If you'd like to see the reminder, keep talking while you look away from the screen for about fifteen seconds.",
-        [Pause] = "If you saw me react, or the screen dim a little, it cleared as soon as you looked back. Here, nothing about it is kept. "
+        [Pause] = "If you saw my orb swell, or the screen dim a little, it cleared as soon as you looked back. Here, nothing about it is kept. "
             + "Last thing: if your microphone or camera stops working, or your connection drops, the exam pauses. "
             + "The screen tells you what went wrong. Fix it, press Try again, and I'll ask the question again. "
             + "The clock stops while you're paused, for up to ten minutes in all. "
@@ -128,7 +128,7 @@ public sealed class PracticeInterview
     public const string AnsweredThanks = "Thank you. Whatever you knew, remember that I don't know is always an allowed answer.";
 
     // ------------------------------------------------------------------------------------------ the practice in Korean (GAD-T544)
-    // The same steps and lines, said the way a warm Korean examiner would (해요체, with 합쇼체 for her greeting), following the
+    // The same steps and lines, said the way a warm Korean examiner would (해요체, with 합쇼체 for its greeting), following the
     // glossary in docs/LOCALIZATION.md. Change both languages together.
 
     public static readonly IReadOnlyList<PracticeStep> KoreanSteps =
@@ -141,22 +141,22 @@ public sealed class PracticeInterview
         ], true),
         new(AsHeard, "답은 들은 그대로 처리돼요",
         [
-            "시험관은 답을 다시 읽어 주지 않아요. 제출된 답은 들은 그대로 처리되고, 사람과 대화하듯 시험이 이어져요.",
+            "시험관은 답을 다시 읽어 주지 않아요. 제출된 답은 들은 그대로 처리되고, 시험은 다음 질문으로 넘어가요.",
             "제출한 뒤에는 답을 바꿀 수 없으니, 카운트다운이 끝나기 전에 하고 싶은 말을 해 주세요. 그 전까지는 계속 말하거나 \"지우고 다시 답하기\"를 눌러 처음부터 다시 할 수 있어요.",
             "단어를 잘못 알아들어도 따로 할 일은 없어요. 채점자는 음성 인식이 확신하지 못한 단어가 무엇인지 볼 수 있어요.",
             "해 보세요: 답을 시작했다가 \"지우고 다시 답하기\"를 누르고, 다시 답해 보세요.",
         ], true),
         new(DontKnow, "\"잘 모르겠어요\"라고 말하기",
         [
-            "답을 하면 시험관은 잠시 생각해요. 사람이 생각할 때처럼 잠깐 옆을 보고 \"잠시만요\" 같은 짧은 말을 할 수 있지만, 답이 어땠는지와는 아무 관계가 없어요.",
+            "답을 하면 시험관은 다음 질문을 정하느라 잠시 시간을 가져요. \"잠시만요\" 같은 짧은 말을 할 수 있지만, 답이 어땠는지와는 아무 관계가 없어요.",
             "\"잘 모르겠어요\"도 솔직하고 엄연한 답이에요. 그것만으로 불합격이 되지 않으며, 시험관은 다른 방향으로 묻거나 다음으로 넘어가요.",
             "해 보세요: 이 질문의 답을 모르면 \"잘 모르겠어요\"라고 말하면 돼요.",
         ], true),
         new(EyeContact, "시선 맞추기와 부드러운 알림",
         [
-            "답하는 동안에는 사람과 이야기할 때처럼 시험관을 보면 돼요. 뚫어지게 볼 필요는 없어요. 카메라는 이 기기 안에서만 확인하며, 영상은 기록되거나 전송되지 않아요.",
+            "답하는 동안에는 시험관이 있는 화면을 보면 돼요. 뚫어지게 볼 필요는 없어요. 카메라는 이 기기 안에서만 확인하며, 영상은 기록되거나 전송되지 않아요.",
             "생각하느라 다른 곳을 보는 건 자연스러운 일이에요. 말을 시작하기 전에는 아무 일도 없고, 말하는 중에 잠깐 시선을 돌려도 괜찮으며, 화면 안이라면 어디를 봐도 화면을 보는 것으로 쳐요.",
-            "말하는 중에 화면 밖을 오래(약 8초) 볼 때만, 가장 부드러운 것부터 알려 줘요. 시험관이 고개를 살짝 기울이고, 그다음 시험관 주변 화면이 살짝 어두워졌다가 다시 보면 바로 돌아오며, 많아야 말이 잠시 멈출 때 짧고 친절한 한마디를 해요. 화면이 번쩍이거나 경고 문구가 뜨지는 않아요.",
+            "말하는 중에 화면 밖을 오래(약 8초) 볼 때만, 가장 부드러운 것부터 알려 줘요. 시험관의 빛나는 구가 잠깐 살짝 커지고, 그다음 시험관 주변 화면이 살짝 어두워졌다가 다시 보면 바로 돌아오며, 많아야 말이 잠시 멈출 때 짧고 친절한 한마디를 해요. 화면이 번쩍이거나 경고 문구가 뜨지는 않아요.",
             "원하면 해 보세요: 방을 설명하면서, 말을 계속하는 채로 15초쯤 화면 밖을 봤다가 다시 보세요.",
         ], true),
         new(Pause, "마이크나 카메라가 멈추면",
@@ -180,20 +180,20 @@ public sealed class PracticeInterview
             + "제가 질문을 소리 내어 하면, 자신의 말로 소리 내어 답해 주세요. 한번 해 볼까요? "
             + "요즘 무엇을 공부하고 있는지 한두 문장으로 말해 주세요. 말을 멈추면 짧은 카운트다운이 지나고 답이 제출돼요.",
         [AsHeard] = "고마워요. 제가 답을 다시 읽어 드리지 않았죠? 시험에서는 답이 제출되면 제가 들은 그대로 처리되고, "
-            + "사람과 대화하듯 다음으로 넘어가요. 제출한 뒤에는 바꿀 수 없으니, 카운트다운이 끝나기 전에 하고 싶은 말을 해 주세요. "
+            + "다음 질문으로 넘어가요. 제출한 뒤에는 바꿀 수 없으니, 카운트다운이 끝나기 전에 하고 싶은 말을 해 주세요. "
             + "그 전까지는 계속 말하거나, 지우고 다시 답하기를 눌러 처음부터 다시 할 수 있어요. 한번 해 봐요. "
             + "즐겨 하는 일에 대해 이야기하다가, 중간에 지우고 다시 답하기를 누르고 다시 시작해 보세요.",
-        [DontKnow] = "고마워요. 방금 제가 생각하는 동안 잠깐 옆을 보며 짧은 말을 하는 걸 보셨을 수도 있어요. "
-            + "그건 사람들이 그러듯 제가 잠시 생각하는 것일 뿐, 답이 어땠는지와는 아무 관계가 없어요. "
+        [DontKnow] = "고마워요. 방금 제가 다음 질문을 정하는 동안 짧은 말을 하는 걸 들으셨을 수도 있어요. "
+            + "그건 제가 잠시 생각하는 것일 뿐, 답이 어땠는지와는 아무 관계가 없어요. "
             + "다음은 모를 때예요. 가끔은 답할 수 없는 질문을 할 수도 있어요. 잘 모르겠다고 말하는 건 솔직한 답이고, 괜찮아요. "
             + "지금 해 볼까요? 부르키나파소의 수도는 어디일까요? 잘 모르겠으면 그냥 잘 모르겠어요라고 말해 주세요.",
-        [EyeContact] = "이제 시선 맞추기예요. 답하는 동안에는 사람과 이야기하듯 편하게 말씀해 주세요. 뚫어지게 볼 필요는 없어요. "
+        [EyeContact] = "이제 시선 맞추기예요. 답하는 동안에는 제가 있는 화면을 보며 편하게 말씀해 주세요. 뚫어지게 볼 필요는 없어요. "
             + "카메라는 이 기기 안에서만 확인하고, 영상은 기록되거나 전송되지 않아요. "
             + "생각하느라 다른 곳을 보는 건 자연스러운 일이에요. 답을 생각하는 동안에는 아무 일도 없고, 말하다가 잠깐 시선을 돌려도 괜찮아요. "
-            + "말하는 중에 화면 밖을 오래 볼 때만, 제가 고개를 살짝 기울이고, 제 주변 화면이 살짝 어두워졌다가 다시 보면 바로 돌아와요. "
+            + "말하는 중에 화면 밖을 오래 볼 때만, 제 빛나는 구가 잠깐 살짝 커지고, 그다음 제 주변 화면이 살짝 어두워졌다가 다시 보면 바로 돌아와요. "
             + "말이 잠시 멈출 때 짧고 친절한 한마디를 할 수도 있어요. "
             + "해 볼까요? 지금 있는 방을 설명해 주세요. 알림을 보고 싶다면, 말을 계속하면서 15초쯤 화면 밖을 봐 보세요.",
-        [Pause] = "제가 반응하거나 화면이 살짝 어두워졌다면, 다시 보자마자 원래대로 돌아오는 걸 보셨을 거예요. 여기서는 그 기록도 남지 않아요. "
+        [Pause] = "제 빛나는 구가 커지거나 화면이 살짝 어두워졌다면, 다시 보자마자 원래대로 돌아오는 걸 보셨을 거예요. 여기서는 그 기록도 남지 않아요. "
             + "마지막이에요. 마이크나 카메라가 멈추거나 연결이 끊기면 시험이 일시 정지돼요. "
             + "화면에 무엇이 문제인지 나와요. 문제를 해결하고 다시 시도를 누르면 제가 질문을 다시 할게요. "
             + "일시 정지된 동안에는 시간이 멈추고, 모두 합해 최대 10분까지예요. "
@@ -211,7 +211,7 @@ public sealed class PracticeInterview
 
     // ------------------------------------------------------------------------------------------ the practice in Spanish (GAD-T612)
     // The same steps and lines in neutral Latin American Spanish with usted, following docs/LOCALIZATION.md's Spanish glossary. The
-    // examiner speaks of herself as "la IA" so the lines fit either examiner. Change all languages together.
+    // examiner speaks of itself as "la IA" so the lines fit either examiner. Change all languages together.
 
     public static readonly IReadOnlyList<PracticeStep> SpanishSteps =
     [
@@ -223,22 +223,22 @@ public sealed class PracticeInterview
         ], true),
         new(AsHeard, "Su respuesta se toma tal como se oyó",
         [
-            "La IA examinadora no le lee su respuesta de vuelta. Una vez enviada, se toma tal como se oyó y el examen sigue, como una conversación con una persona.",
+            "La IA examinadora no le lee su respuesta de vuelta. Una vez enviada, se toma tal como se oyó y el examen pasa a la siguiente pregunta.",
             "Después no puede cambiar una respuesta, así que diga lo que quiere decir antes de que termine la cuenta regresiva. Hasta entonces puede seguir hablando o presionar \"Borrar y responder de nuevo\" para empezar otra vez.",
             "Si se entiende mal una palabra, no tiene que hacer nada: la persona que califica su examen ve de qué palabras no estaba seguro el reconocimiento de voz.",
             "Pruébelo: empiece a responder, presione \"Borrar y responder de nuevo\" y responda otra vez.",
         ], true),
         new(DontKnow, "Decir \"No lo sé\"",
         [
-            "Después de cada respuesta, la IA examinadora se toma un momento. Puede que la vea mirar a un lado, como hacen las personas al pensar, y que oiga una frase corta como \"Déjeme pensar\". No dice nada sobre cómo le fue con su respuesta.",
+            "Después de cada respuesta, la IA examinadora se toma un momento para preparar la siguiente pregunta. Puede que oiga una frase corta como \"Déjeme pensar\". No dice nada sobre cómo le fue con su respuesta.",
             "\"No lo sé\" es una respuesta real y honesta. Por sí sola nunca le hace reprobar: la IA examinadora intenta otro enfoque o sigue adelante.",
             "Pruébelo: si no sabe la respuesta a esta pregunta, simplemente diga \"No lo sé\".",
         ], true),
         new(EyeContact, "Contacto visual y recordatorios amables",
         [
-            "Mientras responde, mire a la IA examinadora como miraría a una persona; no hace falta fijar la vista. Su cámara lo comprueba solo en su dispositivo; no se graba ni se envía video.",
+            "Mientras responde, mire la pantalla, donde está la IA examinadora; no hace falta fijar la vista. Su cámara lo comprueba solo en su dispositivo; no se graba ni se envía video.",
             "Apartar la mirada para pensar es normal: no pasa nada antes de que empiece a hablar, las miradas breves mientras habla están bien y cualquier punto de la pantalla cuenta como mirarla.",
-            "Solo una mirada larga fuera de la pantalla mientras habla (unos 8 segundos) trae un recordatorio, primero el más suave: la IA examinadora inclina un poco la cabeza; luego la pantalla a su alrededor se oscurece un poco y se aclara en cuanto usted vuelve a mirar; como mucho, en una pausa, una frase corta y amable. Nada parpadea y no aparece ningún texto de advertencia.",
+            "Solo una mirada larga fuera de la pantalla mientras habla (unos 8 segundos) trae un recordatorio, primero el más suave: la esfera de la IA examinadora crece levemente por un momento; luego la pantalla a su alrededor se oscurece un poco y se aclara en cuanto usted vuelve a mirar; como mucho, en una pausa, una frase corta y amable. Nada parpadea y no aparece ningún texto de advertencia.",
             "Pruébelo si quiere: describa la habitación y siga hablando mientras aparta la mirada de la pantalla unos 15 segundos; luego vuelva a mirar.",
         ], true),
         new(Pause, "Si el micrófono o la cámara se detienen",
@@ -262,20 +262,20 @@ public sealed class PracticeInterview
             + "Yo hago cada pregunta en voz alta, y usted responde en voz alta, con sus propias palabras. Probemos una. "
             + "En una o dos frases, ¿qué está estudiando en este momento? Cuando deje de hablar, una breve cuenta regresiva enviará su respuesta.",
         [AsHeard] = "Gracias. Fíjese en que no le leí su respuesta de vuelta. En el examen, una vez que su respuesta se envía, se toma tal como la oí, "
-            + "y seguimos adelante, igual que al hablar con una persona. Después no puede cambiarla, así que diga lo que quiere decir antes de que termine la cuenta regresiva. "
+            + "y pasamos a la siguiente pregunta. Después no puede cambiarla, así que diga lo que quiere decir antes de que termine la cuenta regresiva. "
             + "Hasta entonces puede seguir hablando, o presionar Borrar y responder de nuevo para empezar otra vez. Probémoslo. "
             + "Cuénteme sobre algo que disfrute hacer y, a mitad de camino, presione Borrar y responder de nuevo y empiece otra vez.",
-        [DontKnow] = "Gracias. Mientras pensaba hace un momento, quizá me vio mirar a un lado y me oyó decir algo breve. "
-            + "Es solo que me tomo un momento, como hacen las personas. No dice nada sobre cómo le fue con su respuesta. "
+        [DontKnow] = "Gracias. Mientras preparaba la siguiente pregunta, quizá me oyó decir algo breve. "
+            + "Es solo que me tomo un momento. No dice nada sobre cómo le fue con su respuesta. "
             + "Lo siguiente: no saber. A veces le preguntaré algo que no pueda responder. Decir no lo sé es honesto, y está bien. "
             + "Pruébelo ahora. ¿Cuál es la capital de Burkina Faso? Si no lo sabe con certeza, simplemente diga no lo sé.",
-        [EyeContact] = "Ahora, el contacto visual. Mientras responde, háblele a la pantalla como le hablaría a una persona. No hace falta fijar la vista. "
+        [EyeContact] = "Ahora, el contacto visual. Mientras responde, mire la pantalla, donde estoy yo. No hace falta fijar la vista. "
             + "Su cámara lo comprueba solo en su dispositivo. No se graba ni se envía video. "
             + "Apartar la mirada para pensar es normal: no pasa nada mientras piensa su respuesta, y las miradas breves mientras habla están bien. "
-            + "Solo si mira fuera de la pantalla durante mucho tiempo mientras habla, inclino un poco la cabeza, la pantalla a mi alrededor se oscurece un poco "
+            + "Solo si mira fuera de la pantalla durante mucho tiempo mientras habla, mi esfera crece levemente por un momento, luego la pantalla a mi alrededor se oscurece un poco "
             + "y se aclara en cuanto vuelve a mirar, y en una pausa puedo decir una frase corta y amable. "
             + "Pruébelo: describa la habitación en la que está. Si quiere ver el recordatorio, siga hablando mientras aparta la mirada de la pantalla unos quince segundos.",
-        [Pause] = "Si me vio reaccionar, o la pantalla se oscureció un poco, se aclaró en cuanto volvió a mirar. Aquí no se guarda nada de eso. "
+        [Pause] = "Si vio crecer mi esfera, o la pantalla se oscureció un poco, se aclaró en cuanto volvió a mirar. Aquí no se guarda nada de eso. "
             + "Lo último: si su micrófono o su cámara dejan de funcionar, o se corta su conexión, el examen se pausa. "
             + "La pantalla le dice qué falló. Resuélvalo, presione Intentar de nuevo y volveré a hacer la pregunta. "
             + "El reloj se detiene mientras está en pausa, hasta diez minutos en total. "

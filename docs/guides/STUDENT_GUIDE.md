@@ -80,7 +80,7 @@ inside the exam room or the practice interview.
 
 At the top of **My exams** is **Meet your examiner (practice)**, a five-minute run-through with the talking examiner,
 open at any time, even before you have an exam. The examiner has you try answering out loud, saying "I don't know", keeping eye
-contact (the gentle reminders), her short thinking pause, and what happens if your microphone or camera stops. Nothing from it is kept,
+contact (the gentle reminders), its short thinking pause, and what happens if your microphone or camera stops. Nothing from it is kept,
 graded or counted as an attempt. See [Practice interview](practice-interview.md).
 
 ## The get-ready page
@@ -130,16 +130,10 @@ it, stop it or redo it.
 
 ### Meet your examiner
 
-Choose your examiner: a female or a male examiner, who ask questions in exactly the same way and both speak English, Korean
-and Spanish (if your instructor or organization set the examiner for this exam, only that one is shown). Press **Hear her say
-hello** for a preview in your browser's voice.
-
-If you like, **make the examiner your own**: under the preview you can change the examiner's **voice**, **skin tone**, **hair
-colour**, **clothing** and **framing** (head and shoulders, close, or seated), picking from the choices shown; **Reset to
-default** puts everything back. Your choices are remembered on this device, **never affect your grade**, and graders don't see
-them. Only colours change: the examiner's eyes, eyebrows and mouth stay the same and every framing keeps the face in full view,
-so eye contact works exactly as usual. If your instructor or organization set the examiner for this exam, it appears as they
-set it and these choices aren't shown. See [Getting ready](get-ready-and-languages.md#meet-your-examiner).
+Your examiner is an AI, shown as a glowing orb that pulses as it speaks. It is the same for everyone, speaks English, Korean
+and Spanish, and there is nothing to choose or set up. Press **Hear the examiner say hello** for a preview in your browser's
+voice; in the exam the examiner speaks with its own voice. See
+[Getting ready](get-ready-and-languages.md#meet-your-examiner).
 
 Then, if you like, open a **free practice run** with this exam's own examiner: ungraded, unlimited, nothing kept. See
 [Practice interview](practice-interview.md).
@@ -168,7 +162,8 @@ examiner** (browsers need one click before a page can speak).
 
 What you see:
 
-- **The examiner**, large in the middle like a video call, who speaks each question aloud with captions right under the examiner's face.
+- **The examiner**, a glowing orb large in the middle of the screen, which speaks each question aloud with captions right
+  under it. The orb pulses with each spoken word and breathes gently when it is silent.
 - **Not yourself.** Your own camera picture is hidden during the exam (watching yourself while being examined is distracting
   and tiring). A small **Camera on** indicator shows the camera is running; **Show my camera** opens a small preview for a few
   seconds. No picture is recorded or sent.
@@ -177,15 +172,15 @@ What you see:
   answer it is tucked away so you can focus on the examiner; it comes back when your answer is in.
 - **Response delay**: how long you took to start speaking. It is shown for your information.
 
-**In Korean.** If you chose Korean, the examiner asks, listens and lip-syncs in Korean, and the exam room's buttons, status
+**In Korean.** If you chose Korean, the examiner asks and listens in Korean, and the exam room's buttons, status
 lines and notices are in Korean too.
 
 **In Spanish.** If you chose Spanish, the examiner asks in neutral Latin American Spanish (addressing you as *usted*),
-listens and lip-syncs in Spanish, and the exam room's buttons, status lines and notices are in Spanish too. "No lo sé" is an
+listens in Spanish, and the exam room's buttons, status lines and notices are in Spanish too. "No lo sé" is an
 honest answer. As with Korean, every score on an exam taken in Spanish is approved by a person before it is released.
 
-If your device asks for reduced motion, the examiner stays live with gentler head movement. If it has no 3D graphics, you
-see her as a glowing circuitry sphere that pulses as she speaks, instead of the moving head. The questions are still
+If your device asks for reduced motion, the orb only glows as the examiner speaks, without pulsing or growing. If your
+device has no 3D graphics, a simpler orb is drawn that still pulses with the voice. Either way the questions are still
 spoken and shown as text.
 
 ### Answering
@@ -214,8 +209,8 @@ You can't switch to typing yourself; see [Accommodations](accommodations.md).
 
 ### Your answer is taken as heard
 
-Once your answer is sent, it is taken as the examiner heard it and the exam moves on, like a conversation with a
-person. The examiner doesn't read your answer back, and there is no step to confirm, correct, repeat or change it
+Once your answer is sent, it is taken as the examiner heard it and the exam moves on, just as a spoken answer can't
+be taken back. The examiner doesn't read your answer back, and there is no step to confirm, correct, repeat or change it
 afterwards: a real-time answer is what the exam is about. So say what you mean before the countdown sends it; until
 then you can keep talking, or use **Clear and answer again** to start over.
 
@@ -224,16 +219,17 @@ recognizer was unsure of, and graders are told to ignore recognition errors that
 next question shows the examiner misunderstood you, say so in your next answer and put it again in your own words.
 
 When your answer is in, the examiner acknowledges it with a short neutral word ("Mm, okay.", "I see."), which never means
-right or wrong. If the next question takes a moment, the examiner glances aside as if thinking and may say a short line such as
-"Let me think about that". Keep the page open. Usually the next question starts within a few seconds: the examiner begins
+right or wrong. If the next question takes a moment, the status says the examiner is thinking and it may say a short line such as
+"Let me think about that"; this says nothing about how your answer went. Keep the page open. Usually the next question starts within a few seconds: the examiner begins
 speaking it while it is still being written. You won't see any scores during the exam.
 
 ### Eye contact
 
-While you answer, look at the examiner, as you would on a video call. **Looking away to think is completely normal**: nothing
+While you answer, look at the examiner, which means looking at the screen. **Looking away to think is completely normal**: nothing
 happens while you think before you start speaking, anywhere on the screen counts as looking at the screen, and short glances
-away while you speak are fine. Only a long look **off the screen** while you speak gets a reminder, and it is gentle: the examiner tilts
-their head, then the room around the examiner dims a little (the face stays bright), and at most a short, kind line at a pause. A short note
+away while you speak are fine. Only a long look **off the screen** while you speak gets a reminder, and it is gentle: the examiner's orb
+swells very slightly for a moment, then the room around the examiner dims a little (the examiner stays bright), and at most a
+short, kind line at a pause. A short note
 is kept for a person to read alongside your answer; it is never a verdict, never part of your grade, and nothing ends your exam.
 [Eye contact and gentle reminders](eye-contact-and-the-screen-fade.md) explains exactly how it works. If you can't keep eye
 contact (for example because of a disability), ask your instructor for the eye-contact [accommodation](accommodations.md) before

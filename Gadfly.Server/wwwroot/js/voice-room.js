@@ -364,7 +364,7 @@ async function start() {
         // Without the talking head the questions are still read out by the browser's own speech, with the caption lit word by word.
         try { s.presenter?.dispose(); } catch { }
         try { s.presenter = (await import("./examiner-voice.js")).createPresenter(null, null, q("caption"), { language: s.cfg.examLanguage, presence: presenceLevel(s) }, () => { }); } catch { s.presenter = null; }
-        s.dotnet.invokeMethodAsync("OnAvatarMode", "none", t("examRoom.js.avatar.none", "The examiner's 3D head could not start; questions are read out by your browser and shown as text.")).catch(() => { });
+        s.dotnet.invokeMethodAsync("OnAvatarMode", "none", t("examRoom.js.avatar.none", "The examiner's voice could not start; questions are read out by your browser and shown as text.")).catch(() => { });
     }
 
     // Stopped during the avatar's awaits (a lost device, Try again, the page leaving): telling the page the examiner started would

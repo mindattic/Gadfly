@@ -41,8 +41,7 @@ cambian a ese idioma de inmediato. Puede cambiar de opinión hasta que presione 
 fijo para este intento. (Si lo cambia después de marcar el aviso, el aviso se vuelve a mostrar en el nuevo idioma y debe
 marcarlo otra vez, para que siempre acepte las palabras que leyó).
 
-**Un examen en español.** La IA examinadora hace las preguntas en español, escucha en español y sus labios se mueven con los
-sonidos del español. Le habla en un español latinoamericano neutro y de usted. Usted responde en español; los términos
+**Un examen en español.** La IA examinadora hace las preguntas en español, y escucha en español. Le habla en un español latinoamericano neutro y de usted. Usted responde en español; los términos
 técnicos en inglés dentro de una respuesta en español están bien. Decir "No lo sé" es una respuesta honesta, y la IA
 examinadora lo entiende. El material del curso y la rúbrica de calificación quedan tal como los escribió su docente, y sus
 respuestas se evalúan con el mismo criterio que un intento en inglés. Si su docente todavía no revisó el título y las
@@ -90,27 +89,13 @@ repetirlo. Si su mejor idioma es el inglés y el examen es en inglés, aparece p
 
 ## Conozca a la IA examinadora
 
-Su examinadora o examinador es una IA. Dice cada pregunta en voz alta, escucha su respuesta y le hace una pregunta de
-seguimiento a partir de sus propias palabras.
+La IA examinadora dice cada pregunta en voz alta, escucha su respuesta y le hace una pregunta de seguimiento a partir de sus
+propias palabras.
 
-- **Elija su IA examinadora.** Hay dos: una examinadora y un examinador. Hacen las preguntas exactamente de la misma manera,
-  con las mismas reglas; solo cambian la apariencia y la voz, y los dos hablan inglés, coreano y español. Elija la opción que
-  prefiera; su elección se recuerda en este dispositivo para la sala del examen. Si su docente o su organización ya eligió
-  la IA examinadora de este examen, la página solo muestra esa.
-- **Escuche su saludo.** La muestra usa la voz de su navegador, y las palabras se iluminan a medida que se dicen. En el examen,
-  la IA examinadora habla con su propia voz.
-- **Personalice a la IA examinadora (opcional).** Debajo de la muestra puede cambiar su **voz**, **tono de piel**, **color de
-  cabello**, **vestimenta** y **encuadre** (cabeza y hombros, de cerca o plano medio), para hacer el examen con alguien con
-  quien se sienta cómodo hablando. Elija entre las opciones que se muestran; **Restablecer valores predeterminados** lo deja
-  todo como estaba. Al elegir una voz, el saludo vuelve a sonar, todavía con la voz de su navegador: la voz elegida se oye en
-  la sala del examen y en la práctica. Sus elecciones se recuerdan en este dispositivo junto con la IA examinadora y **nunca
-  afectan su calificación**; quienes califican no las ven.
-  - **Lo que no cambia, y por qué.** Solo cambian los colores de la piel, el cabello y la ropa. Los ojos, las cejas, los labios
-    y la boca nunca cambian, y todos los encuadres dejan la cara y los ojos a la vista, así que siempre puede mirar a la IA
-    examinadora a los ojos y la comprobación del contacto visual funciona igual que siempre. No hay máscaras, sombreros, lentes
-    ni nada que cubra la cara, y cada voz ha sido revisada en inglés, coreano y español.
-  - Si su docente o su organización eligió la IA examinadora de este examen, aparece tal como se configuró y este panel no se
-    muestra. Si el examen tiene su propia voz, se usa esa voz en lugar de la que usted eligió.
+- **Cómo se ve.** La IA examinadora es una esfera luminosa que late con cada palabra que dice y respira suavemente cuando está
+  en silencio. Es igual para todos y habla inglés, coreano y español; no hay nada que elegir ni configurar.
+- **Escuche su saludo.** Presione **Escuchar el saludo de la IA examinadora**. La muestra usa la voz de su navegador, y las palabras se iluminan a
+  medida que se dicen. En el examen, la IA examinadora habla con su propia voz.
 - **Haga un examen de práctica gratis.** El enlace abre la [practice interview](practice-interview.md) (en inglés) con la voz
   de la IA examinadora de este examen. No se califica, no tiene límite y no se guarda nada. Un ensayo completo es la mejor
   manera de calmar los nervios.

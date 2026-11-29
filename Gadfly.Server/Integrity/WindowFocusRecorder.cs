@@ -184,7 +184,7 @@ public sealed class WindowFocusRecorder(GadflyDbContext db, TimeProvider clock, 
     /// <summary>The note a reviewer reads for one absence.</summary>
     public static string Describe(TimeSpan span, int? turnIndex, bool exempt) =>
         $"The student left the exam window for {Duration(span)}{(turnIndex is { } i ? $" during question {i + 1}" : "")}. "
-        + "The examiner stopped and the answer waited; on return the exam said it had paused and she repeated the end of the question. "
+        + "The examiner stopped and the answer waited; on return the exam said it had paused and the examiner repeated the end of the question. "
         + "Browser focus events have innocent causes too (a notification, a system dialog, assistive technology)."
         + (exempt ? " The student has an accommodation, so absences are noted but never mark the attempt for review." : "");
 

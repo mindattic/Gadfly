@@ -17,7 +17,8 @@ examen lo ofrece).
      medidor se mueva y espere hasta que todas las comprobaciones muestren ✓.
    - **Ajuste de voz (opcional):** lea una oración corta en voz alta tres veces y el reconocimiento de voz se adapta a su
      ritmo. Solo se guardan algunos números, nunca una grabación.
-   - **Conozca a la IA examinadora:** elija a la examinadora o al examinador y escuche su saludo.
+   - **Conozca a la IA examinadora:** es una esfera luminosa; presione **Escuchar el saludo de la IA examinadora** para oírla. No hay nada que
+     elegir.
    - Lea el aviso, marque la casilla y presione **Comenzar el examen**. No se graba nada ni se usa ningún intento hasta que
      presione Comenzar el examen.
 4. **Converse con la IA examinadora.** Hace una pregunta a la vez, en voz alta. Responda en voz alta, con sus propias
@@ -33,7 +34,7 @@ examen lo ofrece).
 
 ## Contacto visual
 
-- Mientras la IA examinadora pregunta y mientras usted responde, mírela como lo haría en una videollamada.
+- Mientras responde, mire a la IA examinadora, la esfera luminosa de su pantalla: mirarla es mirar la pantalla.
 - **Apartar la mirada para pensar es completamente normal.** Nunca tiene que quedarse mirando fijamente la pantalla.
 - Solo si aparta la mirada de la pantalla por mucho tiempo mientras responde recibirá un recordatorio, y será amable. Los
   recordatorios nunca cambian su calificación, y nada termina su examen automáticamente.

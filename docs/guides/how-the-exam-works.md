@@ -9,7 +9,7 @@ one page, whether you are a student about to sit an exam or someone deciding whe
 2. You sign in, open **My exams** and press **Start**.
 3. A get-ready page checks your browser, connection, **microphone and camera**, lets you try a practice question,
    and shows a plain-language notice to agree to.
-4. A **talking examiner** asks you one question at a time, out loud. You answer out loud, on camera.
+4. A **talking examiner**, shown as a glowing orb, asks you one question at a time, out loud. You answer out loud, on camera.
 5. Each next question grows out of your last answer. The exam ends when the topics are covered, time runs out, or
    you choose to finish.
 6. **People grade your answers.** An AI panel gives a preliminary view; an examiner scores independently; large
@@ -24,7 +24,7 @@ falls apart at the first "why?".
 That is why **every exam is spoken and the camera must be on**. There is no typing mode for students. (Typed
 answers exist only as an accommodation an instructor grants; see [Accommodations](accommodations.md).)
 
-The camera is for you to keep eye contact with the examiner, like in a real conversation. **No video is recorded
+The camera checks that you keep looking at the examiner, a glowing orb on your screen, while you answer. **No video is recorded
 or sent**: the analysis happens on your own device, and only short notes (for example "looked away for 12 seconds")
 are kept, for a person to read alongside your answer.
 

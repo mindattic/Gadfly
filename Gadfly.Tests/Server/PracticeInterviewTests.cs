@@ -55,7 +55,10 @@ public class PracticeInterviewTests
         // GAD-T627: no command to look at her, in any language (docs/research/attention-and-gaze.md; GAD-T561/T605).
         foreach (var o in new[] { "look at me", "저를 봐", "míreme", "mírame" })
             Assert.That(all.Any(l => l.Contains(o, StringComparison.OrdinalIgnoreCase)), Is.False, o);
-        Assert.That(all.Any(l => l.Contains("glance aside")), Is.True);
+        // GAD-T874: the examiner is an orb with no head or eyes; no line gives it a body or likens it to a person.
+        var all3 = all.Concat(PracticeInterview.SpanishSteps.SelectMany(s => s.Points.Append(s.Title))).ToList();
+        foreach (var o in new[] { "glance aside", "tilt", "my head", "with a person", "고개", "옆을 보", "사람과", "cabeza", "mirar a un lado", "una persona" })
+            Assert.That(all3, Has.None.Contains(o), o);
         Assert.That(PracticeInterview.ThinkingPause, Is.GreaterThan(Gadfly.Server.Voice.ExaminerFiller.FirstAfter + TimeSpan.FromSeconds(2)));
     }
 

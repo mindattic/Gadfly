@@ -41,12 +41,12 @@ updates with the system.
   tab isn't muted (right-click the tab).
 - The question is always shown as text too, and **Repeat the question** plays it again.
 
-## The examiner shows a glowing sphere instead of a moving head
+## The examiner is a glowing orb
 
-Your browser has no 3D graphics available, the device can't draw her smoothly, or her 3D head couldn't load. The exam
-works the same: the sphere glows as she speaks, and the questions are still spoken and shown as text. (Reduced motion
-doesn't cause this: she stays live, just with gentler movement.) Turning on hardware acceleration in the browser's settings may bring
-the moving head back.
+That is by design: the examiner always appears as a glowing orb, for everyone, and there is nothing to fix. The orb pulses
+with each spoken word and breathes gently when the examiner is silent. If your browser has no 3D graphics available, a
+simpler orb is drawn instead, which still pulses with the voice. If your device asks for reduced motion, the orb only
+glows, without pulsing or growing. Either way the questions are still spoken and shown as text.
 
 ## The page stops responding, or the connection drops
 

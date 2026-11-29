@@ -41,7 +41,7 @@ typing; only staff can grant typed answers, as an accommodation (see [Accommodat
    microphone and camera, which must hear and see the student before **Begin exam** turns on), a practice question,
    and a plain-language notice they must accept: what is recorded, that no video or audio is kept, how long answers
    are kept, and that people decide the grade. The exact wording they accept is fingerprinted and stored.
-3. In the exam room a talking examiner asks each question aloud (also shown as text). The student answers aloud;
+3. In the exam room a talking examiner, shown as a glowing orb, asks each question aloud (also shown as text). The student answers aloud;
    each answer is taken as heard, with no read-back, correction or do-over (the words the recognizer was unsure of are
    marked for your review instead). They see the topic, a countdown and "Topics finished X
    of Y", never scores. They can say or press **I don't know**.
@@ -220,7 +220,7 @@ awaiting grading or release is counted but never named.
 | Accommodation | Where | Effect |
 |---|---|---|
 | **Extra time** | **Extra time** in **Set terms** on the [Student terms page](admin-assignments.md) (owners and admins) | Multiplies the time limit, and lengthens the pause before an answer is taken as finished. |
-| **Eye contact not expected** | **Declare accommodation** / **Withdraw** in the **Eye contact** column | The examiner's head tilt, the slight dim and her warm line don't happen (face presence is still noticed). Applies from their next answer. Use it for, for example, autism, low vision, nystagmus or a cultural norm. |
+| **Eye contact not expected** | **Declare accommodation** / **Withdraw** in the **Eye contact** column | The orb's slight swell, the slight dim and its warm line don't happen (face presence is still noticed). Applies from their next answer. Use it for, for example, autism, low vision, nystagmus or a cultural norm. |
 | **Typed answers** | **Grant typed answers** / **Withdraw** in the **Answers** column | The student types each answer instead of speaking it; the examiner still speaks the questions, the camera stays on and the eye-contact check still applies. Typed answers are marked as typed for reviewers, and a paste into the answer box is noted for review. Only for a documented speech, hearing or anxiety need. Applies the next time the student opens the exam. |
 | **Lives in the EU/EEA** | **Mark as EU/EEA** / **Unmark** in **Lives in EU/EEA** | Voice measurements are off for this student unless your organization turned them on for everyone. |
 

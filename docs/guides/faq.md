@@ -21,7 +21,7 @@ what is kept, for your organization's retention period.
 ### The screen went dim. Did I do something wrong?
 
 No. Looking away to think is normal and never counts against you. Only a long look off the screen while you are speaking
-gets a gentle reminder: the examiner reacts, then everything but the examiner dims a little; look back and it clears at once.
+gets a gentle reminder: the examiner's orb swells very slightly, then everything but the examiner dims a little; look back and it clears at once.
 It is a reminder, not a penalty, and never part of your grade. See
 [Eye contact and gentle reminders](eye-contact-and-the-screen-fade.md).
 

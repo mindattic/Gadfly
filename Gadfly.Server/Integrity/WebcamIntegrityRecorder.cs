@@ -487,7 +487,7 @@ public sealed class WebcamIntegrityRecorder(GadflyDbContext db, TimeProvider clo
         var so = span.TotalMinutes >= 1 ? $"{(int)span.TotalMinutes} min {span.Seconds} s" : $"{Math.Max(0, (int)Math.Round(span.TotalSeconds))} s";
         var said = !remarked ? "" : type == "examiner-look-away" ? " " + SpokenReminderSaid : " " + AskedOutLoudSaid;
         var step = type == "examiner-look-away" && reminderStep is 1 or 2 && !remarked
-            ? reminderStep == 1 ? " The examiner gave a small non-verbal cue." : " The examiner gave a small non-verbal cue and the screen around her dimmed a little."
+            ? reminderStep == 1 ? " The examiner gave a small non-verbal cue." : " The examiner gave a small non-verbal cue and the screen around it dimmed a little."
             : "";
         return type switch
         {
@@ -497,7 +497,7 @@ public sealed class WebcamIntegrityRecorder(GadflyDbContext db, TimeProvider clo
             "examiner-reading" => $"Eye movement like reading, away from the examiner, for {so} while answering.{said} Webcam eye tracking cannot reliably tell reading from other eye movement, and it can have other explanations (re-reading the question on screen); check it against the answer.",
             "examiner-face-absent" => $"No face in view for {so} while answering.{said} Often harmless (leaning out of frame, the camera moved); check whether the answer continued.",
             "examiner-second-face" => $"More than one face in view for {so} while answering.{said} It may be a person, a photo or a reflection.",
-            "examiner-fade" => $"The screen around the examiner dimmed a little for {so} (at most {fadePeakPercent ?? 0}% faded toward a light dim; her face stayed clear) because the student kept looking off the screen while answering; it cleared when they looked back. No message was shown.",
+            "examiner-fade" => $"The screen around the examiner dimmed a little for {so} (at most {fadePeakPercent ?? 0}% faded toward a light dim; the examiner stayed clear) because the student kept looking off the screen while answering; it cleared when they looked back. No message was shown.",
             _ => $"Camera event \"{type}\" for {so}.",
         };
     }
