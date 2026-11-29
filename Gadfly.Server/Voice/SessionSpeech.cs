@@ -59,11 +59,20 @@ public sealed record SessionSpeech(string ExamLanguage, string? PrimaryLanguage,
     public double? ExaminerSpeed { get; init; }
 
     /// <summary>
-    /// The examiner's voice speed (GAD-T555): <see cref="VoiceSettings.PlainSpeechSpeed"/> (slightly slower than normal) for a non-native
-    /// speaker, else the examiner's own (<see cref="ExaminerSpeed"/>, GAD-T726), else null (the voice's own speed, as before).
+    /// The speed the student picked with the room's slower/faster control (GAD-T873), or null while they haven't picked one. The browser
+    /// only sends a preference; the room clamps it on the server (<see cref="ExaminerSpeedControl.Clamp"/>) before setting it here.
+    /// </summary>
+    public double? StudentSpeed { get; init; }
+
+    /// <summary>
+    /// The examiner's voice speed: the student's own choice (<see cref="StudentSpeed"/>, GAD-T873) when they made one (1 means the
+    /// voice's own pace); else <see cref="VoiceSettings.PlainSpeechSpeed"/> (slightly slower than normal) for a non-native speaker
+    /// (GAD-T555); else the examiner's own (<see cref="ExaminerSpeed"/>, GAD-T726); else null (the voice's own speed, as before).
+    /// Always within ElevenLabs' 0.7 to 1.2.
     /// </summary>
     public double? Speed(VoiceSettings settings) =>
-        NonNative && Math.Abs(settings.PlainSpeechSpeed - 1) > 0.001 ? settings.PlainSpeechSpeed
+        StudentSpeed is { } chosen ? (Math.Abs(chosen - 1) > 0.001 ? Math.Clamp(chosen, 0.7, 1.2) : null)
+        : NonNative && Math.Abs(settings.PlainSpeechSpeed - 1) > 0.001 ? settings.PlainSpeechSpeed
         : ExaminerSpeed is { } own && Math.Abs(own - 1) > 0.001 ? Math.Clamp(own, 0.7, 1.2)
         : null;
 

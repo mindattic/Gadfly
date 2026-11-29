@@ -336,7 +336,7 @@ by a student whose primary language is English (or unknown) behaves exactly as b
   Korean (`TtsModels:es` and `VoiceIds:es` for Spanish; the exam's or organization's own voice always stands). The premade
   voices speak Spanish on the multilingual models; whether their accent suits neutral Latin American Spanish is for the
   Spanish tester (GAD-T614) to judge, and `VoiceIds:es` is where a native voice would go. A second-language speaker hears the examiner at
-  `PlainSpeechSpeed` (0.9). Because the avatar library binds one model and one set of voice settings per process (MAA-T20),
+  `PlainSpeechSpeed` (0.9) unless they pick another speed on the room's speed control (GAD-T873, see Configuration). Because the avatar library binds one model and one set of voice settings per process (MAA-T20),
   a session that needs another model or speed is spoken by Gadfly's own `ElevenLabsTtsClient` (`ExaminerTts`), built from
   the library's options and HTTP client (the mock voice in mock mode) and sharing its phrase cache; `VoiceHubFilter` plays
   such a session's `Speak` calls through `QuestionVoiceStreams.SpeakText`, on the library's own events. The mock voice reads
@@ -711,7 +711,30 @@ measurements yet"; `/healthz/call-timings` lists the rows too.
 | `Gadfly:LiveTurn:Stream` | `false` keeps Claude's live turn on Legion's one-shot call, so questions are spoken whole instead of as they are written (GAD-T495). Default on. |
 | `Gadfly:Voice:BackchannelMs` | The listening "Mm-hm." after a finished sentence and this much silence, without ending the turn (0 = off, the default; else 300 to 3000; GAD-T496). |
 | `Gadfly:Voice:TtsModels:<lang>` / `VoiceIds:<lang>` | The examiner's model / platform voice for one exam language (GAD-T530); unset uses the usual model and voice. |
-| `Gadfly:Voice:PlainSpeechSpeed` | Her speed for a second-language speaker (0.7 to 1.2, default 0.9, 1 = off; GAD-T555). |
+| `Gadfly:Voice:PlainSpeechSpeed` | Her speed for a second-language speaker (0.7 to 1.2, default 0.9, 1 = off; GAD-T555). A student's own pick on the speed control (below) wins over it. |
+| Student **examiner speed** (device, not configuration) | The exam room's and the practice's **Examiner speed** stepper (GAD-T873, below): 0.8x to 1.2x in steps of 0.1 (`ExaminerSpeedControl`), remembered per device in `localStorage` `gadfly.examiner.speed`. |
+
+### Examiner speed control (GAD-T873)
+
+Under the status line in the exam room and the practice, **Examiner speed** has **Slower** (−) and **Faster** (+) buttons
+with the current speed between them (for example **0.9×**). They are ordinary buttons (Tab, Enter or Space), each with a
+spoken label; the value is announced politely when it changes; Slower is disabled at 0.8x and Faster at 1.2x (ElevenLabs'
+own `voice_settings.speed` range is 0.7 to 1.2). Strings: `examRoom.speed.*` in en, ko and es.
+
+- **The server decides.** A press is a Blazor event on the server: `VoiceRoom` steps the speed with
+  `ExaminerSpeedControl.Next` (snapped to 0.1 and clamped to 0.8..1.2) and sets it on the session's `SessionSpeech.StudentSpeed`
+  in `VoiceGrants`. The browser never sends a voice, a text or an arbitrary number: the voice is chosen the same way as
+  before, `ExaminerTts.For(speech)` for the next question stream and `VoiceHubFilter` for every hub `Speak` (fillers,
+  acknowledgements, remarks), so a speed other than the library's own is spoken by Gadfly's own client with that speed.
+- **From the next sentence.** What is already being said finishes at its old speed; the next line or question uses the new
+  one. Phrase-cache keys include the speed, so a line already cached at another speed is synthesized once at the new one.
+- **Remembered.** The pick is kept on the device (`device-prefs.js` `getSpeed`/`setSpeed`). At the start of the next exam
+  or practice the room reads it, clamps it with `ExaminerSpeedControl.Clamp`, and applies it before the first line.
+- **Defaults stay.** With no pick, `SessionSpeech.Speed` is as before: `PlainSpeechSpeed` for a second-language speaker,
+  else the examiner's own speed, else the voice's own. The stepper shows that speed (0.9× for a second-language speaker by
+  default) and steps from it. Picking 1.0× means the voice's own pace, even for a second-language speaker.
+- **Mock mode.** `MockTextToSpeech` reads `voice_settings.speed` from each request and stretches every word and pause by
+  1/speed, so the change is audible and the captions keep pace without a provider.
 | `Gadfly:Voice:Esl:EndOfAnswerSeconds`, `:EndOfAnswerMaxSeconds`, `:EndOfAnswerCompleteSeconds`, `:CompleteAfterAnswers`, `:CutOffBackoffFactor` | ESL-mode endpointing (defaults 6, 15, 3.5, 3, 2; GAD-T554). |
 | `MindAttic:SpeechRecognition:Provider` | Live only: `Fallback` (default in live since GAD-T357: ElevenLabs Scribe, then OpenAI Whisper), or pin to `ElevenLabs` or `OpenAI` alone. |
 | `MindAttic:Avatar:ElevenLabs:VoiceId` | Live only, required (without it voice stays off). |

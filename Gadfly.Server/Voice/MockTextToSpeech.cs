@@ -26,11 +26,22 @@ public sealed class MockTextToSpeech : HttpMessageHandler
     {
         Interlocked.Increment(ref _requests);
         var body = request.Content is null ? "{}" : await request.Content.ReadAsStringAsync(cancellationToken);
-        var text = JsonNode.Parse(body)?["text"]?.GetValue<string>() ?? "";
+        var json = JsonNode.Parse(body);
+        var text = json?["text"]?.GetValue<string>() ?? "";
         return new HttpResponseMessage(System.Net.HttpStatusCode.OK)
         {
-            Content = new StringContent(Synthesize(text), Encoding.UTF8, "application/json"),
+            Content = new StringContent(Synthesize(text, SpeedOf(json)), Encoding.UTF8, "application/json"),
         };
+    }
+
+    /// <summary>The request's <c>voice_settings.speed</c> (GAD-T873: the student's speed control), within ElevenLabs' 0.7 to 1.2; 1 when absent.</summary>
+    public static double SpeedOf(JsonNode? request)
+    {
+        try
+        {
+            return request?["voice_settings"]?["speed"] is JsonValue v && v.TryGetValue<double>(out var s) && double.IsFinite(s) ? Math.Clamp(s, 0.7, 1.2) : 1;
+        }
+        catch (Exception ex) when (ex is InvalidOperationException or FormatException) { return 1; }
     }
 
     /// <summary>The pause after a word: longer after a comma, longest after the end of a sentence.</summary>
@@ -73,9 +84,13 @@ public sealed class MockTextToSpeech : HttpMessageHandler
         return 0.14 + 0.045 * (word.Length - hangul) + 0.17 * hangul;
     }
 
-    /// <summary>The newline-delimited JSON chunks for <paramref name="text"/>.</summary>
-    public static string Synthesize(string text)
+    /// <summary>
+    /// The newline-delimited JSON chunks for <paramref name="text"/>, said at <paramref name="speed"/> (GAD-T873): every word and pause
+    /// takes 1/speed as long, as a real voice's would, so the speed control is audible and the captions keep pace in mock mode too.
+    /// </summary>
+    public static string Synthesize(string text, double speed = 1)
     {
+        var stretch = 1 / (double.IsFinite(speed) && speed > 0 ? speed : 1);
         var chars = new List<string>();
         var starts = new List<double>();
         var ends = new List<double>();
@@ -88,11 +103,11 @@ public sealed class MockTextToSpeech : HttpMessageHandler
         {
             if (index > 0)
             {
-                var gap = PauseAfter(all[index - 1]);
+                var gap = PauseAfter(all[index - 1]) * stretch;
                 chars.Add(" "); starts.Add(t); ends.Add(t + gap);
                 Silence(gap);
             }
-            var seconds = WordSeconds(word);
+            var seconds = WordSeconds(word) * stretch;
             var samples = (int)(seconds * SampleRate);
             var pitch = 150 + (word.Length * 13 % 60);
             var syllables = Syllables(word);

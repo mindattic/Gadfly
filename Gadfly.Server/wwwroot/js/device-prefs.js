@@ -98,6 +98,27 @@ export function setExaminer(examiner) {
     } catch { /* storage blocked: the default examiner */ }
 }
 
+// The examiner's speaking speed the student picked in the exam room or the practice (GAD-T873), under localStorage
+// "gadfly.examiner.speed" as a number such as 0.9. Only a preference: the server snaps it to its own steps and range
+// (Gadfly.Server/Voice/ExaminerSpeedControl.cs) before the examiner uses it. Nothing stored means the server's default pace.
+export const SPEED_KEY = "gadfly.examiner.speed";
+
+/** The remembered examiner speed, or null when none was picked (or storage is blocked). */
+export function getSpeed() {
+    try {
+        const v = parseFloat(localStorage.getItem(SPEED_KEY) || "");
+        return Number.isFinite(v) && v > 0 && v < 3 ? v : null;
+    } catch { return null; }
+}
+
+/** Remembers the examiner speed (a non-number forgets it). */
+export function setSpeed(speed) {
+    try {
+        if (Number.isFinite(speed)) localStorage.setItem(SPEED_KEY, String(speed));
+        else localStorage.removeItem(SPEED_KEY);
+    } catch { /* storage blocked: the default pace next time */ }
+}
+
 /** The cameras and microphones the browser lists: { kind: "camera"|"microphone", deviceId, label }. Labels appear once allowed. */
 export async function list() {
     try {

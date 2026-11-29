@@ -180,6 +180,11 @@
 .voice-settings { padding-top: var(--space-3); border-top: var(--border); }
 .voice-pause { display: grid; gap: var(--space-1); margin: 0; font-size: var(--text-xs); color: var(--muted); }
 .voice-pause select { width: 100%; max-width: 100%; font-size: var(--text-sm); color: var(--ink); }
+/* The examiner speed stepper (GAD-T873): label, Slower, the current speed, Faster on one line. */
+.voice-speed { display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; font-size: var(--text-xs); color: var(--muted); }
+.voice-speed-label { flex: 1 1 auto; }
+.voice-speed-step { min-width: 2.5rem; min-height: 2.5rem; padding: 0 var(--space-2); font-size: var(--text-md, 1rem); line-height: 1; }
+.voice-speed-value { min-width: 3.5ch; text-align: center; font-variant-numeric: tabular-nums; font-size: var(--text-sm); font-weight: 600; color: var(--ink); }
 @media (prefers-reduced-motion: reduce) { .voice-level i, .voice-cue[data-active="true"] i, .voice-stage .examiner-presence, .voice-answer { transition: none; } }
 
 /* The examiner's delivery (GAD-T303, js/examiner-voice.js). Captions: the whole question shown at once, the words still to come a

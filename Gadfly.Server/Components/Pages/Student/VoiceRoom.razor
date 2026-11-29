@@ -141,6 +141,16 @@
                     @* The voice provider stopped answering and the browser's own speech reads her lines (GAD-T328). *@
                     <p class="hint" role="status">@T["examRoom.voice.browserVoice"]</p>
                 }
+                @* The examiner's speaking speed (GAD-T873): from the next sentence on, remembered on this device. The buttons ask the server,
+                   which clamps the step (ExaminerSpeedControl) and speaks through the same per-session voice path VoiceHubFilter enforces. *@
+                <div class="voice-speed" role="group" aria-labelledby="voice-speed-label">
+                    <span id="voice-speed-label" class="voice-speed-label">@T["examRoom.speed.label"]</span>
+                    <button type="button" class="secondary voice-speed-step" @onclick="() => StepSpeedAsync(-1)" disabled="@(examinerSpeed <= ExaminerSpeedControl.Min)"
+                            aria-label="@T["examRoom.speed.slower"]" title="@T["examRoom.speed.slower"]"><span aria-hidden="true">−</span></button>
+                    <output class="voice-speed-value" aria-live="polite" aria-atomic="true">@SpeedText</output>
+                    <button type="button" class="secondary voice-speed-step" @onclick="() => StepSpeedAsync(1)" disabled="@(examinerSpeed >= ExaminerSpeedControl.Max)"
+                            aria-label="@T["examRoom.speed.faster"]" title="@T["examRoom.speed.faster"]"><span aria-hidden="true">+</span></button>
+                </div>
                 @if (TypedAnswers)
                 {
                     @* Typed answers (GAD-T260): the answer box is the exam room's; only the question can be repeated here. *@
@@ -324,6 +334,49 @@
     private CancellationTokenSource? previewTimer;
     private static readonly TimeSpan PreviewFor = TimeSpan.FromSeconds(10);
 
+    /// <summary>The examiner's speaking speed as the control shows it (GAD-T873): the session's speed, 1 for the voice's own.</summary>
+    private double examinerSpeed = 1.0;
+    /// <summary>device-prefs.js, where the student's speed is remembered on this device (GAD-T873).</summary>
+    private IJSObjectReference? prefs;
+
+    private string SpeedText => T["examRoom.speed.value", examinerSpeed.ToString("0.0", Gadfly.Server.Localization.UiCatalog.CultureFor(T.Language))];
+
+    /// <summary>The speed remembered on this device, or null (none, or the browser could not say).</summary>
+    private async Task<double?> StoredSpeedAsync(CancellationToken ct)
+    {
+        try
+        {
+            prefs ??= await JS.InvokeAsync<IJSObjectReference>("import", ct, "./js/device-prefs.js");
+            return await prefs.InvokeAsync<double?>("getSpeed", ct);
+        }
+        catch (Exception ex) when (ex is JSException or JSDisconnectedException or InvalidOperationException)
+        {
+            return null;
+        }
+    }
+
+    /// <summary>
+    /// Slower (-1) or Faster (+1), GAD-T873: one step within the server's range, applied to this session's speech on the server so the
+    /// examiner's next sentence uses it (the one being said finishes as it is), then remembered on this device for next time.
+    /// </summary>
+    private async Task StepSpeedAsync(int direction)
+    {
+        var next = ExaminerSpeedControl.Next(examinerSpeed, direction);
+        if (Math.Abs(next - examinerSpeed) < 0.001) return;
+        examinerSpeed = next;
+        speech = speech with { StudentSpeed = next };
+        if (armed) Grants.SetSpeech(user, SessionId, speech);
+        try
+        {
+            prefs ??= await JS.InvokeAsync<IJSObjectReference>("import", stop.Token, "./js/device-prefs.js");
+            await prefs.InvokeVoidAsync("setSpeed", stop.Token, next);
+        }
+        catch (Exception ex) when (ex is JSException or JSDisconnectedException or OperationCanceledException or ObjectDisposedException)
+        {
+            Log.LogDebug(ex, "The examiner speed could not be remembered on this device for session {SessionId}.", SessionId);
+        }
+    }
+
     private void TogglePreview()
     {
         previewOpen = !previewOpen;
@@ -409,6 +462,9 @@
             (examiner, examinerCustomization) = await ExaminerAsync(startupBound.Token);
             // The examiner's own pace (GAD-T726): Socrates speaks a little slower; a second-language speaker's plainer pace still wins.
             speech = speech with { ExaminerSpeed = examiner.Speed };
+            // The speed the student picked last time on this device (GAD-T873), clamped here; none keeps the defaults above.
+            speech = speech with { StudentSpeed = ExaminerSpeedControl.Clamp(await StoredSpeedAsync(startupBound.Token)) };
+            examinerSpeed = ExaminerSpeedControl.Current(speech, Settings);
             Grants.SetSpeech(user, SessionId, speech);
             // The exam's voice, else the examiner's own, else the organization's default, else the platform's (GAD-T475, GAD-T504):
             // chosen here, enforced by VoiceHubFilter.
@@ -1042,6 +1098,11 @@
                 await module.InvokeVoidAsync("dispose");
                 await module.DisposeAsync();
             }
+            catch (Exception ex) when (ex is JSDisconnectedException or JSException or TaskCanceledException or ObjectDisposedException) { }
+        }
+        if (prefs is not null)
+        {
+            try { await prefs.DisposeAsync(); }
             catch (Exception ex) when (ex is JSDisconnectedException or JSException or TaskCanceledException or ObjectDisposedException) { }
         }
         self?.Dispose();
