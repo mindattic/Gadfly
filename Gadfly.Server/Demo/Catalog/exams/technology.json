@@ -1,0 +1,507 @@
+// Catalog exams for Technology (GAD-T871). Format: see the CatalogExam records in Demo/CatalogSeeder.cs. Passages are original explanatory prose at an everyday level.
+[
+  {
+    "title": "How the Internet Works",
+    "description": "How data crosses the internet in packets, how IP addresses and routers get it to the right place and how DNS turns names into addresses.",
+    "category": "technology",
+    "subject": "Technology",
+    "topic": "Computer networks",
+    "instructions": "The examiner will talk with you about how the internet works. Explain in your own words how data travels from one computer to another and how a web address finds the right server. Say \"I don't know\" if you don't.",
+    "passage": [
+      "The internet is a global network of networks: millions of separate networks run by companies, universities, governments and internet service providers, all connected and agreeing to follow the same rules, called protocols. It is not one machine or one company. The web, the pages you visit in a browser, is just one service that runs on top of the internet, alongside email, video calls, games and many others.",
+      "Data does not travel across the internet as one continuous stream. It is broken into small chunks called packets, each carrying a piece of the data plus a header with its destination and its place in the sequence. Packets from the same message may take different routes and arrive out of order. Routers, specialized computers at the junctions between networks, read each packet's destination and pass it one hop closer. This design, called packet switching, means the network keeps working even if some links fail, because packets simply route around the problem.",
+      "Every device on the internet needs an address so packets can find it. This is its IP address, from the Internet Protocol: a number such as 93.184.215.14 in the older IPv4 format, or a much longer IPv6 address, introduced because the world was running out of IPv4 numbers. The Transmission Control Protocol, TCP, works alongside IP: it numbers the packets, has the receiver confirm what arrived, resends anything lost and puts everything back in order, so a file or web page arrives complete.",
+      "People prefer names to numbers, so the Domain Name System, DNS, acts as the internet's phone book. When you type a name such as example.com, your computer asks a DNS resolver for the matching IP address; the resolver queries a hierarchy of servers, from the root to the servers for .com to the servers for that domain, and caches the answer so the next lookup is fast. Your browser then connects to that address and requests the page, today usually using HTTPS, which encrypts the exchange so others on the network cannot read or alter it."
+    ],
+    "objectives": [
+      { "key": "network-of-networks", "title": "Explain what the internet is", "description": "Describes the internet as interconnected networks sharing protocols and distinguishes it from the web.",
+        "concept": "Internetworking", "definition": "The internet is a global network of independently run networks that interconnect by following shared protocols.",
+        "facts": ["The internet is made of many separate networks run by different organizations.", "Protocols are the shared rules that let them work together.", "The web is one service that runs on the internet."],
+        "misconceptions": ["The internet and the World Wide Web are the same thing.", "The internet is run by a single company or central computer."] },
+      { "key": "packets", "title": "Explain packet switching", "description": "Explains how data is split into packets, routed independently and why that makes the network resilient.",
+        "concept": "Packet switching", "definition": "Data is split into packets with headers, and routers forward each one toward its destination independently.",
+        "facts": ["Each packet has a header with its destination and sequence position.", "Packets from one message can take different routes.", "Routers forward packets one hop at a time.", "Packets can route around failed links."],
+        "misconceptions": ["Data travels as one continuous stream along a single fixed wire."] },
+      { "key": "ip-tcp", "title": "Explain IP addresses and TCP", "description": "Explains how IP addresses identify devices and how TCP makes delivery reliable.",
+        "concept": "IP and TCP", "definition": "IP gives every device an address so packets can be routed to it; TCP numbers, acknowledges, resends and reorders packets so data arrives complete.",
+        "facts": ["Every internet device has an IP address.", "IPv6 was introduced because IPv4 addresses were running out.", "TCP resends lost packets and puts packets back in order."],
+        "misconceptions": ["Packets always arrive in the order they were sent."] },
+      { "key": "dns", "title": "Explain how DNS finds a website", "description": "Traces a name lookup through resolvers and server hierarchy and explains caching and HTTPS.",
+        "concept": "Domain Name System", "definition": "DNS translates human-readable domain names into IP addresses by querying a hierarchy of name servers.",
+        "facts": ["A DNS resolver looks up the IP address for a domain name.", "Lookups go from root servers to top-level domain servers to the domain's own servers.", "Answers are cached to make later lookups fast.", "HTTPS encrypts the connection between browser and server."],
+        "misconceptions": ["A website's name is itself its location on the network."] }
+    ],
+    "translations": {
+      "ko": { "title": "인터넷은 어떻게 작동하는가",
+        "description": "데이터가 패킷으로 나뉘어 인터넷을 건너는 방식, IP 주소와 라우터가 데이터를 올바른 곳으로 보내는 방식, DNS가 이름을 주소로 바꾸는 방식을 다룹니다.",
+        "instructions": "시험관이 인터넷의 작동 원리에 대해 이야기합니다. 데이터가 한 컴퓨터에서 다른 컴퓨터로 어떻게 이동하는지, 웹 주소가 어떻게 올바른 서버를 찾아가는지 자신의 말로 설명하세요. 모르면 \"모르겠습니다\"라고 말하세요.",
+        "objectives": { "network-of-networks": "인터넷이 무엇인지 설명하기", "packets": "패킷 교환 설명하기", "ip-tcp": "IP 주소와 TCP 설명하기", "dns": "DNS가 웹사이트를 찾는 방식 설명하기" } },
+      "es": { "title": "Cómo funciona internet",
+        "description": "Cómo viajan los datos por internet en paquetes, cómo las direcciones IP y los routers los llevan al lugar correcto y cómo el DNS convierte nombres en direcciones.",
+        "instructions": "El examinador conversará con usted sobre cómo funciona internet. Explique con sus propias palabras cómo viajan los datos de un ordenador a otro y cómo una dirección web encuentra el servidor correcto. Diga \"No sé\" si no lo sabe.",
+        "objectives": { "network-of-networks": "Explicar qué es internet", "packets": "Explicar la conmutación de paquetes", "ip-tcp": "Explicar las direcciones IP y el protocolo TCP", "dns": "Explicar cómo el DNS encuentra un sitio web" } }
+    }
+  },
+  {
+    "title": "How a CPU Works",
+    "description": "How a processor uses billions of transistors and binary to follow instructions, why clock speed and cores matter and how memory feeds it.",
+    "category": "technology",
+    "subject": "Technology",
+    "topic": "Computer hardware",
+    "instructions": "The examiner will talk with you about how a computer's processor works. Explain in your own words how a CPU represents data, how it carries out instructions and what makes one faster than another. Say \"I don't know\" if you don't.",
+    "passage": [
+      "The central processing unit, or CPU, is the part of a computer that carries out the instructions of programs. At bottom it is built from transistors, tiny electronic switches that can be on or off. A modern processor chip contains billions of them, each only a few nanometers across. Because each switch has two states, computers represent everything, numbers, text, images and sound, in binary, as patterns of ones and zeros called bits; eight bits make a byte.",
+      "Transistors are wired together into logic gates, circuits that combine bits according to simple rules. An AND gate outputs 1 only if both its inputs are 1; an OR gate outputs 1 if either is; a NOT gate flips its input. Combining many gates builds circuits that can add numbers, compare them and store them. Everything a computer does, from playing a video to running a spreadsheet, is ultimately broken down into enormous numbers of these simple operations.",
+      "A CPU runs a program by repeating the fetch-decode-execute cycle. It fetches the next instruction from memory, decodes what that instruction means, and executes it using units such as the arithmetic logic unit, which does math and comparisons. Instructions are very basic, such as 'add these two numbers' or 'if this value is zero, jump to that instruction', and the CPU keeps the values it is working on in a few ultra-fast storage slots called registers. A clock ticks billions of times per second, measured in gigahertz, to keep each step in time.",
+      "Speed depends on more than the clock. Modern CPUs have several cores, each a complete processor, so they can work on different tasks at once, though only if the software can split its work. Fetching data from main memory, RAM, is slow compared with the CPU, so processors keep small, fast caches of recently used data close at hand. RAM itself holds programs and data only while the power is on; long-term storage on a drive keeps them when the computer is off. For decades, transistors shrank so steadily that the number on a chip doubled roughly every two years, a trend known as Moore's law, though that pace has slowed."
+    ],
+    "objectives": [
+      { "key": "binary-transistors", "title": "Explain transistors and binary", "description": "Explains why on-off switches lead computers to represent everything in bits.",
+        "concept": "Binary representation", "definition": "Computers store and process all information as binary digits, bits, because their transistors are switches with two states.",
+        "facts": ["A transistor is a tiny electronic switch.", "Modern chips contain billions of transistors.", "Eight bits make a byte.", "Numbers, text, images and sound are all stored as bits."],
+        "misconceptions": ["Computers store pictures and words directly rather than as numbers."] },
+      { "key": "logic-gates", "title": "Explain how logic gates build computation", "description": "Describes AND, OR and NOT and how combining gates produces arithmetic.",
+        "concept": "Logic gates", "definition": "Logic gates are transistor circuits that combine bits by simple rules; combined in large numbers they perform arithmetic and store data.",
+        "facts": ["An AND gate outputs 1 only if both inputs are 1.", "An OR gate outputs 1 if either input is 1.", "A NOT gate flips its input.", "Combined gates can add and compare numbers."],
+        "misconceptions": ["A CPU understands complex tasks directly without breaking them into simple steps."] },
+      { "key": "fetch-execute", "title": "Explain the fetch-decode-execute cycle", "description": "Describes how a CPU runs instructions step by step using registers and a clock.",
+        "concept": "Instruction cycle", "definition": "A CPU repeatedly fetches an instruction from memory, decodes it and executes it, timed by a clock.",
+        "facts": ["Instructions are basic operations such as add, compare or jump.", "The arithmetic logic unit does math and comparisons.", "Registers hold the values currently being worked on.", "Clock speed is measured in gigahertz, billions of ticks per second."],
+        "misconceptions": ["The CPU stores all of a computer's files."] },
+      { "key": "performance", "title": "Explain what makes a processor fast", "description": "Explains cores, caches, RAM versus storage and Moore's law.",
+        "concept": "Processor performance", "definition": "Performance depends on clock speed, the number of cores, caches that reduce waiting for memory and the software's ability to use them.",
+        "facts": ["Multiple cores can work on different tasks at once.", "Caches keep recently used data close to the CPU.", "RAM loses its contents when the power is off; storage drives keep them.", "Moore's law described transistor counts doubling about every two years."],
+        "misconceptions": ["Clock speed alone decides how fast a computer is.", "Doubling the cores always doubles the speed of every program."] }
+    ],
+    "translations": {
+      "ko": { "title": "CPU는 어떻게 작동하는가",
+        "description": "프로세서가 수십억 개의 트랜지스터와 이진법으로 명령을 수행하는 방식, 클럭 속도와 코어가 중요한 이유, 메모리가 프로세서에 데이터를 공급하는 방식을 다룹니다.",
+        "instructions": "시험관이 컴퓨터 프로세서의 작동 원리에 대해 이야기합니다. CPU가 데이터를 어떻게 표현하는지, 명령을 어떻게 수행하는지, 무엇이 더 빠른 CPU를 만드는지 자신의 말로 설명하세요. 모르면 \"모르겠습니다\"라고 말하세요.",
+        "objectives": { "binary-transistors": "트랜지스터와 이진법 설명하기", "logic-gates": "논리 게이트가 연산을 만드는 방식 설명하기", "fetch-execute": "인출-해독-실행 주기 설명하기", "performance": "프로세서를 빠르게 만드는 요인 설명하기" } },
+      "es": { "title": "Cómo funciona una CPU",
+        "description": "Cómo un procesador usa miles de millones de transistores y el sistema binario para seguir instrucciones, por qué importan la velocidad de reloj y los núcleos, y cómo lo alimenta la memoria.",
+        "instructions": "El examinador conversará con usted sobre cómo funciona el procesador de un ordenador. Explique con sus propias palabras cómo representa los datos una CPU, cómo ejecuta las instrucciones y qué hace que una sea más rápida que otra. Diga \"No sé\" si no lo sabe.",
+        "objectives": { "binary-transistors": "Explicar los transistores y el sistema binario", "logic-gates": "Explicar cómo las puertas lógicas permiten calcular", "fetch-execute": "Explicar el ciclo de búsqueda, decodificación y ejecución", "performance": "Explicar qué hace rápido a un procesador" } }
+    }
+  },
+  {
+    "title": "What a Large Language Model Is",
+    "description": "How chatbots built on large language models learn to predict text, how they are tuned to be helpful and why they can confidently get things wrong.",
+    "category": "technology",
+    "subject": "Technology",
+    "topic": "Artificial intelligence",
+    "instructions": "The examiner will talk with you about large language models and the chatbots built on them. Explain in your own words how they are trained, how they produce answers and what their limits are. Say \"I don't know\" if you don't.",
+    "passage": [
+      "A large language model, or LLM, is a computer program trained to predict text. Given some words, it estimates which piece of text is most likely to come next. Text is handled in small units called tokens, which may be whole words, parts of words or punctuation. The model generates a response one token at a time: it predicts a likely next token, adds it to the text, and repeats. A bit of controlled randomness in choosing among likely tokens is why the same question can get slightly different answers.",
+      "The model itself is a neural network, a very large mathematical function with billions of adjustable numbers called parameters. It is first pretrained on an enormous collection of text, much of it from the internet and books. During training, the model repeatedly tries to predict hidden words and its parameters are nudged to make its predictions a little better each time. Predicting text well turns out to require picking up a great deal about grammar, facts, reasoning patterns and style, all stored implicitly in the parameters rather than as a database of sentences. Most modern LLMs use a design called the transformer, introduced in 2017, whose 'attention' mechanism lets the model weigh how every part of the input relates to every other part.",
+      "A pretrained model simply continues text; it is not yet a helpful assistant. To make a chatbot, developers fine-tune it on examples of good conversations and then use human feedback, people rating which of several answers is better, to steer the model toward responses that are helpful, honest and safe. This stage is often called reinforcement learning from human feedback. Chatbots can also be connected to tools such as web search, calculators or a company's documents, so they can draw on information beyond their training.",
+      "LLMs have important limits. Because they generate plausible text rather than look up verified facts, they can produce confident statements that are false, a problem called hallucination, including made-up quotations and sources. Their knowledge stops at a training cutoff date unless they are given newer information. They can reflect biases present in their training data, and they can be thrown off by questions phrased in unusual ways. Whether they truly understand language is debated, but for practical purposes their output should be checked, especially for facts, numbers and anything important."
+    ],
+    "objectives": [
+      { "key": "next-token", "title": "Explain how a language model generates text", "description": "Explains tokens and generation one predicted token at a time.",
+        "concept": "Next-token prediction", "definition": "A language model produces text by repeatedly predicting a likely next token and appending it to what came before.",
+        "facts": ["Text is split into tokens, which can be words, word pieces or punctuation.", "Responses are generated one token at a time.", "Controlled randomness makes answers vary between runs."],
+        "misconceptions": ["A chatbot looks up a stored answer for each question.", "The model plans and writes its whole answer at once."] },
+      { "key": "training", "title": "Explain how an LLM is trained", "description": "Explains neural network parameters, pretraining on text and the transformer.",
+        "concept": "Pretraining", "definition": "An LLM is a neural network whose billions of parameters are adjusted, through training on huge amounts of text, to predict text better.",
+        "facts": ["Parameters are the adjustable numbers inside the network.", "Pretraining uses enormous collections of text.", "Knowledge is stored implicitly in parameters, not as a database of sentences.", "The transformer design, introduced in 2017, uses an attention mechanism."],
+        "misconceptions": ["Programmers write the model's answers or rules by hand.", "The model keeps a copy of every web page it was trained on to search through."] },
+      { "key": "assistant-tuning", "title": "Explain how a model becomes a chatbot", "description": "Explains fine-tuning, human feedback and tool use.",
+        "concept": "Fine-tuning and human feedback", "definition": "Developers turn a pretrained model into an assistant by fine-tuning on example conversations and using human ratings to steer its behavior.",
+        "facts": ["A pretrained model only continues text.", "Fine-tuning uses examples of good conversations.", "Human raters compare answers to guide the model.", "Chatbots can be connected to tools such as web search."],
+        "misconceptions": ["A chatbot learns from every conversation in real time and permanently remembers it."] },
+      { "key": "limits", "title": "Explain the limits of LLMs, including hallucination", "description": "Explains why models can be confidently wrong and other limits such as cutoffs and bias.",
+        "concept": "Hallucination", "definition": "Hallucination is when a language model generates fluent, confident content that is false, because it produces plausible text rather than verified facts.",
+        "facts": ["LLMs can invent quotations and sources.", "Their knowledge ends at a training cutoff unless given newer information.", "They can reflect biases in their training data.", "Important facts in their output should be checked."],
+        "misconceptions": ["If a chatbot sounds confident, its answer must be correct."] }
+    ],
+    "translations": {
+      "ko": { "title": "대규모 언어 모델이란 무엇인가",
+        "description": "대규모 언어 모델 기반 챗봇이 텍스트 예측을 배우는 방식, 도움이 되도록 조정되는 과정, 그리고 자신 있게 틀린 답을 내놓을 수 있는 이유를 다룹니다.",
+        "instructions": "시험관이 대규모 언어 모델과 그것을 기반으로 한 챗봇에 대해 이야기합니다. 이 모델이 어떻게 학습되는지, 어떻게 답을 만들어 내는지, 어떤 한계가 있는지 자신의 말로 설명하세요. 모르면 \"모르겠습니다\"라고 말하세요.",
+        "objectives": { "next-token": "언어 모델이 텍스트를 생성하는 방식 설명하기", "training": "대규모 언어 모델의 학습 방식 설명하기", "assistant-tuning": "모델이 챗봇이 되는 과정 설명하기", "limits": "환각을 포함한 대규모 언어 모델의 한계 설명하기" } },
+      "es": { "title": "Qué es un modelo de lenguaje grande",
+        "description": "Cómo los chatbots basados en modelos de lenguaje grandes aprenden a predecir texto, cómo se ajustan para ser útiles y por qué pueden equivocarse con total seguridad.",
+        "instructions": "El examinador conversará con usted sobre los modelos de lenguaje grandes y los chatbots basados en ellos. Explique con sus propias palabras cómo se entrenan, cómo generan respuestas y cuáles son sus límites. Diga \"No sé\" si no lo sabe.",
+        "objectives": { "next-token": "Explicar cómo genera texto un modelo de lenguaje", "training": "Explicar cómo se entrena un modelo de lenguaje grande", "assistant-tuning": "Explicar cómo un modelo se convierte en un chatbot", "limits": "Explicar los límites de los modelos de lenguaje, incluidas las alucinaciones" } }
+    }
+  },
+  {
+    "title": "How Wi-Fi and Cell Networks Work",
+    "description": "How phones and laptops send data through the air on radio waves, how Wi-Fi and cellular networks differ and why signals weaken.",
+    "category": "technology",
+    "subject": "Technology",
+    "topic": "Wireless communication",
+    "instructions": "The examiner will talk with you about Wi-Fi and cell networks. Explain in your own words how data travels wirelessly, how the two kinds of network differ and why connections sometimes get slow or drop. Say \"I don't know\" if you don't.",
+    "passage": [
+      "Wireless devices communicate using radio waves, a form of electromagnetic radiation like light but with much longer wavelengths that can pass through walls. A transmitter encodes data by varying a radio wave, changing properties such as its strength or timing in patterns that represent ones and zeros; this is called modulation. A receiver tuned to the same frequency detects those changes and turns them back into data. Radio frequencies are measured in hertz, cycles per second, and different services, radio stations, Wi-Fi, mobile phones, are assigned different frequency bands so they do not interfere.",
+      "Wi-Fi is a local wireless network. A router in your home connects to the internet through a cable or fiber line and broadcasts a radio signal that devices within a few tens of meters can join. Wi-Fi mainly uses the 2.4 and 5 gigahertz bands, with newer equipment also using 6 gigahertz. The lower band reaches farther and passes through walls better, while higher bands carry more data but over shorter distances. Because every device on a network shares the same airwaves, many busy devices or a neighbor's network on the same channel can slow things down.",
+      "Cell networks cover whole countries by dividing the land into areas called cells, each served by a base station, the antennas on towers and rooftops. Your phone talks by radio to the nearest base station, which connects through cables to the carrier's network and the internet. As you move, the network hands your connection from one cell to the next without dropping your call. Reusing the same frequencies in cells that are far enough apart lets a limited amount of radio spectrum serve millions of people.",
+      "Each generation of cellular technology, 3G, 4G and now 5G, has used new techniques and frequencies to carry more data with less delay. Some 5G uses very high frequencies that offer great speed but travel only short distances and are easily blocked, so they need many small cells close together. For all wireless signals, strength falls off quickly with distance and is weakened by walls, metal, water and even people's bodies, which is why reception can vary from one room to the next."
+    ],
+    "objectives": [
+      { "key": "radio-waves", "title": "Explain how data travels on radio waves", "description": "Explains modulation, frequencies and why services use separate bands.",
+        "concept": "Modulation", "definition": "Wireless devices encode data by varying properties of a radio wave, which a receiver tuned to the same frequency decodes back into data.",
+        "facts": ["Radio waves are electromagnetic radiation with long wavelengths.", "Modulation changes a wave's properties to represent ones and zeros.", "Different services use different frequency bands to avoid interference."],
+        "misconceptions": ["Wi-Fi signals are a kind of sound or travel through the internet cable to your device."] },
+      { "key": "wifi", "title": "Explain how Wi-Fi works", "description": "Describes the router's role, the frequency bands and why shared airwaves slow networks.",
+        "concept": "Wireless local network", "definition": "Wi-Fi is a short-range radio network in which a router connected to the internet shares that connection with nearby devices.",
+        "facts": ["The router connects to the internet by cable or fiber.", "Wi-Fi uses the 2.4, 5 and 6 gigahertz bands.", "Lower frequencies reach farther; higher ones carry more data over shorter range.", "Devices on the same channel share airtime."],
+        "misconceptions": ["Wi-Fi and the internet are the same thing."] },
+      { "key": "cells", "title": "Explain how cell networks cover large areas", "description": "Explains cells, base stations, handoff and frequency reuse.",
+        "concept": "Cellular network", "definition": "A cell network divides an area into cells served by base stations, hands connections between cells as users move and reuses frequencies in distant cells.",
+        "facts": ["Each cell is served by a base station.", "Base stations connect to the carrier's network by cable.", "Calls are handed off between cells as you move.", "Frequency reuse lets limited spectrum serve millions."],
+        "misconceptions": ["Phones communicate directly with satellites for ordinary calls."] },
+      { "key": "signal-strength", "title": "Explain why signals weaken and how generations differ", "description": "Explains distance and obstacles and the tradeoffs of higher frequencies in 5G.",
+        "concept": "Signal propagation", "definition": "Wireless signal strength falls with distance and obstacles, and higher frequencies carry more data but travel shorter distances.",
+        "facts": ["Each cellular generation carries more data with less delay.", "High-frequency 5G needs many small cells close together.", "Walls, metal, water and bodies weaken signals."],
+        "misconceptions": ["More bars always means a faster connection."] }
+    ],
+    "translations": {
+      "ko": { "title": "와이파이와 이동통신망의 원리",
+        "description": "휴대전화와 노트북이 전파로 공중을 통해 데이터를 주고받는 방식, 와이파이와 이동통신망의 차이, 신호가 약해지는 이유를 다룹니다.",
+        "instructions": "시험관이 와이파이와 이동통신망에 대해 이야기합니다. 데이터가 어떻게 무선으로 전달되는지, 두 종류의 네트워크가 어떻게 다른지, 연결이 왜 가끔 느려지거나 끊기는지 자신의 말로 설명하세요. 모르면 \"모르겠습니다\"라고 말하세요.",
+        "objectives": { "radio-waves": "데이터가 전파로 전달되는 방식 설명하기", "wifi": "와이파이의 작동 방식 설명하기", "cells": "이동통신망이 넓은 지역을 담당하는 방식 설명하기", "signal-strength": "신호가 약해지는 이유와 세대별 차이 설명하기" } },
+      "es": { "title": "Cómo funcionan el wifi y las redes móviles",
+        "description": "Cómo teléfonos y portátiles envían datos por el aire mediante ondas de radio, en qué se diferencian el wifi y las redes móviles y por qué se debilitan las señales.",
+        "instructions": "El examinador conversará con usted sobre el wifi y las redes móviles. Explique con sus propias palabras cómo viajan los datos sin cables, en qué se diferencian los dos tipos de red y por qué a veces la conexión se vuelve lenta o se corta. Diga \"No sé\" si no lo sabe.",
+        "objectives": { "radio-waves": "Explicar cómo viajan los datos en ondas de radio", "wifi": "Explicar cómo funciona el wifi", "cells": "Explicar cómo las redes móviles cubren grandes zonas", "signal-strength": "Explicar por qué se debilitan las señales y en qué difieren las generaciones" } }
+    }
+  },
+  {
+    "title": "How GPS Works",
+    "description": "How a phone works out its position from the timing of satellite signals, why precise clocks and relativity matter and what limits accuracy.",
+    "category": "technology",
+    "subject": "Technology",
+    "topic": "Satellite navigation",
+    "instructions": "The examiner will talk with you about how GPS works. Explain in your own words how a receiver figures out where it is and why timing is so important. Say \"I don't know\" if you don't.",
+    "passage": [
+      "The Global Positioning System, GPS, is a network of about 30 satellites run by the United States, orbiting about 20,000 kilometers above Earth so that at least four are visible from almost anywhere at any time. Other countries run similar systems, such as Europe's Galileo, Russia's GLONASS and China's BeiDou, and most phones use several together. Each satellite constantly broadcasts a radio signal saying which satellite it is, where it is and the exact time the signal was sent.",
+      "A GPS receiver, such as the one in your phone, only listens; it never sends anything to the satellites. Radio signals travel at the speed of light, so by comparing the time a signal was sent with the time it arrived, the receiver can work out how far away the satellite is. Knowing its distance from one satellite places the receiver somewhere on a huge sphere around it. Distances from several satellites narrow that down to one point where the spheres intersect, a method called trilateration.",
+      "Timing has to be extraordinarily precise, because light travels about 30 centimeters in a billionth of a second; a clock error of one millionth of a second would put you about 300 meters off. Each satellite carries atomic clocks. A phone's clock is far less accurate, so the receiver uses a fourth satellite to solve for its own clock error along with its three position coordinates. Even Einstein's relativity matters: the satellites' clocks run slightly fast compared with clocks on the ground, by about 38 millionths of a second a day, and the system corrects for this, or errors would build up by kilometers each day.",
+      "A typical phone is accurate to within a few meters outdoors. Accuracy suffers in cities, where signals bounce off tall buildings before arriving, and indoors or underground, where signals are blocked. Phones speed up and improve positioning by also using nearby Wi-Fi networks and cell towers. GPS also supplies precise time used by phone networks, power grids and financial systems. A map app's directions come from separate map data and routing software; GPS itself only tells the device where it is."
+    ],
+    "objectives": [
+      { "key": "satellites", "title": "Explain what the satellites broadcast", "description": "Describes the satellite constellation and what each signal contains.",
+        "concept": "Satellite navigation system", "definition": "GPS is a constellation of satellites, each broadcasting its identity, position and the exact time of transmission.",
+        "facts": ["GPS has about 30 satellites about 20,000 kilometers up.", "At least four satellites are visible from almost anywhere.", "Galileo, GLONASS and BeiDou are similar systems.", "Each signal includes the satellite's position and send time."],
+        "misconceptions": ["Your phone sends its location up to the GPS satellites."] },
+      { "key": "trilateration", "title": "Explain how a receiver finds its position", "description": "Explains travel-time distance measurement and intersecting spheres.",
+        "concept": "Trilateration", "definition": "A receiver computes its distance from several satellites from signal travel times and finds the single point consistent with all of them.",
+        "facts": ["Signals travel at the speed of light.", "Travel time times the speed of light gives distance.", "One distance places the receiver on a sphere around the satellite.", "Several spheres intersect at the receiver's position."],
+        "misconceptions": ["GPS works by measuring the angle or brightness of the satellites."] },
+      { "key": "timing", "title": "Explain why timing and relativity matter", "description": "Explains clock precision, the fourth satellite and relativistic correction.",
+        "concept": "Precise timing", "definition": "Because signals travel so fast, tiny timing errors cause large position errors, so GPS relies on atomic clocks, solves for the receiver's clock error and corrects for relativity.",
+        "facts": ["Light travels about 30 centimeters in a billionth of a second.", "Satellites carry atomic clocks.", "A fourth satellite lets the receiver correct its own clock.", "Without relativity corrections, errors would grow by kilometers a day."],
+        "misconceptions": ["Three satellites are always enough because the phone's clock is perfectly accurate."] },
+      { "key": "accuracy", "title": "Explain what limits GPS accuracy and what it is used for", "description": "Explains signal reflection and blocking, assisted positioning and the separation of position from maps.",
+        "concept": "Accuracy and applications", "definition": "GPS accuracy is reduced by reflected and blocked signals; phones supplement it with Wi-Fi and cell data, and GPS time also serves other systems.",
+        "facts": ["Phones are typically accurate to a few meters outdoors.", "Tall buildings reflect signals and cause errors.", "Phones also use Wi-Fi and cell towers to help find position.", "GPS time is used by phone networks and power grids."],
+        "misconceptions": ["GPS itself contains the maps and calculates your route."] }
+    ],
+    "translations": {
+      "ko": { "title": "GPS는 어떻게 작동하는가",
+        "description": "휴대전화가 위성 신호의 시간 차로 자신의 위치를 계산하는 방식, 정밀한 시계와 상대성 이론이 중요한 이유, 그리고 정확도를 제한하는 요인을 다룹니다.",
+        "instructions": "시험관이 GPS의 작동 원리에 대해 이야기합니다. 수신기가 자신의 위치를 어떻게 알아내는지, 그리고 시간이 왜 그렇게 중요한지 자신의 말로 설명하세요. 모르면 \"모르겠습니다\"라고 말하세요.",
+        "objectives": { "satellites": "위성이 송출하는 정보 설명하기", "trilateration": "수신기가 위치를 찾는 방식 설명하기", "timing": "시간과 상대성 이론이 중요한 이유 설명하기", "accuracy": "GPS 정확도의 한계와 활용 분야 설명하기" } },
+      "es": { "title": "Cómo funciona el GPS",
+        "description": "Cómo un teléfono calcula su posición a partir del tiempo de las señales de los satélites, por qué importan los relojes precisos y la relatividad, y qué limita la precisión.",
+        "instructions": "El examinador conversará con usted sobre cómo funciona el GPS. Explique con sus propias palabras cómo un receptor averigua dónde está y por qué el tiempo es tan importante. Diga \"No sé\" si no lo sabe.",
+        "objectives": { "satellites": "Explicar qué transmiten los satélites", "trilateration": "Explicar cómo un receptor encuentra su posición", "timing": "Explicar por qué importan el tiempo y la relatividad", "accuracy": "Explicar qué limita la precisión del GPS y para qué se usa" } }
+    }
+  },
+  {
+    "title": "Passwords, Encryption and Staying Safe Online",
+    "description": "What makes a password strong, how encryption and hashing protect data and how to defend against phishing and account takeover.",
+    "category": "technology",
+    "subject": "Technology",
+    "topic": "Cybersecurity",
+    "instructions": "The examiner will talk with you about passwords, encryption and online safety. Explain in your own words why some passwords are safer than others, how encryption protects information and how people get tricked. Say \"I don't know\" if you don't.",
+    "passage": [
+      "Attackers often try to guess passwords with software that tries billions of combinations, starting with common passwords, dictionary words and predictable patterns like 'Summer2024!'. What makes a password strong is mainly length and unpredictability: each added character multiplies the number of possibilities, so a long passphrase of several random words is far harder to crack than a short, complicated-looking one. Reusing a password is dangerous because when one website is breached, criminals try the stolen email and password combinations on many other sites. A password manager can generate and remember a different strong password for every account.",
+      "Well-run websites do not store your actual password. They store a hash, the output of a one-way mathematical function that turns any input into a scrambled fixed-length value. When you log in, the site hashes what you typed and compares the results. A hash cannot simply be reversed, but attackers who steal hashes can still try guessing passwords and hashing their guesses, which is another reason weak passwords fall quickly. Two-factor authentication adds a second proof, such as a code from an app or a physical security key, so a stolen password alone is not enough.",
+      "Encryption scrambles data so that only someone with the right key can read it. In symmetric encryption the same key locks and unlocks the data. Public-key encryption uses a matched pair: a public key that anyone can use to encrypt a message to you, and a private key, kept secret, that alone can decrypt it. This solves the problem of sharing a secret key with someone you have never met. When a browser shows HTTPS, it has used public-key methods to agree on a shared key with the website, verified the site's identity through a certificate, and then encrypts the whole session. End-to-end encrypted messaging apps go further, so that even the company running the service cannot read the messages.",
+      "Many attacks target people rather than technology. In phishing, an attacker sends a message pretending to be a bank, employer or delivery service, urging the victim to click a link to a fake login page or to share a code. Warning signs include urgency, unexpected requests and web addresses that are slightly off. Keeping software updated closes known security holes, and checking a request through a separate, trusted channel defeats most scams. Encryption protects data in transit, but it cannot help if a person willingly types their password into an attacker's page."
+    ],
+    "objectives": [
+      { "key": "password-strength", "title": "Explain what makes a password strong", "description": "Explains guessing attacks, the value of length and the danger of reuse.",
+        "concept": "Password strength", "definition": "A password's strength comes from length and unpredictability, which multiply the number of guesses an attacker must try.",
+        "facts": ["Attackers try common passwords and patterns first.", "Each added character multiplies the possibilities.", "Reused passwords let one breach unlock other accounts.", "Password managers create a unique strong password per account."],
+        "misconceptions": ["A short password with symbols is always stronger than a long passphrase.", "Reusing one strong password everywhere is safe."] },
+      { "key": "hashing-2fa", "title": "Explain password hashing and two-factor authentication", "description": "Explains why sites store hashes and how a second factor protects accounts.",
+        "concept": "Hashing and two-factor authentication", "definition": "Sites store one-way hashes instead of passwords, and two-factor authentication requires a second proof beyond the password.",
+        "facts": ["A hash is a one-way scrambled value of fixed length.", "Sites compare hashes at login rather than storing passwords.", "Stolen hashes can still be attacked by guessing.", "A second factor can be an app code or a security key."],
+        "misconceptions": ["Websites keep a readable list of everyone's passwords."] },
+      { "key": "encryption", "title": "Explain how encryption protects data", "description": "Distinguishes symmetric and public-key encryption and explains HTTPS and end-to-end encryption.",
+        "concept": "Encryption", "definition": "Encryption scrambles data so only holders of the right key can read it; public-key encryption uses a public key to encrypt and a secret private key to decrypt.",
+        "facts": ["Symmetric encryption uses one shared key.", "Public-key encryption uses a public and a private key.", "HTTPS verifies the site's certificate and encrypts the session.", "End-to-end encryption keeps even the service provider from reading messages."],
+        "misconceptions": ["The padlock icon means a website is trustworthy and not a scam."] },
+      { "key": "phishing", "title": "Explain phishing and how to defend against it", "description": "Describes social engineering tactics, warning signs and practical defenses.",
+        "concept": "Phishing", "definition": "Phishing tricks people into revealing passwords or codes by impersonating a trusted organization.",
+        "facts": ["Phishing messages often create a sense of urgency.", "Fake login pages use web addresses that are slightly off.", "Software updates close known security holes.", "Verifying a request through a separate channel defeats most scams."],
+        "misconceptions": ["Only careless or non-technical people fall for phishing."] }
+    ],
+    "translations": {
+      "ko": { "title": "비밀번호, 암호화, 그리고 온라인 안전",
+        "description": "강력한 비밀번호의 조건, 암호화와 해시가 데이터를 보호하는 방식, 피싱과 계정 탈취를 막는 방법을 다룹니다.",
+        "instructions": "시험관이 비밀번호와 암호화, 온라인 안전에 대해 이야기합니다. 어떤 비밀번호가 왜 더 안전한지, 암호화가 정보를 어떻게 보호하는지, 사람들이 어떻게 속는지 자신의 말로 설명하세요. 모르면 \"모르겠습니다\"라고 말하세요.",
+        "objectives": { "password-strength": "강력한 비밀번호의 조건 설명하기", "hashing-2fa": "비밀번호 해시와 2단계 인증 설명하기", "encryption": "암호화가 데이터를 보호하는 방식 설명하기", "phishing": "피싱과 그 대응 방법 설명하기" } },
+      "es": { "title": "Contraseñas, cifrado y seguridad en línea",
+        "description": "Qué hace fuerte a una contraseña, cómo el cifrado y el hash protegen los datos y cómo defenderse del phishing y del robo de cuentas.",
+        "instructions": "El examinador conversará con usted sobre las contraseñas, el cifrado y la seguridad en línea. Explique con sus propias palabras por qué unas contraseñas son más seguras que otras, cómo protege la información el cifrado y cómo se engaña a la gente. Diga \"No sé\" si no lo sabe.",
+        "objectives": { "password-strength": "Explicar qué hace fuerte a una contraseña", "hashing-2fa": "Explicar el hash de contraseñas y la autenticación en dos pasos", "encryption": "Explicar cómo el cifrado protege los datos", "phishing": "Explicar el phishing y cómo defenderse" } }
+    }
+  },
+  {
+    "title": "How Search Engines Work",
+    "description": "How search engines crawl the web, build an index that answers queries in a fraction of a second and decide which results to show first.",
+    "category": "technology",
+    "subject": "Technology",
+    "topic": "Information retrieval",
+    "instructions": "The examiner will talk with you about how search engines work. Explain in your own words how a search engine finds pages, how it answers so quickly and how it decides the order of results. Say \"I don't know\" if you don't.",
+    "passage": [
+      "A search engine does not search the live web when you type a query; that would take far too long. Instead it does most of the work in advance. Programs called crawlers, or spiders, constantly visit web pages, read their content and follow the links on them to discover more pages, revisiting popular or frequently changing sites more often. Site owners can ask crawlers to skip certain pages using a file called robots.txt, and pages that no link points to may never be found.",
+      "The pages a crawler collects are processed into an index. The key structure is an inverted index, which works like the index at the back of a book: for every word, it lists the pages that contain it and where. When you search for 'volcano eruption', the engine looks up both words in the index and quickly finds the pages containing them, instead of reading billions of pages. Spreading the index across thousands of computers lets the engine answer in a fraction of a second.",
+      "A search might match millions of pages, so the crucial step is ranking. Early engines relied heavily on how often the search words appeared on a page, which was easy to game by stuffing pages with keywords. Google's PageRank, developed in the late 1990s, added the idea of treating links as votes: a page linked to by many important pages is probably important itself. Modern engines combine hundreds of signals, including the relevance of the content, links, freshness, the page's speed and mobile-friendliness, the user's location and language, and how well the content seems to answer the question.",
+      "Today's search engines also use machine learning to understand the meaning behind a query, so a search for 'how tall is the Eiffel Tower' can be matched to pages that phrase it differently, and some show a direct answer or an AI-generated summary at the top. Because the order of results shapes what people read, businesses work hard on search engine optimization, and engines continually change their methods to reward genuinely useful pages and resist manipulation. Results are personalized and partly paid: advertisements are mixed in, usually labeled as sponsored."
+    ],
+    "objectives": [
+      { "key": "crawling", "title": "Explain how search engines discover pages", "description": "Explains crawlers following links and the limits of what gets found.",
+        "concept": "Web crawling", "definition": "Crawlers are programs that visit web pages, read their content and follow links to discover more pages for the search engine.",
+        "facts": ["Search engines do the work ahead of time rather than searching live.", "Crawlers follow links from page to page.", "Popular or changing sites are revisited more often.", "robots.txt asks crawlers to skip pages."],
+        "misconceptions": ["When you search, the engine scans the whole internet at that moment."] },
+      { "key": "index", "title": "Explain how an index makes search fast", "description": "Explains the inverted index and distributed storage.",
+        "concept": "Inverted index", "definition": "An inverted index maps each word to the pages that contain it, so a query can be answered by lookup instead of reading every page.",
+        "facts": ["An inverted index works like the index at the back of a book.", "Queries look up each word's list of pages.", "The index is spread across thousands of computers."],
+        "misconceptions": ["Search results come from reading every page each time."] },
+      { "key": "ranking", "title": "Explain how results are ranked", "description": "Explains keyword matching, PageRank's link-as-vote idea and modern ranking signals.",
+        "concept": "Ranking and PageRank", "definition": "Search engines order results by combining many signals of relevance and quality; PageRank treats links from important pages as votes.",
+        "facts": ["Keyword counting alone was easy to game.", "PageRank was developed in the late 1990s.", "A link from an important page counts for more.", "Modern ranking combines hundreds of signals."],
+        "misconceptions": ["The first result is simply the page that repeats the search words most often."] },
+      { "key": "meaning-influence", "title": "Explain how modern search understands queries and why ranking matters", "description": "Explains machine learning for meaning, SEO, ads and personalization.",
+        "concept": "Semantic search and its influence", "definition": "Modern engines use machine learning to match the meaning of a query, and because ranking shapes what people read, it is contested by optimization and advertising.",
+        "facts": ["Machine learning matches queries to differently worded pages.", "Some engines show direct answers or AI summaries.", "Search engine optimization tries to raise a page's ranking.", "Paid ads appear among results, labeled as sponsored."],
+        "misconceptions": ["Everyone sees exactly the same results for the same search."] }
+    ],
+    "translations": {
+      "ko": { "title": "검색 엔진은 어떻게 작동하는가",
+        "description": "검색 엔진이 웹을 수집하는 방식, 질의에 순식간에 답하는 색인을 만드는 방식, 어떤 결과를 먼저 보여 줄지 정하는 방식을 다룹니다.",
+        "instructions": "시험관이 검색 엔진의 작동 원리에 대해 이야기합니다. 검색 엔진이 페이지를 어떻게 찾는지, 어떻게 그렇게 빨리 답하는지, 결과의 순서를 어떻게 정하는지 자신의 말로 설명하세요. 모르면 \"모르겠습니다\"라고 말하세요.",
+        "objectives": { "crawling": "검색 엔진이 페이지를 찾아내는 방식 설명하기", "index": "색인이 검색을 빠르게 하는 원리 설명하기", "ranking": "검색 결과의 순위를 정하는 방식 설명하기", "meaning-influence": "현대 검색의 질의 이해 방식과 순위가 중요한 이유 설명하기" } },
+      "es": { "title": "Cómo funcionan los buscadores",
+        "description": "Cómo los buscadores rastrean la web, construyen un índice que responde a las consultas en una fracción de segundo y deciden qué resultados mostrar primero.",
+        "instructions": "El examinador conversará con usted sobre cómo funcionan los buscadores. Explique con sus propias palabras cómo un buscador encuentra páginas, cómo responde tan rápido y cómo decide el orden de los resultados. Diga \"No sé\" si no lo sabe.",
+        "objectives": { "crawling": "Explicar cómo los buscadores descubren páginas", "index": "Explicar cómo un índice hace rápida la búsqueda", "ranking": "Explicar cómo se ordenan los resultados", "meaning-influence": "Explicar cómo la búsqueda moderna entiende las consultas y por qué importa el orden" } }
+    }
+  },
+  {
+    "title": "How Batteries and Electric Cars Work",
+    "description": "How a lithium-ion battery stores and releases energy, why batteries wear out and how an electric car turns that energy into motion.",
+    "category": "technology",
+    "subject": "Technology",
+    "topic": "Energy technology",
+    "instructions": "The examiner will talk with you about batteries and electric cars. Explain in your own words how a battery stores energy, why it wears out and how an electric car works compared with a gasoline car. Say \"I don't know\" if you don't.",
+    "passage": [
+      "A battery stores energy in chemical form and releases it as electricity. Every battery has two electrodes, a negative one called the anode and a positive one called the cathode, separated by an electrolyte that lets charged atoms, ions, move between them but blocks electrons. When a device is connected, a chemical reaction pushes electrons out of the anode, through the device's circuit, where they do useful work, and into the cathode, while ions travel through the electrolyte inside the battery to balance the charge.",
+      "In a rechargeable lithium-ion battery, the kind in phones, laptops and electric cars, lithium ions shuttle back and forth. During discharge they move from the anode, usually made of graphite, to the cathode, a metal oxide; charging uses outside electricity to push them back into the anode, storing energy again. Lithium is useful because it is very light and gives up electrons easily, so lithium-ion batteries store a lot of energy for their weight. Over hundreds of cycles, side reactions slowly consume lithium and damage the electrodes, so capacity fades. Heat, keeping a battery at 100 percent for long periods and very fast charging all speed this up.",
+      "An electric car replaces the gasoline engine with a large battery pack, made of thousands of individual cells, and one or more electric motors. The motor uses electromagnetism: current flowing through coils creates magnetic fields that push against magnets and make the motor turn. Electric motors deliver full turning force from a standstill, which is why electric cars accelerate quickly. When the driver slows down, the motor can run as a generator, turning the car's motion back into electricity to recharge the battery, a feature called regenerative braking.",
+      "Electric drivetrains are much more efficient than gasoline engines: roughly 85 to 90 percent of the battery's energy reaches the wheels, compared with roughly 20 to 30 percent of the fuel's energy in a gasoline car, most of which is lost as heat. Electric cars have no tailpipe emissions, though their overall environmental impact depends on how the electricity is generated and how the batteries are made. Their main tradeoffs are cost, charging time and range, which shrinks in cold weather because chemical reactions slow down and energy goes into heating the cabin and battery."
+    ],
+    "objectives": [
+      { "key": "battery-basics", "title": "Explain how a battery produces electricity", "description": "Describes anode, cathode and electrolyte and the separate paths of electrons and ions.",
+        "concept": "Electrochemical cell", "definition": "A battery turns chemical energy into electricity as a reaction drives electrons through an outside circuit from anode to cathode while ions move through the electrolyte.",
+        "facts": ["The anode is the negative electrode and the cathode the positive one.", "The electrolyte lets ions pass but blocks electrons.", "Electrons do work as they travel through the device's circuit."],
+        "misconceptions": ["A battery stores electricity like water in a tank.", "Electrons flow through the electrolyte inside the battery."] },
+      { "key": "lithium-ion", "title": "Explain lithium-ion batteries and why they wear out", "description": "Explains ion shuttling during charge and discharge, why lithium is used and what causes capacity fade.",
+        "concept": "Lithium-ion battery", "definition": "In a lithium-ion battery, lithium ions move from anode to cathode when discharging and are pushed back when charging; side reactions gradually reduce capacity.",
+        "facts": ["Lithium ions move from graphite anode to metal-oxide cathode during discharge.", "Charging pushes the ions back into the anode.", "Lithium is light and gives up electrons easily.", "Heat, long periods at full charge and very fast charging speed up wear."],
+        "misconceptions": ["Batteries wear out because the electricity inside them gets used up permanently."] },
+      { "key": "ev-drivetrain", "title": "Explain how an electric car drives", "description": "Explains the battery pack, electric motors and regenerative braking.",
+        "concept": "Electric drivetrain", "definition": "An electric car uses a battery pack to power electric motors that turn the wheels through electromagnetism, and recovers energy by running the motor as a generator when braking.",
+        "facts": ["Battery packs contain thousands of cells.", "Current through coils creates magnetic fields that turn the motor.", "Electric motors give full turning force from a standstill.", "Regenerative braking turns motion back into stored electricity."],
+        "misconceptions": ["Electric cars have a small engine that burns fuel to charge the battery."] },
+      { "key": "efficiency-tradeoffs", "title": "Explain the efficiency and tradeoffs of electric cars", "description": "Compares energy efficiency with gasoline cars and explains emissions, range and cold weather.",
+        "concept": "Efficiency and tradeoffs", "definition": "Electric drivetrains convert far more stored energy into motion than gasoline engines, but range, charging time, cost and the electricity source remain tradeoffs.",
+        "facts": ["About 85 to 90 percent of battery energy reaches the wheels.", "A gasoline car uses only about 20 to 30 percent of its fuel's energy for motion.", "Overall emissions depend on how electricity is generated.", "Range drops in cold weather."],
+        "misconceptions": ["Electric cars have zero environmental impact.", "Electric cars are less efficient because power plants are involved."] }
+    ],
+    "translations": {
+      "ko": { "title": "배터리와 전기차의 원리",
+        "description": "리튬 이온 배터리가 에너지를 저장하고 내보내는 방식, 배터리가 닳는 이유, 전기차가 그 에너지를 움직임으로 바꾸는 방식을 다룹니다.",
+        "instructions": "시험관이 배터리와 전기차에 대해 이야기합니다. 배터리가 에너지를 어떻게 저장하는지, 왜 성능이 떨어지는지, 전기차가 휘발유차와 비교해 어떻게 작동하는지 자신의 말로 설명하세요. 모르면 \"모르겠습니다\"라고 말하세요.",
+        "objectives": { "battery-basics": "배터리가 전기를 만드는 방식 설명하기", "lithium-ion": "리튬 이온 배터리와 성능 저하의 원인 설명하기", "ev-drivetrain": "전기차의 구동 방식 설명하기", "efficiency-tradeoffs": "전기차의 효율과 장단점 설명하기" } },
+      "es": { "title": "Cómo funcionan las baterías y los coches eléctricos",
+        "description": "Cómo una batería de iones de litio almacena y libera energía, por qué se desgastan las baterías y cómo un coche eléctrico convierte esa energía en movimiento.",
+        "instructions": "El examinador conversará con usted sobre las baterías y los coches eléctricos. Explique con sus propias palabras cómo almacena energía una batería, por qué se desgasta y cómo funciona un coche eléctrico en comparación con uno de gasolina. Diga \"No sé\" si no lo sabe.",
+        "objectives": { "battery-basics": "Explicar cómo una batería produce electricidad", "lithium-ion": "Explicar las baterías de iones de litio y por qué se desgastan", "ev-drivetrain": "Explicar cómo se mueve un coche eléctrico", "efficiency-tradeoffs": "Explicar la eficiencia y las ventajas e inconvenientes de los coches eléctricos" } }
+    }
+  },
+  {
+    "title": "Cloud Computing",
+    "description": "What it means to run software and store data 'in the cloud', how data centers and virtualization make it possible and what the tradeoffs are.",
+    "category": "technology",
+    "subject": "Technology",
+    "topic": "Computing infrastructure",
+    "instructions": "The examiner will talk with you about cloud computing. Explain in your own words what the cloud really is, how it works and why organizations use it or avoid it. Say \"I don't know\" if you don't.",
+    "passage": [
+      "'The cloud' sounds weightless, but it is made of very physical things: huge data centers packed with hundreds of thousands of servers, connected by fast networks and consuming large amounts of electricity and cooling. Cloud computing means renting computing power, storage and software from a provider over the internet instead of owning and running your own machines. When you store photos online, stream a film or use a web-based email or document editor, the work is done on computers in such data centers.",
+      "A key technology behind the cloud is virtualization. Software called a hypervisor divides one powerful physical server into many virtual machines, each acting like a separate computer with its own operating system. Lighter-weight containers package an application with everything it needs so it runs the same way anywhere. This lets providers share hardware among many customers safely and start or stop machines in seconds, which makes it possible to scale up when demand is high and scale down when it falls.",
+      "Cloud services are often described in three layers. Infrastructure as a service rents raw virtual machines, storage and networks that the customer manages. Platform as a service provides a ready environment where developers simply deploy their code. Software as a service delivers a complete application through the browser, such as web email or online office software. Customers usually pay as they go for what they use, like an electricity bill, rather than buying servers up front.",
+      "The advantages include not having to buy and maintain hardware, being able to grow quickly, and reliability from copying data across several data centers in different regions, so a single failure does not lose it. The drawbacks include dependence on an internet connection and on the provider, costs that can climb unexpectedly at large scale, outages that can take down many services at once, and questions about privacy and legal control when data is stored in another company's facilities or another country. Security is shared: the provider protects the infrastructure, but customers remain responsible for configuring their accounts and data correctly."
+    ],
+    "objectives": [
+      { "key": "what-cloud-is", "title": "Explain what cloud computing really is", "description": "Explains the cloud as rented computing in physical data centers.",
+        "concept": "Cloud computing", "definition": "Cloud computing is renting computing power, storage and software over the internet from a provider's data centers instead of running your own machines.",
+        "facts": ["The cloud runs on physical data centers full of servers.", "Data centers use large amounts of electricity and cooling.", "Streaming and web-based email run in data centers."],
+        "misconceptions": ["Data in the cloud is stored somewhere in the sky or nowhere in particular."] },
+      { "key": "virtualization", "title": "Explain virtualization and scaling", "description": "Explains hypervisors, virtual machines, containers and elastic scaling.",
+        "concept": "Virtualization", "definition": "Virtualization uses software to split one physical server into many isolated virtual machines, letting providers share hardware and scale quickly.",
+        "facts": ["A hypervisor divides a physical server into virtual machines.", "Each virtual machine runs its own operating system.", "Containers package an app with what it needs to run anywhere.", "Machines can be started or stopped in seconds to match demand."],
+        "misconceptions": ["Each cloud customer gets their own dedicated physical computer."] },
+      { "key": "service-models", "title": "Explain the main cloud service models", "description": "Distinguishes infrastructure, platform and software as a service and the pay-as-you-go model.",
+        "concept": "IaaS, PaaS and SaaS", "definition": "Cloud services range from renting raw infrastructure, to providing a platform for code, to delivering complete software, usually paid for by use.",
+        "facts": ["Infrastructure as a service rents virtual machines and storage.", "Platform as a service lets developers deploy code without managing servers.", "Software as a service delivers a complete app through the browser.", "Customers typically pay for what they use."],
+        "misconceptions": ["Cloud services always cost less than owning your own servers."] },
+      { "key": "tradeoffs", "title": "Explain the benefits and risks of the cloud", "description": "Weighs reliability and flexibility against dependence, cost, outages, privacy and shared security.",
+        "concept": "Cloud tradeoffs", "definition": "The cloud offers flexibility and reliability but brings dependence on providers and connectivity, cost risks, shared outages and privacy questions.",
+        "facts": ["Copying data across regions protects against single failures.", "One provider's outage can take down many services.", "Data stored abroad raises legal and privacy questions.", "Customers remain responsible for configuring their own security."],
+        "misconceptions": ["Once data is in the cloud, the provider is responsible for all of its security."] }
+    ],
+    "translations": {
+      "ko": { "title": "클라우드 컴퓨팅",
+        "description": "소프트웨어를 실행하고 데이터를 '클라우드에' 저장한다는 것이 무슨 뜻인지, 데이터 센터와 가상화가 그것을 어떻게 가능하게 하는지, 장단점은 무엇인지 다룹니다.",
+        "instructions": "시험관이 클라우드 컴퓨팅에 대해 이야기합니다. 클라우드가 실제로 무엇인지, 어떻게 작동하는지, 조직들이 왜 이를 사용하거나 피하는지 자신의 말로 설명하세요. 모르면 \"모르겠습니다\"라고 말하세요.",
+        "objectives": { "what-cloud-is": "클라우드 컴퓨팅의 실체 설명하기", "virtualization": "가상화와 확장 설명하기", "service-models": "주요 클라우드 서비스 모델 설명하기", "tradeoffs": "클라우드의 이점과 위험 설명하기" } },
+      "es": { "title": "La computación en la nube",
+        "description": "Qué significa ejecutar programas y guardar datos 'en la nube', cómo lo hacen posible los centros de datos y la virtualización, y cuáles son sus ventajas e inconvenientes.",
+        "instructions": "El examinador conversará con usted sobre la computación en la nube. Explique con sus propias palabras qué es realmente la nube, cómo funciona y por qué las organizaciones la usan o la evitan. Diga \"No sé\" si no lo sabe.",
+        "objectives": { "what-cloud-is": "Explicar qué es realmente la computación en la nube", "virtualization": "Explicar la virtualización y el escalado", "service-models": "Explicar los principales modelos de servicio en la nube", "tradeoffs": "Explicar las ventajas y los riesgos de la nube" } }
+    }
+  },
+  {
+    "title": "How Digital Photos and Screens Work",
+    "description": "How a camera sensor turns light into pixels, how screens mix red, green and blue light to show color and how compression keeps image files small.",
+    "category": "technology",
+    "subject": "Technology",
+    "topic": "Digital imaging",
+    "instructions": "The examiner will talk with you about digital photos and screens. Explain in your own words how a camera captures an image, how a screen displays it and how image files are made smaller. Say \"I don't know\" if you don't.",
+    "passage": [
+      "A digital image is a grid of tiny squares called pixels, each with a single color. A 12-megapixel photo has about 12 million of them. Each pixel's color is stored as three numbers giving the amounts of red, green and blue light, commonly each from 0 to 255, which allows about 16.7 million combinations. Resolution, the number of pixels, sets how much detail an image can hold; enlarging a small image beyond its resolution makes the pixels visible.",
+      "A digital camera's image sensor is a chip covered with millions of light-sensitive sites, one per pixel. When light strikes a site, it frees electrons, and the brighter the light, the more charge builds up; the camera measures that charge and converts it to a number. The sites themselves only measure brightness, so a mosaic of tiny red, green and blue filters sits over them, and the camera's processor estimates each pixel's full color from its neighbors. Phones use software heavily, for example combining several quick exposures into one sharper, better-lit photo.",
+      "Screens work in reverse, building colors out of red, green and blue light. Each pixel on a screen has three subpixels, one of each color, which can be set to different brightnesses. Because they are too small to see separately, our eyes blend them: red and green together look yellow, and all three at full brightness look white. This additive mixing works because the eye itself has three types of color receptors. In an LCD, a white backlight shines through liquid crystals and color filters that block more or less light; in an OLED, each subpixel makes its own light and can switch off completely for true black.",
+      "Uncompressed photos would be huge, so images are compressed. Lossless formats such as PNG shrink files by finding patterns, for example recording 'two hundred white pixels in a row' instead of listing each one, and the original can be perfectly restored. Lossy formats such as JPEG throw away detail the eye is unlikely to notice, especially fine variations in color, to make files much smaller, often a tenth of the original size. Saving a JPEG repeatedly or at high compression produces visible blocky artifacts. Video uses similar tricks, also storing only what changes from one frame to the next."
+    ],
+    "objectives": [
+      { "key": "pixels", "title": "Explain how a digital image is represented", "description": "Explains pixels, RGB values and resolution.",
+        "concept": "Pixels and RGB", "definition": "A digital image is a grid of pixels, each stored as numbers for its red, green and blue values.",
+        "facts": ["A 12-megapixel photo has about 12 million pixels.", "Each pixel is stored as red, green and blue values, often 0 to 255.", "Three values from 0 to 255 allow about 16.7 million colors.", "Enlarging beyond the resolution makes pixels visible."],
+        "misconceptions": ["Zooming in on a digital photo can reveal detail that was never captured."] },
+      { "key": "sensor", "title": "Explain how a camera sensor captures light", "description": "Explains photosites, charge measurement and the color filter mosaic.",
+        "concept": "Image sensor", "definition": "A camera sensor converts light at each photosite into an electric charge that is measured as a number, using a mosaic of color filters to record color.",
+        "facts": ["Light striking a photosite frees electrons.", "Brighter light builds up more charge.", "Red, green and blue filters cover the photosites.", "Phone cameras combine several exposures with software."],
+        "misconceptions": ["Each sensor site directly records a pixel's full color."] },
+      { "key": "screens", "title": "Explain how screens display color", "description": "Explains subpixels, additive mixing and the difference between LCD and OLED.",
+        "concept": "Additive color", "definition": "Screens create colors by mixing red, green and blue light from tiny subpixels, which the eye blends together.",
+        "facts": ["Each screen pixel has red, green and blue subpixels.", "Red and green light together look yellow; all three look white.", "LCDs filter a backlight through liquid crystals.", "OLED subpixels make their own light and can turn fully off."],
+        "misconceptions": ["Screens mix colors the same way paints do, so red and green make brown."] },
+      { "key": "compression", "title": "Explain how image compression works", "description": "Distinguishes lossless and lossy compression and explains artifacts.",
+        "concept": "Lossless and lossy compression", "definition": "Lossless compression shrinks files by encoding patterns so the original can be restored exactly; lossy compression discards detail the eye is unlikely to notice.",
+        "facts": ["PNG is lossless and can be restored exactly.", "JPEG is lossy and discards fine detail, especially in color.", "Heavy or repeated JPEG compression causes blocky artifacts.", "Video saves space by storing changes between frames."],
+        "misconceptions": ["Compressing an image never changes how it looks."] }
+    ],
+    "translations": {
+      "ko": { "title": "디지털 사진과 화면의 원리",
+        "description": "카메라 센서가 빛을 픽셀로 바꾸는 방식, 화면이 빨강·초록·파랑 빛을 섞어 색을 보여 주는 방식, 압축이 이미지 파일을 작게 만드는 방식을 다룹니다.",
+        "instructions": "시험관이 디지털 사진과 화면에 대해 이야기합니다. 카메라가 이미지를 어떻게 포착하는지, 화면이 그것을 어떻게 보여 주는지, 이미지 파일을 어떻게 작게 만드는지 자신의 말로 설명하세요. 모르면 \"모르겠습니다\"라고 말하세요.",
+        "objectives": { "pixels": "디지털 이미지의 표현 방식 설명하기", "sensor": "카메라 센서가 빛을 포착하는 방식 설명하기", "screens": "화면이 색을 표시하는 방식 설명하기", "compression": "이미지 압축의 원리 설명하기" } },
+      "es": { "title": "Cómo funcionan las fotos digitales y las pantallas",
+        "description": "Cómo el sensor de una cámara convierte la luz en píxeles, cómo las pantallas mezclan luz roja, verde y azul para mostrar colores y cómo la compresión reduce el tamaño de las imágenes.",
+        "instructions": "El examinador conversará con usted sobre las fotos digitales y las pantallas. Explique con sus propias palabras cómo una cámara captura una imagen, cómo la muestra una pantalla y cómo se reducen los archivos de imagen. Diga \"No sé\" si no lo sabe.",
+        "objectives": { "pixels": "Explicar cómo se representa una imagen digital", "sensor": "Explicar cómo el sensor de una cámara capta la luz", "screens": "Explicar cómo muestran el color las pantallas", "compression": "Explicar cómo funciona la compresión de imágenes" } }
+    }
+  },
+  {
+    "title": "How Video Game Graphics Are Made",
+    "description": "How games build 3D worlds from polygons and textures, how the GPU draws dozens of frames every second and what techniques like ray tracing add.",
+    "category": "technology",
+    "subject": "Technology",
+    "topic": "Computer graphics",
+    "instructions": "The examiner will talk with you about how video game graphics are made. Explain in your own words how a game turns a 3D world into images on a screen and why graphics cards matter. Say \"I don't know\" if you don't.",
+    "passage": [
+      "A video game's moving picture is really a rapid series of still images called frames. Showing them fast enough tricks the eye into seeing smooth motion: 30 frames per second looks acceptable and 60 or more looks fluid, which matters in fast games where delay affects play. At 60 frames per second, the computer has only about 16 thousandths of a second to work out and draw each complete image, including the game's logic, physics and graphics.",
+      "Most 3D games build their worlds from polygons, usually triangles. Each object, a character, a tree, a car, is a mesh of thousands or millions of triangles defined by the positions of their corners, called vertices; more triangles make smoother, more detailed shapes. Textures, 2D images wrapped onto the surfaces, add color and fine detail such as wood grain or skin without requiring more triangles. Animation moves the vertices, often by attaching the mesh to an invisible skeleton of bones that animators pose.",
+      "Turning this 3D scene into a 2D image is called rendering, and the traditional real-time method is rasterization. The computer transforms every triangle's vertices from their position in the world to where they fall on the screen from the camera's viewpoint, works out which screen pixels each triangle covers, and decides each pixel's color using small programs called shaders that account for textures, lights and shadows. A depth buffer keeps track of how far away each pixel's surface is, so nearer objects hide those behind them.",
+      "This work is done by the graphics processing unit, or GPU. Unlike a CPU, which has a handful of powerful cores for doing varied tasks one after another, a GPU has thousands of simpler cores designed to do the same kind of calculation on many pixels and vertices at once, a style called parallel processing. That design later made GPUs valuable for other tasks, including training artificial intelligence. Newer GPUs also support ray tracing, which simulates individual light rays bouncing around a scene to produce realistic reflections, shadows and lighting, at a much higher computing cost, so games often mix it with rasterization."
+    ],
+    "objectives": [
+      { "key": "frames", "title": "Explain frames and frame rate", "description": "Explains how still frames create motion and the time budget per frame.",
+        "concept": "Frame rate", "definition": "Games create the illusion of motion by drawing a rapid series of still frames, measured in frames per second.",
+        "facts": ["Motion in games is a sequence of still images.", "Thirty frames per second is acceptable; 60 or more looks fluid.", "At 60 frames per second each frame has about 16 milliseconds."],
+        "misconceptions": ["A game's graphics are a pre-recorded video played back."] },
+      { "key": "polygons-textures", "title": "Explain how 3D objects are built", "description": "Explains meshes of triangles, vertices, textures and skeletal animation.",
+        "concept": "Polygon meshes and textures", "definition": "3D objects are built from meshes of triangles defined by vertices, with textures wrapped on to add surface detail.",
+        "facts": ["Objects are meshes of triangles.", "Vertices are the corners that define each triangle.", "Textures are 2D images wrapped onto surfaces.", "Characters are animated by moving an invisible skeleton."],
+        "misconceptions": ["3D game objects are solid all the way through, like real objects."] },
+      { "key": "rasterization", "title": "Explain how a 3D scene becomes a 2D image", "description": "Explains rasterization, shaders and the depth buffer.",
+        "concept": "Rasterization", "definition": "Rasterization projects each triangle onto the screen, finds the pixels it covers and colors them with shaders, using a depth buffer to hide what is behind.",
+        "facts": ["Vertices are transformed from world positions to screen positions.", "The renderer finds which pixels each triangle covers.", "Shaders calculate each pixel's color from textures and lighting.", "A depth buffer makes nearer surfaces hide farther ones."],
+        "misconceptions": ["The computer draws the whole world, including what the camera cannot see, in full detail every frame."] },
+      { "key": "gpu", "title": "Explain why GPUs matter and what ray tracing adds", "description": "Contrasts GPU parallelism with CPU design and explains ray tracing's cost and benefit.",
+        "concept": "Parallel processing and ray tracing", "definition": "A GPU uses thousands of simple cores to process many pixels and vertices at once; ray tracing simulates light rays for realistic lighting at higher cost.",
+        "facts": ["A CPU has a few powerful cores; a GPU has thousands of simpler ones.", "GPUs perform the same calculation on many data items at once.", "GPUs are also used to train artificial intelligence.", "Ray tracing simulates bouncing light rays for reflections and shadows."],
+        "misconceptions": ["A GPU is simply a faster CPU."] }
+    ],
+    "translations": {
+      "ko": { "title": "비디오 게임 그래픽은 어떻게 만들어지는가",
+        "description": "게임이 폴리곤과 텍스처로 3D 세계를 만드는 방식, GPU가 매초 수십 장의 프레임을 그리는 방식, 레이 트레이싱 같은 기법이 더하는 것을 다룹니다.",
+        "instructions": "시험관이 비디오 게임 그래픽이 만들어지는 방식에 대해 이야기합니다. 게임이 3D 세계를 화면 속 이미지로 어떻게 바꾸는지, 그래픽 카드가 왜 중요한지 자신의 말로 설명하세요. 모르면 \"모르겠습니다\"라고 말하세요.",
+        "objectives": { "frames": "프레임과 프레임 속도 설명하기", "polygons-textures": "3D 물체가 만들어지는 방식 설명하기", "rasterization": "3D 장면이 2D 이미지가 되는 과정 설명하기", "gpu": "GPU가 중요한 이유와 레이 트레이싱의 효과 설명하기" } },
+      "es": { "title": "Cómo se crean los gráficos de los videojuegos",
+        "description": "Cómo los juegos construyen mundos 3D con polígonos y texturas, cómo la GPU dibuja decenas de fotogramas por segundo y qué aportan técnicas como el trazado de rayos.",
+        "instructions": "El examinador conversará con usted sobre cómo se crean los gráficos de los videojuegos. Explique con sus propias palabras cómo un juego convierte un mundo 3D en imágenes en la pantalla y por qué importan las tarjetas gráficas. Diga \"No sé\" si no lo sabe.",
+        "objectives": { "frames": "Explicar los fotogramas y la tasa de fotogramas", "polygons-textures": "Explicar cómo se construyen los objetos 3D", "rasterization": "Explicar cómo una escena 3D se convierte en una imagen 2D", "gpu": "Explicar por qué importan las GPU y qué aporta el trazado de rayos" } }
+    }
+  },
+  {
+    "title": "Machine Learning Basics",
+    "description": "How computers learn patterns from examples instead of following hand-written rules, how training and testing work and why data quality and bias matter.",
+    "category": "technology",
+    "subject": "Technology",
+    "topic": "Artificial intelligence",
+    "instructions": "The examiner will talk with you about the basics of machine learning. Explain in your own words how a computer can learn from examples, how we check whether it has learned well and what can go wrong. Say \"I don't know\" if you don't.",
+    "passage": [
+      "In traditional programming, a person writes explicit rules: if an email contains these words, mark it as spam. Machine learning takes a different approach. Instead of writing the rules, people give the computer many examples and an algorithm that adjusts a model, a mathematical function with adjustable settings called parameters, until it captures the patterns in the examples. The result can handle tasks whose rules are too complex to write down, such as recognizing faces, understanding speech or recommending films.",
+      "There are several main kinds of machine learning. In supervised learning, the examples come with correct answers, called labels: thousands of emails each marked 'spam' or 'not spam', or photos labeled 'cat' or 'dog'. The model learns to predict the label for new examples. In unsupervised learning there are no labels, and the algorithm looks for structure on its own, such as grouping customers with similar buying habits. In reinforcement learning, a system learns by trial and error, receiving rewards for good outcomes, as when programs learned to play games better than human champions.",
+      "Training works by measuring error and reducing it. The model makes predictions on training examples, a loss function scores how wrong they are, and an optimization method, typically gradient descent, nudges each parameter slightly in the direction that reduces the error. Repeating this over many examples gradually improves the model. Neural networks, loosely inspired by the brain, stack many layers of simple units and can have millions or billions of parameters; training such deep networks is called deep learning.",
+      "The real test is how a model does on data it has never seen, so part of the data is held back as a test set. A model that memorizes its training examples, including their noise, may score perfectly on them and fail on new data; this is called overfitting. A model is also only as good as its data: if the training examples are unrepresentative or reflect past prejudice, the model will learn and repeat those biases, as happened with facial recognition systems that were less accurate for darker-skinned faces. Models find statistical patterns and correlations, not necessarily causes, and they can fail unpredictably on situations unlike their training data."
+    ],
+    "objectives": [
+      { "key": "learning-from-data", "title": "Explain how machine learning differs from traditional programming", "description": "Contrasts hand-written rules with models learned from examples.",
+        "concept": "Machine learning", "definition": "Machine learning builds a model by adjusting its parameters to fit patterns in example data, instead of having people write the rules by hand.",
+        "facts": ["Traditional programs follow explicit rules written by people.", "Machine learning learns patterns from many examples.", "A model is a function with adjustable parameters.", "It suits tasks whose rules are too complex to write down."],
+        "misconceptions": ["Machine learning means the computer thinks and understands like a person."] },
+      { "key": "types", "title": "Explain the main types of machine learning", "description": "Distinguishes supervised, unsupervised and reinforcement learning with examples.",
+        "concept": "Supervised, unsupervised and reinforcement learning", "definition": "Supervised learning uses labeled examples, unsupervised learning finds structure in unlabeled data and reinforcement learning learns from rewards by trial and error.",
+        "facts": ["Labels are the correct answers attached to training examples.", "Spam filters are a classic supervised learning task.", "Grouping similar customers is unsupervised learning.", "Game-playing programs have learned through reinforcement learning."],
+        "misconceptions": ["All machine learning needs every example labeled by a person."] },
+      { "key": "training", "title": "Explain how a model is trained", "description": "Explains loss, gradient descent and neural networks.",
+        "concept": "Loss and gradient descent", "definition": "Training scores a model's errors with a loss function and uses gradient descent to adjust its parameters step by step to reduce that error.",
+        "facts": ["A loss function measures how wrong predictions are.", "Gradient descent nudges parameters to reduce error.", "Training repeats over many examples.", "Deep learning uses neural networks with many layers."],
+        "misconceptions": ["A model learns everything in one pass, like copying the data."] },
+      { "key": "generalization-bias", "title": "Explain overfitting, testing and bias", "description": "Explains held-out test data, overfitting, data bias and correlation versus causation.",
+        "concept": "Generalization", "definition": "Generalization is a model's ability to perform well on new data; overfitting and biased training data undermine it.",
+        "facts": ["A test set is held back to check performance on unseen data.", "Overfitting means memorizing training data and failing on new data.", "Biased training data produces biased models.", "Models learn correlations, not necessarily causes."],
+        "misconceptions": ["A model that scores perfectly on its training data is guaranteed to work well.", "Computer decisions are automatically objective and free of bias."] }
+    ],
+    "translations": {
+      "ko": { "title": "머신러닝의 기초",
+        "description": "컴퓨터가 사람이 쓴 규칙 대신 예시로부터 패턴을 배우는 방식, 학습과 평가가 이루어지는 방식, 데이터의 질과 편향이 중요한 이유를 다룹니다.",
+        "instructions": "시험관이 머신러닝의 기초에 대해 이야기합니다. 컴퓨터가 어떻게 예시로부터 배울 수 있는지, 잘 배웠는지 어떻게 확인하는지, 무엇이 잘못될 수 있는지 자신의 말로 설명하세요. 모르면 \"모르겠습니다\"라고 말하세요.",
+        "objectives": { "learning-from-data": "머신러닝과 전통적 프로그래밍의 차이 설명하기", "types": "머신러닝의 주요 유형 설명하기", "training": "모델이 학습되는 방식 설명하기", "generalization-bias": "과적합, 평가, 편향 설명하기" } },
+      "es": { "title": "Fundamentos del aprendizaje automático",
+        "description": "Cómo los ordenadores aprenden patrones a partir de ejemplos en lugar de seguir reglas escritas a mano, cómo funcionan el entrenamiento y la evaluación y por qué importan la calidad de los datos y los sesgos.",
+        "instructions": "El examinador conversará con usted sobre los fundamentos del aprendizaje automático. Explique con sus propias palabras cómo puede un ordenador aprender de ejemplos, cómo comprobamos si ha aprendido bien y qué puede salir mal. Diga \"No sé\" si no lo sabe.",
+        "objectives": { "learning-from-data": "Explicar en qué se diferencia el aprendizaje automático de la programación tradicional", "types": "Explicar los principales tipos de aprendizaje automático", "training": "Explicar cómo se entrena un modelo", "generalization-bias": "Explicar el sobreajuste, la evaluación y el sesgo" } }
+    }
+  }
+]

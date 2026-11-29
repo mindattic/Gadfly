@@ -1,8 +1,12 @@
 // Exam catalog categories (GAD-T659). slug is the stable key exams name in "category"; displayNames holds other languages.
+// GAD-T871: the popular categories people already know about sort first (Literature, Video Games, Science, Technology).
 [
+  { "slug": "literature", "name": "Literature", "sortOrder": 10, "displayNames": { "ko": "문학", "es": "Literatura" } },
+  { "slug": "video-games", "name": "Video Games", "sortOrder": 20, "displayNames": { "ko": "비디오 게임", "es": "Videojuegos" } },
+  { "slug": "science", "name": "Science", "sortOrder": 30, "displayNames": { "ko": "과학", "es": "Ciencia" } },
+  { "slug": "technology", "name": "Technology", "sortOrder": 40, "displayNames": { "ko": "기술", "es": "Tecnología" } },
   { "slug": "history", "name": "History", "sortOrder": 60, "displayNames": { "ko": "역사", "es": "Historia" } },
   { "slug": "economics-civics", "name": "Economics and Civics", "sortOrder": 70, "displayNames": { "ko": "경제와 시민", "es": "Economía y civismo" } },
-  { "slug": "literature", "name": "Literature", "sortOrder": 80, "displayNames": { "ko": "문학", "es": "Literatura" } },
   { "slug": "philosophy-psychology", "name": "Philosophy and Psychology", "sortOrder": 90, "displayNames": { "ko": "철학과 심리학", "es": "Filosofía y psicología" } },
   { "slug": "arts-languages", "name": "Arts and Languages", "sortOrder": 100, "displayNames": { "ko": "예술과 언어", "es": "Artes e idiomas" } }
 ]

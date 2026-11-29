@@ -1,0 +1,507 @@
+// Catalog exams for Science (GAD-T871). Format: see the CatalogExam records in Demo/CatalogSeeder.cs. Passages are original explanatory prose at an everyday level.
+[
+  {
+    "title": "How Vaccines Work",
+    "description": "How the immune system learns to recognize germs, how vaccines build that memory safely and why widespread vaccination protects everyone.",
+    "category": "science",
+    "subject": "Science",
+    "topic": "Immunology",
+    "instructions": "The examiner will talk with you about how vaccines work. Explain in your own words how the immune system learns to recognize a germ and why vaccinating many people protects everyone. Say \"I don't know\" if you don't.",
+    "passage": [
+      "The immune system defends the body against germs such as viruses and bacteria. Its first line is fast but general: skin, mucus and white blood cells that attack anything foreign. Its second line, the adaptive immune system, is slower but precise. It recognizes antigens, specific molecules on the surface of a germ, and produces antibodies and specialized cells that target that one germ.",
+      "The first time the body meets a new germ, the adaptive response takes days to build, which is why people get sick. Afterward, some of the cells involved become long-lived memory cells. If the same germ returns, memory cells recognize it and launch a much faster, stronger response, often clearing the infection before any symptoms appear. This is immunity.",
+      "A vaccine gives the immune system a safe preview of a germ so it can build that memory without the danger of the real disease. Different vaccines do this in different ways: some contain a weakened or killed germ, some contain only a piece of it such as a surface protein, and mRNA vaccines give cells temporary instructions to make one harmless germ protein themselves. Soreness or a mild fever afterward is a sign the immune system is responding, not that the vaccine caused the disease.",
+      "Vaccines also protect people who cannot be vaccinated, such as newborns or people with weakened immune systems. When enough of a population is immune, a germ cannot find enough new hosts to keep spreading, and outbreaks die out; this is called herd or community immunity. The threshold depends on how contagious the disease is: measles, one of the most contagious, needs around 95 percent of people to be immune."
+    ],
+    "objectives": [
+      { "key": "adaptive-immunity", "title": "Explain how the adaptive immune system recognizes germs", "description": "Distinguishes general first-line defenses from the specific response to antigens.",
+        "concept": "Adaptive immunity", "definition": "The adaptive immune system recognizes specific antigens on a germ and produces antibodies and cells that target that germ.",
+        "facts": ["Skin, mucus and some white blood cells give a fast but general defense.", "Antigens are specific molecules on a germ's surface.", "Antibodies bind to a particular antigen and help destroy the germ."],
+        "misconceptions": ["The immune system attacks every germ in exactly the same way.", "Antibodies are a kind of medicine taken from outside the body."] },
+      { "key": "immune-memory", "title": "Explain immune memory", "description": "Explains why a second encounter with the same germ is usually milder or symptom-free.",
+        "concept": "Immunological memory", "definition": "After an infection, long-lived memory cells let the body respond much faster and more strongly if the same germ returns.",
+        "facts": ["The first response to a new germ takes days to build.", "Memory cells remain after the infection is cleared.", "A second response can clear the germ before symptoms appear."],
+        "misconceptions": ["Immunity comes from antibodies that stay at full strength forever."] },
+      { "key": "vaccine-mechanism", "title": "Explain how a vaccine creates immunity", "description": "Explains that vaccines present antigens safely and describes several vaccine types.",
+        "concept": "Vaccination", "definition": "A vaccine exposes the immune system to a harmless form or piece of a germ so that it builds memory without the disease.",
+        "facts": ["Some vaccines use a weakened or killed germ.", "Some use only a piece of the germ, such as a surface protein.", "mRNA vaccines give cells temporary instructions to make one germ protein.", "Mild soreness or fever shows the immune system responding."],
+        "misconceptions": ["Side effects like a mild fever mean the vaccine gave you the disease.", "mRNA vaccines change a person's DNA."] },
+      { "key": "herd-immunity", "title": "Explain herd immunity", "description": "Explains how widespread immunity stops transmission and protects the unvaccinated.",
+        "concept": "Herd immunity", "definition": "When enough people are immune, a germ cannot find enough new hosts to keep spreading, which protects those who are not immune.",
+        "facts": ["Newborns and people with weak immune systems may not be able to be vaccinated.", "More contagious diseases need a higher share of immune people.", "Measles needs around 95 percent immunity to stop spreading."],
+        "misconceptions": ["Vaccination only protects the person who gets the shot."] }
+    ],
+    "translations": {
+      "ko": { "title": "백신은 어떻게 작용하는가",
+        "description": "면역 체계가 병원체를 알아보는 법을 배우는 방식, 백신이 그 기억을 안전하게 만드는 원리, 그리고 많은 사람의 접종이 모두를 보호하는 이유를 다룹니다.",
+        "instructions": "시험관이 백신의 작용 원리에 대해 이야기합니다. 면역 체계가 어떻게 병원체를 알아보게 되는지, 그리고 많은 사람이 접종하면 왜 모두가 보호받는지 자신의 말로 설명하세요. 모르면 \"모르겠습니다\"라고 말하세요.",
+        "objectives": { "adaptive-immunity": "적응 면역이 병원체를 인식하는 방식 설명하기", "immune-memory": "면역 기억 설명하기", "vaccine-mechanism": "백신이 면역을 만드는 방식 설명하기", "herd-immunity": "집단 면역 설명하기" } },
+      "es": { "title": "Cómo funcionan las vacunas",
+        "description": "Cómo aprende el sistema inmunitario a reconocer los gérmenes, cómo las vacunas crean esa memoria de forma segura y por qué la vacunación generalizada protege a todos.",
+        "instructions": "El examinador conversará con usted sobre cómo funcionan las vacunas. Explique con sus propias palabras cómo el sistema inmunitario aprende a reconocer un germen y por qué vacunar a muchas personas protege a todos. Diga \"No sé\" si no lo sabe.",
+        "objectives": { "adaptive-immunity": "Explicar cómo el sistema inmunitario adaptativo reconoce los gérmenes", "immune-memory": "Explicar la memoria inmunitaria", "vaccine-mechanism": "Explicar cómo una vacuna genera inmunidad", "herd-immunity": "Explicar la inmunidad de grupo" } }
+    }
+  },
+  {
+    "title": "Black Holes",
+    "description": "What a black hole is, how one forms from a dying star and how astronomers detect something that gives off no light.",
+    "category": "science",
+    "subject": "Science",
+    "topic": "Astrophysics",
+    "instructions": "The examiner will talk with you about black holes. Explain in your own words what a black hole is, how one forms and how we can know it is there if we cannot see it. Say \"I don't know\" if you don't.",
+    "passage": [
+      "A black hole is a region of space where matter is packed so densely that its gravity prevents anything, even light, from escaping. Gravity depends on mass and distance: the more mass squeezed into a smaller space, the stronger the pull near it. To escape a body you must exceed its escape velocity; for a black hole, that speed is greater than the speed of light, which nothing can reach.",
+      "The boundary of a black hole is the event horizon, the point of no return. Outside it, light and matter can still escape; inside it, every path leads inward. The event horizon is not a solid surface. For a black hole with the mass of the Sun, it would be only about six kilometers across. At the very center, our current theories predict a singularity, where density becomes infinite and the known laws of physics break down.",
+      "Most stellar black holes form when a very massive star, many times heavier than the Sun, runs out of fuel. While a star shines, the outward pressure from nuclear fusion balances the inward pull of its gravity. When fusion stops, the core collapses under its own weight, often triggering a supernova explosion that blows off the outer layers. If the remaining core is heavy enough, nothing can halt the collapse. Separately, supermassive black holes of millions or billions of solar masses sit at the centers of most large galaxies, including our own Milky Way.",
+      "Because black holes emit no light, astronomers detect them by their effects. Stars can be seen orbiting an invisible heavy object, as at the center of the Milky Way. Gas spiraling inward forms a hot, glowing accretion disk that gives off X-rays. Colliding black holes send out gravitational waves, ripples in space-time first detected in 2015. In 2019 the Event Horizon Telescope produced the first image of a black hole's shadow against its glowing surroundings. Contrary to popular belief, a black hole is not a cosmic vacuum cleaner: far away, its gravity is the same as that of any object of the same mass."
+    ],
+    "objectives": [
+      { "key": "gravity-escape", "title": "Explain why nothing escapes a black hole", "description": "Connects mass, density and escape velocity to why light cannot escape.",
+        "concept": "Escape velocity", "definition": "Escape velocity is the speed needed to break free of a body's gravity; for a black hole it exceeds the speed of light.",
+        "facts": ["Gravity grows stronger when more mass is packed into a smaller space.", "Nothing can travel faster than light.", "A black hole's escape velocity is greater than the speed of light."],
+        "misconceptions": ["Black holes are holes or empty tunnels in space.", "Light escapes a black hole but very slowly."] },
+      { "key": "event-horizon", "title": "Explain the event horizon and singularity", "description": "Describes the event horizon as a boundary rather than a surface and the singularity as a breakdown of theory.",
+        "concept": "Event horizon", "definition": "The event horizon is the boundary around a black hole beyond which nothing can return.",
+        "facts": ["The event horizon is not a solid surface.", "A black hole with the Sun's mass would be about six kilometers across.", "Current theories predict a singularity at the center where they break down."],
+        "misconceptions": ["The event horizon is a hard shell you would crash into."] },
+      { "key": "formation", "title": "Explain how black holes form", "description": "Explains the balance of fusion pressure and gravity and what happens when a massive star dies.",
+        "concept": "Stellar collapse", "definition": "When a very massive star runs out of fuel, fusion pressure no longer balances gravity and its core can collapse into a black hole.",
+        "facts": ["Fusion pressure pushes outward while gravity pulls inward.", "When fusion stops, the core collapses, often with a supernova.", "Only stars much heavier than the Sun become black holes.", "Supermassive black holes sit at the centers of most large galaxies."],
+        "misconceptions": ["The Sun will become a black hole when it dies."] },
+      { "key": "detection", "title": "Explain how black holes are detected", "description": "Describes indirect evidence from orbits, accretion disks, gravitational waves and imaging.",
+        "concept": "Indirect detection", "definition": "Black holes are detected by their effects on nearby matter, light and space-time rather than by light they emit.",
+        "facts": ["Stars orbit an invisible massive object at the Milky Way's center.", "Infalling gas forms a hot accretion disk that emits X-rays.", "Gravitational waves from merging black holes were first detected in 2015.", "The Event Horizon Telescope imaged a black hole's shadow in 2019."],
+        "misconceptions": ["Black holes suck in everything around them like a vacuum cleaner."] }
+    ],
+    "translations": {
+      "ko": { "title": "블랙홀",
+        "description": "블랙홀이 무엇인지, 죽어 가는 별에서 어떻게 생겨나는지, 빛을 내지 않는 대상을 천문학자들이 어떻게 탐지하는지 다룹니다.",
+        "instructions": "시험관이 블랙홀에 대해 이야기합니다. 블랙홀이 무엇인지, 어떻게 생겨나는지, 볼 수 없는데도 어떻게 그 존재를 알 수 있는지 자신의 말로 설명하세요. 모르면 \"모르겠습니다\"라고 말하세요.",
+        "objectives": { "gravity-escape": "블랙홀에서 아무것도 빠져나올 수 없는 이유 설명하기", "event-horizon": "사건의 지평선과 특이점 설명하기", "formation": "블랙홀이 형성되는 과정 설명하기", "detection": "블랙홀을 탐지하는 방법 설명하기" } },
+      "es": { "title": "Los agujeros negros",
+        "description": "Qué es un agujero negro, cómo se forma a partir de una estrella moribunda y cómo detectan los astrónomos algo que no emite luz.",
+        "instructions": "El examinador conversará con usted sobre los agujeros negros. Explique con sus propias palabras qué es un agujero negro, cómo se forma y cómo podemos saber que está ahí si no podemos verlo. Diga \"No sé\" si no lo sabe.",
+        "objectives": { "gravity-escape": "Explicar por qué nada escapa de un agujero negro", "event-horizon": "Explicar el horizonte de sucesos y la singularidad", "formation": "Explicar cómo se forman los agujeros negros", "detection": "Explicar cómo se detectan los agujeros negros" } }
+    }
+  },
+  {
+    "title": "How Evolution by Natural Selection Works",
+    "description": "How variation, inheritance and differential survival change populations over generations, and the evidence that shows it happening.",
+    "category": "science",
+    "subject": "Science",
+    "topic": "Evolutionary biology",
+    "instructions": "The examiner will talk with you about evolution by natural selection. Explain in your own words how populations change over generations and what the evidence for it is. Say \"I don't know\" if you don't.",
+    "passage": [
+      "Evolution is change in the inherited traits of a population over many generations. Charles Darwin and Alfred Russel Wallace proposed in 1858 that the main driver of adaptive change is natural selection. The idea rests on a few observations: individuals in a population vary; much of that variation is inherited; more offspring are born than can survive; and some variants are better suited than others to surviving and reproducing in their environment.",
+      "Put together, these observations mean that individuals with helpful traits tend to leave more offspring, and those offspring inherit the helpful traits. Over many generations the traits become more common in the population. 'Fitness' in this sense means reproductive success, not strength or health in general. A trait that helps in one environment may be useless or harmful in another, so selection always depends on the surroundings.",
+      "Natural selection does not create variation; it sorts it. New variation arises from random mutations, changes in DNA, and from the shuffling of genes in sexual reproduction. Selection is not random, but it has no goal or foresight: it cannot give an organism something because it will need it later. Individuals do not evolve during their lifetimes; populations evolve as the mix of traits shifts from one generation to the next.",
+      "The evidence comes from many fields. Fossils show sequences of forms changing over time, including transitional forms such as early whales with legs. Related species share anatomical structures, like the same bones in a human arm, a bat wing and a whale flipper. DNA comparisons confirm the same family tree. And evolution can be watched directly: bacteria evolve resistance to antibiotics, and the beaks of Galápagos finches have been measured shifting in size after droughts changed which seeds were available."
+    ],
+    "objectives": [
+      { "key": "mechanism", "title": "Explain how natural selection works", "description": "Combines variation, inheritance, overproduction and differential survival into the mechanism.",
+        "concept": "Natural selection", "definition": "Natural selection is the process by which inherited traits that improve survival and reproduction become more common in a population over generations.",
+        "facts": ["Individuals in a population vary.", "Much variation is inherited.", "More offspring are born than can survive.", "Darwin and Wallace proposed the idea in 1858."],
+        "misconceptions": ["Evolution means an individual animal changes to fit its environment.", "Natural selection is pure chance."] },
+      { "key": "fitness", "title": "Explain what fitness means in evolution", "description": "Defines fitness as reproductive success relative to an environment.",
+        "concept": "Fitness", "definition": "In evolution, fitness means how well an organism survives and reproduces in a particular environment, measured by offspring left behind.",
+        "facts": ["Fitness is about reproductive success, not strength.", "A trait helpful in one environment may be harmful in another.", "Selection always depends on the surroundings."],
+        "misconceptions": ["'Survival of the fittest' means the strongest always win."] },
+      { "key": "variation-no-goal", "title": "Explain where variation comes from and why evolution has no goal", "description": "Explains mutation and recombination as sources and why selection lacks foresight.",
+        "concept": "Sources of variation", "definition": "New variation comes from random mutations and genetic recombination; selection sorts it without any plan or goal.",
+        "facts": ["Mutations are random changes in DNA.", "Sexual reproduction shuffles genes into new combinations.", "Selection cannot provide a trait because it will be needed later."],
+        "misconceptions": ["Organisms develop traits because they need them.", "Evolution is always progress toward more complex life."] },
+      { "key": "evidence", "title": "Explain the evidence for evolution", "description": "Uses fossils, shared anatomy, DNA and directly observed change.",
+        "concept": "Evidence for evolution", "definition": "Evolution is supported by fossils, comparative anatomy, DNA comparisons and evolution observed in real time.",
+        "facts": ["Fossils include transitional forms such as early whales with legs.", "Human arms, bat wings and whale flippers share the same bones.", "Bacteria evolve antibiotic resistance.", "Galápagos finch beaks changed size after droughts."],
+        "misconceptions": ["Evolution is just a guess because no one has watched it happen."] }
+    ],
+    "translations": {
+      "ko": { "title": "자연선택에 의한 진화의 원리",
+        "description": "변이, 유전, 생존의 차이가 세대를 거치며 개체군을 어떻게 바꾸는지, 그리고 그것을 보여 주는 증거를 다룹니다.",
+        "instructions": "시험관이 자연선택에 의한 진화에 대해 이야기합니다. 개체군이 세대를 거치며 어떻게 변하는지, 그리고 그 증거가 무엇인지 자신의 말로 설명하세요. 모르면 \"모르겠습니다\"라고 말하세요.",
+        "objectives": { "mechanism": "자연선택의 작동 방식 설명하기", "fitness": "진화에서 적합도의 의미 설명하기", "variation-no-goal": "변이의 원천과 진화에 목표가 없는 이유 설명하기", "evidence": "진화의 증거 설명하기" } },
+      "es": { "title": "Cómo funciona la evolución por selección natural",
+        "description": "Cómo la variación, la herencia y la supervivencia desigual cambian las poblaciones a lo largo de las generaciones, y las pruebas que lo demuestran.",
+        "instructions": "El examinador conversará con usted sobre la evolución por selección natural. Explique con sus propias palabras cómo cambian las poblaciones a lo largo de las generaciones y qué pruebas lo respaldan. Diga \"No sé\" si no lo sabe.",
+        "objectives": { "mechanism": "Explicar cómo funciona la selección natural", "fitness": "Explicar qué significa la aptitud en la evolución", "variation-no-goal": "Explicar de dónde viene la variación y por qué la evolución no tiene meta", "evidence": "Explicar las pruebas de la evolución" } }
+    }
+  },
+  {
+    "title": "DNA and Genes",
+    "description": "How DNA stores and copies information, how genes become proteins and how traits pass from parents to children.",
+    "category": "science",
+    "subject": "Science",
+    "topic": "Genetics",
+    "instructions": "The examiner will talk with you about DNA and genes. Explain in your own words how DNA stores information, how that information becomes a working body and how traits are inherited. Say \"I don't know\" if you don't.",
+    "passage": [
+      "DNA, deoxyribonucleic acid, is the molecule that carries the instructions for building and running living things. It is shaped like a twisted ladder, the double helix described in 1953 by James Watson and Francis Crick using X-ray images made by Rosalind Franklin. The rungs of the ladder are pairs of four chemical bases, abbreviated A, T, C and G. A always pairs with T, and C always pairs with G, so each strand is a template for the other, which is how DNA is copied when a cell divides.",
+      "A gene is a stretch of DNA that holds the instructions for making a particular product, usually a protein. The order of bases works like a code: read three at a time, each group specifies an amino acid, and a chain of amino acids folds into a protein. To use a gene, the cell first copies it into a messenger molecule, RNA, in a step called transcription; then ribosomes read the RNA and build the protein, a step called translation. Proteins do most of the work in the body, from digesting food to carrying oxygen.",
+      "Almost every cell in your body carries the same complete set of DNA, the genome, packed into 46 chromosomes in humans: 23 from each parent. Cells become different, a nerve cell or a muscle cell, because they switch different genes on and off. Humans have roughly 20,000 protein-coding genes, which make up only a small fraction of the genome; much of the rest helps regulate when genes are used.",
+      "Because you receive one copy of each chromosome from each parent, you have two versions, or alleles, of most genes. Some alleles are dominant and show their effect even with one copy; others are recessive and show only when both copies match, which is why a trait can skip a generation. Most traits, like height, are shaped by many genes together and by the environment. A mutation is a change in the DNA sequence; many have no effect, some cause disease and a few turn out to be useful."
+    ],
+    "objectives": [
+      { "key": "structure", "title": "Explain the structure of DNA and how it is copied", "description": "Describes the double helix and base pairing and connects pairing to copying.",
+        "concept": "Double helix and base pairing", "definition": "DNA is a double helix whose two strands are joined by base pairs, A with T and C with G, so each strand can serve as a template for the other.",
+        "facts": ["DNA has four bases: A, T, C and G.", "A pairs with T and C pairs with G.", "Watson and Crick described the structure in 1953 using Rosalind Franklin's X-ray images."],
+        "misconceptions": ["DNA is copied by building both strands from scratch with no template."] },
+      { "key": "gene-to-protein", "title": "Explain how a gene becomes a protein", "description": "Explains the genetic code, transcription and translation.",
+        "concept": "Gene expression", "definition": "A gene's DNA is transcribed into RNA, and ribosomes translate the RNA, three bases at a time, into a chain of amino acids that folds into a protein.",
+        "facts": ["Three bases specify one amino acid.", "Transcription copies a gene into messenger RNA.", "Ribosomes translate RNA into protein.", "Proteins do most of the work in cells."],
+        "misconceptions": ["Genes directly are traits, with no proteins in between."] },
+      { "key": "genome-cells", "title": "Explain why cells with the same DNA are different", "description": "Explains the genome, chromosomes and gene regulation.",
+        "concept": "Gene regulation", "definition": "Nearly all cells carry the same genome, but each type switches on a different set of genes.",
+        "facts": ["Humans have 46 chromosomes, 23 from each parent.", "Humans have about 20,000 protein-coding genes.", "Protein-coding genes are a small fraction of the genome."],
+        "misconceptions": ["Different body cells contain different DNA."] },
+      { "key": "inheritance", "title": "Explain how traits are inherited", "description": "Explains alleles, dominant and recessive traits and the role of many genes and environment.",
+        "concept": "Alleles and inheritance", "definition": "People inherit two alleles of most genes, one from each parent; dominant and recessive alleles and many interacting genes shape traits.",
+        "facts": ["A dominant allele shows its effect with one copy.", "A recessive trait appears only with two matching copies, so it can skip a generation.", "Most traits involve many genes and the environment."],
+        "misconceptions": ["Every trait is controlled by a single gene.", "All mutations are harmful."] }
+    ],
+    "translations": {
+      "ko": { "title": "DNA와 유전자",
+        "description": "DNA가 정보를 저장하고 복제하는 방식, 유전자가 단백질이 되는 과정, 형질이 부모에게서 자식에게 전해지는 방식을 다룹니다.",
+        "instructions": "시험관이 DNA와 유전자에 대해 이야기합니다. DNA가 어떻게 정보를 저장하는지, 그 정보가 어떻게 실제 몸을 만드는지, 형질이 어떻게 유전되는지 자신의 말로 설명하세요. 모르면 \"모르겠습니다\"라고 말하세요.",
+        "objectives": { "structure": "DNA의 구조와 복제 방식 설명하기", "gene-to-protein": "유전자가 단백질이 되는 과정 설명하기", "genome-cells": "같은 DNA를 가진 세포가 서로 다른 이유 설명하기", "inheritance": "형질이 유전되는 방식 설명하기" } },
+      "es": { "title": "El ADN y los genes",
+        "description": "Cómo el ADN almacena y copia información, cómo los genes se convierten en proteínas y cómo los rasgos pasan de padres a hijos.",
+        "instructions": "El examinador conversará con usted sobre el ADN y los genes. Explique con sus propias palabras cómo el ADN almacena información, cómo esa información se convierte en un cuerpo que funciona y cómo se heredan los rasgos. Diga \"No sé\" si no lo sabe.",
+        "objectives": { "structure": "Explicar la estructura del ADN y cómo se copia", "gene-to-protein": "Explicar cómo un gen se convierte en una proteína", "genome-cells": "Explicar por qué células con el mismo ADN son distintas", "inheritance": "Explicar cómo se heredan los rasgos" } }
+    }
+  },
+  {
+    "title": "The Greenhouse Effect and Climate Change",
+    "description": "How greenhouse gases trap heat, how human emissions are warming the planet and the evidence that tells us so.",
+    "category": "science",
+    "subject": "Science",
+    "topic": "Earth and climate science",
+    "instructions": "The examiner will talk with you about the greenhouse effect and climate change. Explain in your own words how greenhouse gases warm the planet, why the climate is changing now and how we know. Say \"I don't know\" if you don't.",
+    "passage": [
+      "Sunlight reaches Earth mostly as visible light, which passes easily through the atmosphere and warms the ground and oceans. The warmed surface then gives off energy as infrared radiation, or heat. Certain gases in the atmosphere, chiefly water vapor, carbon dioxide (CO2) and methane, absorb much of that infrared radiation and send part of it back toward the surface. This natural greenhouse effect keeps Earth's average temperature about 33 degrees Celsius warmer than it would otherwise be; without it the planet would be frozen.",
+      "Since the Industrial Revolution, people have added large amounts of greenhouse gases, mainly by burning coal, oil and gas, which release carbon that plants stored millions of years ago, and by clearing forests. The concentration of CO2 in the air has risen from about 280 parts per million before industrialization to over 420 today, higher than at any time in at least 800,000 years. More of these gases trap more heat, so the planet warms. Global average temperature has risen by about 1.2 degrees Celsius since the late 1800s.",
+      "Weather is the day-to-day state of the atmosphere; climate is the long-term average pattern over decades. A cold winter does not disprove global warming, just as one hot day does not prove it. Warming also sets off feedbacks: warmer air holds more water vapor, itself a greenhouse gas, and melting ice exposes darker land and ocean that absorb more sunlight, both amplifying the warming.",
+      "Scientists know the recent warming is caused by humans through several lines of evidence. The extra carbon in the atmosphere carries a chemical signature that matches fossil fuels. Natural factors such as the Sun's output have been flat or slightly declining while temperatures rose. Ice cores, bubbles of ancient air trapped in polar ice, show how CO2 and temperature moved together in the past. The consequences already observed include rising sea levels, shrinking glaciers and Arctic sea ice, and more frequent heat waves and heavy downpours."
+    ],
+    "objectives": [
+      { "key": "greenhouse-mechanism", "title": "Explain how the greenhouse effect works", "description": "Traces sunlight in, infrared out and absorption by greenhouse gases.",
+        "concept": "Greenhouse effect", "definition": "Greenhouse gases let sunlight in but absorb infrared heat radiated by Earth's surface and send part of it back, warming the planet.",
+        "facts": ["Sunlight arrives mostly as visible light.", "The warm surface radiates infrared energy.", "Water vapor, CO2 and methane absorb infrared radiation.", "The natural greenhouse effect keeps Earth about 33 degrees Celsius warmer."],
+        "misconceptions": ["The greenhouse effect is caused by the hole in the ozone layer.", "The greenhouse effect is entirely bad and unnatural."] },
+      { "key": "human-cause", "title": "Explain how humans are increasing the greenhouse effect", "description": "Explains fossil fuels and deforestation and the rise in CO2 and temperature.",
+        "concept": "Enhanced greenhouse effect", "definition": "Burning fossil fuels and clearing forests add greenhouse gases that trap more heat, raising global temperature.",
+        "facts": ["CO2 has risen from about 280 to over 420 parts per million.", "Fossil fuels release carbon stored long ago by plants.", "Global average temperature has risen about 1.2 degrees Celsius since the late 1800s."],
+        "misconceptions": ["Human emissions are too small to change the atmosphere."] },
+      { "key": "weather-climate", "title": "Distinguish weather from climate and explain feedbacks", "description": "Explains why single events do not settle the question and how feedbacks amplify warming.",
+        "concept": "Weather, climate and feedbacks", "definition": "Weather is short-term conditions while climate is the long-term average; feedbacks such as water vapor and melting ice amplify warming.",
+        "facts": ["Climate is measured over decades.", "Warmer air holds more water vapor.", "Melting ice exposes darker surfaces that absorb more sunlight."],
+        "misconceptions": ["A cold winter proves global warming is not happening."] },
+      { "key": "evidence", "title": "Explain how we know humans are causing the warming", "description": "Uses chemical signatures, solar data and ice cores as evidence.",
+        "concept": "Attribution of warming", "definition": "Several independent lines of evidence show recent warming is driven by human greenhouse gas emissions rather than natural causes.",
+        "facts": ["Extra atmospheric carbon has a fossil-fuel chemical signature.", "The Sun's output has not risen while temperatures rose.", "Ice cores show CO2 and temperature moving together in the past."],
+        "misconceptions": ["Current warming is just the Sun getting hotter."] }
+    ],
+    "translations": {
+      "ko": { "title": "온실 효과와 기후 변화",
+        "description": "온실가스가 열을 가두는 방식, 인간의 배출이 지구를 데우는 과정, 그리고 이를 알려 주는 증거를 다룹니다.",
+        "instructions": "시험관이 온실 효과와 기후 변화에 대해 이야기합니다. 온실가스가 지구를 어떻게 데우는지, 왜 지금 기후가 변하고 있는지, 그리고 그것을 어떻게 아는지 자신의 말로 설명하세요. 모르면 \"모르겠습니다\"라고 말하세요.",
+        "objectives": { "greenhouse-mechanism": "온실 효과의 작동 방식 설명하기", "human-cause": "인간이 온실 효과를 강화하는 방식 설명하기", "weather-climate": "날씨와 기후의 차이 및 되먹임 효과 설명하기", "evidence": "온난화의 원인이 인간임을 아는 근거 설명하기" } },
+      "es": { "title": "El efecto invernadero y el cambio climático",
+        "description": "Cómo los gases de efecto invernadero retienen el calor, cómo las emisiones humanas calientan el planeta y las pruebas que lo indican.",
+        "instructions": "El examinador conversará con usted sobre el efecto invernadero y el cambio climático. Explique con sus propias palabras cómo los gases de efecto invernadero calientan el planeta, por qué el clima está cambiando ahora y cómo lo sabemos. Diga \"No sé\" si no lo sabe.",
+        "objectives": { "greenhouse-mechanism": "Explicar cómo funciona el efecto invernadero", "human-cause": "Explicar cómo los seres humanos intensifican el efecto invernadero", "weather-climate": "Distinguir el tiempo del clima y explicar las retroalimentaciones", "evidence": "Explicar cómo sabemos que los seres humanos causan el calentamiento" } }
+    }
+  },
+  {
+    "title": "How the Heart and Blood Circulation Work",
+    "description": "How the four-chambered heart pumps blood through the lungs and body, and how arteries, capillaries and veins each do their job.",
+    "category": "science",
+    "subject": "Science",
+    "topic": "Human biology",
+    "instructions": "The examiner will talk with you about the heart and blood circulation. Explain in your own words how the heart pumps blood, where the blood goes and why the body needs it. Say \"I don't know\" if you don't.",
+    "passage": [
+      "Every cell in the body needs a steady supply of oxygen and nutrients and needs to get rid of waste such as carbon dioxide. The circulatory system does this job. It consists of the heart, a muscular pump about the size of a fist; blood vessels that carry blood around the body; and the blood itself, which contains red blood cells carrying oxygen, white blood cells fighting infection and platelets that help it clot.",
+      "The heart has four chambers. The two upper chambers, the atria, receive blood; the two lower chambers, the ventricles, pump it out. One-way valves between the chambers and at the exits keep blood moving in only one direction; the 'lub-dub' sound of a heartbeat is the valves snapping shut. The heartbeat is set by the heart's own natural pacemaker, a cluster of cells that sends an electrical signal through the muscle, so the heart keeps beating even without instructions from the brain, though nerves and hormones can speed it up or slow it down.",
+      "Human circulation is a double loop. The right side of the heart pumps oxygen-poor blood to the lungs, where it picks up oxygen and releases carbon dioxide. The oxygen-rich blood returns to the left side of the heart, which pumps it out to the rest of the body. Because it has to push blood through the whole body, the left ventricle has the thickest, strongest wall.",
+      "Arteries carry blood away from the heart under high pressure and have thick, elastic walls; the pulse you feel at your wrist is an artery stretching with each beat. Arteries branch into tiny capillaries, with walls only one cell thick, where oxygen and nutrients pass out to the tissues and waste passes in. Capillaries join into veins, which carry blood back to the heart under low pressure and have valves to stop it flowing backward. Blood in veins is not actually blue; it is a darker red, and veins only look blue through the skin."
+    ],
+    "objectives": [
+      { "key": "purpose", "title": "Explain why the body needs circulation", "description": "Explains delivery of oxygen and nutrients, removal of waste and the parts of blood.",
+        "concept": "Circulatory system", "definition": "The circulatory system uses the heart, blood vessels and blood to deliver oxygen and nutrients to cells and remove waste.",
+        "facts": ["Cells need oxygen and nutrients and must remove carbon dioxide.", "Red blood cells carry oxygen.", "White blood cells fight infection and platelets help blood clot."],
+        "misconceptions": ["Blood only carries oxygen and nothing else."] },
+      { "key": "heart-pump", "title": "Explain how the heart pumps", "description": "Describes the four chambers, the valves and the heart's own pacemaker.",
+        "concept": "The heart as a pump", "definition": "The heart's atria receive blood and its ventricles pump it out, with valves keeping flow one-way and a natural pacemaker setting the beat.",
+        "facts": ["The heart has two atria and two ventricles.", "Valves keep blood flowing one way; their closing makes the heartbeat sound.", "A natural pacemaker in the heart starts each beat electrically."],
+        "misconceptions": ["The brain must send a signal for every single heartbeat."] },
+      { "key": "double-circulation", "title": "Explain the double loop of circulation", "description": "Traces blood through the lungs and the body and explains the strong left ventricle.",
+        "concept": "Double circulation", "definition": "The right side of the heart pumps blood to the lungs for oxygen and the left side pumps oxygen-rich blood to the rest of the body.",
+        "facts": ["The right side sends oxygen-poor blood to the lungs.", "In the lungs blood picks up oxygen and releases carbon dioxide.", "The left ventricle has the thickest wall because it pumps to the whole body."],
+        "misconceptions": ["Blood goes from the heart to the body and back without passing through the lungs."] },
+      { "key": "vessels", "title": "Explain how arteries, capillaries and veins differ", "description": "Connects each vessel's structure to its job.",
+        "concept": "Blood vessels", "definition": "Arteries carry blood away from the heart under high pressure, capillaries exchange materials with tissues and veins return blood under low pressure.",
+        "facts": ["Arteries have thick, elastic walls; the pulse is an artery stretching.", "Capillary walls are one cell thick, allowing exchange with tissues.", "Veins have valves to prevent backflow."],
+        "misconceptions": ["Blood in veins is blue until it touches oxygen."] }
+    ],
+    "translations": {
+      "ko": { "title": "심장과 혈액 순환의 원리",
+        "description": "네 개의 방으로 이루어진 심장이 폐와 온몸으로 혈액을 보내는 방식, 그리고 동맥, 모세혈관, 정맥이 각각 맡은 역할을 다룹니다.",
+        "instructions": "시험관이 심장과 혈액 순환에 대해 이야기합니다. 심장이 혈액을 어떻게 내보내는지, 혈액이 어디로 가는지, 몸이 왜 혈액을 필요로 하는지 자신의 말로 설명하세요. 모르면 \"모르겠습니다\"라고 말하세요.",
+        "objectives": { "purpose": "몸에 순환이 필요한 이유 설명하기", "heart-pump": "심장이 펌프질하는 방식 설명하기", "double-circulation": "이중 순환 설명하기", "vessels": "동맥, 모세혈관, 정맥의 차이 설명하기" } },
+      "es": { "title": "Cómo funcionan el corazón y la circulación sanguínea",
+        "description": "Cómo el corazón de cuatro cavidades bombea la sangre a los pulmones y al cuerpo, y qué función cumplen las arterias, los capilares y las venas.",
+        "instructions": "El examinador conversará con usted sobre el corazón y la circulación sanguínea. Explique con sus propias palabras cómo bombea la sangre el corazón, adónde va la sangre y por qué el cuerpo la necesita. Diga \"No sé\" si no lo sabe.",
+        "objectives": { "purpose": "Explicar por qué el cuerpo necesita la circulación", "heart-pump": "Explicar cómo bombea el corazón", "double-circulation": "Explicar el doble circuito de la circulación", "vessels": "Explicar en qué se diferencian las arterias, los capilares y las venas" } }
+    }
+  },
+  {
+    "title": "The Solar System and Why We Have Seasons",
+    "description": "How the planets are arranged and why they orbit the Sun, and why Earth's tilt, not its distance from the Sun, causes the seasons.",
+    "category": "science",
+    "subject": "Science",
+    "topic": "Astronomy",
+    "instructions": "The examiner will talk with you about the solar system and the seasons. Explain in your own words how the planets move and why Earth has seasons. Say \"I don't know\" if you don't.",
+    "passage": [
+      "The solar system is the Sun and everything held in orbit by its gravity: eight planets, their moons, dwarf planets such as Pluto, and countless asteroids and comets. The Sun holds more than 99 percent of the system's mass. The four inner planets, Mercury, Venus, Earth and Mars, are small and rocky; the four outer planets, Jupiter, Saturn, Uranus and Neptune, are giants made mostly of gas or ice. Between Mars and Jupiter lies the asteroid belt.",
+      "Planets orbit because of a balance between their forward motion and the Sun's gravity. Each planet is moving sideways fast enough that, as gravity pulls it toward the Sun, it keeps falling around the Sun rather than into it. Planets closer to the Sun feel a stronger pull and move faster, so they complete their orbits sooner: Mercury takes 88 days, Earth one year and Neptune about 165 years. Earth also spins on its axis once a day, which gives us day and night.",
+      "Earth's seasons are caused by the tilt of its axis, about 23.5 degrees, not by changes in its distance from the Sun. As Earth travels around the Sun, the axis keeps pointing in the same direction in space. For part of the year the Northern Hemisphere leans toward the Sun: sunlight strikes it more directly and days are longer, so it is summer there. Six months later it leans away, the light comes in at a low angle, spread over more ground, and days are short, so it is winter.",
+      "That is why the hemispheres have opposite seasons: when it is summer in Canada it is winter in Australia. Earth's orbit is almost a circle, and Earth is actually closest to the Sun in early January, during the northern winter. The solstices mark the longest and shortest days of the year, and at the equinoxes, in March and September, day and night are roughly equal everywhere. Near the equator the angle of sunlight changes little, so seasons there are mild or defined by rain rather than temperature."
+    ],
+    "objectives": [
+      { "key": "layout", "title": "Describe the layout of the solar system", "description": "Distinguishes inner rocky planets from outer giants and names the other members.",
+        "concept": "Structure of the solar system", "definition": "The solar system is the Sun and the planets, moons, dwarf planets, asteroids and comets bound to it by gravity.",
+        "facts": ["The Sun holds over 99 percent of the solar system's mass.", "The inner four planets are small and rocky.", "The outer four are gas or ice giants.", "The asteroid belt lies between Mars and Jupiter."],
+        "misconceptions": ["The planets are spread evenly and are all similar in size and makeup."] },
+      { "key": "orbits", "title": "Explain why planets orbit the Sun", "description": "Explains orbits as a balance of forward motion and gravity and why inner planets move faster.",
+        "concept": "Orbital motion", "definition": "A planet orbits because its sideways motion keeps it falling around the Sun as gravity pulls it inward.",
+        "facts": ["Gravity pulls each planet toward the Sun.", "Planets closer to the Sun move faster and have shorter years.", "Mercury's year is 88 days and Neptune's about 165 Earth years.", "Earth's daily spin causes day and night."],
+        "misconceptions": ["There is no gravity in space, so planets just drift."] },
+      { "key": "tilt-seasons", "title": "Explain what causes the seasons", "description": "Uses axial tilt, sunlight angle and day length to explain seasons.",
+        "concept": "Axial tilt", "definition": "Seasons happen because Earth's axis is tilted about 23.5 degrees, so each hemisphere alternately leans toward and away from the Sun.",
+        "facts": ["Earth's axis is tilted about 23.5 degrees.", "The hemisphere tilted toward the Sun gets more direct light and longer days.", "Low-angle sunlight spreads over more ground and heats less."],
+        "misconceptions": ["Summer happens because Earth is closer to the Sun."] },
+      { "key": "opposite-hemispheres", "title": "Explain opposite seasons, solstices and equinoxes", "description": "Uses the hemispheres, January perihelion and the equator to test the tilt explanation.",
+        "concept": "Solstices and equinoxes", "definition": "Solstices are the points of longest and shortest days; at the equinoxes day and night are about equal everywhere.",
+        "facts": ["The Northern and Southern Hemispheres have opposite seasons.", "Earth is closest to the Sun in early January.", "Equinoxes fall in March and September.", "Seasons near the equator are mild or defined by rain."],
+        "misconceptions": ["The whole Earth has summer at the same time."] }
+    ],
+    "translations": {
+      "ko": { "title": "태양계와 계절이 생기는 이유",
+        "description": "행성들이 어떻게 배치되어 있고 왜 태양 주위를 도는지, 그리고 태양과의 거리가 아니라 지구의 기울기가 계절을 만드는 이유를 다룹니다.",
+        "instructions": "시험관이 태양계와 계절에 대해 이야기합니다. 행성들이 어떻게 움직이는지, 그리고 지구에 왜 계절이 있는지 자신의 말로 설명하세요. 모르면 \"모르겠습니다\"라고 말하세요.",
+        "objectives": { "layout": "태양계의 구성 설명하기", "orbits": "행성이 태양 주위를 도는 이유 설명하기", "tilt-seasons": "계절이 생기는 원인 설명하기", "opposite-hemispheres": "반대 계절, 하지·동지와 춘분·추분 설명하기" } },
+      "es": { "title": "El sistema solar y por qué hay estaciones",
+        "description": "Cómo están dispuestos los planetas y por qué orbitan alrededor del Sol, y por qué la inclinación de la Tierra, no su distancia al Sol, causa las estaciones.",
+        "instructions": "El examinador conversará con usted sobre el sistema solar y las estaciones. Explique con sus propias palabras cómo se mueven los planetas y por qué la Tierra tiene estaciones. Diga \"No sé\" si no lo sabe.",
+        "objectives": { "layout": "Describir la estructura del sistema solar", "orbits": "Explicar por qué los planetas orbitan alrededor del Sol", "tilt-seasons": "Explicar qué causa las estaciones", "opposite-hemispheres": "Explicar las estaciones opuestas, los solsticios y los equinoccios" } }
+    }
+  },
+  {
+    "title": "Atoms and the Periodic Table",
+    "description": "What atoms are made of, what makes each element different, how the periodic table is organized and why atoms bond.",
+    "category": "science",
+    "subject": "Science",
+    "topic": "Chemistry",
+    "instructions": "The examiner will talk with you about atoms and the periodic table. Explain in your own words what atoms are made of, how the periodic table is organized and why atoms bond. Say \"I don't know\" if you don't.",
+    "passage": [
+      "All ordinary matter is made of atoms, far too small to see: a single grain of sand contains more atoms than there are grains of sand on all the world's beaches. An atom has a tiny, dense nucleus made of protons, which carry a positive charge, and neutrons, which have no charge. Around the nucleus move electrons, much lighter particles with a negative charge. Almost all of an atom's mass is in the nucleus, but almost all of its volume is the space where the electrons are found.",
+      "The number of protons decides which element an atom is. Every atom with one proton is hydrogen, every atom with six is carbon and every atom with 79 is gold; this number is the atomic number. Atoms of the same element can have different numbers of neutrons; these versions are called isotopes, such as carbon-12 and the radioactive carbon-14 used to date ancient remains. In a neutral atom the number of electrons equals the number of protons.",
+      "The periodic table, first arranged by Dmitri Mendeleev in 1869, lists the elements in order of atomic number. Its rows are called periods and its columns groups. Elements in the same group have the same number of electrons in their outermost shell, so they behave alike chemically: the alkali metals in the first column, like sodium, react violently with water, while the noble gases in the last column, like helium and neon, barely react at all. Mendeleev's table was so systematic that he left gaps for undiscovered elements and correctly predicted their properties.",
+      "Chemistry is mostly about the outer electrons. Atoms tend to be most stable with a full outer shell, and they bond with each other to get there. In an ionic bond, one atom gives electrons to another, creating oppositely charged ions that attract each other, as in table salt, sodium chloride. In a covalent bond, atoms share pairs of electrons, as the two hydrogen atoms and one oxygen atom do in a water molecule. Metals to the left of the table tend to give up electrons; nonmetals to the right tend to gain or share them."
+    ],
+    "objectives": [
+      { "key": "atom-structure", "title": "Explain the structure of an atom", "description": "Describes protons, neutrons and electrons and where mass and volume lie.",
+        "concept": "Atomic structure", "definition": "An atom has a dense nucleus of protons and neutrons surrounded by much lighter electrons.",
+        "facts": ["Protons are positive, neutrons are neutral and electrons are negative.", "Nearly all the mass is in the nucleus.", "Most of an atom's volume is the space where electrons are found."],
+        "misconceptions": ["Atoms are solid little balls with no internal structure."] },
+      { "key": "elements-isotopes", "title": "Explain what makes an element and what isotopes are", "description": "Uses atomic number to define elements and neutron number to define isotopes.",
+        "concept": "Atomic number and isotopes", "definition": "The number of protons, the atomic number, defines an element; isotopes are atoms of the same element with different numbers of neutrons.",
+        "facts": ["Hydrogen has one proton, carbon six and gold 79.", "Carbon-14 is a radioactive isotope used for dating.", "A neutral atom has equal numbers of protons and electrons."],
+        "misconceptions": ["Changing the number of neutrons turns an atom into a different element."] },
+      { "key": "periodic-table", "title": "Explain how the periodic table is organized", "description": "Explains ordering by atomic number and why groups share chemical behavior.",
+        "concept": "Periodic table", "definition": "The periodic table orders elements by atomic number so that elements with similar outer-electron arrangements fall in the same column.",
+        "facts": ["Mendeleev arranged the first periodic table in 1869.", "Rows are periods and columns are groups.", "Alkali metals react strongly; noble gases barely react.", "Mendeleev predicted undiscovered elements from gaps in his table."],
+        "misconceptions": ["The periodic table is just an alphabetical or arbitrary list of elements."] },
+      { "key": "bonding", "title": "Explain why and how atoms bond", "description": "Distinguishes ionic and covalent bonds and links them to full outer shells.",
+        "concept": "Chemical bonding", "definition": "Atoms bond to reach a stable full outer shell, either by transferring electrons (ionic) or sharing them (covalent).",
+        "facts": ["Table salt is held together by ionic bonds.", "Water molecules are held together by covalent bonds.", "Metals tend to give up electrons and nonmetals tend to gain or share them."],
+        "misconceptions": ["Chemical bonds are physical sticks or hooks between atoms."] }
+    ],
+    "translations": {
+      "ko": { "title": "원자와 주기율표",
+        "description": "원자가 무엇으로 이루어져 있는지, 원소마다 무엇이 다른지, 주기율표가 어떻게 배열되어 있는지, 원자가 왜 결합하는지 다룹니다.",
+        "instructions": "시험관이 원자와 주기율표에 대해 이야기합니다. 원자가 무엇으로 이루어져 있는지, 주기율표가 어떻게 배열되어 있는지, 원자들이 왜 결합하는지 자신의 말로 설명하세요. 모르면 \"모르겠습니다\"라고 말하세요.",
+        "objectives": { "atom-structure": "원자의 구조 설명하기", "elements-isotopes": "원소를 결정하는 요소와 동위원소 설명하기", "periodic-table": "주기율표의 배열 원리 설명하기", "bonding": "원자가 결합하는 이유와 방식 설명하기" } },
+      "es": { "title": "Los átomos y la tabla periódica",
+        "description": "De qué están hechos los átomos, qué distingue a cada elemento, cómo está organizada la tabla periódica y por qué se enlazan los átomos.",
+        "instructions": "El examinador conversará con usted sobre los átomos y la tabla periódica. Explique con sus propias palabras de qué están hechos los átomos, cómo está organizada la tabla periódica y por qué los átomos se enlazan. Diga \"No sé\" si no lo sabe.",
+        "objectives": { "atom-structure": "Explicar la estructura del átomo", "elements-isotopes": "Explicar qué define un elemento y qué son los isótopos", "periodic-table": "Explicar cómo está organizada la tabla periódica", "bonding": "Explicar por qué y cómo se enlazan los átomos" } }
+    }
+  },
+  {
+    "title": "Plate Tectonics, Earthquakes and Volcanoes",
+    "description": "Why Earth's outer shell is broken into moving plates, how the theory was discovered and how plate movement causes earthquakes and volcanoes.",
+    "category": "science",
+    "subject": "Science",
+    "topic": "Geology",
+    "instructions": "The examiner will talk with you about plate tectonics, earthquakes and volcanoes. Explain in your own words why Earth's surface moves and how that movement causes earthquakes and eruptions. Say \"I don't know\" if you don't.",
+    "passage": [
+      "Earth is built in layers: a thin, rocky crust; a thick mantle of hot rock that, over long periods, flows very slowly like extremely stiff putty; and a metal core. The crust and the rigid top of the mantle are broken into about a dozen large tectonic plates and many smaller ones. The plates ride on the softer mantle beneath and move a few centimeters a year, about as fast as fingernails grow. Heat escaping from Earth's interior drives slow churning currents in the mantle, and the plates are also pulled along as their older, colder edges sink.",
+      "In 1912 Alfred Wegener proposed that the continents had once been joined in a supercontinent he called Pangaea and had since drifted apart. He pointed to the way South America and Africa fit together like puzzle pieces and to matching fossils and rock types on opposite sides of oceans. Many geologists rejected the idea because he could not explain what moved the continents. In the 1960s, maps of the ocean floor revealed long mid-ocean ridges where new crust forms and spreads outward, providing the mechanism, and the theory of plate tectonics was accepted.",
+      "Most of the action happens at plate boundaries. At divergent boundaries plates pull apart and magma rises to make new crust, as along the Mid-Atlantic Ridge and in Iceland. At convergent boundaries plates push together: where an ocean plate meets another plate, the denser one sinks back into the mantle in a process called subduction, and where two continents collide, the crust crumples into mountains such as the Himalayas. At transform boundaries plates slide past each other sideways, as along California's San Andreas Fault.",
+      "Earthquakes happen because plates do not slide smoothly. Their edges lock together while stress builds up for years or centuries, then suddenly slip, releasing energy as seismic waves that shake the ground. Volcanoes form where magma reaches the surface, mainly at divergent boundaries and above subduction zones, where the sinking plate releases water that helps melt the rock above. This is why most earthquakes and volcanoes line the edges of the Pacific in the Ring of Fire. A few volcanoes, such as those of Hawaii, sit over hotspots in the middle of a plate."
+    ],
+    "objectives": [
+      { "key": "plates", "title": "Explain what tectonic plates are and why they move", "description": "Describes Earth's layers, the plates and the heat-driven forces that move them.",
+        "concept": "Tectonic plates", "definition": "Earth's rigid outer shell is broken into plates that move slowly over the hotter, softer mantle, driven by Earth's internal heat and the sinking of plate edges.",
+        "facts": ["Earth has a crust, a mantle and a core.", "Plates move a few centimeters a year.", "Heat from the interior drives slow currents in the mantle.", "Cold plate edges sinking into the mantle pull plates along."],
+        "misconceptions": ["The plates float on an ocean of liquid lava."] },
+      { "key": "continental-drift", "title": "Explain how the theory was discovered and accepted", "description": "Describes Wegener's evidence, why it was doubted and what seafloor mapping added.",
+        "concept": "Continental drift to plate tectonics", "definition": "Wegener's continental drift was accepted as plate tectonics once seafloor spreading supplied a mechanism.",
+        "facts": ["Wegener proposed continental drift and Pangaea in 1912.", "South America and Africa fit together and share fossils.", "Mid-ocean ridges mapped in the 1960s showed new crust forming."],
+        "misconceptions": ["Scientists accepted continental drift as soon as Wegener proposed it."] },
+      { "key": "boundaries", "title": "Explain the three kinds of plate boundary", "description": "Distinguishes divergent, convergent and transform boundaries with examples.",
+        "concept": "Plate boundaries", "definition": "Plates pull apart at divergent boundaries, push together at convergent boundaries and slide past each other at transform boundaries.",
+        "facts": ["The Mid-Atlantic Ridge is a divergent boundary.", "In subduction, a denser plate sinks beneath another.", "The Himalayas formed where two continents collided.", "The San Andreas Fault is a transform boundary."],
+        "misconceptions": ["All plate boundaries behave the same way."] },
+      { "key": "quakes-volcanoes", "title": "Explain what causes earthquakes and volcanoes", "description": "Explains stick-slip earthquakes and where volcanoes form, including the Ring of Fire and hotspots.",
+        "concept": "Earthquakes and volcanism", "definition": "Earthquakes release stress when locked plate edges suddenly slip; volcanoes form where magma reaches the surface, mostly at plate boundaries.",
+        "facts": ["Stress builds while plate edges are locked, then releases as seismic waves.", "Subduction zones release water that helps melt rock and feed volcanoes.", "Most earthquakes and volcanoes ring the Pacific.", "Hawaii's volcanoes sit over a hotspot."],
+        "misconceptions": ["Earthquakes are caused by weather or by hot days."] }
+    ],
+    "translations": {
+      "ko": { "title": "판 구조론, 지진과 화산",
+        "description": "지구의 바깥 껍질이 왜 움직이는 판들로 나뉘어 있는지, 이 이론이 어떻게 발견되었는지, 판의 움직임이 어떻게 지진과 화산을 일으키는지 다룹니다.",
+        "instructions": "시험관이 판 구조론과 지진, 화산에 대해 이야기합니다. 지구 표면이 왜 움직이는지, 그 움직임이 어떻게 지진과 화산 분화를 일으키는지 자신의 말로 설명하세요. 모르면 \"모르겠습니다\"라고 말하세요.",
+        "objectives": { "plates": "판의 정체와 움직이는 이유 설명하기", "continental-drift": "이 이론이 발견되고 받아들여진 과정 설명하기", "boundaries": "세 종류의 판 경계 설명하기", "quakes-volcanoes": "지진과 화산의 원인 설명하기" } },
+      "es": { "title": "La tectónica de placas, los terremotos y los volcanes",
+        "description": "Por qué la capa externa de la Tierra está dividida en placas que se mueven, cómo se descubrió la teoría y cómo el movimiento de las placas causa terremotos y volcanes.",
+        "instructions": "El examinador conversará con usted sobre la tectónica de placas, los terremotos y los volcanes. Explique con sus propias palabras por qué se mueve la superficie de la Tierra y cómo ese movimiento provoca terremotos y erupciones. Diga \"No sé\" si no lo sabe.",
+        "objectives": { "plates": "Explicar qué son las placas tectónicas y por qué se mueven", "continental-drift": "Explicar cómo se descubrió y aceptó la teoría", "boundaries": "Explicar los tres tipos de límite entre placas", "quakes-volcanoes": "Explicar qué causa los terremotos y los volcanes" } }
+    }
+  },
+  {
+    "title": "Antibiotics and Antibiotic Resistance",
+    "description": "How antibiotics kill bacteria but not viruses, why bacteria evolve resistance and what we can do to slow it.",
+    "category": "science",
+    "subject": "Science",
+    "topic": "Microbiology and medicine",
+    "instructions": "The examiner will talk with you about antibiotics and antibiotic resistance. Explain in your own words how antibiotics work, why bacteria become resistant and what slows that down. Say \"I don't know\" if you don't.",
+    "passage": [
+      "Bacteria are single-celled organisms that live almost everywhere, including in and on our bodies; most are harmless or helpful, but some cause disease. Antibiotics are drugs that kill bacteria or stop them from multiplying. The first widely used antibiotic, penicillin, came from Alexander Fleming's 1928 observation that a mold had killed bacteria growing in a dish. Mass-produced in the 1940s, antibiotics made once-deadly infections such as pneumonia and infected wounds routinely curable.",
+      "Antibiotics work by attacking structures or processes that bacteria have but human cells do not. Penicillin, for example, stops bacteria from building their cell walls, so they burst. Others block the machinery bacteria use to make proteins or copy their DNA. Because viruses lack these structures and reproduce inside our own cells, antibiotics do nothing against viral illnesses such as colds and flu.",
+      "Antibiotic resistance is natural selection happening fast. In any large population of bacteria, a few may carry a random mutation that lets them survive a drug, for example by pumping it out or breaking it down. When an antibiotic is used, it kills the susceptible bacteria and leaves the resistant ones to multiply. Bacteria divide as often as every 20 minutes, so a resistant strain can take over quickly. Bacteria can even pass resistance genes directly to one another, including across species. It is the bacteria that become resistant, not the person.",
+      "Every use of antibiotics gives resistant bacteria an advantage, so unnecessary use speeds up the problem. Taking antibiotics for viral infections, using them heavily in livestock to promote growth, and stopping or skipping prescribed doses all help resistance spread. Some infections, such as certain forms of tuberculosis and gonorrhea, now resist most available drugs. Slowing resistance means using antibiotics only when needed and as prescribed, preventing infections through hygiene and vaccines, and developing new drugs."
+    ],
+    "objectives": [
+      { "key": "how-antibiotics-work", "title": "Explain how antibiotics kill bacteria", "description": "Explains that antibiotics target bacterial structures absent from human cells, with penicillin as an example.",
+        "concept": "Selective toxicity", "definition": "Antibiotics attack structures or processes found in bacteria but not in human cells, such as bacterial cell walls.",
+        "facts": ["Fleming observed penicillin's effect in 1928.", "Penicillin stops bacteria from building cell walls.", "Other antibiotics block bacterial protein-making or DNA copying."],
+        "misconceptions": ["Antibiotics kill all germs, including viruses."] },
+      { "key": "viruses", "title": "Explain why antibiotics do not work on viruses", "description": "Contrasts bacteria and viruses and applies this to colds and flu.",
+        "concept": "Bacteria versus viruses", "definition": "Viruses lack the structures antibiotics target and reproduce inside human cells, so antibiotics cannot stop them.",
+        "facts": ["Bacteria are living single-celled organisms.", "Viruses reproduce inside the host's cells.", "Colds and flu are caused by viruses."],
+        "misconceptions": ["Antibiotics help you recover faster from a cold."] },
+      { "key": "resistance-selection", "title": "Explain how antibiotic resistance evolves", "description": "Applies mutation, selection and gene transfer to explain resistance.",
+        "concept": "Antibiotic resistance", "definition": "Resistance spreads when an antibiotic kills susceptible bacteria and leaves rare resistant ones, which multiply and can share resistance genes.",
+        "facts": ["Random mutations can let a few bacteria survive a drug.", "The drug removes competitors, so resistant bacteria multiply.", "Bacteria can divide as often as every 20 minutes.", "Bacteria can pass resistance genes to one another."],
+        "misconceptions": ["A person's body becomes resistant to antibiotics.", "Bacteria decide to become resistant."] },
+      { "key": "slowing", "title": "Explain what speeds up and slows down resistance", "description": "Identifies misuse that drives resistance and measures that slow it.",
+        "concept": "Antibiotic stewardship", "definition": "Using antibiotics only when needed and as prescribed, preventing infections and developing new drugs slow the spread of resistance.",
+        "facts": ["Unnecessary use gives resistant bacteria an advantage.", "Heavy use in livestock contributes to resistance.", "Some tuberculosis and gonorrhea strains resist most drugs.", "Hygiene and vaccines reduce the need for antibiotics."],
+        "misconceptions": ["Using antibiotics more often keeps bacteria under control."] }
+    ],
+    "translations": {
+      "ko": { "title": "항생제와 항생제 내성",
+        "description": "항생제가 세균은 죽이지만 바이러스에는 듣지 않는 이유, 세균이 내성을 진화시키는 과정, 그리고 이를 늦추기 위해 할 수 있는 일을 다룹니다.",
+        "instructions": "시험관이 항생제와 항생제 내성에 대해 이야기합니다. 항생제가 어떻게 작용하는지, 세균이 왜 내성을 갖게 되는지, 무엇이 그것을 늦추는지 자신의 말로 설명하세요. 모르면 \"모르겠습니다\"라고 말하세요.",
+        "objectives": { "how-antibiotics-work": "항생제가 세균을 죽이는 방식 설명하기", "viruses": "항생제가 바이러스에 듣지 않는 이유 설명하기", "resistance-selection": "항생제 내성이 진화하는 과정 설명하기", "slowing": "내성을 빠르게 하거나 늦추는 요인 설명하기" } },
+      "es": { "title": "Los antibióticos y la resistencia a los antibióticos",
+        "description": "Cómo los antibióticos matan bacterias pero no virus, por qué las bacterias desarrollan resistencia y qué podemos hacer para frenarla.",
+        "instructions": "El examinador conversará con usted sobre los antibióticos y la resistencia a ellos. Explique con sus propias palabras cómo actúan los antibióticos, por qué las bacterias se vuelven resistentes y qué frena ese proceso. Diga \"No sé\" si no lo sabe.",
+        "objectives": { "how-antibiotics-work": "Explicar cómo los antibióticos matan las bacterias", "viruses": "Explicar por qué los antibióticos no sirven contra los virus", "resistance-selection": "Explicar cómo evoluciona la resistencia a los antibióticos", "slowing": "Explicar qué acelera y qué frena la resistencia" } }
+    }
+  },
+  {
+    "title": "Sleep and the Brain",
+    "description": "What sets our sleep schedule, what the brain does through the stages of sleep and what happens when we do not get enough.",
+    "category": "science",
+    "subject": "Science",
+    "topic": "Neuroscience",
+    "instructions": "The examiner will talk with you about sleep and the brain. Explain in your own words what controls when we sleep, what happens during sleep and why it matters. Say \"I don't know\" if you don't.",
+    "passage": [
+      "Two systems work together to decide when we feel sleepy. The first is the circadian rhythm, an internal clock of roughly 24 hours run by a small region of the brain called the suprachiasmatic nucleus. It is set mainly by light entering the eyes: darkness prompts the release of the hormone melatonin, which signals that it is night. The second is sleep pressure, which builds the longer we stay awake as a chemical called adenosine accumulates in the brain. Caffeine works by blocking adenosine's effects, which is why it hides sleepiness without removing the need for sleep.",
+      "Sleep is not a single state. Through the night the brain cycles, about every 90 minutes, between non-REM sleep and REM sleep. Non-REM sleep runs from light stages into deep, slow-wave sleep, when brain waves become large and slow, the body is hard to wake and growth hormone is released. REM, or rapid eye movement, sleep is when most vivid dreaming happens; the brain is highly active, but the body's major muscles are temporarily paralyzed, which stops us from acting out our dreams. Deep sleep dominates the early part of the night and REM the later part.",
+      "Sleep does important work. It helps consolidate memories: during sleep the brain replays and strengthens what was learned during the day, moving it into longer-term storage, so people who sleep after studying remember more. During deep sleep, fluid flows more freely through the brain and helps clear away waste products that build up while we are awake. Sleep also supports the immune system and the regulation of appetite and mood.",
+      "Most adults need about seven to nine hours a night, and teenagers more. Their body clocks also shift later during adolescence, which is why many teens struggle with early mornings. Short sleep impairs attention, reaction time and judgment; staying awake for about a full day affects driving about as much as being legally drunk. Over the long term, chronic sleep loss is linked to higher risks of obesity, diabetes, heart disease and depression. Sleep debt cannot be fully repaid by sleeping in on weekends."
+    ],
+    "objectives": [
+      { "key": "two-process", "title": "Explain what controls when we feel sleepy", "description": "Explains the circadian rhythm and sleep pressure and how caffeine interferes.",
+        "concept": "Circadian rhythm and sleep pressure", "definition": "Sleepiness is set by an internal 24-hour clock tuned by light and by sleep pressure from adenosine that builds while we are awake.",
+        "facts": ["The brain's internal clock runs on roughly 24 hours.", "Light sets the clock; darkness triggers melatonin release.", "Adenosine builds up during waking hours.", "Caffeine blocks adenosine's effects."],
+        "misconceptions": ["Caffeine removes the body's need for sleep."] },
+      { "key": "sleep-cycles", "title": "Explain the stages and cycles of sleep", "description": "Distinguishes non-REM deep sleep from REM sleep and describes the 90-minute cycle.",
+        "concept": "Sleep architecture", "definition": "During the night the brain cycles about every 90 minutes through non-REM stages, including deep slow-wave sleep, and REM sleep.",
+        "facts": ["A sleep cycle lasts about 90 minutes.", "Deep sleep has large, slow brain waves.", "Most vivid dreams occur in REM sleep, when major muscles are paralyzed.", "Deep sleep dominates early in the night and REM later."],
+        "misconceptions": ["The brain switches off during sleep."] },
+      { "key": "functions", "title": "Explain why the brain needs sleep", "description": "Describes memory consolidation, waste clearance and other functions.",
+        "concept": "Functions of sleep", "definition": "Sleep consolidates memories, helps clear waste from the brain and supports immune function, appetite and mood.",
+        "facts": ["The brain replays and strengthens new memories during sleep.", "People who sleep after learning remember more.", "Fluid clears waste from the brain more freely during deep sleep."],
+        "misconceptions": ["Sleep is just rest and the time could be used better awake."] },
+      { "key": "sleep-loss", "title": "Explain the effects of too little sleep", "description": "Describes sleep needs, teen body clocks and short- and long-term effects of deprivation.",
+        "concept": "Sleep deprivation", "definition": "Getting too little sleep impairs attention and judgment in the short term and raises the risk of disease in the long term.",
+        "facts": ["Most adults need seven to nine hours of sleep.", "Teenagers' body clocks shift later.", "About 24 hours awake impairs driving about as much as legal drunkenness.", "Chronic sleep loss is linked to obesity, diabetes and heart disease."],
+        "misconceptions": ["You can fully catch up on lost sleep by sleeping in on weekends."] }
+    ],
+    "translations": {
+      "ko": { "title": "수면과 뇌",
+        "description": "무엇이 수면 시간을 정하는지, 수면 단계마다 뇌가 무슨 일을 하는지, 잠이 부족하면 어떻게 되는지 다룹니다.",
+        "instructions": "시험관이 수면과 뇌에 대해 이야기합니다. 무엇이 잠드는 시간을 조절하는지, 잠자는 동안 무슨 일이 일어나는지, 그리고 수면이 왜 중요한지 자신의 말로 설명하세요. 모르면 \"모르겠습니다\"라고 말하세요.",
+        "objectives": { "two-process": "졸음을 조절하는 요인 설명하기", "sleep-cycles": "수면의 단계와 주기 설명하기", "functions": "뇌에 수면이 필요한 이유 설명하기", "sleep-loss": "수면 부족의 영향 설명하기" } },
+      "es": { "title": "El sueño y el cerebro",
+        "description": "Qué fija nuestro horario de sueño, qué hace el cerebro en cada fase del sueño y qué ocurre cuando no dormimos lo suficiente.",
+        "instructions": "El examinador conversará con usted sobre el sueño y el cerebro. Explique con sus propias palabras qué controla cuándo dormimos, qué ocurre durante el sueño y por qué es importante. Diga \"No sé\" si no lo sabe.",
+        "objectives": { "two-process": "Explicar qué controla cuándo sentimos sueño", "sleep-cycles": "Explicar las fases y los ciclos del sueño", "functions": "Explicar por qué el cerebro necesita dormir", "sleep-loss": "Explicar los efectos de dormir demasiado poco" } }
+    }
+  },
+  {
+    "title": "Light, Color and Rainbows",
+    "description": "What light is, how wavelength becomes color, why objects and the sky look the colors they do and how raindrops make a rainbow.",
+    "category": "science",
+    "subject": "Science",
+    "topic": "Physics of light",
+    "instructions": "The examiner will talk with you about light, color and rainbows. Explain in your own words what light is, why objects have colors and how a rainbow forms. Say \"I don't know\" if you don't.",
+    "passage": [
+      "Light is a form of electromagnetic radiation, energy that travels as waves at about 300,000 kilometers per second in empty space, the fastest speed possible. Visible light is only a narrow band of the electromagnetic spectrum, which also includes radio waves, microwaves, infrared, ultraviolet, X-rays and gamma rays. What distinguishes them is wavelength. Within visible light, we perceive different wavelengths as different colors, from long-wavelength red through orange, yellow, green and blue to short-wavelength violet.",
+      "Ordinary white light, such as sunlight, is a mixture of all the visible colors. Isaac Newton showed this in the 1660s by passing sunlight through a glass prism, which spread it into a band of colors, and then using a second prism to recombine them into white light. A prism separates colors because light slows down when it enters glass and bends, which is called refraction, and shorter wavelengths bend slightly more than longer ones. This spreading of colors is called dispersion.",
+      "Objects have colors because of which wavelengths they reflect and which they absorb. A red apple absorbs most colors and reflects mainly red light into our eyes; a white sheet reflects nearly all colors; black cloth absorbs nearly all, which is why it gets hot in the sun. Our eyes detect color with three types of cone cells, sensitive roughly to red, green and blue light, and the brain blends their signals. That is why screens can show millions of colors by mixing only red, green and blue light. The sky is blue because air molecules scatter short blue wavelengths much more than red ones.",
+      "A rainbow forms when sunlight shines into falling raindrops while the Sun is behind the viewer. Each drop acts like a tiny prism: light refracts as it enters the drop, reflects off the back of the drop and refracts again as it leaves, spreading into colors. Each color leaves at a slightly different angle, about 42 degrees from the direction opposite the Sun for red and about 40 for violet, so red appears on the outside of the arc and violet on the inside. Because the colors you see depend on the angle between the Sun, the drops and your eyes, every observer sees their own rainbow, and you can never reach its end."
+    ],
+    "objectives": [
+      { "key": "spectrum", "title": "Explain what light is and how color relates to wavelength", "description": "Places visible light in the electromagnetic spectrum and links color to wavelength.",
+        "concept": "Electromagnetic spectrum", "definition": "Light is electromagnetic radiation; visible light is a narrow band of wavelengths that we see as colors.",
+        "facts": ["Light travels about 300,000 kilometers per second in a vacuum.", "Radio, infrared, ultraviolet and X-rays are also electromagnetic radiation.", "Red light has the longest visible wavelength and violet the shortest."],
+        "misconceptions": ["Visible light is the only kind of electromagnetic radiation."] },
+      { "key": "refraction", "title": "Explain how a prism splits white light", "description": "Uses Newton's experiment, refraction and dispersion.",
+        "concept": "Refraction and dispersion", "definition": "Light bends when it changes speed entering a new material, and different wavelengths bend by different amounts, spreading white light into colors.",
+        "facts": ["White light is a mixture of all visible colors.", "Newton split and recombined sunlight with prisms.", "Light slows down and bends when it enters glass.", "Shorter wavelengths bend more than longer ones."],
+        "misconceptions": ["A prism adds color to white light."] },
+      { "key": "object-color", "title": "Explain why objects and the sky have colors", "description": "Explains reflection and absorption, cone cells and scattering.",
+        "concept": "Reflection, absorption and perception", "definition": "An object's color is the light it reflects; our eyes' three cone types and the brain turn those wavelengths into perceived color.",
+        "facts": ["A red apple reflects mainly red light and absorbs the rest.", "Black objects absorb most light and heat up.", "Human eyes have three types of cone cells.", "Air scatters blue light more than red, making the sky blue."],
+        "misconceptions": ["Color is a substance inside objects that they give off by themselves."] },
+      { "key": "rainbow", "title": "Explain how a rainbow forms", "description": "Traces light through a raindrop and explains color order and why each viewer sees their own rainbow.",
+        "concept": "Rainbow formation", "definition": "A rainbow forms when sunlight is refracted, reflected inside raindrops and refracted again, sending each color out at a slightly different angle.",
+        "facts": ["The Sun must be behind the viewer.", "Light refracts entering a drop, reflects off its back and refracts leaving.", "Red appears at about 42 degrees and violet at about 40.", "Each observer sees a different rainbow."],
+        "misconceptions": ["A rainbow is an object at a fixed place whose end could be reached."] }
+    ],
+    "translations": {
+      "ko": { "title": "빛, 색, 그리고 무지개",
+        "description": "빛이 무엇인지, 파장이 어떻게 색이 되는지, 물체와 하늘이 왜 그런 색으로 보이는지, 빗방울이 어떻게 무지개를 만드는지 다룹니다.",
+        "instructions": "시험관이 빛과 색, 무지개에 대해 이야기합니다. 빛이 무엇인지, 물체에 왜 색이 있는지, 무지개가 어떻게 생기는지 자신의 말로 설명하세요. 모르면 \"모르겠습니다\"라고 말하세요.",
+        "objectives": { "spectrum": "빛의 정체와 색과 파장의 관계 설명하기", "refraction": "프리즘이 백색광을 나누는 원리 설명하기", "object-color": "물체와 하늘에 색이 있는 이유 설명하기", "rainbow": "무지개가 생기는 원리 설명하기" } },
+      "es": { "title": "La luz, el color y el arcoíris",
+        "description": "Qué es la luz, cómo la longitud de onda se convierte en color, por qué los objetos y el cielo tienen los colores que tienen y cómo las gotas de lluvia forman un arcoíris.",
+        "instructions": "El examinador conversará con usted sobre la luz, el color y el arcoíris. Explique con sus propias palabras qué es la luz, por qué los objetos tienen color y cómo se forma un arcoíris. Diga \"No sé\" si no lo sabe.",
+        "objectives": { "spectrum": "Explicar qué es la luz y cómo se relaciona el color con la longitud de onda", "refraction": "Explicar cómo un prisma descompone la luz blanca", "object-color": "Explicar por qué los objetos y el cielo tienen color", "rainbow": "Explicar cómo se forma un arcoíris" } }
+    }
+  }
+]
