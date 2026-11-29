@@ -8,13 +8,17 @@
 @inject TimeProvider Clock
 @inject Gadfly.Server.Localization.UiText T
 
-@* A student's own research choice (GAD-T452): join, decline, or withdraw at any time. Never affects an exam. *@
+@* A student's own research choice (GAD-T452): join, decline, or withdraw at any time. Never affects an exam. Settings shows it in
+   place (GAD-T876, Embedded): the heading, page title and stylesheet are then Settings' own. *@
 
-<HeadContent><link rel="stylesheet" href="student.css" /></HeadContent>
-<PageTitle>@T["myResearch.pageTitle"]</PageTitle>
-<header class="page-header">
-    <h1>@T["myExams.research"]</h1>
-</header>
+@if (!Embedded)
+{
+    <HeadContent><link rel="stylesheet" href="student.css" /></HeadContent>
+    <PageTitle>@T["myResearch.pageTitle"]</PageTitle>
+    <header class="page-header">
+        <h1>@T["myExams.research"]</h1>
+    </header>
+}
 
 @if (!loaded)
 {
@@ -26,7 +30,7 @@ else if (status is null || (!status.Enabled && status.Current != ResearchConsent
 }
 else
 {
-    <section class="panel prose page-section">
+    <section class="@(Embedded ? "prose" : "panel prose page-section")">
         @if (status.Current == ResearchConsentDecision.Agreed)
         {
             <p><strong>@T["myResearch.taking"]</strong> @T["myResearch.takingSince", When(status.Since)]</p>
@@ -75,10 +79,16 @@ else
             <p role="status" class="notice @(ok ? "ok" : "error")">@message</p>
         }
     </section>
-    <p><a href="my-exams">@T["getReady.backToMyExams"]</a></p>
+    @if (!Embedded)
+    {
+        <p><a href="my-exams">@T["getReady.backToMyExams"]</a></p>
+    }
 }
 
 @code {
+    /// <summary>Shown inside Settings (GAD-T876) rather than as its own page.</summary>
+    [Parameter] public bool Embedded { get; set; }
+
     private ResearchStatus? status;
     private ResearchConsentNotice? withdrawal;
     private bool loaded, busy, ok;

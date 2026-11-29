@@ -194,8 +194,6 @@ public static class TourCatalog
                 "Start takes you to the get-ready page: a quick check of your camera and microphone, how the exam works, and a notice to agree to. The exam only begins when you press Begin exam there. Resume takes you back to an exam you left part-way."),
             new(".exam-item .result", "Your result",
                 "When an exam has been graded and published, your grade and a link to the full report appear here."),
-            new("my-exams-data", "Your data",
-                "Download everything this organization keeps about you, as a file, and choose which emails you get."),
             Replay,
         ], Audience: HelpAudience.Student),
 

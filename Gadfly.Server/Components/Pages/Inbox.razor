@@ -20,10 +20,6 @@
         {
             <button type="button" class="secondary" disabled="@busy" @onclick="MarkAllReadAsync">@T["inbox.markAllRead"]</button>
         }
-        @if (Tenant.Role == OrgRoles.Student)
-        {
-            <a class="button ghost" href="my-notifications">@T["inbox.emailPrefs"]</a>
-        }
     </div>
 </div>
 

@@ -7,16 +7,20 @@
 @inject TimeProvider Clock
 @inject Gadfly.Server.Localization.UiText T
 
-@* A student's own notification choice (GAD-T310/GAD-T375): opting out of exam-due reminders only. *@
+@* A student's own notification choice (GAD-T310/GAD-T375): opting out of exam-due reminders only. Settings shows it in place
+   (GAD-T876, Embedded): the heading and page title are then Settings' own. *@
 
-<PageTitle>@T["notifications.pageTitle"]</PageTitle>
-<header class="page-header">
-    <h1>@T["myExams.emailPrefs"]</h1>
-</header>
+@if (!Embedded)
+{
+    <PageTitle>@T["notifications.pageTitle"]</PageTitle>
+    <header class="page-header">
+        <h1>@T["myExams.emailPrefs"]</h1>
+    </header>
+}
 
 @if (loaded)
 {
-    <EditForm Model="this" OnValidSubmit="SaveAsync" FormName="my-notifications" class="panel form">
+    <EditForm Model="this" OnValidSubmit="SaveAsync" FormName="my-notifications" class="@(Embedded ? "form" : "panel form")">
         <div class="field">
             <label class="check">
                 <InputCheckbox @bind-Value="optedOut" aria-describedby="notifications-explain" />
@@ -39,6 +43,9 @@ else
 }
 
 @code {
+    /// <summary>Shown inside Settings (GAD-T876) rather than as its own page.</summary>
+    [Parameter] public bool Embedded { get; set; }
+
     private bool optedOut;
     private bool loaded, ok, busy;
     private string? message;

@@ -1,0 +1,72 @@
+@page "/settings"
+@attribute [Authorize]
+@using Gadfly.Server.Components.Pages.Student
+@using Microsoft.EntityFrameworkCore
+@inject IServiceScopeFactory Scopes
+@inject ITenantContext Tenant
+@inject Gadfly.Server.Localization.UiText T
+
+@* Settings (GAD-T876): the one place for what is about the signed-in person rather than an exam: their account, their email
+   preferences and research choice (a student's, shown in place from the pages that own them), and the download of everything
+   their organization keeps about them. Opened from the menu under their name. *@
+
+<HeadContent><link rel="stylesheet" href="student.css" /><link rel="stylesheet" href="settings.css" /></HeadContent>
+<PageTitle>@T["settings.pageTitle"]</PageTitle>
+<header class="page-header">
+    <h1>@T["settings.heading"]</h1>
+</header>
+
+<div class="settings">
+    <section class="panel settings-section" aria-labelledby="settings-account">
+        <h2 id="settings-account">@T["settings.account"]</h2>
+        <dl class="settings-facts">
+            <dt>@T["settings.name"]</dt>
+            <dd>@(name ?? "")</dd>
+            @if (!string.IsNullOrWhiteSpace(email))
+            {
+                <dt>@T["settings.email"]</dt>
+                <dd>@email</dd>
+            }
+        </dl>
+    </section>
+
+    @if (IsStudent)
+    {
+        <section class="panel settings-section" id="email-preferences" aria-labelledby="settings-email">
+            <h2 id="settings-email">@T["myExams.emailPrefs"]</h2>
+            <MyNotifications Embedded="true" />
+        </section>
+        <section class="panel settings-section" id="research" aria-labelledby="settings-research">
+            <h2 id="settings-research">@T["myExams.research"]</h2>
+            <MyResearch Embedded="true" />
+        </section>
+    }
+
+    @if (Tenant.OrganizationId is not null && Tenant.UserId is { } me)
+    {
+        <section class="panel settings-section" id="your-data" aria-labelledby="settings-data">
+            <h2 id="settings-data">@T["myExams.downloadData"]</h2>
+            <p class="hint">@T["settings.dataWhat"]</p>
+            <div class="actions">
+                <a class="button secondary" href="privacy/export/@me" download="gadfly-data-@(me.ToString("N")).json">@T["myExams.downloadData"]</a>
+            </div>
+        </section>
+    }
+</div>
+
+@code {
+    private string? name, email;
+
+    private bool IsStudent => Tenant.Role == OrgRoles.Student;
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (Tenant.UserId is not { } me) return;
+        await using var scope = Scopes.CreateAsyncScopeFor(TenantSnapshot.Of(Tenant));
+        var db = scope.ServiceProvider.GetRequiredService<Gadfly.Server.Data.GadflyDbContext>();
+        var user = await db.AuthUsers.AsNoTracking().Where(u => u.Id == me)
+            .Select(u => new { u.UserName, u.DisplayName, u.Email }).FirstOrDefaultAsync();
+        name = string.IsNullOrWhiteSpace(user?.DisplayName) ? user?.UserName : user.DisplayName;
+        email = user?.Email;
+    }
+}

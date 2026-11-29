@@ -1,0 +1,10 @@
+{
+  "_about": "Configuración (GAD-T876): la página propia de la persona, desde el menú con su nombre: cuenta, preferencias de correo, decisión sobre la investigación y descarga de sus datos. Español neutro latinoamericano, de usted.",
+  "settings.pageTitle": "Configuración · Gadfly Exams",
+  "settings.heading": "Configuración",
+  "settings.account": "Cuenta",
+  "settings.name": "Nombre",
+  "settings.email": "Correo electrónico",
+  "settings.dataWhat": "Todo lo que esta organización guarda sobre usted, en un archivo JSON.",
+  "layout.settings": "Configuración"
+}

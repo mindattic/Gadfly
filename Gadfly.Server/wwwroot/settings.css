@@ -1,0 +1,10 @@
+/* Settings (GAD-T876): one column of sections, each a panel with its heading; the embedded email preferences and research
+   choice keep their own markup inside. Spacing and colours are app.css tokens. */
+.settings { display: grid; gap: var(--space-4); max-width: 46rem; }
+.settings-section { max-width: none; margin: 0; display: grid; gap: var(--space-3); }
+.settings-section > h2 { margin: 0; font-size: var(--text-lg); }
+.settings-section .form { max-width: none; }
+.settings-facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--space-2) var(--space-5); margin: 0; }
+.settings-facts dt { color: var(--muted); }
+.settings-facts dd { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 30rem) { .settings-facts { grid-template-columns: minmax(0, 1fr); gap: 0; } .settings-facts dd + dt { margin-top: var(--space-2); } }

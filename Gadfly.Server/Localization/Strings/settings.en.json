@@ -1,0 +1,10 @@
+{
+  "_about": "Settings (GAD-T876): the signed-in person's own page, opened from the menu under their name: account, email preferences, research choice and the download of their data.",
+  "settings.pageTitle": "Settings · Gadfly Exams",
+  "settings.heading": "Settings",
+  "settings.account": "Account",
+  "settings.name": "Name",
+  "settings.email": "Email",
+  "settings.dataWhat": "Everything this organization keeps about you, as a JSON file.",
+  "layout.settings": "Settings"
+}

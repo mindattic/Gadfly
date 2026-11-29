@@ -1,0 +1,10 @@
+{
+  "_about": "설정 (GAD-T876): 이름 아래 메뉴에서 여는 본인 페이지. 계정, 이메일 설정, 연구 참여 선택, 내 데이터 내려받기. 페이지 문구는 해요체를 씁니다.",
+  "settings.pageTitle": "설정 · Gadfly Exams",
+  "settings.heading": "설정",
+  "settings.account": "계정",
+  "settings.name": "이름",
+  "settings.email": "이메일",
+  "settings.dataWhat": "이 기관이 보관하는 나에 관한 모든 정보를 JSON 파일로 받아요.",
+  "layout.settings": "설정"
+}

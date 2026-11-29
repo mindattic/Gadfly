@@ -15,10 +15,7 @@
     <h1>@T["myExams.heading"] <HelpLink Topic="student-guide" Anchor="finding-your-exam-my-exams" /></h1>
     <Tour Id="@Tours.TourIds.MyExams" />
 </header>
-@if (Tenant.UserId is { } me)
-{
-    <p class="hint" data-tour="my-exams-data"><a href="privacy/export/@me" download="gadfly-data-@(me.ToString("N")).json">@T["myExams.downloadData"]</a> @T["myExams.downloadDataWhat"] &middot; <a href="my-notifications">@T["myExams.emailPrefs"]</a> &middot; <a href="my-research">@T["myExams.research"]</a></p>
-}
+@* Download my data, email preferences and the research choice live in Settings now (GAD-T876), under the student's name. *@
 
 @* The ungraded practice interview (GAD-T294): always offered, even with no exam assigned yet. *@
 <section class="panel exam-item practice-offer page-section" data-tour="my-exams-practice" aria-labelledby="practice-offer-title">
