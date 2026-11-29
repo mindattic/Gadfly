@@ -240,6 +240,7 @@ public sealed class GadflyDbContext : DbContext, IOrganizationDataContext
         b.Entity<Exam>(e =>
         {
             e.Property(x => x.Title).HasMaxLength(300);
+            e.Property(x => x.Description).HasMaxLength(ExamDescriptions.MaxLength);   // GAD-T879
             e.Property(x => x.VoiceId).HasMaxLength(100);
             e.Property(x => x.AvatarId).HasMaxLength(100);
             e.Property(x => x.VoiceTier).HasMaxLength(Gadfly.Server.Voice.VoiceTier.MaxIdLength);   // GAD-T616

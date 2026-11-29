@@ -132,4 +132,5 @@ textarea { width: 100%; resize: vertical; }
 .exam-category[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .exam-category-count { min-width: 1.5em; padding: 0 var(--space-1); border-radius: var(--radius-pill); background: var(--bg-deep); color: var(--ink); font-size: var(--text-xs); text-align: center; }
 .exam-category[aria-pressed="true"] .exam-category-count { background: var(--accent-ink); color: var(--accent); }
+.exam-description { margin: var(--space-1) 0; }   /* GAD-T879: what the exam covers */
 .exam-item .actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }

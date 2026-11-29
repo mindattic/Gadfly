@@ -26,6 +26,8 @@ public sealed class ExamLocalization : ITenantOwned
     /// <summary>BCP-47 primary language tag, lower case (<see cref="ExamLanguage"/>), never "en".</summary>
     public string Language { get; set; } = "";
     public string Title { get; set; } = "";
+    /// <summary>GAD-T879: the exam card's description in this language.</summary>
+    public string? Description { get; set; }
     public string? Instructions { get; set; }
     /// <summary>JSON object: learning objective key to its title in this language.</summary>
     public string ObjectiveTitlesJson { get; set; } = "{}";
@@ -111,6 +113,7 @@ public static class LanguageModel
         {
             e.Property(x => x.Language).HasMaxLength(MaxTagLength);
             e.Property(x => x.Title).HasMaxLength(300);
+            e.Property(x => x.Description).HasMaxLength(ExamDescriptions.MaxLength);   // GAD-T879
             e.HasOne<Exam>().WithMany().HasForeignKey(x => x.ExamId);
             e.HasIndex(x => new { x.ExamId, x.Language }).IsUnique();
         });

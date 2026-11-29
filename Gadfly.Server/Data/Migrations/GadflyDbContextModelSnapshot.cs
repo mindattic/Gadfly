@@ -721,6 +721,10 @@ namespace Gadfly.Server.Data.Migrations
                     b.Property<Guid>("CreatedByUserId")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<string>("Description")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
                     b.Property<string>("Instructions")
                         .HasColumnType("nvarchar(max)");
 
@@ -922,6 +926,10 @@ namespace Gadfly.Server.Data.Migrations
 
                     b.Property<Guid?>("ApprovedByUserId")
                         .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
 
                     b.Property<Guid>("ExamId")
                         .HasColumnType("uniqueidentifier");

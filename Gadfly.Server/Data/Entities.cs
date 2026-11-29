@@ -262,6 +262,12 @@ public enum ExamStatus { Draft, Published, Archived }
 public enum ExamMode { Voice, Text }
 public enum IntegrityLevel { Off, Standard, Strict }
 
+/// <summary>GAD-T879: the exam card description's limit (a sentence or two; the column allows some room for other languages).</summary>
+public static class ExamDescriptions
+{
+    public const int MaxLength = 1000;
+}
+
 public sealed class Exam : ITenantOwned
 {
     public Guid Id { get; set; } = Guid.NewGuid();
@@ -274,6 +280,8 @@ public sealed class Exam : ITenantOwned
     /// <summary>Examination evaluates; Learning develops (Part 3). Evidence never mixes without a policy rule.</summary>
     public Gadfly.Assessment.AssessmentMode AssessmentMode { get; set; } = Gadfly.Assessment.AssessmentMode.Examination;
     public string Title { get; set; } = "";
+    /// <summary>GAD-T879: one or two sentences on what the exam covers, shown on the student's exam card (not spoken).</summary>
+    public string? Description { get; set; }
     public string? Instructions { get; set; }
     /// <summary>Serialized Gadfly.Engine.SessionPolicy (concept keys, budget, difficulty...).</summary>
     public string PolicyJson { get; set; } = "{}";

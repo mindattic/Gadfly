@@ -4,6 +4,7 @@
 [
   {
     "title": "Free Speech and Its Limits",
+    "description": "Covers Mill's case for free speech, hate speech laws and the incitement test. You'll argue where speech limits belong and whether private platforms should follow free-speech norms.",
     "category": "economics-civics",
     "subject": "Civics",
     "topic": "Freedom of expression",
@@ -34,14 +35,15 @@
         "misconceptions": ["A company removing a post violates the First Amendment.", "Because platforms are private, their moderation has no bearing on free expression."] }
     ],
     "translations": {
-      "ko": { "title": "표현의 자유와 그 한계",
+      "ko": { "title": "표현의 자유와 그 한계", "description": "밀의 표현의 자유 옹호, 혐오 표현 규제, 선동 기준을 다룹니다. 표현의 한계를 어디에 둘지, 민간 플랫폼이 표현의 자유 규범을 따라야 하는지 논증합니다.",
         "objectives": { "mill-defense": "밀의 표현의 자유 옹호는 설득력이 있는가?", "hate-speech": "혐오 표현은 금지해야 하는가?", "incitement-line": "임박한 선동 기준은 올바른 선인가?", "private-power": "민간 플랫폼도 표현의 자유 규범을 따라야 하는가?" } },
-      "es": { "title": "La libertad de expresión y sus límites",
+      "es": { "title": "La libertad de expresión y sus límites", "description": "Trata la defensa de la libertad de expresión de Mill, las leyes contra el discurso de odio y el criterio de incitación. Usted argumentará dónde poner los límites y si las plataformas privadas deben seguir esas normas.",
         "objectives": { "mill-defense": "¿Es convincente la defensa de Mill de la libertad de expresión?", "hate-speech": "¿Debe prohibirse el discurso de odio?", "incitement-line": "¿Es la incitación inminente el límite correcto?", "private-power": "¿Deben las plataformas privadas respetar las normas de libertad de expresión?" } }
     }
   },
   {
     "title": "Privacy and Surveillance",
+    "description": "Covers state and commercial surveillance and why privacy matters. You'll judge the 'nothing to hide' argument, the privacy-security trade-off, and whether accepting data collection is real consent.",
     "category": "economics-civics",
     "subject": "Civics",
     "topic": "Privacy rights",
@@ -72,14 +74,15 @@
         "misconceptions": ["Privacy is an outdated idea in the internet age.", "Privacy only matters to people who are personally targeted."] }
     ],
     "translations": {
-      "ko": { "title": "사생활과 감시",
+      "ko": { "title": "사생활과 감시", "description": "국가와 기업의 감시, 그리고 사생활이 중요한 이유를 다룹니다. '숨길 것이 없다' 논증, 사생활과 안보의 교환, 데이터 수집 동의가 진정한 동의인지 논증합니다.",
         "objectives": { "nothing-to-hide": "'숨길 것이 없다'는 논리는 타당한가?", "security-tradeoff": "안보를 위해 사생활을 얼마나 포기해야 하는가?", "corporate-consent": "데이터 수집에 동의하는 것은 진정한 동의인가?", "privacy-value": "사생활은 개인의 재화인가, 공동의 재화인가?" } },
-      "es": { "title": "Privacidad y vigilancia",
+      "es": { "title": "Privacidad y vigilancia", "description": "Trata la vigilancia estatal y comercial y por qué importa la privacidad. Usted juzgará el argumento de 'no tengo nada que ocultar', el equilibrio entre privacidad y seguridad y si aceptar la recogida de datos es consentimiento real.",
         "objectives": { "nothing-to-hide": "¿Funciona el argumento de «no tengo nada que ocultar»?", "security-tradeoff": "¿Cuánta privacidad debemos ceder por seguridad?", "corporate-consent": "¿Es un consentimiento real aceptar la recopilación de datos?", "privacy-value": "¿Es la privacidad un bien individual o colectivo?" } }
     }
   },
   {
     "title": "Capital Punishment",
+    "description": "Covers the main arguments for and against the death penalty. You'll weigh retribution and deterrence against wrongful convictions and unequal use, and argue whether execution violates human dignity.",
     "category": "philosophy-psychology",
     "subject": "Philosophy",
     "topic": "Ethics of punishment",
@@ -110,14 +113,15 @@
         "misconceptions": ["Anyone who opposes the death penalty thinks murder is not very serious.", "Most countries in the world still use the death penalty."] }
     ],
     "translations": {
-      "ko": { "title": "사형 제도",
+      "ko": { "title": "사형 제도", "description": "사형 제도에 대한 찬반 주요 논증을 다룹니다. 응보와 억지 효과를 오판과 불평등한 적용에 견주어 따지고, 사형이 인간 존엄을 침해하는지 논증합니다.",
         "objectives": { "retribution": "응보는 사형을 정당화하는가?", "deterrence": "억지 효과로 사형을 정당화할 수 있는가?", "irreversible-error": "오판의 위험이 문제를 결정하는가?", "dignity": "사형은 인간의 존엄성을 침해하는가?" } },
-      "es": { "title": "La pena de muerte",
+      "es": { "title": "La pena de muerte", "description": "Trata los principales argumentos a favor y en contra de la pena de muerte. Usted sopesará la retribución y la disuasión frente a las condenas erróneas y la aplicación desigual, y argumentará si la ejecución viola la dignidad humana.",
         "objectives": { "retribution": "¿Justifica el merecimiento la pena de muerte?", "deterrence": "¿Puede la disuasión justificar la ejecución?", "irreversible-error": "¿Decide la cuestión el riesgo de error?", "dignity": "¿Viola la ejecución la dignidad humana?" } }
     }
   },
   {
     "title": "Meritocracy and Desert",
+    "description": "Covers meritocracy and whether we deserve the rewards of talent and effort. You'll weigh Rawls and Nozick on desert and entitlement and argue whether meritocracy is just in practice.",
     "category": "philosophy-psychology",
     "subject": "Philosophy",
     "topic": "Distributive justice",
@@ -148,14 +152,15 @@
         "misconceptions": ["Standardized tests measure pure merit independent of background.", "Criticizing meritocracy means opposing all competition."] }
     ],
     "translations": {
-      "ko": { "title": "능력주의와 응분",
+      "ko": { "title": "능력주의와 응분", "description": "능력주의와 재능·노력의 보상을 받을 자격이 있는지를 다룹니다. 자격과 소유권에 관한 롤스와 노직의 견해를 비교하고, 능력주의가 현실에서 정의로운지 논증합니다.",
         "objectives": { "fair-ideal": "능력주의는 정의로운 이상인가?", "rawls-luck": "우리는 재능에 따른 보상을 받을 자격이 있는가?", "entitlement": "응분이 없어도 번 것에 대한 권리가 있는가?", "merit-reality": "능력주의는 연대를 해치거나 계급을 재생산하는가?" } },
-      "es": { "title": "La meritocracia y el merecimiento",
+      "es": { "title": "La meritocracia y el merecimiento", "description": "Trata la meritocracia y si merecemos las recompensas del talento y el esfuerzo. Usted sopesará a Rawls y Nozick sobre mérito y titularidad y argumentará si la meritocracia es justa en la práctica.",
         "objectives": { "fair-ideal": "¿Es la meritocracia un ideal justo?", "rawls-luck": "¿Merecemos las recompensas de nuestros talentos?", "entitlement": "¿Tenemos derecho a lo que ganamos aunque no lo merezcamos?", "merit-reality": "¿Daña la meritocracia la solidaridad o reproduce las clases?" } }
     }
   },
   {
     "title": "Nature and Nurture",
+    "description": "Covers heritability, twin studies and the nature-nurture debate. You'll explain what heritability shows, judge twin-study assumptions, and argue whether stressing genetics helps or harms.",
     "category": "philosophy-psychology",
     "subject": "Psychology",
     "topic": "Genes, environment and behavior",
@@ -186,14 +191,15 @@
         "misconceptions": ["Genetic influence means a trait is fixed destiny.", "Environmental explanations are always more hopeful than genetic ones."] }
     ],
     "translations": {
-      "ko": { "title": "본성과 양육",
+      "ko": { "title": "본성과 양육", "description": "유전율, 쌍둥이 연구, 본성과 양육 논쟁을 다룹니다. 유전율이 무엇을 보여주는지 설명하고, 쌍둥이 연구의 가정을 평가하며, 유전을 강조하는 것이 도움이 되는지 해로운지 논증합니다.",
         "objectives": { "heritability": "유전율은 실제로 무엇을 알려 주는가?", "twin-critique": "쌍둥이 연구를 얼마나 신뢰해야 하는가?", "interaction": "본성과 양육은 잘못된 이분법인가?", "politics": "유전을 강조하는 것은 위험한가, 유익한가?" } },
-      "es": { "title": "Naturaleza y crianza",
+      "es": { "title": "Naturaleza y crianza", "description": "Trata la heredabilidad, los estudios de gemelos y el debate naturaleza-crianza. Usted explicará qué muestra la heredabilidad, juzgará los supuestos de los estudios de gemelos y argumentará si destacar la genética ayuda o perjudica.",
         "objectives": { "heritability": "¿Qué nos dice realmente la heredabilidad?", "twin-critique": "¿Cuánto debemos confiar en los estudios de gemelos?", "interaction": "¿Es naturaleza frente a crianza una falsa dicotomía?", "politics": "¿Es peligroso o útil enfatizar la genética?" } }
     }
   },
   {
     "title": "Moral Intuitions and Moral Reasoning",
+    "description": "Covers trolley cases, Haidt's social intuitionism and Greene's critique of intuitions. You'll argue whether moral reasoning is mostly rationalization and whether intuitions count as evidence.",
     "category": "philosophy-psychology",
     "subject": "Psychology",
     "topic": "Moral psychology",
@@ -224,14 +230,15 @@
         "misconceptions": ["Reflective equilibrium simply accepts whatever people already believe.", "Moral reasoning can proceed without any starting judgments at all."] }
     ],
     "translations": {
-      "ko": { "title": "도덕적 직관과 도덕적 추론",
+      "ko": { "title": "도덕적 직관과 도덕적 추론", "description": "트롤리 사례, 하이트의 사회적 직관주의, 그린의 직관 비판을 다룹니다. 도덕적 추론이 대부분 사후 합리화인지, 직관이 도덕적 증거가 될 수 있는지 논증합니다.",
         "objectives": { "trolley": "밀어 떨어뜨리는 것은 왜 선로를 바꾸는 것과 다른가?", "intuitionism": "도덕적 추론은 대부분 사후 정당화인가?", "debunking": "원칙과 충돌하는 직관은 무시해야 하는가?", "reflective-equilibrium": "직관은 도덕적 증거가 될 수 있는가?" } },
-      "es": { "title": "Intuiciones morales y razonamiento moral",
+      "es": { "title": "Intuiciones morales y razonamiento moral", "description": "Trata los casos del tranvía, el intuicionismo social de Haidt y la crítica de Greene a las intuiciones. Usted argumentará si el razonamiento moral es sobre todo racionalización y si las intuiciones cuentan como evidencia.",
         "objectives": { "trolley": "¿Por qué empujar es distinto de desviar el tranvía?", "intuitionism": "¿Es el razonamiento moral sobre todo una justificación posterior?", "debunking": "¿Debemos anular las intuiciones que chocan con los principios?", "reflective-equilibrium": "¿Pueden las intuiciones contar como evidencia moral?" } }
     }
   },
   {
     "title": "The Stanford Prison Experiment and Its Critics",
+    "description": "Covers Zimbardo's prison study and the critiques of it. You'll judge whether situations overpower character, whether the researchers shaped the results, and how the study should be taught today.",
     "category": "philosophy-psychology",
     "subject": "Psychology",
     "topic": "Situationism and research ethics",
@@ -262,14 +269,15 @@
         "misconceptions": ["A flawed study has nothing to teach.", "If a conclusion is plausible, the study that dramatized it must be sound."] }
     ],
     "translations": {
-      "ko": { "title": "스탠퍼드 감옥 실험과 그 비판",
+      "ko": { "title": "스탠퍼드 감옥 실험과 그 비판", "description": "짐바르도의 교도소 실험과 그에 대한 비판을 다룹니다. 상황이 성격을 압도하는지, 연구자가 결과를 만들어 냈는지, 오늘날 이 연구를 어떻게 가르쳐야 하는지 논증합니다.",
         "objectives": { "situationism": "상황은 성격을 압도하는가?", "demand-characteristics": "간수들의 잔혹함은 연구자가 만들어 낸 것인가?", "identity-leadership": "잔혹함은 동조인가, 적극적 추종인가?", "legacy": "이 실험을 여전히 가르쳐야 하는가?" } },
-      "es": { "title": "El experimento de la prisión de Stanford y sus críticos",
+      "es": { "title": "El experimento de la prisión de Stanford y sus críticos", "description": "Trata el experimento de la prisión de Zimbardo y sus críticas. Usted juzgará si las situaciones dominan el carácter, si los investigadores moldearon los resultados y cómo debe enseñarse hoy el estudio.",
         "objectives": { "situationism": "¿Se impone la situación al carácter?", "demand-characteristics": "¿Fue la crueldad de los guardias producida por los investigadores?", "identity-leadership": "¿Es la crueldad conformidad o seguimiento comprometido?", "legacy": "¿Debe seguir enseñándose el experimento?" } }
     }
   },
   {
     "title": "Propaganda and Persuasion",
+    "description": "Covers what separates propaganda from legitimate persuasion. You'll defend a criterion, judge emotional appeals and manipulation for good causes, and argue whether propaganda can thrive in democracies.",
     "category": "philosophy-psychology",
     "subject": "Philosophy",
     "topic": "Ethics of persuasion",
@@ -300,14 +308,15 @@
         "misconceptions": ["Democracies are immune to propaganda because speech is free.", "Any message one disagrees with is propaganda."] }
     ],
     "translations": {
-      "ko": { "title": "선전과 설득",
+      "ko": { "title": "선전과 설득", "description": "선전과 정당한 설득을 구분하는 기준을 다룹니다. 기준을 옹호하고, 감정 호소와 좋은 목적을 위한 조작을 판단하며, 민주주의 안에서 선전이 번성할 수 있는지 논증합니다.",
         "objectives": { "define-propaganda": "선전과 정당한 설득을 구별하는 것은 무엇인가?", "emotion-reason": "감정에 호소하는 것은 조작인가?", "good-ends": "좋은 대의를 위한 조작은 허용되는가?", "democratic-propaganda": "선전은 민주주의 안에서도 번성할 수 있는가?" } },
-      "es": { "title": "Propaganda y persuasión",
+      "es": { "title": "Propaganda y persuasión", "description": "Trata qué distingue la propaganda de la persuasión legítima. Usted defenderá un criterio, juzgará las apelaciones emocionales y la manipulación por buenas causas, y argumentará si la propaganda prospera en democracia.",
         "objectives": { "define-propaganda": "¿Qué distingue la propaganda de la persuasión legítima?", "emotion-reason": "¿Es manipulador apelar a las emociones?", "good-ends": "¿Es aceptable la manipulación por buenas causas?", "democratic-propaganda": "¿Puede prosperar la propaganda dentro de las democracias?" } }
     }
   },
   {
     "title": "Advertising and Consumer Culture",
+    "description": "Covers whether advertising informs or manipulates, Galbraith versus Hayek, and consumer well-being. You'll argue whether consumption makes us happier and whether ads need tighter rules.",
     "category": "economics-civics",
     "subject": "Economics",
     "topic": "Advertising and consumer society",
@@ -338,14 +347,15 @@
         "misconceptions": ["Regulating advertising is the same as banning products.", "Adults are never influenced by advertising they recognize as advertising."] }
     ],
     "translations": {
-      "ko": { "title": "광고와 소비문화",
+      "ko": { "title": "광고와 소비문화", "description": "광고가 정보를 주는지 조작하는지, 갤브레이스와 하이에크의 논쟁, 소비자의 행복을 다룹니다. 소비가 우리를 더 행복하게 하는지, 광고 규제를 강화해야 하는지 논증합니다.",
         "objectives": { "inform-or-persuade": "광고는 주로 정보를 주는가, 조종하는가?", "created-wants": "광고가 만든 욕구는 진정한 우리의 욕구인가?", "positional": "소비문화는 우리를 더 행복하게 하는가?", "regulation": "광고를 더 엄격히 규제해야 하는가?" } },
-      "es": { "title": "La publicidad y la cultura de consumo",
+      "es": { "title": "La publicidad y la cultura de consumo", "description": "Trata si la publicidad informa o manipula, el debate entre Galbraith y Hayek y el bienestar del consumidor. Usted argumentará si el consumo nos hace más felices y si la publicidad necesita normas más estrictas.",
         "objectives": { "inform-or-persuade": "¿La publicidad sobre todo informa o manipula?", "created-wants": "¿Son nuestros los deseos creados por la publicidad?", "positional": "¿Nos hace más felices la cultura de consumo?", "regulation": "¿Debe regularse más estrictamente la publicidad?" } }
     }
   },
   {
     "title": "Universal Basic Income",
+    "description": "Covers the case for and against an unconditional basic income. You'll weigh freedom, universality versus targeting and the reciprocity objection, and judge what the pilot trials really show.",
     "category": "economics-civics",
     "subject": "Economics",
     "topic": "Welfare policy",
@@ -376,14 +386,15 @@
         "misconceptions": ["The Finnish trial proved UBI works for an entire country.", "One trial's results settle the debate either way."] }
     ],
     "translations": {
-      "ko": { "title": "기본소득",
+      "ko": { "title": "기본소득", "description": "무조건적 기본소득에 대한 찬반 논거를 다룹니다. 자유, 보편 지원과 선별 지원, 호혜성 반론을 따지고, 시범 사업이 실제로 무엇을 보여주는지 논증합니다.",
         "objectives": { "freedom": "기본소득은 실질적 자유를 확대하는가?", "targeting": "보편 지원이 선별 지원보다 나은가?", "reciprocity": "일하지 않기로 한 사람에게 지급하는 것은 불공정한가?", "evidence": "시범 사업은 실제로 무엇을 보여 주는가?" } },
-      "es": { "title": "La renta básica universal",
+      "es": { "title": "La renta básica universal", "description": "Trata los argumentos a favor y en contra de una renta básica incondicional. Usted sopesará la libertad, la universalidad frente a la focalización y la objeción de reciprocidad, y juzgará qué muestran realmente los programas piloto.",
         "objectives": { "freedom": "¿Amplía la renta básica la libertad real?", "targeting": "¿Es mejor la ayuda universal que la focalizada?", "reciprocity": "¿Es injusto pagar a quien elige no trabajar?", "evidence": "¿Qué muestran realmente los proyectos piloto?" } }
     }
   },
   {
     "title": "Globalization: Winners and Losers",
+    "description": "Covers the gains and losses of globalization, the elephant curve and the China shock. You'll judge its overall effect, trade versus technology in lost jobs, and Rodrik's trilemma.",
     "category": "economics-civics",
     "subject": "Economics",
     "topic": "Globalization",
@@ -414,14 +425,15 @@
         "misconceptions": ["Globalization is an unstoppable natural force that policy cannot shape.", "Opposing some trade agreements means opposing all trade."] }
     ],
     "translations": {
-      "ko": { "title": "세계화: 승자와 패자",
+      "ko": { "title": "세계화: 승자와 패자", "description": "세계화의 이익과 손실, 코끼리 곡선, 차이나 쇼크를 다룹니다. 전반적 효과, 일자리 감소에서 무역과 기술의 비중, 로드릭의 트릴레마를 판단하고 논증합니다.",
         "objectives": { "net-benefit": "세계화는 전체적으로 좋았는가?", "elephant-curve": "누가 승자이고 누가 패자였는가?", "trade-or-technology": "일자리 상실의 원인은 무역인가, 기술인가?", "trilemma": "통합과 민주주의 중 하나를 선택해야 하는가?" } },
-      "es": { "title": "Globalización: ganadores y perdedores",
+      "es": { "title": "Globalización: ganadores y perdedores", "description": "Trata las ganancias y pérdidas de la globalización, la curva del elefante y el shock de China. Usted juzgará su efecto global, el papel del comercio frente a la tecnología en la pérdida de empleos y el trilema de Rodrik.",
         "objectives": { "net-benefit": "¿Ha sido buena la globalización en conjunto?", "elephant-curve": "¿Quiénes ganaron y quiénes perdieron?", "trade-or-technology": "¿Tiene la culpa de los empleos perdidos el comercio o la tecnología?", "trilemma": "¿Debemos elegir entre integración y democracia?" } }
     }
   },
   {
     "title": "Social Media and Democracy",
+    "description": "Covers social media's effects on democratic life. You'll judge whether it has helped or harmed, test the filter-bubble claim, and argue who should decide what spreads online.",
     "category": "economics-civics",
     "subject": "Civics",
     "topic": "Media and democratic politics",
@@ -452,14 +464,15 @@
         "misconceptions": ["Removing false content is simple because falsehood is always obvious.", "Any regulation of platforms is censorship."] }
     ],
     "translations": {
-      "ko": { "title": "소셜 미디어와 민주주의",
+      "ko": { "title": "소셜 미디어와 민주주의", "description": "소셜 미디어가 민주주의에 미치는 영향을 다룹니다. 도움이 되었는지 해가 되었는지 판단하고, 필터 버블 주장을 검토하며, 온라인 확산을 누가 결정해야 하는지 논증합니다.",
         "objectives": { "net-effect": "소셜 미디어는 민주주의에 좋았는가, 나빴는가?", "echo-chambers": "필터 버블이 양극화를 낳는가?", "public-sphere": "진짜 피해는 공론장에 있는가?", "regulate": "온라인에서 무엇이 퍼질지 누가 결정해야 하는가?" } },
-      "es": { "title": "Las redes sociales y la democracia",
+      "es": { "title": "Las redes sociales y la democracia", "description": "Trata los efectos de las redes sociales en la vida democrática. Usted juzgará si han ayudado o perjudicado, examinará la tesis de las burbujas de filtro y argumentará quién debe decidir qué se difunde en línea.",
         "objectives": { "net-effect": "¿Han sido las redes sociales buenas o malas para la democracia?", "echo-chambers": "¿Impulsan las burbujas de filtro la polarización?", "public-sphere": "¿Está el verdadero daño en la esfera pública?", "regulate": "¿Quién debe decidir qué se difunde en internet?" } }
     }
   },
   {
     "title": "The Moral Status of Animals",
+    "description": "Covers sentience, speciesism and animal rights in Singer and Regan. You'll argue what grounds moral status, whether speciesism is like racism, and whether the argument from marginal cases works.",
     "category": "philosophy-psychology",
     "subject": "Philosophy",
     "topic": "Animal ethics",
@@ -490,9 +503,9 @@
         "misconceptions": ["The argument claims infants matter less than animals.", "Pointing out an inconsistency settles which belief to give up."] }
     ],
     "translations": {
-      "ko": { "title": "동물의 도덕적 지위",
+      "ko": { "title": "동물의 도덕적 지위", "description": "싱어와 리건의 감응력, 종차별주의, 동물의 권리를 다룹니다. 도덕적 지위의 근거, 종차별주의가 인종차별과 같은지, 가장자리 사례 논증이 성공하는지 논증합니다.",
         "objectives": { "suffering": "고통을 느끼는 능력이 도덕적 지위를 부여하는가?", "speciesism": "종차별주의는 인종차별과 비슷한가?", "rights-vs-welfare": "동물은 권리를 가지는가, 복지 이익만 가지는가?", "marginal-cases": "주변적 사례 논증은 성공하는가?" } },
-      "es": { "title": "El estatus moral de los animales",
+      "es": { "title": "El estatus moral de los animales", "description": "Trata la sintiencia, el especismo y los derechos de los animales en Singer y Regan. Usted argumentará qué fundamenta el estatus moral, si el especismo se parece al racismo y si funciona el argumento de los casos marginales.",
         "objectives": { "suffering": "¿Es la capacidad de sufrir lo que da estatus moral?", "speciesism": "¿Es el especismo como el racismo?", "rights-vs-welfare": "¿Tienen los animales derechos o solo intereses de bienestar?", "marginal-cases": "¿Tiene éxito el argumento de los casos marginales?" } }
     }
   }

@@ -52,6 +52,12 @@ else
                     <label>Title <span class="lang-source">English: @view.Title</span>
                         <input @bind="form.Title" maxlength="@ExamLanguageService.MaxTitle" lang="@l.Language" autocomplete="off" />
                     </label>
+                    @if (!string.IsNullOrWhiteSpace(view.Description))
+                    {
+                        <label>Description on the exam card <span class="lang-source">English: @view.Description</span>
+                            <textarea rows="2" @bind="form.Description" maxlength="@ExamDescriptions.MaxLength" lang="@l.Language"></textarea>
+                        </label>
+                    }
                     @if (!string.IsNullOrWhiteSpace(view.Instructions))
                     {
                         <label>Instructions shown to students <span class="lang-source">English: @view.Instructions</span>
@@ -136,7 +142,7 @@ else
             foreach (var l in view.Languages)
                 forms[l.Language] = new ExamTextsForm
                 {
-                    Title = l.Title, Instructions = l.Instructions,
+                    Title = l.Title, Description = l.Description, Instructions = l.Instructions,
                     ObjectiveTitles = new Dictionary<string, string>(l.ObjectiveTitles, StringComparer.Ordinal),
                 };
         loaded = true;

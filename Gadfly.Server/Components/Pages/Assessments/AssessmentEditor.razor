@@ -220,7 +220,7 @@ else
     private static AssessmentDetails Copy(AssessmentDetails d) => new()
     {
         Id = d.Id, CourseId = d.CourseId, CollectionId = d.CollectionId, Title = d.Title, Subject = d.Subject, Topic = d.Topic, Mode = d.Mode,
-        DurationMinutes = d.DurationMinutes, QuestionLimit = d.QuestionLimit, Difficulty = d.Difficulty, Instructions = d.Instructions,
+        DurationMinutes = d.DurationMinutes, QuestionLimit = d.QuestionLimit, Difficulty = d.Difficulty, Description = d.Description, Instructions = d.Instructions,
     };
 
     public async ValueTask DisposeAsync()
@@ -295,6 +295,8 @@ else
                         </select>
                     </label>
                 </div>
+                <label>Description on the student's exam card <span class="hint">(a sentence or two on what the exam covers)</span>
+                    <textarea rows="2" @bind="details.Description" maxlength="@ExamDescriptions.MaxLength"></textarea></label>
                 <label>Instructions shown to students <textarea rows="4" @bind="details.Instructions" maxlength="4000"></textarea></label>
             </fieldset>
             @if (Editable)

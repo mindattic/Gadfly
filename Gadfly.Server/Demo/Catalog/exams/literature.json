@@ -3,6 +3,7 @@
 [
   {
     "title": "Homer's Odyssey and the Oral Epic",
+    "description": "How Homer's Odyssey was composed and told: epic conventions, oral-formulaic verse, the sacred duty of hospitality and Odysseus's cunning on his long way home.",
     "category": "literature",
     "subject": "Literature",
     "topic": "Ancient Greek epic",
@@ -32,16 +33,17 @@
         "misconceptions": ["Odysseus is admired mainly for physical strength.", "The Odyssey is the story of the Trojan War itself."] }
     ],
     "translations": {
-      "ko": { "title": "호메로스의 『오디세이아』와 구전 서사시",
+      "ko": { "title": "호메로스의 『오디세이아』와 구전 서사시", "description": "호메로스의 『오디세이아』가 만들어지고 전해진 방식: 서사시의 관습, 구전 정형구 시, 환대라는 신성한 의무, 그리고 귀향길에서 보여 준 오디세우스의 지략을 다룹니다.",
         "instructions": "시험관이 호메로스의 『오디세이아』에 대해 이야기합니다. 이 시가 어떻게 만들어졌는지, 이야기가 어떻게 전개되는지, 무엇을 중요하게 여기는지 자신의 말로 설명하세요. 모르면 \"모르겠습니다\"라고 말하세요.",
         "objectives": { "epic-conventions": "서사시의 관습 설명하기", "oral-formulaic": "구전 정형구 창작 설명하기", "xenia": "환대(크세니아)의 역할 설명하기", "metis-nostos": "오디세우스의 영웅성과 귀향 주제 설명하기" } },
-      "es": { "title": "La Odisea de Homero y la épica oral",
+      "es": { "title": "La Odisea de Homero y la épica oral", "description": "Cómo se compuso y se narró la Odisea de Homero: las convenciones épicas, el verso oral-formulaico, el deber sagrado de la hospitalidad y la astucia de Odiseo en su largo regreso a casa.",
         "instructions": "El examinador conversará con usted sobre la Odisea de Homero. Explique con sus propias palabras cómo se compuso el poema, cómo se narra su historia y qué valores defiende. Diga \"No sé\" si no lo sabe.",
         "objectives": { "epic-conventions": "Explicar las convenciones de la épica", "oral-formulaic": "Explicar la composición oral formularia", "xenia": "Explicar el papel de la hospitalidad (xenia)", "metis-nostos": "Explicar el heroísmo de Odiseo y el tema del regreso" } }
     }
   },
   {
     "title": "Greek Tragedy: Sophocles' Oedipus the King",
+    "description": "How Greek tragedy was staged, and how Oedipus the King uses dramatic irony, Aristotle's reversal and recognition, and the hero's hamartia to raise the question of fate.",
     "category": "literature",
     "subject": "Literature",
     "topic": "Ancient Greek drama",
@@ -71,16 +73,17 @@
         "misconceptions": ["Oedipus falls because he is a wicked man.", "Hamartia always means a single personality flaw such as pride."] }
     ],
     "translations": {
-      "ko": { "title": "그리스 비극: 소포클레스의 『오이디푸스 왕』",
+      "ko": { "title": "그리스 비극: 소포클레스의 『오이디푸스 왕』", "description": "그리스 비극이 공연된 방식, 그리고 『오이디푸스 왕』이 극적 아이러니, 아리스토텔레스의 반전과 발견, 주인공의 하마르티아를 통해 운명의 문제를 제기하는 방식을 다룹니다.",
         "instructions": "시험관이 그리스 비극과 소포클레스의 『오이디푸스 왕』에 대해 이야기합니다. 이 극이 어떻게 구성되어 있고 왜 관객에게 깊은 감동을 주는지 자신의 말로 설명하세요. 모르면 \"모르겠습니다\"라고 말하세요.",
         "objectives": { "performance": "그리스 비극의 공연 방식 설명하기", "dramatic-irony": "『오이디푸스 왕』의 극적 아이러니 설명하기", "aristotle": "아리스토텔레스의 개념을 플롯에 적용하기", "hamartia": "하마르티아와 운명의 문제 설명하기" } },
-      "es": { "title": "La tragedia griega: Edipo rey de Sófocles",
+      "es": { "title": "La tragedia griega: Edipo rey de Sófocles", "description": "Cómo se representaba la tragedia griega y cómo Edipo rey usa la ironía dramática, la peripecia y la anagnórisis de Aristóteles y la hamartía del héroe para plantear la cuestión del destino.",
         "instructions": "El examinador conversará con usted sobre la tragedia griega y Edipo rey de Sófocles. Explique con sus propias palabras cómo funciona la obra y por qué conmueve a su público. Diga \"No sé\" si no lo sabe.",
         "objectives": { "performance": "Describir cómo se representaba la tragedia griega", "dramatic-irony": "Explicar la ironía dramática en Edipo rey", "aristotle": "Aplicar los conceptos de Aristóteles a la trama", "hamartia": "Explicar la hamartia y la cuestión del destino" } }
     }
   },
   {
     "title": "Shakespeare's Hamlet and Revenge Tragedy",
+    "description": "How Hamlet reworks the conventions of revenge tragedy, and what its soliloquies, its play-within-a-play and its shifts between verse and prose reveal about character.",
     "category": "literature",
     "subject": "Literature",
     "topic": "Elizabethan drama",
@@ -110,16 +113,17 @@
         "misconceptions": ["Blank verse means poetry with no regular rhythm.", "All of Shakespeare's plays are written entirely in rhyme."] }
     ],
     "translations": {
-      "ko": { "title": "셰익스피어의 『햄릿』과 복수 비극",
+      "ko": { "title": "셰익스피어의 『햄릿』과 복수 비극", "description": "『햄릿』이 복수 비극의 관습을 새롭게 다루는 방식, 그리고 독백, 극중극, 운문과 산문 사이의 전환이 인물에 대해 드러내는 것을 다룹니다.",
         "instructions": "시험관이 셰익스피어의 『햄릿』에 대해 이야기합니다. 이 극이 복수 비극을 어떻게 활용하고 변화시키는지, 셰익스피어가 햄릿의 내면을 어떻게 드러내는지 자신의 말로 설명하세요. 모르면 \"모르겠습니다\"라고 말하세요.",
         "objectives": { "revenge-tragedy": "『햄릿』이 복수 비극을 활용하는 방식 설명하기", "soliloquy": "독백과 그것이 드러내는 것 설명하기", "mousetrap": "극중극 설명하기", "verse-prose": "운문과 산문의 쓰임 설명하기" } },
-      "es": { "title": "Hamlet de Shakespeare y la tragedia de venganza",
+      "es": { "title": "Hamlet de Shakespeare y la tragedia de venganza", "description": "Cómo Hamlet reelabora las convenciones de la tragedia de venganza y qué revelan sobre los personajes sus soliloquios, su obra dentro de la obra y sus cambios entre verso y prosa.",
         "instructions": "El examinador conversará con usted sobre Hamlet de Shakespeare. Explique con sus propias palabras cómo la obra usa y transforma la tragedia de venganza y cómo Shakespeare revela la mente de Hamlet. Diga \"No sé\" si no lo sabe.",
         "objectives": { "revenge-tragedy": "Explicar cómo Hamlet usa la tragedia de venganza", "soliloquy": "Explicar el soliloquio y lo que revela", "mousetrap": "Explicar el teatro dentro del teatro", "verse-prose": "Explicar el uso del verso y la prosa" } }
     }
   },
   {
     "title": "The Sonnet: Petrarchan and Shakespearean Forms",
+    "description": "The sonnet's fourteen lines and iambic pentameter, the Petrarchan and Shakespearean forms and their rhyme schemes, and how the turn and structure of a sonnet shape its meaning.",
     "category": "literature",
     "subject": "Literature",
     "topic": "Poetic form",
@@ -149,16 +153,17 @@
         "misconceptions": ["Form is just decoration with no effect on meaning."] }
     ],
     "translations": {
-      "ko": { "title": "소네트: 페트라르카식과 셰익스피어식",
+      "ko": { "title": "소네트: 페트라르카식과 셰익스피어식", "description": "소네트의 14행과 약강 오보격, 페트라르카식과 셰익스피어식 형식과 그 각운, 그리고 소네트의 전환과 구조가 의미를 만드는 방식을 다룹니다.",
         "instructions": "시험관이 소네트에 대해 이야기합니다. 소네트의 형식이 어떻게 짜여 있고 그 구조가 시의 내용을 어떻게 형성하는지 자신의 말로 설명하세요. 모르면 \"모르겠습니다\"라고 말하세요.",
         "objectives": { "meter": "소네트의 기본 형식과 운율 설명하기", "petrarchan": "페트라르카식 소네트 설명하기", "shakespearean": "셰익스피어식 소네트 설명하기", "form-meaning": "구조가 의미를 형성하는 방식 설명하기" } },
-      "es": { "title": "El soneto: formas petrarquista y shakespeariana",
+      "es": { "title": "El soneto: formas petrarquista y shakespeariana", "description": "Los catorce versos y el pentámetro yámbico del soneto, las formas petrarquista y shakespeariana con sus esquemas de rima, y cómo el giro y la estructura del soneto dan forma a su sentido.",
         "instructions": "El examinador conversará con usted sobre el soneto. Explique con sus propias palabras cómo se construyen sus formas y cómo la estructura moldea lo que dice un soneto. Diga \"No sé\" si no lo sabe.",
         "objectives": { "meter": "Explicar la forma básica y el metro del soneto", "petrarchan": "Describir el soneto petrarquista", "shakespearean": "Describir el soneto shakespeariano", "form-meaning": "Explicar cómo la estructura moldea el sentido" } }
     }
   },
   {
     "title": "Don Quixote and the Modern Novel",
+    "description": "How Don Quixote parodies chivalric romance, how Quixote and Sancho change each other, how the novel plays with its own fiction, and why it is called the first modern novel.",
     "category": "literature",
     "subject": "Literature",
     "topic": "Spanish Golden Age prose",
@@ -188,16 +193,17 @@
         "misconceptions": ["It is called the first novel simply because it was the first long prose story ever written."] }
     ],
     "translations": {
-      "ko": { "title": "『돈키호테』와 근대 소설",
+      "ko": { "title": "『돈키호테』와 근대 소설", "description": "『돈키호테』가 기사도 로맨스를 패러디하는 방식, 돈키호테와 산초가 서로를 변화시키는 과정, 소설이 자기 허구를 가지고 노는 방식, 그리고 최초의 근대 소설로 불리는 이유를 다룹니다.",
         "instructions": "시험관이 세르반테스의 『돈키호테』에 대해 이야기합니다. 이 작품이 무엇을 패러디하는지, 자기 서술을 어떻게 가지고 노는지, 왜 근대 소설의 출발점으로 불리는지 자신의 말로 설명하세요. 모르면 \"모르겠습니다\"라고 말하세요.",
         "objectives": { "parody": "기사도 로맨스의 패러디로서 소설 설명하기", "characters": "돈키호테와 산초가 서로를 변화시키는 방식 설명하기", "metafiction": "소설의 메타픽션 설명하기", "modern-novel": "최초의 근대 소설로 불리는 이유 설명하기" } },
-      "es": { "title": "Don Quijote y la novela moderna",
+      "es": { "title": "Don Quijote y la novela moderna", "description": "Cómo Don Quijote parodia los libros de caballerías, cómo Quijote y Sancho se transforman mutuamente, cómo la novela juega con su propia ficción y por qué se la llama la primera novela moderna.",
         "instructions": "El examinador conversará con usted sobre Don Quijote de Cervantes. Explique con sus propias palabras qué parodia el libro, cómo juega con su propia narración y por qué se le considera una novela moderna fundacional. Diga \"No sé\" si no lo sabe.",
         "objectives": { "parody": "Explicar la novela como parodia de los libros de caballerías", "characters": "Explicar cómo don Quijote y Sancho se transforman mutuamente", "metafiction": "Explicar la metaficción de la novela", "modern-novel": "Explicar por qué se le llama la primera novela moderna" } }
     }
   },
   {
     "title": "The Tale of Genji and Heian Court Literature",
+    "description": "Murasaki Shikibu's Tale of Genji and the Heian court: why women wrote much of its vernacular literature, the role of poetry in the tale, and the gentle sorrow of mono no aware.",
     "category": "literature",
     "subject": "Literature",
     "topic": "Classical Japanese literature",
@@ -227,16 +233,17 @@
         "misconceptions": ["Mono no aware means despair or tragedy in the Western sense."] }
     ],
     "translations": {
-      "ko": { "title": "『겐지 이야기』와 헤이안 궁정 문학",
+      "ko": { "title": "『겐지 이야기』와 헤이안 궁정 문학", "description": "무라사키 시키부의 『겐지 이야기』와 헤이안 궁정: 여성이 그 시대 일본어 문학의 상당 부분을 쓴 이유, 이야기 속 시의 역할, 그리고 모노노아와레의 잔잔한 슬픔을 다룹니다.",
         "instructions": "시험관이 무라사키 시키부의 『겐지 이야기』에 대해 이야기합니다. 이 작품이 나온 세계, 쓰인 방식, 작품이 표현하는 정서를 자신의 말로 설명하세요. 모르면 \"모르겠습니다\"라고 말하세요.",
         "objectives": { "context": "작품과 궁정 배경 설명하기", "kana": "헤이안 시대 자국어 문학을 여성이 많이 쓴 이유 설명하기", "waka": "이야기 속 시의 역할 설명하기", "mono-no-aware": "모노노아와레 설명하기" } },
-      "es": { "title": "La historia de Genji y la literatura de la corte Heian",
+      "es": { "title": "La historia de Genji y la literatura de la corte Heian", "description": "La Historia de Genji de Murasaki Shikibu y la corte Heian: por qué las mujeres escribieron buena parte de su literatura vernácula, el papel de la poesía en el relato y la suave tristeza del mono no aware.",
         "instructions": "El examinador conversará con usted sobre La historia de Genji de Murasaki Shikibu. Explique con sus propias palabras el mundo del que surgió, cómo está escrita y la sensibilidad que expresa. Diga \"No sé\" si no lo sabe.",
         "objectives": { "context": "Describir la obra y su entorno cortesano", "kana": "Explicar por qué las mujeres escribieron gran parte de la literatura vernácula Heian", "waka": "Explicar el papel de la poesía en el relato", "mono-no-aware": "Explicar el mono no aware" } }
     }
   },
   {
     "title": "Tang Dynasty Poetry: Li Bai and Du Fu",
+    "description": "The golden age of Chinese poetry: poetry's place in Tang society, the rules of regulated verse and the quatrain, and the contrasting voices of the free-spirited Li Bai and the grave Du Fu.",
     "category": "literature",
     "subject": "Literature",
     "topic": "Classical Chinese poetry",
@@ -266,16 +273,17 @@
         "misconceptions": ["Du Fu and Li Bai wrote in the same carefree style."] }
     ],
     "translations": {
-      "ko": { "title": "당나라 시: 이백과 두보",
+      "ko": { "title": "당나라 시: 이백과 두보", "description": "중국 시의 황금기: 당나라 사회에서 시가 차지한 위치, 율시와 절구의 규칙, 그리고 자유분방한 이백과 진중한 두보의 대조적인 목소리를 다룹니다.",
         "instructions": "시험관이 당나라 시에 대해 이야기합니다. 당나라 시인들이 쓴 형식과 이백과 두보의 차이를 자신의 말로 설명하세요. 모르면 \"모르겠습니다\"라고 말하세요.",
         "objectives": { "context": "당나라 사회에서 시가 차지한 위치 설명하기", "forms": "율시와 절구 설명하기", "li-bai": "이백 시의 특징 설명하기", "du-fu": "두보 시의 특징 설명하기" } },
-      "es": { "title": "La poesía de la dinastía Tang: Li Bai y Du Fu",
+      "es": { "title": "La poesía de la dinastía Tang: Li Bai y Du Fu", "description": "La edad de oro de la poesía china: el lugar de la poesía en la sociedad Tang, las reglas del verso regulado y la cuarteta, y las voces contrastantes del libre Li Bai y del grave Du Fu.",
         "instructions": "El examinador conversará con usted sobre la poesía de la dinastía Tang. Explique con sus propias palabras las formas que usaron los poetas Tang y en qué se diferencian Li Bai y Du Fu. Diga \"No sé\" si no lo sabe.",
         "objectives": { "context": "Explicar el lugar de la poesía en la sociedad Tang", "forms": "Describir el verso regulado y la cuarteta", "li-bai": "Caracterizar la poesía de Li Bai", "du-fu": "Caracterizar la poesía de Du Fu" } }
     }
   },
   {
     "title": "Sijo: Korea's Classical Verse Form",
+    "description": "Korea's sijo: its three-line structure, the twist that opens the third line, its history as sung verse from Goryeo through Joseon, and who wrote sijo and why.",
     "category": "literature",
     "subject": "Literature",
     "topic": "Classical Korean poetry",
@@ -305,16 +313,17 @@
         "misconceptions": ["Only male aristocrats wrote sijo."] }
     ],
     "translations": {
-      "ko": { "title": "시조: 한국의 고전 시가 형식",
+      "ko": { "title": "시조: 한국의 고전 시가 형식", "description": "한국의 시조: 3장 구조, 종장 첫머리의 전환, 고려에서 조선에 이르는 노래로서의 역사, 그리고 누가 왜 시조를 지었는지를 다룹니다.",
         "instructions": "시험관이 한국의 고전 시인 시조에 대해 이야기합니다. 시조가 어떻게 짜여 있는지, 누가 시조를 지었는지, 무엇을 표현했는지 자신의 말로 설명하세요. 모르면 \"모르겠습니다\"라고 말하세요.",
         "objectives": { "structure": "시조의 구조 설명하기", "turn": "종장의 전환 설명하기", "history": "시조의 역사와 연행 방식 설명하기", "poets": "시조를 지은 사람들과 그 이유 설명하기" } },
-      "es": { "title": "El sijo: la forma poética clásica de Corea",
+      "es": { "title": "El sijo: la forma poética clásica de Corea", "description": "El sijo coreano: su estructura de tres versos, el giro que abre el tercer verso, su historia como verso cantado desde Goryeo hasta Joseon, y quién escribía sijo y por qué.",
         "instructions": "El examinador conversará con usted sobre el sijo, el poema clásico coreano. Explique con sus propias palabras cómo se construye un sijo, quiénes lo escribieron y qué expresaban. Diga \"No sé\" si no lo sabe.",
         "objectives": { "structure": "Describir la estructura de un sijo", "turn": "Explicar el giro del tercer verso", "history": "Explicar la historia y la interpretación del sijo", "poets": "Explicar quiénes escribieron sijo y por qué" } }
     }
   },
   {
     "title": "The Epic of Sundiata and the Griot Tradition",
+    "description": "The Epic of Sundiata, Mali's founding story: its heroic pattern, the griot as historian and performer, and how a living oral tradition differs from a fixed written text.",
     "category": "literature",
     "subject": "Literature",
     "topic": "West African oral literature",
@@ -344,16 +353,17 @@
         "misconceptions": ["The written translation is the original, correct version of the epic.", "Oral literature is less sophisticated than written literature."] }
     ],
     "translations": {
-      "ko": { "title": "순디아타 서사시와 그리오 전통",
+      "ko": { "title": "순디아타 서사시와 그리오 전통", "description": "말리의 건국 이야기인 『순디아타 서사시』: 영웅 서사의 유형, 역사가이자 공연자로서의 그리오, 그리고 살아 있는 구전 전통이 고정된 문자 텍스트와 다른 점을 다룹니다.",
         "instructions": "시험관이 순디아타 서사시에 대해 이야기합니다. 이 서사시가 무엇을 이야기하는지, 누가 그것을 이어 가는지, 구전 문학이 기록된 텍스트와 어떻게 다른지 자신의 말로 설명하세요. 모르면 \"모르겠습니다\"라고 말하세요.",
         "objectives": { "story": "이야기와 그 역사적 배경 요약하기", "hero-pattern": "서사시의 영웅 서사 유형 설명하기", "griots": "그리오의 역할 설명하기", "orality": "구전 문학과 기록된 텍스트의 차이 설명하기" } },
-      "es": { "title": "La epopeya de Sundiata y la tradición de los griots",
+      "es": { "title": "La epopeya de Sundiata y la tradición de los griots", "description": "La Epopeya de Sundiata, relato fundacional de Malí: su patrón heroico, el griot como historiador e intérprete, y en qué se diferencia una tradición oral viva de un texto escrito fijo.",
         "instructions": "El examinador conversará con usted sobre la epopeya de Sundiata. Explique con sus propias palabras qué narra la epopeya, quiénes la mantienen viva y en qué se diferencia la literatura oral de los textos escritos. Diga \"No sé\" si no lo sabe.",
         "objectives": { "story": "Resumir la historia y su trasfondo histórico", "hero-pattern": "Explicar el patrón heroico de la epopeya", "griots": "Explicar el papel del griot", "orality": "Explicar en qué se diferencia la literatura oral de los textos escritos" } }
     }
   },
   {
     "title": "Frankenstein: Gothic Fiction and Romanticism",
+    "description": "How Mary Shelley's Frankenstein uses a frame narrative, blends the Gothic with Romanticism, portrays the creature, and asks who is responsible for what knowledge creates.",
     "category": "literature",
     "subject": "Literature",
     "topic": "Nineteenth-century English novel",
@@ -383,10 +393,10 @@
         "misconceptions": ["The novel simply says that all science is evil."] }
     ],
     "translations": {
-      "ko": { "title": "『프랑켄슈타인』: 고딕 소설과 낭만주의",
+      "ko": { "title": "『프랑켄슈타인』: 고딕 소설과 낭만주의", "description": "메리 셸리의 『프랑켄슈타인』이 액자 서술을 활용하고, 고딕과 낭만주의를 결합하며, 피조물을 그려 내는 방식, 그리고 지식이 만들어 낸 것에 누가 책임지는지 묻는 방식을 다룹니다.",
         "instructions": "시험관이 메리 셸리의 『프랑켄슈타인』에 대해 이야기합니다. 이 소설이 어떻게 서술되는지, 고딕과 낭만주의 전통을 어떻게 활용하는지, 창조와 책임에 대해 무엇을 묻는지 자신의 말로 설명하세요. 모르면 \"모르겠습니다\"라고 말하세요.",
         "objectives": { "frame": "소설의 액자식 구성 설명하기", "gothic-romantic": "소설의 고딕적·낭만주의적 요소 설명하기", "creature": "피조물이 그려지는 방식 설명하기", "responsibility": "지식과 책임에 관한 소설의 질문 설명하기" } },
-      "es": { "title": "Frankenstein: la novela gótica y el Romanticismo",
+      "es": { "title": "Frankenstein: la novela gótica y el Romanticismo", "description": "Cómo Frankenstein de Mary Shelley usa un relato marco, combina lo gótico con el Romanticismo, retrata a la criatura y pregunta quién es responsable de lo que crea el conocimiento.",
         "instructions": "El examinador conversará con usted sobre Frankenstein de Mary Shelley. Explique con sus propias palabras cómo se narra la novela, cómo usa las tradiciones gótica y romántica y qué plantea sobre la creación y la responsabilidad. Diga \"No sé\" si no lo sabe.",
         "objectives": { "frame": "Explicar el relato enmarcado de la novela", "gothic-romantic": "Explicar los elementos góticos y románticos de la novela", "creature": "Explicar cómo se retrata a la criatura", "responsibility": "Explicar lo que plantea la novela sobre el conocimiento y la responsabilidad" } }
     }

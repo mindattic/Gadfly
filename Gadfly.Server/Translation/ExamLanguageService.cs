@@ -24,7 +24,7 @@ public sealed record SourceObjective(string Key, string Title);
 
 /// <summary>One language's texts (GAD-T540): what a student taking the exam in that language reads.</summary>
 public sealed record ExamTextsView(string Language, bool Offered, string Title, string? Instructions, IReadOnlyDictionary<string, string> ObjectiveTitles,
-    ExamLocalizationStatus? Status, DateTimeOffset? UpdatedAt, DateTimeOffset? ApprovedAt, IReadOnlyList<string> Missing)
+    ExamLocalizationStatus? Status, DateTimeOffset? UpdatedAt, DateTimeOffset? ApprovedAt, IReadOnlyList<string> Missing, string? Description = null)
 {
     /// <summary>No texts exist yet for this language: students choosing it read the English texts.</summary>
     public bool Empty => Status is null;
@@ -32,12 +32,14 @@ public sealed record ExamTextsView(string Language, bool Offered, string Title, 
 
 /// <summary>The exam's source texts and every other supported language's texts.</summary>
 public sealed record ExamLocalizationsView(Guid ExamId, string Title, string? Instructions, IReadOnlyList<SourceObjective> Objectives,
-    IReadOnlyList<ExamTextsView> Languages, bool CanEdit, bool MockTranslation);
+    IReadOnlyList<ExamTextsView> Languages, bool CanEdit, bool MockTranslation, string? Description = null);
 
 /// <summary>The texts an instructor saves for one language.</summary>
 public sealed class ExamTextsForm
 {
     public string Title { get; set; } = "";
+    /// <summary>GAD-T879: the exam card's description in this language.</summary>
+    public string? Description { get; set; }
     public string? Instructions { get; set; }
     public Dictionary<string, string> ObjectiveTitles { get; set; } = new(StringComparer.Ordinal);
 }
@@ -132,9 +134,9 @@ public sealed class ExamLanguageService(GadflyDbContext db, ITenantContext tenan
             var row = rows.FirstOrDefault(r => ExamLanguage.Normalize(r.Language) == t);
             var titles = row is null ? new Dictionary<string, string>(StringComparer.Ordinal) : ReadTitles(row.ObjectiveTitlesJson);
             return new ExamTextsView(t, offered.Contains(t), row?.Title ?? "", row?.Instructions, titles, row?.Status, row?.UpdatedAt, row?.ApprovedAt,
-                Missing(exam.Instructions, objectives, row, titles));
+                Missing(exam.Instructions, exam.Description, objectives, row, titles), row?.Description);
         }).ToList();
-        return new ExamLocalizationsView(exam.Id, exam.Title, exam.Instructions, objectives, views, CanEdit, panel.IsMock);
+        return new ExamLocalizationsView(exam.Id, exam.Title, exam.Instructions, objectives, views, CanEdit, panel.IsMock, exam.Description);
     }
 
     /// <summary>
@@ -157,7 +159,7 @@ public sealed class ExamLanguageService(GadflyDbContext db, ITenantContext tenan
         var objectives = await SourceObjectivesAsync(org, examId, ct);
 
         var translations = new TranslationService(db, tenant, panel, model, meter);
-        var batch = await translations.TranslateAsync([exam.Title, exam.Instructions, .. objectives.Select(o => o.Title)], ExamLanguage.English, lang,
+        var batch = await translations.TranslateAsync([exam.Title, exam.Description, exam.Instructions, .. objectives.Select(o => o.Title)], ExamLanguage.English, lang,
             "exam-texts", ct: ct);
         if (batch.Error is not null) return new(false, batch.Error);
         string T(string? s) => batch.Of(s)?.Text ?? s ?? "";
@@ -170,6 +172,7 @@ public sealed class ExamLanguageService(GadflyDbContext db, ITenantContext tenan
             db.ExamLocalizations.Add(row);
         }
         row.Title = Cap(T(exam.Title), MaxTitle);
+        row.Description = string.IsNullOrWhiteSpace(exam.Description) ? null : Cap(T(exam.Description), ExamDescriptions.MaxLength);
         row.Instructions = string.IsNullOrWhiteSpace(exam.Instructions) ? null : Cap(T(exam.Instructions), MaxInstructions);
         row.ObjectiveTitlesJson = JsonSerializer.Serialize(objectives.ToDictionary(o => o.Key, o => Cap(T(o.Title), MaxObjectiveTitle)), Json);
         row.Status = ExamLocalizationStatus.MachineDraft;
@@ -254,8 +257,10 @@ public sealed class ExamLanguageService(GadflyDbContext db, ITenantContext tenan
 
         var title = form.Title?.Trim() ?? "";
         var instructions = string.IsNullOrWhiteSpace(form.Instructions) ? null : form.Instructions.Trim();
+        var description = string.IsNullOrWhiteSpace(form.Description) ? null : form.Description.Trim();
         if (title.Length == 0) return new(false, "Give the exam a title in this language.");
         if (title.Length > MaxTitle) return new(false, $"Keep the title under {MaxTitle} characters.");
+        if (description?.Length > ExamDescriptions.MaxLength) return new(false, $"Keep the description under {ExamDescriptions.MaxLength} characters.");
         if (instructions?.Length > MaxInstructions) return new(false, $"Keep the instructions under {MaxInstructions} characters.");
         var titles = new Dictionary<string, string>(StringComparer.Ordinal);
         foreach (var o in objectives)
@@ -267,6 +272,7 @@ public sealed class ExamLanguageService(GadflyDbContext db, ITenantContext tenan
         if (approve)
         {
             var gaps = new List<string>();
+            if (!string.IsNullOrWhiteSpace(exam.Description) && description is null) gaps.Add("the description");
             if (!string.IsNullOrWhiteSpace(exam.Instructions) && instructions is null) gaps.Add("the instructions");
             gaps.AddRange(objectives.Where(o => !titles.ContainsKey(o.Key)).Select(o => $"\"{o.Title}\""));
             if (gaps.Count > 0) return new(false, $"Translate {string.Join(", ", gaps)} before approving.");
@@ -281,6 +287,7 @@ public sealed class ExamLanguageService(GadflyDbContext db, ITenantContext tenan
         }
         var now = clock.GetUtcNow();
         row.Title = title;
+        row.Description = description;
         row.Instructions = instructions;
         row.ObjectiveTitlesJson = JsonSerializer.Serialize(titles, Json);
         row.UpdatedByUserId = tenant.UserId;
@@ -317,12 +324,13 @@ public sealed class ExamLanguageService(GadflyDbContext db, ITenantContext tenan
         (await db.LearningObjectives.AsNoTracking().Where(o => o.ExamId == examId && o.OrganizationId == org).OrderBy(o => o.Ordinal)
             .Select(o => new { o.Key, o.Title }).ToListAsync(ct)).Select(o => new SourceObjective(o.Key, o.Title)).ToList();
 
-    private static IReadOnlyList<string> Missing(string? instructions, IReadOnlyList<SourceObjective> objectives, ExamLocalization? row,
+    private static IReadOnlyList<string> Missing(string? instructions, string? description, IReadOnlyList<SourceObjective> objectives, ExamLocalization? row,
         IReadOnlyDictionary<string, string> titles)
     {
         if (row is null) return [];
         var missing = new List<string>();
         if (string.IsNullOrWhiteSpace(row.Title)) missing.Add("the title");
+        if (!string.IsNullOrWhiteSpace(description) && string.IsNullOrWhiteSpace(row.Description)) missing.Add("the description");
         if (!string.IsNullOrWhiteSpace(instructions) && string.IsNullOrWhiteSpace(row.Instructions)) missing.Add("the instructions");
         missing.AddRange(objectives.Where(o => !titles.ContainsKey(o.Key)).Select(o => $"objective \"{o.Title}\""));
         return missing;
@@ -330,7 +338,7 @@ public sealed class ExamLanguageService(GadflyDbContext db, ITenantContext tenan
 
     private static object Snapshot(ExamLocalization l) => new
     {
-        l.Language, l.Title, l.Instructions, ObjectiveTitles = ReadTitles(l.ObjectiveTitlesJson), Status = l.Status.ToString(),
+        l.Language, l.Title, l.Description, l.Instructions, ObjectiveTitles = ReadTitles(l.ObjectiveTitlesJson), Status = l.Status.ToString(),
     };
 
     private static string Cap(string s, int max) => s.Length <= max ? s : s[..max];

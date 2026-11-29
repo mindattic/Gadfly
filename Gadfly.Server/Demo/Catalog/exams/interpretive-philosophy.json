@@ -3,6 +3,7 @@
 [
   {
     "title": "Plato's Allegory of the Cave",
+    "description": "Covers Plato's cave, its link to the Forms and the Good, and its political point. You'll argue what the images mean, judge his view of education and weigh rule by philosophers.",
     "category": "philosophy-psychology",
     "subject": "Philosophy",
     "topic": "Plato's Republic",
@@ -33,14 +34,15 @@
         "misconceptions": ["Plato was arguing for democracy.", "If someone knows better, they automatically have the right to rule."] }
     ],
     "translations": {
-      "ko": { "title": "플라톤의 동굴의 비유",
+      "ko": { "title": "플라톤의 동굴의 비유", "description": "플라톤의 동굴의 비유와 이데아, 선의 이데아, 그 정치적 함의를 다룹니다. 비유의 의미와 플라톤의 교육관을 해석하고, 철학자의 통치가 정당한지 논증합니다.",
         "objectives": { "shadows-and-forms": "동굴이 상징하는 바 해석하기", "education-as-turning": "플라톤의 교육관 평가하기", "the-return": "풀려난 죄수는 돌아가야 하는가?", "philosopher-rule": "아는 자의 통치는 정당한가?" } },
-      "es": { "title": "La alegoría de la caverna de Platón",
+      "es": { "title": "La alegoría de la caverna de Platón", "description": "Trata la caverna de Platón, su relación con las Formas y el Bien, y su sentido político. Usted argumentará qué significan las imágenes, juzgará su idea de la educación y sopesará el gobierno de los filósofos.",
         "objectives": { "shadows-and-forms": "Interpretar lo que representa la caverna", "education-as-turning": "Juzgar la idea platónica de la educación", "the-return": "¿Debe volver el prisionero liberado?", "philosopher-rule": "¿Está justificado el gobierno de quienes saben?" } }
     }
   },
   {
     "title": "Aristotle's Virtue Ethics",
+    "description": "Covers eudaimonia, the function argument and virtue as a mean. You'll judge whether character can be trained and whether virtue ethics can guide action in hard dilemmas.",
     "category": "philosophy-psychology",
     "subject": "Philosophy",
     "topic": "Virtue ethics",
@@ -71,14 +73,15 @@
         "misconceptions": ["Virtue ethics has no view about right action at all.", "Because Aristotle held prejudiced views, his whole theory is worthless."] }
     ],
     "translations": {
-      "ko": { "title": "아리스토텔레스의 덕 윤리",
+      "ko": { "title": "아리스토텔레스의 덕 윤리", "description": "에우다이모니아, 기능 논증, 중용으로서의 덕을 다룹니다. 성품을 훈련할 수 있는지, 덕 윤리가 어려운 딜레마에서 행동 지침을 줄 수 있는지 논증합니다.",
         "objectives": { "eudaimonia": "행복은 번영과 같은가?", "doctrine-of-mean": "덕은 정말 중용인가?", "habituation": "성품은 훈련될 수 있는가?", "guidance-objection": "덕 윤리는 무엇을 할지 알려 주는가?" } },
-      "es": { "title": "La ética de la virtud de Aristóteles",
+      "es": { "title": "La ética de la virtud de Aristóteles", "description": "Trata la eudaimonía, el argumento de la función y la virtud como término medio. Usted juzgará si el carácter puede formarse y si la ética de la virtud orienta la acción en dilemas difíciles.",
         "objectives": { "eudaimonia": "¿Es la felicidad lo mismo que el florecimiento?", "doctrine-of-mean": "¿Es la virtud realmente un término medio?", "habituation": "¿Se puede entrenar el carácter?", "guidance-objection": "¿Nos dice la ética de la virtud qué hacer?" } }
     }
   },
   {
     "title": "Stoicism and What We Control",
+    "description": "Covers Epictetus' line between what is and isn't up to us, and the Stoic view of virtue and emotion. You'll argue where control ends, whether emotions are judgments and whether Stoicism breeds passivity.",
     "category": "philosophy-psychology",
     "subject": "Philosophy",
     "topic": "Hellenistic ethics",
@@ -109,14 +112,15 @@
         "misconceptions": ["Stoicism tells you never to try to change anything.", "Acceptance is the same as approval."] }
     ],
     "translations": {
-      "ko": { "title": "스토아주의와 우리가 통제할 수 있는 것",
+      "ko": { "title": "스토아주의와 우리가 통제할 수 있는 것", "description": "에픽테토스가 말한 우리에게 달린 것과 달리지 않은 것의 구분, 덕과 감정에 대한 스토아학파의 견해를 다룹니다. 통제의 경계, 감정이 판단인지, 스토아주의가 수동성을 낳는지 논증합니다.",
         "objectives": { "dichotomy-of-control": "통제의 경계는 어디인가?", "virtue-only-good": "덕만이 참된 선인가?", "emotions-as-judgments": "감정은 잘못된 판단인가?", "passivity-objection": "스토아주의는 수동성을 권하는가?" } },
-      "es": { "title": "El estoicismo y lo que depende de nosotros",
+      "es": { "title": "El estoicismo y lo que depende de nosotros", "description": "Trata la distinción de Epicteto entre lo que depende de nosotros y lo que no, y la visión estoica de la virtud y las emociones. Usted argumentará dónde termina el control y si el estoicismo invita a la pasividad.",
         "objectives": { "dichotomy-of-control": "¿Dónde está el límite de lo que controlamos?", "virtue-only-good": "¿Es la virtud el único bien verdadero?", "emotions-as-judgments": "¿Son las emociones juicios equivocados?", "passivity-objection": "¿Aconseja el estoicismo la pasividad?" } }
     }
   },
   {
     "title": "Existentialism: Sartre and Camus",
+    "description": "Covers 'existence precedes essence', bad faith and Camus' absurd. You'll argue whether we define ourselves, how to answer the absurd, and who was right in the Sartre-Camus split.",
     "category": "philosophy-psychology",
     "subject": "Philosophy",
     "topic": "Existentialism",
@@ -147,14 +151,15 @@
         "misconceptions": ["Sartre and Camus held the same philosophy.", "Camus was simply apolitical."] }
     ],
     "translations": {
-      "ko": { "title": "실존주의: 사르트르와 카뮈",
+      "ko": { "title": "실존주의: 사르트르와 카뮈", "description": "'실존은 본질에 앞선다', 자기기만, 카뮈의 부조리를 다룹니다. 우리가 스스로를 규정하는지, 부조리에 어떻게 응답해야 하는지, 사르트르와 카뮈의 결별에서 누가 옳았는지 논증합니다.",
         "objectives": { "existence-precedes-essence": "우리는 스스로를 규정하는가?", "bad-faith": "자기기만은 피할 수 있는가?", "the-absurd": "부조리에 어떻게 대응해야 하는가?", "sartre-camus-split": "사르트르와 카뮈의 결별에서 누가 옳았는가?" } },
-      "es": { "title": "El existencialismo: Sartre y Camus",
+      "es": { "title": "El existencialismo: Sartre y Camus", "description": "Trata 'la existencia precede a la esencia', la mala fe y el absurdo de Camus. Usted argumentará si nos definimos a nosotros mismos, cómo responder al absurdo y quién tenía razón en la ruptura entre Sartre y Camus.",
         "objectives": { "existence-precedes-essence": "¿Nos definimos a nosotros mismos?", "bad-faith": "¿Se puede evitar la mala fe?", "the-absurd": "¿Cómo responder al absurdo?", "sartre-camus-split": "¿Quién tenía razón en la ruptura entre Sartre y Camus?" } }
     }
   },
   {
     "title": "The Social Contract: Hobbes, Locke and Rousseau",
+    "description": "Covers the state of nature and social contract in Hobbes, Locke and Rousseau. You'll judge whose account is most realistic, when resistance is justified, whether we ever consented, and the general will.",
     "category": "philosophy-psychology",
     "subject": "Philosophy",
     "topic": "Political philosophy",
@@ -184,14 +189,15 @@
         "misconceptions": ["The general will is whatever the majority votes for.", "Rousseau simply wanted a dictatorship."] }
     ],
     "translations": {
-      "ko": { "title": "사회계약론: 홉스, 로크, 루소",
+      "ko": { "title": "사회계약론: 홉스, 로크, 루소", "description": "홉스, 로크, 루소의 자연 상태와 사회 계약을 다룹니다. 누구의 설명이 가장 현실적인지, 언제 저항이 정당한지, 우리가 동의한 적이 있는지, 일반 의지를 어떻게 볼지 논증합니다.",
         "objectives": { "state-of-nature": "누구의 자연 상태가 더 현실적인가?", "limits-of-authority": "언제 정부에 저항할 수 있는가?", "consent": "우리는 동의한 적이 있는가?", "general-will": "일반 의지는 자유인가 폭정인가?" } },
-      "es": { "title": "El contrato social: Hobbes, Locke y Rousseau",
+      "es": { "title": "El contrato social: Hobbes, Locke y Rousseau", "description": "Trata el estado de naturaleza y el contrato social en Hobbes, Locke y Rousseau. Usted juzgará qué descripción es más realista, cuándo se justifica resistir, si alguna vez consentimos y qué es la voluntad general.",
         "objectives": { "state-of-nature": "¿Qué estado de naturaleza es más realista?", "limits-of-authority": "¿Cuándo puede el pueblo resistir al gobierno?", "consent": "¿Alguna vez dimos nuestro consentimiento?", "general-will": "¿Es la voluntad general libertad o tiranía?" } }
     }
   },
   {
     "title": "Justice: Rawls and Nozick",
+    "description": "Covers Rawls' veil of ignorance and difference principle and Nozick's entitlement theory. You'll argue which view of fair distribution holds up and what past injustice demands today.",
     "category": "philosophy-psychology",
     "subject": "Philosophy",
     "topic": "Distributive justice",
@@ -221,14 +227,15 @@
         "misconceptions": ["Past injustices have no bearing on present property.", "Nozick's theory only applies to a perfect market."] }
     ],
     "translations": {
-      "ko": { "title": "정의: 롤스와 노직",
+      "ko": { "title": "정의: 롤스와 노직", "description": "롤스의 무지의 베일과 차등 원칙, 노직의 소유권 이론을 다룹니다. 어떤 공정한 분배관이 설득력 있는지, 과거의 부정의가 오늘날 무엇을 요구하는지 논증합니다.",
         "objectives": { "veil-of-ignorance": "무지의 베일은 공정한가?", "difference-principle": "불평등은 최소 수혜자에게 이익이 되어야 하는가?", "entitlement-theory": "정의는 역사의 문제인가, 분배 형태의 문제인가?", "rectification": "역사는 지금 우리에게 무엇을 요구하는가?" } },
-      "es": { "title": "La justicia: Rawls y Nozick",
+      "es": { "title": "La justicia: Rawls y Nozick", "description": "Trata el velo de ignorancia y el principio de diferencia de Rawls, y la teoría de la titularidad de Nozick. Usted argumentará qué visión de la distribución justa se sostiene y qué exige hoy la injusticia pasada.",
         "objectives": { "veil-of-ignorance": "¿Es justo el velo de la ignorancia?", "difference-principle": "¿Debe la desigualdad beneficiar a los más desfavorecidos?", "entitlement-theory": "¿Es la justicia cuestión de historia o de patrón?", "rectification": "¿Qué nos exige hoy la historia?" } }
     }
   },
   {
     "title": "Personal Identity and the Ship of Theseus",
+    "description": "Covers the ship of Theseus and theories of personal identity from Locke to Parfit. You'll defend a criterion for sameness, test memory, body and mind views, and judge whether identity matters.",
     "category": "philosophy-psychology",
     "subject": "Philosophy",
     "topic": "Metaphysics of persons",
@@ -259,14 +266,15 @@
         "misconceptions": ["If there is no fixed self, no one is responsible for anything.", "Parfit denied that people exist."] }
     ],
     "translations": {
-      "ko": { "title": "인격 동일성과 테세우스의 배",
+      "ko": { "title": "인격 동일성과 테세우스의 배", "description": "테세우스의 배와 로크에서 파핏까지의 인격 동일성 이론을 다룹니다. 동일성의 기준을 옹호하고, 기억·신체·정신 이론을 검토하며, 동일성이 중요한지 논증합니다.",
         "objectives": { "ship-of-theseus": "어느 것이 테세우스의 배인가?", "memory-theory": "기억이 당신을 당신으로 만드는가?", "body-vs-mind": "당신은 몸인가, 마음인가?", "what-matters": "동일성은 중요한가?" } },
-      "es": { "title": "La identidad personal y el barco de Teseo",
+      "es": { "title": "La identidad personal y el barco de Teseo", "description": "Trata el barco de Teseo y las teorías de la identidad personal de Locke a Parfit. Usted defenderá un criterio de identidad, pondrá a prueba las teorías de la memoria, el cuerpo y la mente, y juzgará si la identidad importa.",
         "objectives": { "ship-of-theseus": "¿Cuál es el barco de Teseo?", "memory-theory": "¿Es la memoria lo que te hace ser tú?", "body-vs-mind": "¿Eres tu cuerpo o tu mente?", "what-matters": "¿Importa la identidad?" } }
     }
   },
   {
     "title": "Moral Relativism",
+    "description": "Covers descriptive and moral relativism, from Herodotus onward. You'll judge whether disagreement proves relativism, whether moral progress and tolerance make sense, and defend a middle ground.",
     "category": "philosophy-psychology",
     "subject": "Philosophy",
     "topic": "Metaethics",
@@ -297,14 +305,15 @@
         "misconceptions": ["The only options are strict relativism or one rigid code for everyone.", "If some customs vary, all of morality must vary."] }
     ],
     "translations": {
-      "ko": { "title": "도덕적 상대주의",
+      "ko": { "title": "도덕적 상대주의", "description": "헤로도토스 이래의 기술적 상대주의와 윤리적 상대주의를 다룹니다. 의견 불일치가 상대주의를 증명하는지, 도덕적 진보와 관용이 성립하는지 판단하고 중간 입장을 논증합니다.",
         "objectives": { "disagreement-argument": "의견 차이는 상대주의를 증명하는가?", "reformers-and-progress": "도덕적 진보는 가능한가?", "tolerance": "상대주의는 관용을 뒷받침하는가?", "middle-ground": "옹호할 만한 중간 입장이 있는가?" } },
-      "es": { "title": "El relativismo moral",
+      "es": { "title": "El relativismo moral", "description": "Trata el relativismo descriptivo y el moral, desde Heródoto. Usted juzgará si el desacuerdo prueba el relativismo, si tienen sentido el progreso moral y la tolerancia, y defenderá una posición intermedia.",
         "objectives": { "disagreement-argument": "¿Prueba el desacuerdo el relativismo?", "reformers-and-progress": "¿Puede haber progreso moral?", "tolerance": "¿Apoya el relativismo la tolerancia?", "middle-ground": "¿Existe un término medio defendible?" } }
     }
   },
   {
     "title": "The Euthyphro Dilemma and Divine Command",
+    "description": "Covers Plato's Euthyphro dilemma and divine command theory. You'll argue which horn a believer should take, whether God's nature solves the problem, and whether anyone's approval can make an act right.",
     "category": "philosophy-psychology",
     "subject": "Philosophy",
     "topic": "Religion and morality",
@@ -335,14 +344,15 @@
         "misconceptions": ["Only religious people face this kind of question.", "Whatever is legal is therefore right."] }
     ],
     "translations": {
-      "ko": { "title": "에우티프론 딜레마와 신명론",
+      "ko": { "title": "에우티프론 딜레마와 신명론", "description": "플라톤의 에우튀프론 딜레마와 신명론을 다룹니다. 신앙인이 어느 쪽을 택해야 하는지, 신의 본성이 문제를 해결하는지, 누군가의 승인이 행위를 옳게 만들 수 있는지 논증합니다.",
         "objectives": { "the-dilemma": "어느 쪽 뿔이 살아남는가?", "arbitrariness": "명령된 잔혹함은 옳은가?", "gods-nature": "신의 본성에 도덕을 근거 지으면 해결되는가?", "beyond-theology": "승인이 무언가를 옳게 만들 수 있는가?" } },
-      "es": { "title": "El dilema de Eutifrón y el mandato divino",
+      "es": { "title": "El dilema de Eutifrón y el mandato divino", "description": "Trata el dilema de Eutifrón de Platón y la teoría del mandato divino. Usted argumentará qué opción debe aceptar un creyente, si la naturaleza de Dios resuelve el problema y si la aprobación de alguien puede hacer correcto un acto.",
         "objectives": { "the-dilemma": "¿Sobrevive alguno de los dos cuernos?", "arbitrariness": "¿Sería correcta una crueldad ordenada?", "gods-nature": "¿Lo resuelve fundar la moral en la naturaleza de Dios?", "beyond-theology": "¿Puede la aprobación hacer que algo sea correcto?" } }
     }
   },
   {
     "title": "The Problem of Evil",
+    "description": "Covers the logical and evidential problems of evil and the main replies. You'll weigh the free will defence, soul-making and skeptical theism, and argue which version of the problem is strongest.",
     "category": "philosophy-psychology",
     "subject": "Philosophy",
     "topic": "Philosophy of religion",
@@ -372,14 +382,15 @@
         "misconceptions": ["Saying 'God works in mysterious ways' ends the discussion.", "Admitting we cannot see a reason is the same as having one."] }
     ],
     "translations": {
-      "ko": { "title": "악의 문제",
+      "ko": { "title": "악의 문제", "description": "악의 논리적 문제와 증거적 문제, 그리고 주요 응답을 다룹니다. 자유의지 변론, 영혼 형성 신정론, 회의적 유신론을 평가하고 어느 형태의 문제가 가장 강력한지 논증합니다.",
         "objectives": { "logical-vs-evidential": "어느 형태의 문제가 더 강력한가?", "free-will-defence": "자유 의지는 악을 정당화하는가?", "soul-making": "성장에 고통이 필요한가?", "skeptical-theism": "신의 이유를 알 수 있으리라 기대할 수 있는가?" } },
-      "es": { "title": "El problema del mal",
+      "es": { "title": "El problema del mal", "description": "Trata los problemas lógico y probatorio del mal y las principales respuestas. Usted sopesará la defensa del libre albedrío, la formación del alma y el teísmo escéptico, y argumentará qué versión del problema es más fuerte.",
         "objectives": { "logical-vs-evidential": "¿Qué versión del problema es más fuerte?", "free-will-defence": "¿Justifica el libre albedrío el mal?", "soul-making": "¿Es necesario el sufrimiento para crecer?", "skeptical-theism": "¿Podemos esperar conocer las razones de Dios?" } }
     }
   },
   {
     "title": "Falsifiability and Scientific Revolutions",
+    "description": "Covers Popper's falsifiability, Kuhn's paradigms and Lakatos. You'll judge what makes a theory scientific, when keeping a theory is rational, and apply these views to a contested case today.",
     "category": "philosophy-psychology",
     "subject": "Philosophy",
     "topic": "Philosophy of science",
@@ -410,14 +421,15 @@
         "misconceptions": ["Anything that uses data or numbers is science.", "If something is not science, it is worthless."] }
     ],
     "translations": {
-      "ko": { "title": "반증 가능성과 과학 혁명",
+      "ko": { "title": "반증 가능성과 과학 혁명", "description": "포퍼의 반증 가능성, 쿤의 패러다임, 라카토슈를 다룹니다. 무엇이 이론을 과학적으로 만드는지, 언제 이론을 유지하는 것이 합리적인지 판단하고, 오늘날의 논쟁 사례에 적용해 논증합니다.",
         "objectives": { "falsifiability": "반증 가능성은 과학의 표지인가?", "anomalies": "과학자는 첫 변칙 사례에서 이론을 버려야 하는가?", "paradigms": "이론의 변화는 합리적인가?", "demarcation-today": "오늘날 경계를 어디에 그어야 하는가?" } },
-      "es": { "title": "La falsabilidad y las revoluciones científicas",
+      "es": { "title": "La falsabilidad y las revoluciones científicas", "description": "Trata la falsabilidad de Popper, los paradigmas de Kuhn y a Lakatos. Usted juzgará qué hace científica a una teoría, cuándo es racional conservarla, y aplicará estas ideas a un caso actual y polémico.",
         "objectives": { "falsifiability": "¿Es la falsabilidad el rasgo de la ciencia?", "anomalies": "¿Deben los científicos abandonar una teoría ante la primera anomalía?", "paradigms": "¿Es racional el cambio de teoría?", "demarcation-today": "¿Dónde trazar hoy la línea?" } }
     }
   },
   {
     "title": "The Ethics of Artificial Intelligence",
+    "description": "Covers fairness, responsibility and risk in AI, from the COMPAS dispute onward. You'll argue what makes an algorithm fair, who is to blame for harm, which risks come first, and whether an AI could have moral status.",
     "category": "philosophy-psychology",
     "subject": "Philosophy",
     "topic": "Applied ethics",
@@ -448,14 +460,15 @@
         "misconceptions": ["If a system says it has feelings, it does.", "Machines can never matter morally, by definition."] }
     ],
     "translations": {
-      "ko": { "title": "인공지능의 윤리",
+      "ko": { "title": "인공지능의 윤리", "description": "COMPAS 논쟁을 비롯해 인공지능의 공정성, 책임, 위험을 다룹니다. 알고리즘을 공정하게 만드는 것은 무엇인지, 피해의 책임은 누구에게 있는지, 어떤 위험이 우선인지, AI가 도덕적 지위를 가질 수 있는지 논증합니다.",
         "objectives": { "algorithmic-fairness": "무엇이 알고리즘을 공정하게 만드는가?", "responsibility-gap": "AI가 피해를 주면 누가 책임지는가?", "present-vs-future-risk": "어떤 AI 위험을 우선해야 하는가?", "moral-status": "AI가 도덕적 고려를 받을 수 있는가?" } },
-      "es": { "title": "La ética de la inteligencia artificial",
+      "es": { "title": "La ética de la inteligencia artificial", "description": "Trata la equidad, la responsabilidad y los riesgos de la IA, a partir del caso COMPAS. Usted argumentará qué hace justo a un algoritmo, quién responde por los daños, qué riesgos priorizar y si una IA podría tener estatus moral.",
         "objectives": { "algorithmic-fairness": "¿Qué hace justo a un algoritmo?", "responsibility-gap": "¿Quién es responsable cuando la IA causa daño?", "present-vs-future-risk": "¿Qué riesgos de la IA merecen prioridad?", "moral-status": "¿Podría una IA merecer consideración moral?" } }
     }
   },
   {
     "title": "Euthanasia and the Right to Die",
+    "description": "Covers kinds of euthanasia and assisted dying and the main arguments. You'll judge whether there is a right to die, whether killing is worse than letting die, double effect, and the slippery slope.",
     "category": "philosophy-psychology",
     "subject": "Philosophy",
     "topic": "Bioethics",
@@ -485,9 +498,9 @@
         "misconceptions": ["Any slippery slope argument is automatically a fallacy.", "Legal euthanasia inevitably leads to involuntary killing."] }
     ],
     "translations": {
-      "ko": { "title": "안락사와 죽을 권리",
+      "ko": { "title": "안락사와 죽을 권리", "description": "안락사와 조력 사망의 종류, 그리고 주요 논증을 다룹니다. 죽을 권리가 있는지, 죽이는 것이 죽게 두는 것보다 나쁜지, 이중 효과 원리와 미끄러운 비탈길 논증을 판단하고 논증합니다.",
         "objectives": { "autonomy-argument": "죽을 권리는 있는가?", "killing-vs-letting-die": "죽이는 것은 죽게 두는 것보다 나쁜가?", "double-effect": "의도가 차이를 만드는가?", "slippery-slope": "미끄러운 비탈길은 실재하는가?" } },
-      "es": { "title": "La eutanasia y el derecho a morir",
+      "es": { "title": "La eutanasia y el derecho a morir", "description": "Trata los tipos de eutanasia y de muerte asistida y los principales argumentos. Usted juzgará si existe un derecho a morir, si matar es peor que dejar morir, el doble efecto y la pendiente resbaladiza.",
         "objectives": { "autonomy-argument": "¿Existe un derecho a morir?", "killing-vs-letting-die": "¿Es matar peor que dejar morir?", "double-effect": "¿Marca la intención la diferencia?", "slippery-slope": "¿Es real la pendiente resbaladiza?" } }
     }
   }

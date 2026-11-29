@@ -3,6 +3,7 @@
 [
   {
     "title": "The Socratic Method",
+    "description": "Covers Socratic cross-examination, the Euthyphro dilemma and Socratic ignorance. You'll explain how the elenchus works and why dialogues often end in puzzlement.",
     "category": "philosophy-psychology",
     "subject": "Philosophy",
     "topic": "Socratic questioning",
@@ -28,14 +29,15 @@
         "misconceptions": ["Socrates claimed to know nothing at all about anything.", "Ending in aporia means the dialogue failed and taught nothing."] }
     ],
     "translations": {
-      "ko": { "title": "소크라테스식 문답법", "instructions": "시험관은 소크라테스가 대화 상대에게 했던 방식으로 질문합니다. 이 방법을 자신의 말로 설명하고 예를 들어 보세요. 모르면 \"모르겠습니다\"라고 말씀하세요.",
+      "ko": { "title": "소크라테스식 문답법", "description": "소크라테스식 논박, 에우튀프론 딜레마, 소크라테스의 무지를 다룹니다. 논박술이 어떻게 작동하는지, 대화가 왜 자주 난관으로 끝나는지 설명합니다.", "instructions": "시험관은 소크라테스가 대화 상대에게 했던 방식으로 질문합니다. 이 방법을 자신의 말로 설명하고 예를 들어 보세요. 모르면 \"모르겠습니다\"라고 말씀하세요.",
         "objectives": { "elenchus": "논박법(엘렌코스)의 작동 방식 설명하기", "euthyphro": "에우티프론 딜레마 설명하기", "socratic-ignorance": "소크라테스의 무지와 아포리아 설명하기" } },
-      "es": { "title": "El método socrático", "instructions": "El examinador le hará preguntas como Sócrates interrogaba a sus interlocutores. Explique el método con sus propias palabras, use un ejemplo y diga \"No lo sé\" si no lo sabe.",
+      "es": { "title": "El método socrático", "description": "Trata el interrogatorio socrático, el dilema de Eutifrón y la ignorancia socrática. Usted explicará cómo funciona el elenchus y por qué los diálogos suelen terminar en perplejidad.", "instructions": "El examinador le hará preguntas como Sócrates interrogaba a sus interlocutores. Explique el método con sus propias palabras, use un ejemplo y diga \"No lo sé\" si no lo sabe.",
         "objectives": { "elenchus": "Explicar cómo funciona el elenchus", "euthyphro": "Explicar el dilema de Eutifrón", "socratic-ignorance": "Explicar la ignorancia socrática y la aporía" } }
     }
   },
   {
     "title": "Utilitarianism and Kantian Ethics",
+    "description": "Covers Bentham and Mill's utilitarianism and Kant's categorical imperative. You'll explain each theory's reasoning, apply both to a hard case, and state the main objection to each.",
     "category": "philosophy-psychology",
     "subject": "Philosophy",
     "topic": "Normative ethics",
@@ -61,14 +63,15 @@
         "misconceptions": ["The two theories always give opposite verdicts."] }
     ],
     "translations": {
-      "ko": { "title": "공리주의와 칸트 윤리학", "instructions": "시험관은 두 가지 주요 윤리 이론을 비교하고 사례에 적용해 보라고 요청할 것입니다. 구호만이 아니라 각 이론의 논리를 설명하세요. 모르면 \"모르겠습니다\"라고 말씀하세요.",
+      "ko": { "title": "공리주의와 칸트 윤리학", "description": "벤담과 밀의 공리주의, 칸트의 정언명령을 다룹니다. 각 이론의 논리를 설명하고, 어려운 사례에 둘 다 적용하며, 각각에 대한 주요 반론을 제시합니다.", "instructions": "시험관은 두 가지 주요 윤리 이론을 비교하고 사례에 적용해 보라고 요청할 것입니다. 구호만이 아니라 각 이론의 논리를 설명하세요. 모르면 \"모르겠습니다\"라고 말씀하세요.",
         "objectives": { "utilitarianism": "공리주의 설명하기", "kant": "칸트의 정언명령 설명하기", "compare-cases": "어려운 사례에서 두 이론 비교하기" } },
-      "es": { "title": "El utilitarismo y la ética kantiana", "instructions": "El examinador le pedirá comparar dos grandes teorías éticas y aplicarlas a casos. Explique el razonamiento de cada una, no solo su lema, y diga \"No lo sé\" si no lo sabe.",
+      "es": { "title": "El utilitarismo y la ética kantiana", "description": "Trata el utilitarismo de Bentham y Mill y el imperativo categórico de Kant. Usted explicará el razonamiento de cada teoría, aplicará ambas a un caso difícil y expondrá la principal objeción a cada una.", "instructions": "El examinador le pedirá comparar dos grandes teorías éticas y aplicarlas a casos. Explique el razonamiento de cada una, no solo su lema, y diga \"No lo sé\" si no lo sabe.",
         "objectives": { "utilitarianism": "Explicar el utilitarismo", "kant": "Explicar el imperativo categórico de Kant", "compare-cases": "Comparar las teorías en casos difíciles" } }
     }
   },
   {
     "title": "What Is Knowledge?",
+    "description": "Covers knowledge as justified true belief, the Gettier problem, rationalism versus empiricism, and Descartes' doubt. You'll explain each idea and test definitions with examples.",
     "category": "philosophy-psychology",
     "subject": "Philosophy",
     "topic": "Epistemology",
@@ -98,14 +101,15 @@
         "misconceptions": ["Descartes actually believed an evil demon was deceiving him."] }
     ],
     "translations": {
-      "ko": { "title": "앎이란 무엇인가?", "instructions": "시험관은 앎이 무엇이며 어디에서 오는지에 대해 이야기할 것입니다. 예를 들어 정의를 검토해 보세요. 모르면 \"모르겠습니다\"라고 말씀하세요.",
+      "ko": { "title": "앎이란 무엇인가?", "description": "정당화된 참인 믿음으로서의 앎, 게티어 문제, 합리론과 경험론, 데카르트의 회의를 다룹니다. 각 개념을 설명하고 예를 들어 정의를 검토합니다.", "instructions": "시험관은 앎이 무엇이며 어디에서 오는지에 대해 이야기할 것입니다. 예를 들어 정의를 검토해 보세요. 모르면 \"모르겠습니다\"라고 말씀하세요.",
         "objectives": { "jtb": "정당화된 참인 믿음으로서의 앎 설명하기", "gettier": "게티어 문제 설명하기", "rationalism-empiricism": "합리론과 경험론 비교하기", "cartesian-doubt": "데카르트의 방법적 회의 설명하기" } },
-      "es": { "title": "¿Qué es el conocimiento?", "instructions": "El examinador conversará con usted sobre qué es el conocimiento y de dónde proviene. Use ejemplos para poner a prueba las definiciones y diga \"No lo sé\" si no lo sabe.",
+      "es": { "title": "¿Qué es el conocimiento?", "description": "Trata el conocimiento como creencia verdadera justificada, el problema de Gettier, el racionalismo frente al empirismo y la duda cartesiana. Usted explicará cada idea y pondrá a prueba las definiciones con ejemplos.", "instructions": "El examinador conversará con usted sobre qué es el conocimiento y de dónde proviene. Use ejemplos para poner a prueba las definiciones y diga \"No lo sé\" si no lo sabe.",
         "objectives": { "jtb": "Explicar el conocimiento como creencia verdadera justificada", "gettier": "Explicar el problema de Gettier", "rationalism-empiricism": "Comparar el racionalismo y el empirismo", "cartesian-doubt": "Explicar la duda metódica de Descartes" } }
     }
   },
   {
     "title": "The Mind-Body Problem",
+    "description": "Covers dualism, identity theory, functionalism and the hard problem of consciousness. You'll explain each view, its main objection, and the arguments of Nagel and Chalmers.",
     "category": "philosophy-psychology",
     "subject": "Philosophy",
     "topic": "Philosophy of mind",
@@ -131,14 +135,15 @@
         "misconceptions": ["The hard problem is just that the brain is very complicated."] }
     ],
     "translations": {
-      "ko": { "title": "심신 문제", "instructions": "시험관은 마음이 몸과 뇌와 어떤 관계인지 물을 것입니다. 각 입장과 그에 대한 가장 강력한 반론을 설명하세요. 모르면 \"모르겠습니다\"라고 말씀하세요.",
+      "ko": { "title": "심신 문제", "description": "이원론, 동일론, 기능주의, 의식의 어려운 문제를 다룹니다. 각 견해와 주요 반론, 네이글과 차머스의 논증을 설명합니다.", "instructions": "시험관은 마음이 몸과 뇌와 어떤 관계인지 물을 것입니다. 각 입장과 그에 대한 가장 강력한 반론을 설명하세요. 모르면 \"모르겠습니다\"라고 말씀하세요.",
         "objectives": { "dualism": "실체 이원론과 상호작용 문제 설명하기", "physicalism": "동일론과 기능주의 비교하기", "consciousness": "의식의 어려운 문제 설명하기" } },
-      "es": { "title": "El problema mente-cuerpo", "instructions": "El examinador le preguntará cómo se relaciona la mente con el cuerpo y el cerebro. Explique cada posición y su objeción más fuerte, y diga \"No lo sé\" si no lo sabe.",
+      "es": { "title": "El problema mente-cuerpo", "description": "Trata el dualismo, la teoría de la identidad, el funcionalismo y el problema difícil de la conciencia. Usted explicará cada postura, su principal objeción y los argumentos de Nagel y Chalmers.", "instructions": "El examinador le preguntará cómo se relaciona la mente con el cuerpo y el cerebro. Explique cada posición y su objeción más fuerte, y diga \"No lo sé\" si no lo sabe.",
         "objectives": { "dualism": "Explicar el dualismo de sustancias y el problema de la interacción", "physicalism": "Comparar la teoría de la identidad y el funcionalismo", "consciousness": "Explicar el problema difícil de la conciencia" } }
     }
   },
   {
     "title": "Free Will and Determinism",
+    "description": "Covers determinism and the main positions on free will. You'll explain hard determinism, libertarianism and compatibilism, and what Frankfurt cases suggest about moral responsibility.",
     "category": "philosophy-psychology",
     "subject": "Philosophy",
     "topic": "Metaphysics of action",
@@ -164,14 +169,15 @@
         "misconceptions": ["Frankfurt cases prove that determinism is true."] }
     ],
     "translations": {
-      "ko": { "title": "자유의지와 결정론", "instructions": "시험관은 선택에 원인이 있다면 사람이 자유롭게 행동하는 것인지 물을 것입니다. 주요 입장을 설명하고 예를 들어 검토하세요. 모르면 \"모르겠습니다\"라고 말씀하세요.",
+      "ko": { "title": "자유의지와 결정론", "description": "결정론과 자유의지에 관한 주요 입장을 다룹니다. 강성 결정론, 자유의지론, 양립가능론을 설명하고, 프랭크퍼트 사례가 도덕적 책임에 대해 시사하는 바를 설명합니다.", "instructions": "시험관은 선택에 원인이 있다면 사람이 자유롭게 행동하는 것인지 물을 것입니다. 주요 입장을 설명하고 예를 들어 검토하세요. 모르면 \"모르겠습니다\"라고 말씀하세요.",
         "objectives": { "determinism": "결정론과 그것이 자유의지를 위협하는 이유 설명하기", "positions": "주요 입장 구별하기", "frankfurt": "프랭크퍼트 사례 설명하기" } },
-      "es": { "title": "El libre albedrío y el determinismo", "instructions": "El examinador le preguntará si las personas actúan libremente cuando sus decisiones tienen causas. Explique las posiciones principales, póngalas a prueba con ejemplos y diga \"No lo sé\" si no lo sabe.",
+      "es": { "title": "El libre albedrío y el determinismo", "description": "Trata el determinismo y las principales posturas sobre el libre albedrío. Usted explicará el determinismo duro, el libertarismo y el compatibilismo, y qué sugieren los casos de Frankfurt sobre la responsabilidad moral.", "instructions": "El examinador le preguntará si las personas actúan libremente cuando sus decisiones tienen causas. Explique las posiciones principales, póngalas a prueba con ejemplos y diga \"No lo sé\" si no lo sabe.",
         "objectives": { "determinism": "Explicar el determinismo y por qué amenaza el libre albedrío", "positions": "Distinguir las posiciones principales", "frankfurt": "Explicar los casos de Frankfurt" } }
     }
   },
   {
     "title": "Classical and Operant Conditioning",
+    "description": "Covers Pavlov's classical conditioning and Skinner's operant conditioning. You'll explain the key terms, reinforcement versus punishment, and why some reinforcement schedules are so persistent.",
     "category": "philosophy-psychology",
     "subject": "Psychology",
     "topic": "Learning",
@@ -201,14 +207,15 @@
         "misconceptions": ["Rewarding every response always makes behaviour last longest."] }
     ],
     "translations": {
-      "ko": { "title": "고전적 조건형성과 조작적 조건형성", "instructions": "시험관은 동물과 사람이 연합을 통해 어떻게 배우는지 물을 것입니다. 정확한 용어를 사용하고 일상의 예에 적용해 보세요. 모르면 \"모르겠습니다\"라고 말씀하세요.",
+      "ko": { "title": "고전적 조건형성과 조작적 조건형성", "description": "파블로프의 고전적 조건 형성과 스키너의 조작적 조건 형성을 다룹니다. 핵심 용어, 강화와 처벌의 차이, 일부 강화 계획이 지속력이 강한 이유를 설명합니다.", "instructions": "시험관은 동물과 사람이 연합을 통해 어떻게 배우는지 물을 것입니다. 정확한 용어를 사용하고 일상의 예에 적용해 보세요. 모르면 \"모르겠습니다\"라고 말씀하세요.",
         "objectives": { "classical": "고전적 조건형성 설명하기", "extinction": "소거, 자발적 회복, 일반화 설명하기", "operant": "강화와 처벌 구별하기", "schedules": "강화 계획 설명하기" } },
-      "es": { "title": "Condicionamiento clásico y operante", "instructions": "El examinador le preguntará cómo aprenden los animales y las personas por asociación. Use los términos correctos, aplíquelos a ejemplos cotidianos y diga \"No lo sé\" si no lo sabe.",
+      "es": { "title": "Condicionamiento clásico y operante", "description": "Trata el condicionamiento clásico de Pavlov y el operante de Skinner. Usted explicará los términos clave, la diferencia entre refuerzo y castigo y por qué algunos programas de refuerzo son tan persistentes.", "instructions": "El examinador le preguntará cómo aprenden los animales y las personas por asociación. Use los términos correctos, aplíquelos a ejemplos cotidianos y diga \"No lo sé\" si no lo sabe.",
         "objectives": { "classical": "Explicar el condicionamiento clásico", "extinction": "Explicar la extinción, la recuperación espontánea y la generalización", "operant": "Distinguir el reforzamiento y el castigo", "schedules": "Explicar los programas de reforzamiento" } }
     }
   },
   {
     "title": "How Memory Works",
+    "description": "Covers encoding, storage and retrieval, memory models and memory errors. You'll explain the multi-store and working memory models and why memory is reconstructive.",
     "category": "philosophy-psychology",
     "subject": "Psychology",
     "topic": "Memory",
@@ -234,14 +241,15 @@
         "misconceptions": ["Memory works like a video recording that can be replayed exactly.", "Vivid, confident memories are always accurate."] }
     ],
     "translations": {
-      "ko": { "title": "기억의 작동 방식", "instructions": "시험관은 기억이 어떻게 형성되고 유지되며 떠올려지는지, 그리고 왜 잘못되는지 물을 것입니다. 용어만이 아니라 근거를 설명하세요. 모르면 \"모르겠습니다\"라고 말씀하세요.",
+      "ko": { "title": "기억의 작동 방식", "description": "부호화, 저장, 인출, 기억 모델, 기억 오류를 다룹니다. 다중 저장 모델과 작업 기억 모델, 그리고 기억이 재구성적인 이유를 설명합니다.", "instructions": "시험관은 기억이 어떻게 형성되고 유지되며 떠올려지는지, 그리고 왜 잘못되는지 물을 것입니다. 용어만이 아니라 근거를 설명하세요. 모르면 \"모르겠습니다\"라고 말씀하세요.",
         "objectives": { "processes": "부호화, 저장, 인출 설명하기", "multi-store": "다중 저장 모형과 작업 기억 모형 설명하기", "reconstructive": "기억이 재구성적인 이유 설명하기" } },
-      "es": { "title": "Cómo funciona la memoria", "instructions": "El examinador le preguntará cómo se forman, se guardan y se recuperan los recuerdos, y por qué fallan. Explique la evidencia, no solo los términos, y diga \"No lo sé\" si no lo sabe.",
+      "es": { "title": "Cómo funciona la memoria", "description": "Trata la codificación, el almacenamiento y la recuperación, los modelos de memoria y los errores de memoria. Usted explicará los modelos multialmacén y de memoria de trabajo y por qué la memoria es reconstructiva.", "instructions": "El examinador le preguntará cómo se forman, se guardan y se recuperan los recuerdos, y por qué fallan. Explique la evidencia, no solo los términos, y diga \"No lo sé\" si no lo sabe.",
         "objectives": { "processes": "Explicar la codificación, el almacenamiento y la recuperación", "multi-store": "Explicar el modelo multialmacén y el de memoria de trabajo", "reconstructive": "Explicar por qué la memoria es reconstructiva" } }
     }
   },
   {
     "title": "Heuristics and Cognitive Biases",
+    "description": "Covers mental shortcuts and the biases they cause, including availability, anchoring, confirmation bias and framing. You'll explain each and apply them to real decisions.",
     "category": "philosophy-psychology",
     "subject": "Psychology",
     "topic": "Judgment and decision making",
@@ -267,14 +275,15 @@
         "misconceptions": ["Confirmation bias only affects people who are dishonest."] }
     ],
     "translations": {
-      "ko": { "title": "휴리스틱과 인지 편향", "instructions": "시험관은 사람들이 어떻게 빠른 판단을 내리며 그 판단이 어디에서 잘못되는지 물을 것입니다. 편향의 이름을 말하고 왜 일어나는지 설명하며 예를 드세요. 모르면 \"모르겠습니다\"라고 말씀하세요.",
+      "ko": { "title": "휴리스틱과 인지 편향", "description": "가용성, 기준점, 확증 편향, 프레이밍 등 정신적 지름길과 그로 인한 편향을 다룹니다. 각각을 설명하고 실제 결정에 적용합니다.", "instructions": "시험관은 사람들이 어떻게 빠른 판단을 내리며 그 판단이 어디에서 잘못되는지 물을 것입니다. 편향의 이름을 말하고 왜 일어나는지 설명하며 예를 드세요. 모르면 \"모르겠습니다\"라고 말씀하세요.",
         "objectives": { "heuristics": "휴리스틱과 두 가지 사고 체계 설명하기", "availability-representativeness": "가용성, 대표성, 기준점 설명하기", "confirmation-framing": "확증 편향과 프레이밍 설명하기" } },
-      "es": { "title": "Heurísticas y sesgos cognitivos", "instructions": "El examinador le preguntará cómo las personas hacen juicios rápidos y en qué fallan esos juicios. Nombre el sesgo, explique por qué ocurre, dé un ejemplo y diga \"No lo sé\" si no lo sabe.",
+      "es": { "title": "Heurísticas y sesgos cognitivos", "description": "Trata los atajos mentales y los sesgos que producen, como la disponibilidad, el anclaje, el sesgo de confirmación y el encuadre. Usted explicará cada uno y lo aplicará a decisiones reales.", "instructions": "El examinador le preguntará cómo las personas hacen juicios rápidos y en qué fallan esos juicios. Nombre el sesgo, explique por qué ocurre, dé un ejemplo y diga \"No lo sé\" si no lo sabe.",
         "objectives": { "heuristics": "Explicar las heurísticas y los dos sistemas de pensamiento", "availability-representativeness": "Explicar la disponibilidad, la representatividad y el anclaje", "confirmation-framing": "Explicar el sesgo de confirmación y el efecto de encuadre" } }
     }
   },
   {
     "title": "Piaget's Stages of Cognitive Development",
+    "description": "Covers schemas, Piaget's four stages and conservation. You'll explain how children's thinking develops, why young children fail conservation tasks, and what later research revises.",
     "category": "philosophy-psychology",
     "subject": "Psychology",
     "topic": "Developmental psychology",
@@ -304,14 +313,15 @@
         "misconceptions": ["Because parts were revised, Piaget's theory has been completely abandoned."] }
     ],
     "translations": {
-      "ko": { "title": "피아제의 인지 발달 단계", "instructions": "시험관은 아이들의 사고가 성장하면서 어떻게 변하는지 물을 것입니다. 각 단계에서 아이가 할 수 있는 것과 할 수 없는 것의 예를 들어 설명하세요. 모르면 \"모르겠습니다\"라고 말씀하세요.",
+      "ko": { "title": "피아제의 인지 발달 단계", "description": "도식, 피아제의 네 단계, 보존 개념을 다룹니다. 아동의 사고가 어떻게 발달하는지, 어린 아동이 보존 과제에 실패하는 이유, 후속 연구가 무엇을 수정했는지 설명합니다.", "instructions": "시험관은 아이들의 사고가 성장하면서 어떻게 변하는지 물을 것입니다. 각 단계에서 아이가 할 수 있는 것과 할 수 없는 것의 예를 들어 설명하세요. 모르면 \"모르겠습니다\"라고 말씀하세요.",
         "objectives": { "schemas": "도식, 동화, 조절 설명하기", "stages": "네 단계 설명하기", "conservation": "보존 개념 설명하기", "critique": "피아제 이론 평가하기" } },
-      "es": { "title": "Las etapas del desarrollo cognitivo de Piaget", "instructions": "El examinador le preguntará cómo cambia el pensamiento de los niños a medida que crecen. Describa cada etapa con un ejemplo de lo que un niño puede y no puede hacer, y diga \"No lo sé\" si no lo sabe.",
+      "es": { "title": "Las etapas del desarrollo cognitivo de Piaget", "description": "Trata los esquemas, las cuatro etapas de Piaget y la conservación. Usted explicará cómo se desarrolla el pensamiento infantil, por qué los niños pequeños fallan las tareas de conservación y qué revisó la investigación posterior.", "instructions": "El examinador le preguntará cómo cambia el pensamiento de los niños a medida que crecen. Describa cada etapa con un ejemplo de lo que un niño puede y no puede hacer, y diga \"No lo sé\" si no lo sabe.",
         "objectives": { "schemas": "Explicar los esquemas, la asimilación y la acomodación", "stages": "Describir las cuatro etapas", "conservation": "Explicar la conservación", "critique": "Evaluar la teoría de Piaget" } }
     }
   },
   {
     "title": "Conformity and Obedience",
+    "description": "Covers Asch's conformity and Milgram's obedience studies. You'll explain their procedures and results, normative versus informational influence, and the ethical debate.",
     "category": "philosophy-psychology",
     "subject": "Psychology",
     "topic": "Social influence",
@@ -337,9 +347,9 @@
         "misconceptions": ["Milgram showed that only cruel people obey harmful orders.", "The learner really received electric shocks."] }
     ],
     "translations": {
-      "ko": { "title": "동조와 복종", "instructions": "시험관은 다른 사람들이 우리의 행동을 어떻게 형성하는지 물을 것입니다. 고전적인 연구와 그 결과, 그리고 그 이유를 설명하세요. 모르면 \"모르겠습니다\"라고 말씀하세요.",
+      "ko": { "title": "동조와 복종", "description": "애쉬의 동조 연구와 밀그램의 복종 연구를 다룹니다. 절차와 결과, 규범적 영향과 정보적 영향의 차이, 윤리적 논쟁을 설명합니다.", "instructions": "시험관은 다른 사람들이 우리의 행동을 어떻게 형성하는지 물을 것입니다. 고전적인 연구와 그 결과, 그리고 그 이유를 설명하세요. 모르면 \"모르겠습니다\"라고 말씀하세요.",
         "objectives": { "asch": "애쉬의 동조 연구 결과 설명하기", "normative-informational": "규범적 영향과 정보적 영향 구별하기", "milgram": "밀그램의 복종 연구 설명하기" } },
-      "es": { "title": "Conformidad y obediencia", "instructions": "El examinador le preguntará cómo influyen otras personas en lo que hacemos. Explique los estudios clásicos, lo que encontraron y por qué, y diga \"No lo sé\" si no lo sabe.",
+      "es": { "title": "Conformidad y obediencia", "description": "Trata los estudios de conformidad de Asch y de obediencia de Milgram. Usted explicará sus procedimientos y resultados, la influencia normativa frente a la informativa y el debate ético.", "instructions": "El examinador le preguntará cómo influyen otras personas en lo que hacemos. Explique los estudios clásicos, lo que encontraron y por qué, y diga \"No lo sé\" si no lo sabe.",
         "objectives": { "asch": "Explicar los hallazgos de Asch sobre la conformidad", "normative-informational": "Distinguir la influencia normativa y la informativa", "milgram": "Explicar los estudios de obediencia de Milgram" } }
     }
   }

@@ -3,6 +3,7 @@
 [
   {
     "title": "The Trial and Death of Socrates",
+    "description": "Why Athens tried and executed Socrates in 399 BCE. You'll argue whether the charges hid political motives, whether the verdict was just, and whether he chose death by refusing to escape.",
     "category": "history",
     "subject": "History",
     "topic": "Classical Athens",
@@ -33,14 +34,15 @@
         "misconceptions": ["Socrates believed one must always obey every law.", "Escaping would obviously have been the right choice."] }
     ],
     "translations": {
-      "ko": { "title": "소크라테스의 재판과 죽음",
+      "ko": { "title": "소크라테스의 재판과 죽음", "description": "아테네가 기원전 399년에 소크라테스를 재판하고 처형한 이유를 다룹니다. 혐의 뒤에 정치적 동기가 숨어 있었는지, 판결이 정의로웠는지, 탈옥을 거부함으로써 그가 죽음을 택한 것인지 논증합니다.",
         "objectives": { "real-motive": "소크라테스가 재판받은 진짜 이유 판단하기", "verdict-justice": "판결이 정의로웠는지 판단하기", "socrates-choice": "소크라테스가 죽음을 자초했는지 판단하기", "crito-obedience": "탈옥 거부에 대해 판단하기" } },
-      "es": { "title": "El juicio y la muerte de Sócrates",
+      "es": { "title": "El juicio y la muerte de Sócrates", "description": "Por qué Atenas juzgó y ejecutó a Sócrates en el 399 a. C. Usted argumentará si los cargos ocultaban motivos políticos, si el veredicto fue justo y si él eligió la muerte al negarse a escapar.",
         "objectives": { "real-motive": "Juzgar por qué se juzgó realmente a Sócrates", "verdict-justice": "Juzgar si el veredicto fue justo", "socrates-choice": "Juzgar si Sócrates buscó su muerte", "crito-obedience": "Juzgar su negativa a escapar" } }
     }
   },
   {
     "title": "The Melian Dialogue and the Peloponnesian War",
+    "description": "Thucydides' Melian Dialogue, where Athens tells Melos that the strong do what they can. You'll judge both sides' arguments, Thucydides' own view, and what truly caused the war.",
     "category": "history",
     "subject": "History",
     "topic": "Classical Greece",
@@ -71,14 +73,15 @@
         "misconceptions": ["Underlying causes make the immediate decisions irrelevant.", "Thucydides said the war was a matter of chance."] }
     ],
     "translations": {
-      "ko": { "title": "멜로스 대화와 펠로폰네소스 전쟁",
+      "ko": { "title": "멜로스 대화와 펠로폰네소스 전쟁", "description": "강자는 할 수 있는 것을 한다고 아테네가 멜로스에 말하는 투키디데스의 「멜로스 대화」를 다룹니다. 양측의 주장, 투키디데스 자신의 견해, 그리고 전쟁의 진짜 원인을 판단합니다.",
         "objectives": { "power-vs-justice": "아테네인의 논리 판단하기", "melian-choice": "멜로스인의 거부 판단하기", "thucydides-view": "투키디데스 자신의 견해 해석하기", "war-cause": "전쟁의 원인 판단하기" } },
-      "es": { "title": "El diálogo de los melios y la guerra del Peloponeso",
+      "es": { "title": "El diálogo de los melios y la guerra del Peloponeso", "description": "El diálogo de los melios de Tucídides, donde Atenas dice a Melos que los fuertes hacen lo que pueden. Usted juzgará los argumentos de ambos lados, la propia opinión de Tucídides y la verdadera causa de la guerra.",
         "objectives": { "power-vs-justice": "Juzgar el argumento ateniense", "melian-choice": "Juzgar la negativa de los melios", "thucydides-view": "Interpretar la opinión de Tucídides", "war-cause": "Juzgar la causa de la guerra" } }
     }
   },
   {
     "title": "The French Revolution and the Terror",
+    "description": "From 1789 to the Terror: you'll argue what drove the Revolution to mass executions, how much Robespierre was to blame, what kind of revolution it was, and whether it was worth its cost.",
     "category": "history",
     "subject": "History",
     "topic": "Revolutionary France",
@@ -109,14 +112,15 @@
         "misconceptions": ["The Revolution's ideals are discredited by the Terror.", "Burke opposed all political change."] }
     ],
     "translations": {
-      "ko": { "title": "프랑스 혁명과 공포 정치",
+      "ko": { "title": "프랑스 혁명과 공포 정치", "description": "1789년부터 공포정치까지를 다룹니다. 무엇이 혁명을 대량 처형으로 몰고 갔는지, 로베스피에르의 책임은 얼마나 큰지, 어떤 성격의 혁명이었는지, 그 대가를 치를 만했는지 논증합니다.",
         "objectives": { "terror-cause": "공포 정치의 원인 판단하기", "robespierre": "로베스피에르의 책임 판단하기", "revolution-nature": "어떤 혁명이었는지 판단하기", "burke-paine": "혁명이 그 대가를 치를 가치가 있었는지 판단하기" } },
-      "es": { "title": "La Revolución francesa y el Terror",
+      "es": { "title": "La Revolución francesa y el Terror", "description": "De 1789 al Terror: usted argumentará qué llevó a la Revolución a las ejecuciones masivas, cuánta culpa tuvo Robespierre, qué tipo de revolución fue y si valió su costo.",
         "objectives": { "terror-cause": "Juzgar qué causó el Terror", "robespierre": "Juzgar la responsabilidad de Robespierre", "revolution-nature": "Juzgar qué tipo de revolución fue", "burke-paine": "Juzgar si la Revolución valió su costo" } }
     }
   },
   {
     "title": "The Protestant Reformation",
+    "description": "Luther's challenge to the Church and what followed. You'll weigh faith against politics as causes, whether Luther was a reformer or a revolutionary, whether change came from below or above, and its legacy.",
     "category": "history",
     "subject": "History",
     "topic": "Early modern Europe",
@@ -147,14 +151,15 @@
         "misconceptions": ["The Reformers intended religious freedom for everyone.", "If something followed the Reformation, the Reformation caused it."] }
     ],
     "translations": {
-      "ko": { "title": "프로테스탄트 종교 개혁",
+      "ko": { "title": "프로테스탄트 종교 개혁", "description": "루터가 교회에 던진 도전과 그 이후를 다룹니다. 신앙과 정치 중 무엇이 원인이었는지, 루터가 개혁가였는지 혁명가였는지, 변화가 아래에서 왔는지 위에서 왔는지, 그리고 그 유산을 따져 봅니다.",
         "objectives": { "causes": "종교 개혁의 원동력 판단하기", "luther-intent": "루터가 개혁가였는지 혁명가였는지 판단하기", "popular-or-imposed": "개혁이 아래에서 왔는지 위에서 왔는지 판단하기", "modernity": "종교 개혁의 유산 판단하기" } },
-      "es": { "title": "La Reforma protestante",
+      "es": { "title": "La Reforma protestante", "description": "El desafío de Lutero a la Iglesia y lo que vino después. Usted sopesará la fe frente a la política como causas, si Lutero fue reformador o revolucionario, si el cambio vino de abajo o de arriba, y su legado.",
         "objectives": { "causes": "Juzgar qué impulsó la Reforma", "luther-intent": "Juzgar si Lutero fue reformador o revolucionario", "popular-or-imposed": "Juzgar si la reforma vino de abajo o de arriba", "modernity": "Juzgar el legado de la Reforma" } }
     }
   },
   {
     "title": "The Enlightenment and Its Critics",
+    "description": "The Enlightenment's faith in reason and its critics. You'll argue whether it was one movement or many, how far reason should rule, why its ideals clashed with slavery and exclusion, and what it left us.",
     "category": "history",
     "subject": "History",
     "topic": "Eighteenth-century thought",
@@ -184,14 +189,15 @@
         "misconceptions": ["Everything modern comes from the Enlightenment.", "Critics of the Enlightenment are all opposed to reason."] }
     ],
     "translations": {
-      "ko": { "title": "계몽주의와 그 비판자들",
+      "ko": { "title": "계몽주의와 그 비판자들", "description": "계몽주의의 이성에 대한 믿음과 그 비판자들을 다룹니다. 하나의 운동이었는지 여러 운동이었는지, 이성이 어디까지 지배해야 하는지, 그 이상이 왜 노예제와 배제와 충돌했는지, 무엇을 남겼는지 논증합니다.",
         "objectives": { "one-or-many": "계몽주의가 하나였는지 판단하기", "reason-limits": "이성의 자리 판단하기", "universalism": "이상과 현실의 간극 판단하기", "legacy": "계몽주의의 유산 판단하기" } },
-      "es": { "title": "La Ilustración y sus críticos",
+      "es": { "title": "La Ilustración y sus críticos", "description": "La fe de la Ilustración en la razón y sus críticos. Usted argumentará si fue un movimiento o varios, hasta dónde debe gobernar la razón, por qué sus ideales chocaron con la esclavitud y la exclusión, y qué nos dejó.",
         "objectives": { "one-or-many": "Juzgar si hubo una sola Ilustración", "reason-limits": "Juzgar el lugar de la razón", "universalism": "Juzgar la distancia entre ideales y práctica", "legacy": "Juzgar el legado de la Ilustración" } }
     }
   },
   {
     "title": "Magna Carta and the Limits of Power",
+    "description": "The 1215 charter forced on King John. You'll argue whose liberty it really protected, whether it failed, whether written law can bind a ruler, and why the Magna Carta myth outgrew the document.",
     "category": "history",
     "subject": "History",
     "topic": "Medieval England",
@@ -221,14 +227,15 @@
         "misconceptions": ["The barons of 1215 intended modern democracy.", "A myth has no historical importance because it is inaccurate."] }
     ],
     "translations": {
-      "ko": { "title": "마그나 카르타와 권력의 한계",
+      "ko": { "title": "마그나 카르타와 권력의 한계", "description": "1215년 존 왕에게 강요된 헌장을 다룹니다. 그것이 실제로 누구의 자유를 지켰는지, 실패했는지, 성문법이 통치자를 구속할 수 있는지, 그리고 마그나 카르타 신화가 문서 자체보다 커진 이유를 논증합니다.",
         "objectives": { "baronial-or-universal": "누구의 자유를 보호했는지 판단하기", "failure-or-success": "실패였는지 판단하기", "enforcement": "성문법이 통치자를 제한할 수 있는지 판단하기", "myth": "마그나 카르타 신화의 의미 판단하기" } },
-      "es": { "title": "La Carta Magna y los límites del poder",
+      "es": { "title": "La Carta Magna y los límites del poder", "description": "La carta de 1215 impuesta al rey Juan. Usted argumentará qué libertad protegió realmente, si fracasó, si la ley escrita puede atar a un gobernante y por qué el mito de la Carta Magna superó al documento.",
         "objectives": { "baronial-or-universal": "Juzgar de quién protegía la libertad", "failure-or-success": "Juzgar si fracasó", "enforcement": "Juzgar si la ley escrita puede limitar a un gobernante", "myth": "Juzgar el significado del mito de la Carta Magna" } }
     }
   },
   {
     "title": "The Treaty of Versailles",
+    "description": "The 1919 peace with Germany. You'll argue whether the treaty was too harsh, whether it caused the Second World War, what the war-guilt clause meant, and how fairly it applied self-determination.",
     "category": "history",
     "subject": "History",
     "topic": "The First World War settlement",
@@ -259,14 +266,15 @@
         "misconceptions": ["Self-determination could have been applied cleanly everywhere.", "The peacemakers ignored self-determination entirely."] }
     ],
     "translations": {
-      "ko": { "title": "베르사유 조약",
+      "ko": { "title": "베르사유 조약", "description": "1919년 독일과의 강화조약을 다룹니다. 조약이 지나치게 가혹했는지, 제2차 세계대전을 일으켰는지, 전쟁 책임 조항이 무엇을 뜻했는지, 민족자결을 얼마나 공정하게 적용했는지 논증합니다.",
         "objectives": { "harsh-or-lenient": "조약이 너무 가혹했는지 판단하기", "caused-ww2": "제2차 세계대전을 일으켰는지 판단하기", "war-guilt": "제231조 판단하기", "self-determination": "조약의 민족 자결 원칙 적용 판단하기" } },
-      "es": { "title": "El Tratado de Versalles",
+      "es": { "title": "El Tratado de Versalles", "description": "La paz de 1919 con Alemania. Usted argumentará si el tratado fue demasiado duro, si causó la Segunda Guerra Mundial, qué significó la cláusula de culpabilidad y con cuánta justicia aplicó la autodeterminación.",
         "objectives": { "harsh-or-lenient": "Juzgar si el tratado fue demasiado duro", "caused-ww2": "Juzgar si causó la Segunda Guerra Mundial", "war-guilt": "Juzgar el artículo 231", "self-determination": "Juzgar el uso de la autodeterminación en el tratado" } }
     }
   },
   {
     "title": "The Rise of Fascism in Europe",
+    "description": "How Mussolini and Hitler came to power. You'll argue whether fascism is one thing, what caused its rise, how far conservative elites handed it power, and whether it could have been stopped.",
     "category": "history",
     "subject": "History",
     "topic": "Interwar Europe",
@@ -296,14 +304,15 @@
         "misconceptions": ["Germany's history made Nazism inevitable.", "One different decision would certainly have prevented it."] }
     ],
     "translations": {
-      "ko": { "title": "유럽 파시즘의 부상",
+      "ko": { "title": "유럽 파시즘의 부상", "description": "무솔리니와 히틀러가 권력을 잡은 과정을 다룹니다. 파시즘이 하나의 현상인지, 그 부상의 원인은 무엇인지, 보수 엘리트가 권력을 얼마나 넘겨주었는지, 막을 수 있었는지 논증합니다.",
         "objectives": { "generic-fascism": "일반적 파시즘이 있는지 판단하기", "causes": "파시즘 부상의 원인 판단하기", "elites-or-voters": "누가 파시스트를 집권시켰는지 판단하기", "inevitability": "막을 수 있었는지 판단하기" } },
-      "es": { "title": "El ascenso del fascismo en Europa",
+      "es": { "title": "El ascenso del fascismo en Europa", "description": "Cómo llegaron al poder Mussolini y Hitler. Usted argumentará si el fascismo es un solo fenómeno, qué causó su auge, en qué medida las élites conservadoras le entregaron el poder y si pudo haberse detenido.",
         "objectives": { "generic-fascism": "Juzgar si existe un fascismo genérico", "causes": "Juzgar qué causó el ascenso del fascismo", "elites-or-voters": "Juzgar quién llevó a los fascistas al poder", "inevitability": "Juzgar si pudo haberse detenido" } }
     }
   },
   {
     "title": "The Decision to Drop the Atomic Bomb",
+    "description": "The bombing of Hiroshima and Nagasaki in 1945. You'll argue whether the bombs were needed to end the war, what motivated the decision, whether it was morally right, and what the alternatives were.",
     "category": "history",
     "subject": "History",
     "topic": "The end of the Second World War",
@@ -333,14 +342,15 @@
         "misconceptions": ["There was no alternative at all.", "Hindsight shows what leaders should have known."] }
     ],
     "translations": {
-      "ko": { "title": "원자폭탄 투하 결정",
+      "ko": { "title": "원자폭탄 투하 결정", "description": "1945년 히로시마와 나가사키 원폭 투하를 다룹니다. 전쟁을 끝내는 데 폭탄이 필요했는지, 결정의 동기는 무엇이었는지, 도덕적으로 옳았는지, 다른 대안은 무엇이었는지 논증합니다.",
         "objectives": { "necessity": "원자폭탄이 필요했는지 판단하기", "motive": "결정의 동기 판단하기", "morality": "폭격이 도덕적으로 옳았는지 판단하기", "alternatives": "대안 판단하기" } },
-      "es": { "title": "La decisión de lanzar la bomba atómica",
+      "es": { "title": "La decisión de lanzar la bomba atómica", "description": "El bombardeo de Hiroshima y Nagasaki en 1945. Usted argumentará si las bombas eran necesarias para terminar la guerra, qué motivó la decisión, si fue moralmente correcta y cuáles eran las alternativas.",
         "objectives": { "necessity": "Juzgar si las bombas eran necesarias", "motive": "Juzgar los motivos de la decisión", "morality": "Juzgar si los bombardeos fueron moralmente correctos", "alternatives": "Juzgar las alternativas" } }
     }
   },
   {
     "title": "The Origins and Logic of the Cold War",
+    "description": "How the US–Soviet rivalry began and why it stayed cold. You'll argue who was responsible, whether ideology or power drove it, whether containment worked, and why it became a 'long peace'.",
     "category": "history",
     "subject": "History",
     "topic": "The Cold War",
@@ -370,14 +380,15 @@
         "misconceptions": ["The Cold War involved no fighting.", "Deterrence is proven to work because no nuclear war occurred."] }
     ],
     "translations": {
-      "ko": { "title": "냉전의 기원과 논리",
+      "ko": { "title": "냉전의 기원과 논리", "description": "미국과 소련의 경쟁이 어떻게 시작되었고 왜 차가운 상태로 남았는지를 다룹니다. 누구의 책임인지, 이념과 권력 중 무엇이 원동력이었는지, 봉쇄 정책이 효과가 있었는지, 왜 '긴 평화'가 되었는지 논증합니다.",
         "objectives": { "responsibility": "냉전의 책임이 누구에게 있는지 판단하기", "ideology-or-power": "이념과 권력 중 무엇이 냉전을 이끌었는지 판단하기", "containment": "봉쇄 정책 판단하기", "long-peace": "긴 평화 판단하기" } },
-      "es": { "title": "Los orígenes y la lógica de la Guerra Fría",
+      "es": { "title": "Los orígenes y la lógica de la Guerra Fría", "description": "Cómo comenzó la rivalidad entre EE. UU. y la Unión Soviética y por qué se mantuvo fría. Usted argumentará quién fue responsable, si la impulsó la ideología o el poder, si la contención funcionó y por qué fue una «larga paz».",
         "objectives": { "responsibility": "Juzgar quién fue responsable de la Guerra Fría", "ideology-or-power": "Juzgar si la impulsó la ideología o el poder", "containment": "Juzgar la política de contención", "long-peace": "Juzgar la larga paz" } }
     }
   },
   {
     "title": "The American Civil Rights Movement",
+    "description": "The struggle against segregation in the United States. You'll argue what nonviolence achieved, whether leaders or ordinary people drove change, courts versus protest, and how far the movement succeeded.",
     "category": "history",
     "subject": "History",
     "topic": "Twentieth-century United States",
@@ -407,14 +418,15 @@
         "misconceptions": ["The movement achieved all its goals by 1965.", "Black Power was simply a rejection of the movement."] }
     ],
     "translations": {
-      "ko": { "title": "미국 민권 운동",
+      "ko": { "title": "미국 민권 운동", "description": "미국에서 인종 분리에 맞선 투쟁을 다룹니다. 비폭력이 이룬 것, 변화를 이끈 것이 지도자였는지 평범한 사람들이었는지, 법원과 시위의 역할, 그리고 운동이 어디까지 성공했는지 논증합니다.",
         "objectives": { "nonviolence": "비폭력의 역할 판단하기", "leaders-or-grassroots": "지도자와 풀뿌리 운동 판단하기", "courts-or-protest": "법원과 시위 판단하기", "success-and-scope": "운동의 성과와 한계 판단하기" } },
-      "es": { "title": "El movimiento por los derechos civiles en Estados Unidos",
+      "es": { "title": "El movimiento por los derechos civiles en Estados Unidos", "description": "La lucha contra la segregación en Estados Unidos. Usted argumentará qué logró la no violencia, si el cambio lo impulsaron los líderes o la gente común, los tribunales frente a la protesta y hasta dónde triunfó el movimiento.",
         "objectives": { "nonviolence": "Juzgar el papel de la no violencia", "leaders-or-grassroots": "Juzgar líderes frente a bases", "courts-or-protest": "Juzgar tribunales frente a protesta", "success-and-scope": "Juzgar el éxito y los límites del movimiento" } }
     }
   },
   {
     "title": "The Scramble for Africa",
+    "description": "How Europe carved up Africa between 1880 and 1914. You'll argue what drove the scramble, whether it was decided in Europe or in Africa, how Africans shaped it, and what it left behind.",
     "category": "history",
     "subject": "History",
     "topic": "European imperialism",
@@ -444,14 +456,15 @@
         "misconceptions": ["Every problem in Africa today is caused by colonialism.", "Colonialism ended without lasting effects."] }
     ],
     "translations": {
-      "ko": { "title": "아프리카 쟁탈전",
+      "ko": { "title": "아프리카 쟁탈전", "description": "1880년부터 1914년 사이 유럽이 아프리카를 분할한 과정을 다룹니다. 쟁탈전의 원동력, 결정이 유럽에서 내려졌는지 아프리카에서 내려졌는지, 아프리카인이 어떤 영향을 미쳤는지, 무엇을 남겼는지 논증합니다.",
         "objectives": { "causes": "쟁탈전의 원인 판단하기", "periphery-or-metropole": "결정이 어디에서 내려졌는지 판단하기", "african-agency": "아프리카인의 역할 판단하기", "legacy": "쟁탈전의 유산 판단하기" } },
-      "es": { "title": "El reparto de África",
+      "es": { "title": "El reparto de África", "description": "Cómo Europa se repartió África entre 1880 y 1914. Usted argumentará qué impulsó el reparto, si se decidió en Europa o en África, cómo influyeron los africanos y qué dejó tras de sí.",
         "objectives": { "causes": "Juzgar las causas del reparto", "periphery-or-metropole": "Juzgar dónde se tomaron las decisiones", "african-agency": "Juzgar el papel de los africanos", "legacy": "Juzgar el legado del reparto" } }
     }
   },
   {
     "title": "The Fall of the Berlin Wall",
+    "description": "The night the Berlin Wall opened in 1989. You'll argue whether it was an accident, who deserves the credit, why the change stayed peaceful, and what German reunification meant.",
     "category": "history",
     "subject": "History",
     "topic": "The end of the Cold War",
@@ -481,9 +494,9 @@
         "misconceptions": ["All East Germans welcomed every aspect of reunification.", "Criticizing reunification means wanting the dictatorship back."] }
     ],
     "translations": {
-      "ko": { "title": "베를린 장벽의 붕괴",
+      "ko": { "title": "베를린 장벽의 붕괴", "description": "1989년 베를린 장벽이 열린 밤을 다룹니다. 그것이 우연이었는지, 공은 누구에게 돌아가야 하는지, 변화가 왜 평화롭게 이루어졌는지, 독일 통일이 무엇을 의미했는지 논증합니다.",
         "objectives": { "accident-or-inevitable": "장벽 개방이 우연이었는지 판단하기", "credit": "누구의 공로인지 판단하기", "nonviolence": "왜 평화롭게 끝났는지 판단하기", "reunification": "통일의 의미 판단하기" } },
-      "es": { "title": "La caída del Muro de Berlín",
+      "es": { "title": "La caída del Muro de Berlín", "description": "La noche en que se abrió el Muro de Berlín en 1989. Usted argumentará si fue un accidente, quién merece el mérito, por qué el cambio fue pacífico y qué significó la reunificación alemana.",
         "objectives": { "accident-or-inevitable": "Juzgar si la apertura fue un accidente", "credit": "Juzgar a quién corresponde el mérito", "nonviolence": "Juzgar por qué fue pacífica", "reunification": "Juzgar el significado de la reunificación" } }
     }
   }

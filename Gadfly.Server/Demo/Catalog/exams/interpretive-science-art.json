@@ -3,6 +3,7 @@
 [
   {
     "title": "Galileo and the Church",
+    "description": "Covers Galileo's trial and the clash over Copernicanism. You'll judge whether it was science against religion, whether Galileo had proven his case, and how much personality and politics explain it.",
     "category": "history",
     "subject": "History of Science",
     "topic": "Science and religion",
@@ -33,14 +34,15 @@
         "misconceptions": ["Galileo was a blameless victim with no part in the conflict.", "If personal offence triggered the trial, the issue of intellectual freedom does not arise."] }
     ],
     "translations": {
-      "ko": { "title": "갈릴레오와 교회", "instructions": "시험관은 갈릴레오 사건이 실제로 무엇에 관한 것이었는지 판단해 보라고 요청할 것입니다. 입장을 정하고 역사적 근거로 옹호하세요. 모르면 \"모르겠습니다\"라고 말씀하세요.",
+      "ko": { "title": "갈릴레오와 교회", "description": "갈릴레이 재판과 코페르니쿠스설을 둘러싼 충돌을 다룹니다. 과학과 종교의 대립이었는지, 갈릴레이가 자신의 주장을 증명했는지, 성격과 정치가 얼마나 작용했는지 논증합니다.", "instructions": "시험관은 갈릴레오 사건이 실제로 무엇에 관한 것이었는지 판단해 보라고 요청할 것입니다. 입장을 정하고 역사적 근거로 옹호하세요. 모르면 \"모르겠습니다\"라고 말씀하세요.",
         "objectives": { "conflict-thesis": "과학 대 종교의 대립이었는지 판단하기", "burden-of-proof": "갈릴레오가 자신의 주장을 증명했는지 판단하기", "two-books": "성경과 관찰을 권위로서 저울질하기", "personal-politics": "개인적 성격과 정치의 역할 평가하기" } },
-      "es": { "title": "Galileo y la Iglesia", "instructions": "El examinador le pedirá juzgar de qué se trató realmente el caso Galileo. Tome una posición, defiéndala con la historia y diga \"No lo sé\" si no lo sabe.",
+      "es": { "title": "Galileo y la Iglesia", "description": "Trata el juicio a Galileo y el choque en torno al copernicanismo. Usted juzgará si fue ciencia contra religión, si Galileo había probado su tesis y cuánto explican la personalidad y la política.", "instructions": "El examinador le pedirá juzgar de qué se trató realmente el caso Galileo. Tome una posición, defiéndala con la historia y diga \"No lo sé\" si no lo sabe.",
         "objectives": { "conflict-thesis": "Juzgar si fue la ciencia contra la religión", "burden-of-proof": "Decidir si Galileo había probado su tesis", "two-books": "Sopesar la Escritura y la observación como autoridades", "personal-politics": "Evaluar el papel de la personalidad y la política" } }
     }
   },
   {
     "title": "Darwin and the Victorian Controversy",
+    "description": "Covers the reception of Darwin's theory, including the 1860 Oxford debate. You'll argue what was really at stake, whether the theory is to blame for its misuse, and whether evolution leaves room for meaning.",
     "category": "history",
     "subject": "History of Science",
     "topic": "Evolution and society",
@@ -72,14 +74,15 @@
         "misconceptions": ["Accepting evolution logically requires atheism.", "If humans evolved, morality must be an illusion."] }
     ],
     "translations": {
-      "ko": { "title": "다윈과 빅토리아 시대의 논쟁", "instructions": "시험관은 다윈의 이론이 왜 그렇게 큰 논쟁을 일으켰는지, 그리고 그 이론이 무엇을 함축하고 무엇을 함축하지 않는지 물을 것입니다. 판단을 옹호하세요. 모르면 \"모르겠습니다\"라고 말씀하세요.",
+      "ko": { "title": "다윈과 빅토리아 시대의 논쟁", "description": "1860년 옥스퍼드 논쟁을 포함해 다윈 이론의 수용 과정을 다룹니다. 실제로 무엇이 걸려 있었는지, 이론이 그 오용에 책임이 있는지, 진화가 의미의 여지를 남기는지 논증합니다.", "instructions": "시험관은 다윈의 이론이 왜 그렇게 큰 논쟁을 일으켰는지, 그리고 그 이론이 무엇을 함축하고 무엇을 함축하지 않는지 물을 것입니다. 판단을 옹호하세요. 모르면 \"모르겠습니다\"라고 말씀하세요.",
         "objectives": { "why-controversial": "이론이 왜 그토록 논쟁적이었는지 설명하기", "oxford-debate": "옥스퍼드 논쟁을 역사와 신화로 판단하기", "social-darwinism": "이론이 오용에 책임이 있는지 판단하기", "meaning-and-morality": "진화론이 의미의 여지를 남기는지 평가하기" } },
-      "es": { "title": "Darwin y la controversia victoriana", "instructions": "El examinador le preguntará por qué la teoría de Darwin causó tanta controversia y qué implica y qué no. Defienda sus juicios y diga \"No lo sé\" si no lo sabe.",
+      "es": { "title": "Darwin y la controversia victoriana", "description": "Trata la recepción de la teoría de Darwin, incluido el debate de Oxford de 1860. Usted argumentará qué estaba realmente en juego, si la teoría es culpable de su mal uso y si la evolución deja lugar al sentido.", "instructions": "El examinador le preguntará por qué la teoría de Darwin causó tanta controversia y qué implica y qué no. Defienda sus juicios y diga \"No lo sé\" si no lo sabe.",
         "objectives": { "why-controversial": "Explicar por qué la teoría fue tan polémica", "oxford-debate": "Juzgar el debate de Oxford como historia y como mito", "social-darwinism": "Decidir si la teoría es responsable de su mal uso", "meaning-and-morality": "Evaluar si la evolución deja lugar al sentido" } }
     }
   },
   {
     "title": "The Ethics of Genetic Engineering",
+    "description": "Covers gene editing of humans, from therapy to germline changes. You'll argue whether therapy and enhancement differ morally, judge consent and 'unnaturalness' objections, and weigh the shadow of eugenics.",
     "category": "philosophy-psychology",
     "subject": "Ethics",
     "topic": "Bioethics",
@@ -111,14 +114,15 @@
         "misconceptions": ["Any form of genetic choice is the same as eugenics.", "Inequality concerns disappear once a technology is invented."] }
     ],
     "translations": {
-      "ko": { "title": "유전공학의 윤리", "instructions": "시험관은 인간 유전자를 바꾸는 일에서 어디에 선을 긋는지, 그리고 그 이유를 물을 것입니다. 어려운 사례에 맞서 입장을 옹호하세요. 모르면 \"모르겠습니다\"라고 말씀하세요.",
+      "ko": { "title": "유전공학의 윤리", "description": "치료에서 생식세포 편집까지 인간 유전자 편집을 다룹니다. 치료와 향상이 도덕적으로 다른지, 동의와 '부자연스러움' 반론을 판단하고, 우생학의 그림자를 따져 논증합니다.", "instructions": "시험관은 인간 유전자를 바꾸는 일에서 어디에 선을 긋는지, 그리고 그 이유를 물을 것입니다. 어려운 사례에 맞서 입장을 옹호하세요. 모르면 \"모르겠습니다\"라고 말씀하세요.",
         "objectives": { "therapy-enhancement": "치료와 향상 사이의 경계 옹호하기", "germline-consent": "생식세포 편집과 미래 세대의 동의 판단하기", "playing-god": "편집이 부자연스럽다는 논증 평가하기", "justice-eugenics": "정의와 우생학의 그림자 저울질하기" } },
-      "es": { "title": "La ética de la ingeniería genética", "instructions": "El examinador le preguntará dónde traza los límites al modificar genes humanos y por qué. Defienda sus posiciones ante casos difíciles y diga \"No lo sé\" si no lo sabe.",
+      "es": { "title": "La ética de la ingeniería genética", "description": "Trata la edición genética humana, de la terapia a los cambios en la línea germinal. Usted argumentará si terapia y mejora difieren moralmente, juzgará las objeciones de consentimiento y antinaturalidad y sopesará la sombra de la eugenesia.", "instructions": "El examinador le preguntará dónde traza los límites al modificar genes humanos y por qué. Defienda sus posiciones ante casos difíciles y diga \"No lo sé\" si no lo sabe.",
         "objectives": { "therapy-enhancement": "Defender un límite entre terapia y mejora", "germline-consent": "Juzgar la edición de la línea germinal y el consentimiento futuro", "playing-god": "Evaluar el argumento de que editar es antinatural", "justice-eugenics": "Sopesar la justicia y la sombra de la eugenesia" } }
     }
   },
   {
     "title": "Climate Justice and Responsibility",
+    "description": "Covers who should bear the costs of climate change. You'll judge historical responsibility, choose a principle for sharing the burden, weigh duties to future generations, and argue whether individuals have duties.",
     "category": "economics-civics",
     "subject": "Ethics",
     "topic": "Climate ethics",
@@ -149,14 +153,15 @@
         "misconceptions": ["If one action makes no detectable difference, it cannot be wrong.", "Individual lifestyle change alone can solve climate change."] }
     ],
     "translations": {
-      "ko": { "title": "기후 정의와 책임", "instructions": "시험관은 기후 변화 대응에서 누가 무엇을 책임져야 하는지, 그리고 그 이유를 물을 것입니다. 원칙을 옹호하고 어려운 사례로 시험해 보세요. 모르면 \"모르겠습니다\"라고 말씀하세요.",
+      "ko": { "title": "기후 정의와 책임", "description": "기후 변화의 비용을 누가 부담해야 하는지를 다룹니다. 역사적 책임을 판단하고, 부담 분배 원칙을 선택하며, 미래 세대에 대한 의무와 개인의 의무가 있는지 논증합니다.", "instructions": "시험관은 기후 변화 대응에서 누가 무엇을 책임져야 하는지, 그리고 그 이유를 물을 것입니다. 원칙을 옹호하고 어려운 사례로 시험해 보세요. 모르면 \"모르겠습니다\"라고 말씀하세요.",
         "objectives": { "historical-responsibility": "배출에 대한 역사적 책임 판단하기", "who-pays": "부담을 나누는 원칙 선택하기", "future-generations": "미래 세대에 대한 의무 저울질하기", "individual-duty": "개인에게 기후 의무가 있는지 판단하기" } },
-      "es": { "title": "Justicia climática y responsabilidad", "instructions": "El examinador le preguntará quién debe qué al responder al cambio climático y por qué. Defienda sus principios, póngalos a prueba en casos difíciles y diga \"No lo sé\" si no lo sabe.",
+      "es": { "title": "Justicia climática y responsabilidad", "description": "Trata quién debe asumir los costos del cambio climático. Usted juzgará la responsabilidad histórica, elegirá un principio para repartir la carga, sopesará los deberes hacia las generaciones futuras y argumentará si los individuos tienen deberes.", "instructions": "El examinador le preguntará quién debe qué al responder al cambio climático y por qué. Defienda sus principios, póngalos a prueba en casos difíciles y diga \"No lo sé\" si no lo sabe.",
         "objectives": { "historical-responsibility": "Juzgar la responsabilidad histórica por las emisiones", "who-pays": "Elegir un principio para repartir la carga", "future-generations": "Sopesar los deberes con las generaciones futuras", "individual-duty": "Decidir si los individuos tienen deberes climáticos" } }
     }
   },
   {
     "title": "Is Mathematics Discovered or Invented?",
+    "description": "Covers Platonism, formalism, intuitionism and fictionalism about mathematics. You'll argue whether math is found or made, what non-Euclidean geometry shows, and why math describes the world so well.",
     "category": "philosophy-psychology",
     "subject": "Philosophy",
     "topic": "Philosophy of mathematics",
@@ -187,14 +192,15 @@
         "misconceptions": ["Every piece of pure mathematics eventually finds a physical use.", "The usefulness of mathematics proves it is invented to fit the world."] }
     ],
     "translations": {
-      "ko": { "title": "수학은 발견인가 발명인가?", "instructions": "시험관은 수학적 진리가 발견되는 것인지 만들어지는 것인지 물을 것입니다. 계산은 필요 없습니다. 수학이 무엇인지에 대한 견해를 옹호하세요. 모르면 \"모르겠습니다\"라고 말씀하세요.",
+      "ko": { "title": "수학은 발견인가 발명인가?", "description": "수학에 대한 플라톤주의, 형식주의, 직관주의, 허구주의를 다룹니다. 수학이 발견되는지 발명되는지, 비유클리드 기하학이 무엇을 보여주는지, 수학이 왜 세계를 잘 기술하는지 논증합니다.", "instructions": "시험관은 수학적 진리가 발견되는 것인지 만들어지는 것인지 물을 것입니다. 계산은 필요 없습니다. 수학이 무엇인지에 대한 견해를 옹호하세요. 모르면 \"모르겠습니다\"라고 말씀하세요.",
         "objectives": { "platonism": "수학적 플라톤주의를 옹호하거나 비판하기", "invention-views": "수학이 만들어진 것이라는 견해 평가하기", "non-euclidean": "비유클리드 기하학의 교훈 해석하기", "effectiveness": "수학의 놀라운 유효성 설명하기" } },
-      "es": { "title": "¿Las matemáticas se descubren o se inventan?", "instructions": "El examinador le preguntará si las verdades matemáticas se encuentran o se crean. No hace falta calcular; defienda una postura sobre qué son las matemáticas y diga \"No lo sé\" si no lo sabe.",
+      "es": { "title": "¿Las matemáticas se descubren o se inventan?", "description": "Trata el platonismo, el formalismo, el intuicionismo y el ficcionalismo matemáticos. Usted argumentará si las matemáticas se descubren o se inventan, qué muestra la geometría no euclidiana y por qué describen tan bien el mundo.", "instructions": "El examinador le preguntará si las verdades matemáticas se encuentran o se crean. No hace falta calcular; defienda una postura sobre qué son las matemáticas y diga \"No lo sé\" si no lo sabe.",
         "objectives": { "platonism": "Defender o criticar el platonismo matemático", "invention-views": "Evaluar las posturas de que las matemáticas se crean", "non-euclidean": "Interpretar la lección de la geometría no euclidiana", "effectiveness": "Explicar la eficacia de las matemáticas" } }
     }
   },
   {
     "title": "The Two Cultures: Science and the Humanities",
+    "description": "Covers C. P. Snow's 'two cultures', the Leavis quarrel, consilience and the Sokal hoax. You'll judge whether the divide is real and argue what an educated person must know.",
     "category": "literature",
     "subject": "Intellectual History",
     "topic": "Science and the humanities",
@@ -225,14 +231,15 @@
         "misconceptions": ["The Sokal hoax proved the humanities are worthless.", "Explaining how a feeling arises in the brain tells us whether a poem is good."] }
     ],
     "translations": {
-      "ko": { "title": "두 문화: 과학과 인문학", "instructions": "시험관은 과학과 인문학이 정말 나뉘어 있는지, 그리고 서로에게 무엇을 빚지고 있는지 물을 것입니다. 견해를 옹호하세요. 모르면 \"모르겠습니다\"라고 말씀하세요.",
+      "ko": { "title": "두 문화: 과학과 인문학", "description": "C. P. 스노의 '두 문화', 리비스와의 논쟁, 통섭, 소칼 사건을 다룹니다. 그 분열이 실제인지 판단하고, 교육받은 사람이 무엇을 알아야 하는지 논증합니다.", "instructions": "시험관은 과학과 인문학이 정말 나뉘어 있는지, 그리고 서로에게 무엇을 빚지고 있는지 물을 것입니다. 견해를 옹호하세요. 모르면 \"모르겠습니다\"라고 말씀하세요.",
         "objectives": { "divide-real": "두 문화가 실제로 존재하는지 판단하기", "snow-leavis": "스노와 리비스의 논쟁 저울질하기", "education": "교육받은 사람이 알아야 할 것 정하기", "consilience": "과학이 인문학을 설명할 수 있는지 평가하기" } },
-      "es": { "title": "Las dos culturas: la ciencia y las humanidades", "instructions": "El examinador le preguntará si la ciencia y las humanidades están realmente divididas y qué se deben una a otra. Defienda su postura y diga \"No lo sé\" si no lo sabe.",
+      "es": { "title": "Las dos culturas: la ciencia y las humanidades", "description": "Trata las 'dos culturas' de C. P. Snow, la disputa con Leavis, la consiliencia y el engaño de Sokal. Usted juzgará si la división es real y argumentará qué debe saber una persona educada.", "instructions": "El examinador le preguntará si la ciencia y las humanidades están realmente divididas y qué se deben una a otra. Defienda su postura y diga \"No lo sé\" si no lo sabe.",
         "objectives": { "divide-real": "Juzgar si las dos culturas existen realmente", "snow-leavis": "Sopesar la disputa entre Snow y Leavis", "education": "Decidir qué debe saber una persona educada", "consilience": "Evaluar si la ciencia puede explicar las humanidades" } }
     }
   },
   {
     "title": "What Is Art?",
+    "description": "Covers imitation, expression, formalist and institutional theories of art. You'll test them on cases like Duchamp's Fountain and argue whether art can be defined at all.",
     "category": "arts-languages",
     "subject": "Aesthetics",
     "topic": "Defining art",
@@ -264,14 +271,15 @@
         "misconceptions": ["If art cannot be defined, the word is meaningless.", "Anything at all is art."] }
     ],
     "translations": {
-      "ko": { "title": "예술이란 무엇인가?", "instructions": "시험관은 무엇이 어떤 것을 예술 작품으로 만드는지 물을 것입니다. 각 정의를 사례로 시험하고 자신의 견해를 옹호하세요. 모르면 \"모르겠습니다\"라고 말씀하세요.",
+      "ko": { "title": "예술이란 무엇인가?", "description": "모방론, 표현론, 형식론, 제도론 등 예술의 정의를 다룹니다. 뒤샹의 「샘」 같은 사례로 검토하고, 예술을 정의할 수 있는지 논증합니다.", "instructions": "시험관은 무엇이 어떤 것을 예술 작품으로 만드는지 물을 것입니다. 각 정의를 사례로 시험하고 자신의 견해를 옹호하세요. 모르면 \"모르겠습니다\"라고 말씀하세요.",
         "objectives": { "classic-theories": "모방, 표현, 형식 이론 비교하기", "fountain": "「샘」이 예술인지 판단하기", "institutional": "제도론 평가하기", "open-concept": "예술을 정의할 수 있는지 판단하기" } },
-      "es": { "title": "¿Qué es el arte?", "instructions": "El examinador le preguntará qué hace que algo sea una obra de arte. Ponga a prueba cada definición con ejemplos, defienda su propia postura y diga \"No lo sé\" si no lo sabe.",
+      "es": { "title": "¿Qué es el arte?", "description": "Trata las teorías del arte como imitación, expresión, forma e institución. Usted las pondrá a prueba con casos como la Fuente de Duchamp y argumentará si el arte puede definirse.", "instructions": "El examinador le preguntará qué hace que algo sea una obra de arte. Ponga a prueba cada definición con ejemplos, defienda su propia postura y diga \"No lo sé\" si no lo sabe.",
         "objectives": { "classic-theories": "Comparar la imitación, la expresión y la forma", "fountain": "Decidir si Fuente es arte", "institutional": "Evaluar la teoría institucional", "open-concept": "Juzgar si el arte puede definirse" } }
     }
   },
   {
     "title": "Impressionism as Rebellion",
+    "description": "Covers the Impressionists' break with the Salon and their new technique and subjects. You'll judge how rebellious they were, interpret their view of modern life, and assess the shift to the art market.",
     "category": "arts-languages",
     "subject": "Art History",
     "topic": "Impressionism",
@@ -302,14 +310,15 @@
         "misconceptions": ["Leaving the Salon meant artists were free of all outside pressure.", "Commercial success shows a movement was never radical."] }
     ],
     "translations": {
-      "ko": { "title": "반역으로서의 인상주의", "instructions": "시험관은 인상주의 화가들이 실제로 얼마나 반항적이었는지, 그리고 그들의 그림이 무엇을 의미했는지 물을 것입니다. 예를 들어 해석을 옹호하세요. 모르면 \"모르겠습니다\"라고 말씀하세요.",
+      "ko": { "title": "반역으로서의 인상주의", "description": "인상주의 화가들의 살롱과의 결별, 새로운 기법과 주제를 다룹니다. 그들이 얼마나 반항적이었는지 판단하고, 현대 생활에 대한 시각을 해석하며, 미술 시장으로의 전환을 논증합니다.", "instructions": "시험관은 인상주의 화가들이 실제로 얼마나 반항적이었는지, 그리고 그들의 그림이 무엇을 의미했는지 물을 것입니다. 예를 들어 해석을 옹호하세요. 모르면 \"모르겠습니다\"라고 말씀하세요.",
         "objectives": { "rebellion-or-career": "인상주의자들이 얼마나 반항적이었는지 판단하기", "technique-meaning": "기법을 하나의 주장으로 해석하기", "modern-life": "근대 생활을 찬미했는지 비판했는지 판단하기", "market-independence": "독립성과 미술 시장 평가하기" } },
-      "es": { "title": "El impresionismo como rebelión", "instructions": "El examinador le preguntará cuán rebeldes fueron realmente los impresionistas y qué significaban sus cuadros. Defienda su interpretación con ejemplos y diga \"No lo sé\" si no lo sabe.",
+      "es": { "title": "El impresionismo como rebelión", "description": "Trata la ruptura de los impresionistas con el Salón y su nueva técnica y temas. Usted juzgará cuán rebeldes fueron, interpretará su visión de la vida moderna y evaluará el paso al mercado del arte.", "instructions": "El examinador le preguntará cuán rebeldes fueron realmente los impresionistas y qué significaban sus cuadros. Defienda su interpretación con ejemplos y diga \"No lo sé\" si no lo sabe.",
         "objectives": { "rebellion-or-career": "Juzgar cuán rebeldes fueron los impresionistas", "technique-meaning": "Interpretar la técnica como una declaración", "modern-life": "Decidir si celebraron o criticaron la vida moderna", "market-independence": "Evaluar la independencia y el mercado del arte" } }
     }
   },
   {
     "title": "Picasso's Guernica and Art as Protest",
+    "description": "Covers Guernica, its symbols and its history as a protest work. You'll interpret its imagery, argue protest versus propaganda, and judge whether art can change anything.",
     "category": "arts-languages",
     "subject": "Art History",
     "topic": "Political art",
@@ -340,14 +349,15 @@
         "misconceptions": ["If a painting does not stop a war, it achieved nothing.", "Art changes history as directly as political action does."] }
     ],
     "translations": {
-      "ko": { "title": "피카소의 「게르니카」와 저항으로서의 예술", "instructions": "시험관은 「게르니카」가 무엇을 의미하는지, 그리고 예술이 저항의 역할을 할 수 있는지 물을 것입니다. 그림의 세부로 해석을 옹호하세요. 모르면 \"모르겠습니다\"라고 말씀하세요.",
+      "ko": { "title": "피카소의 「게르니카」와 저항으로서의 예술", "description": "「게르니카」와 그 상징, 저항 작품으로서의 역사를 다룹니다. 이미지를 해석하고, 저항과 선전의 차이를 따지며, 예술이 무언가를 바꿀 수 있는지 논증합니다.", "instructions": "시험관은 「게르니카」가 무엇을 의미하는지, 그리고 예술이 저항의 역할을 할 수 있는지 물을 것입니다. 그림의 세부로 해석을 옹호하세요. 모르면 \"모르겠습니다\"라고 말씀하세요.",
         "objectives": { "symbols": "그림의 상징 해석하기", "universal-specific": "보편성과 구체성 판단하기", "protest-propaganda": "저항과 선전 구별하기", "efficacy": "예술이 무언가를 바꿀 수 있는지 판단하기" } },
-      "es": { "title": "El Guernica de Picasso y el arte como protesta", "instructions": "El examinador le preguntará qué significa el Guernica y si el arte puede funcionar como protesta. Defienda su lectura con detalles del cuadro y diga \"No lo sé\" si no lo sabe.",
+      "es": { "title": "El Guernica de Picasso y el arte como protesta", "description": "Trata el Guernica, sus símbolos y su historia como obra de protesta. Usted interpretará sus imágenes, argumentará la diferencia entre protesta y propaganda y juzgará si el arte puede cambiar algo.", "instructions": "El examinador le preguntará qué significa el Guernica y si el arte puede funcionar como protesta. Defienda su lectura con detalles del cuadro y diga \"No lo sé\" si no lo sabe.",
         "objectives": { "symbols": "Interpretar los símbolos del cuadro", "universal-specific": "Juzgar lo universal frente a lo concreto", "protest-propaganda": "Distinguir la protesta de la propaganda", "efficacy": "Decidir si el arte puede cambiar algo" } }
     }
   },
   {
     "title": "Beauty and Taste",
+    "description": "Covers whether beauty is objective, Hume's standard of taste and Kant's judgment of beauty. You'll argue where beauty lies and whether social or biological explanations debunk taste.",
     "category": "arts-languages",
     "subject": "Aesthetics",
     "topic": "Judgments of taste",
@@ -378,14 +388,15 @@
         "misconceptions": ["If taste can be explained socially, no work is really better than another.", "Shared preferences prove that beauty is a fixed biological fact."] }
     ],
     "translations": {
-      "ko": { "title": "아름다움과 취미", "instructions": "시험관은 아름다움이 대상에 있는지 보는 사람의 눈에 있는지 물을 것입니다. 예를 들어 견해를 옹호하세요. 모르면 \"모르겠습니다\"라고 말씀하세요.",
+      "ko": { "title": "아름다움과 취미", "description": "아름다움이 객관적인지, 흄의 취미의 기준, 칸트의 미적 판단을 다룹니다. 아름다움이 어디에 있는지, 사회적·생물학적 설명이 취미를 무너뜨리는지 논증합니다.", "instructions": "시험관은 아름다움이 대상에 있는지 보는 사람의 눈에 있는지 물을 것입니다. 예를 들어 견해를 옹호하세요. 모르면 \"모르겠습니다\"라고 말씀하세요.",
         "objectives": { "subjective-objective": "아름다움이 주관적인지 판단하기", "hume-standard": "흄의 취미의 기준 평가하기", "kant-judgment": "칸트의 미적 판단 설명하기", "taste-and-class": "취미에 대한 사회적·생물학적 설명 저울질하기" } },
-      "es": { "title": "La belleza y el gusto", "instructions": "El examinador le preguntará si la belleza está en el objeto o en los ojos de quien mira. Defienda su postura con ejemplos y diga \"No lo sé\" si no lo sabe.",
+      "es": { "title": "La belleza y el gusto", "description": "Trata si la belleza es objetiva, el estándar del gusto de Hume y el juicio de lo bello de Kant. Usted argumentará dónde reside la belleza y si las explicaciones sociales o biológicas desacreditan el gusto.", "instructions": "El examinador le preguntará si la belleza está en el objeto o en los ojos de quien mira. Defienda su postura con ejemplos y diga \"No lo sé\" si no lo sabe.",
         "objectives": { "subjective-objective": "Decidir si la belleza es subjetiva", "hume-standard": "Evaluar la norma del gusto de Hume", "kant-judgment": "Explicar el juicio de lo bello en Kant", "taste-and-class": "Sopesar las explicaciones sociales y biológicas del gusto" } }
     }
   },
   {
     "title": "Prometheus and the Greek Myths of Defiance",
+    "description": "Covers Prometheus in Hesiod and Aeschylus and myths of hubris like Arachne and Icarus. You'll judge whether Prometheus is hero or transgressor and assess modern uses of the myth.",
     "category": "literature",
     "subject": "Mythology",
     "topic": "Greek myth",
@@ -416,14 +427,15 @@
         "misconceptions": ["The Romantic Prometheus is the same as the ancient one.", "Using the myth for technology means the myth is against technology."] }
     ],
     "translations": {
-      "ko": { "title": "프로메테우스와 반항의 그리스 신화", "instructions": "시험관은 프로메테우스와 신들에게 맞선 다른 인물들의 신화가 무엇을 의미하는지 물을 것입니다. 이야기를 근거로 해석을 옹호하세요. 모르면 \"모르겠습니다\"라고 말씀하세요.",
+      "ko": { "title": "프로메테우스와 반항의 그리스 신화", "description": "헤시오도스와 아이스킬로스의 프로메테우스, 아라크네와 이카로스 같은 오만의 신화를 다룹니다. 프로메테우스가 영웅인지 위반자인지 판단하고, 신화의 현대적 활용을 논증합니다.", "instructions": "시험관은 프로메테우스와 신들에게 맞선 다른 인물들의 신화가 무엇을 의미하는지 물을 것입니다. 이야기를 근거로 해석을 옹호하세요. 모르면 \"모르겠습니다\"라고 말씀하세요.",
         "objectives": { "hero-or-transgressor": "프로메테우스가 영웅인지 위반자인지 판단하기", "hesiod-aeschylus": "헤시오도스와 아이스킬로스의 프로메테우스 비교하기", "hubris": "오만(휴브리스)의 신화 해석하기", "modern-prometheus": "프로메테우스의 현대적 활용 평가하기" } },
-      "es": { "title": "Prometeo y los mitos griegos del desafío", "instructions": "El examinador le preguntará qué significan los mitos de Prometeo y de otros que desafiaron a los dioses. Defienda su interpretación con los relatos y diga \"No lo sé\" si no lo sabe.",
+      "es": { "title": "Prometeo y los mitos griegos del desafío", "description": "Trata a Prometeo en Hesíodo y Esquilo y los mitos de hybris como Aracne e Ícaro. Usted juzgará si Prometeo es héroe o transgresor y evaluará los usos modernos del mito.", "instructions": "El examinador le preguntará qué significan los mitos de Prometeo y de otros que desafiaron a los dioses. Defienda su interpretación con los relatos y diga \"No lo sé\" si no lo sabe.",
         "objectives": { "hero-or-transgressor": "Juzgar si Prometeo es héroe o transgresor", "hesiod-aeschylus": "Comparar el Prometeo de Hesíodo y el de Esquilo", "hubris": "Interpretar los mitos de la hybris", "modern-prometheus": "Evaluar los usos modernos de Prometeo" } }
     }
   },
   {
     "title": "Architecture and Power",
+    "description": "Covers how buildings and cities express and exercise power, from Haussmann's Paris to the panopticon. You'll argue whether styles carry politics, whether buildings shape us, and what to do with contested monuments.",
     "category": "arts-languages",
     "subject": "Architecture",
     "topic": "Architecture and politics",
@@ -454,14 +466,15 @@
         "misconceptions": ["Removing a monument erases history.", "Every monument to a flawed figure must be destroyed."] }
     ],
     "translations": {
-      "ko": { "title": "건축과 권력", "instructions": "시험관은 건물과 도시가 어떻게 권력을 표현하고 행사하는지 물을 것입니다. 예를 들어 해석을 옹호하세요. 모르면 \"모르겠습니다\"라고 말씀하세요.",
+      "ko": { "title": "건축과 권력", "description": "하우스만의 파리에서 판옵티콘까지 건축과 도시가 권력을 표현하고 행사하는 방식을 다룹니다. 양식이 정치성을 지니는지, 건물이 우리를 형성하는지, 논란이 되는 기념물을 어떻게 할지 논증합니다.", "instructions": "시험관은 건물과 도시가 어떻게 권력을 표현하고 행사하는지 물을 것입니다. 예를 들어 해석을 옹호하세요. 모르면 \"모르겠습니다\"라고 말씀하세요.",
         "objectives": { "style-ideology": "양식이 정치성을 지니는지 판단하기", "haussmann": "오스만의 파리 개조 동기 해석하기", "shaping-behaviour": "건물이 사람을 형성하는지 판단하기", "monuments": "논란이 되는 기념물의 처리 판단하기" } },
-      "es": { "title": "La arquitectura y el poder", "instructions": "El examinador le preguntará cómo los edificios y las ciudades expresan y ejercen el poder. Defienda sus interpretaciones con ejemplos y diga \"No lo sé\" si no lo sabe.",
+      "es": { "title": "La arquitectura y el poder", "description": "Trata cómo edificios y ciudades expresan y ejercen el poder, del París de Haussmann al panóptico. Usted argumentará si los estilos tienen política, si los edificios nos moldean y qué hacer con los monumentos polémicos.", "instructions": "El examinador le preguntará cómo los edificios y las ciudades expresan y ejercen el poder. Defienda sus interpretaciones con ejemplos y diga \"No lo sé\" si no lo sabe.",
         "objectives": { "style-ideology": "Juzgar si un estilo tiene carga política", "haussmann": "Interpretar los motivos del París de Haussmann", "shaping-behaviour": "Decidir si los edificios nos moldean", "monuments": "Juzgar qué hacer con los monumentos polémicos" } }
     }
   },
   {
     "title": "Music and Meaning",
+    "description": "Covers formalism and expression theories of music. You'll explain how music can be sad, argue who decides what a piece means, and judge Plato's claim that music shapes character.",
     "category": "arts-languages",
     "subject": "Aesthetics",
     "topic": "Philosophy of music",
@@ -492,9 +505,9 @@
         "misconceptions": ["Music is pure entertainment with no effect on character.", "If music influences character, the state should control it."] }
     ],
     "translations": {
-      "ko": { "title": "음악과 의미", "instructions": "시험관은 음악이 무엇을 의미하는지, 그리고 어떻게 우리를 움직이는지 물을 것입니다. 음악 이론은 필요 없습니다. 아는 곡을 예로 들어 견해를 옹호하세요. 모르면 \"모르겠습니다\"라고 말씀하세요.",
+      "ko": { "title": "음악과 의미", "description": "음악의 형식론과 표현론을 다룹니다. 음악이 어떻게 슬플 수 있는지 설명하고, 작품의 의미를 누가 정하는지, 음악이 성품을 형성한다는 플라톤의 주장을 논증합니다.", "instructions": "시험관은 음악이 무엇을 의미하는지, 그리고 어떻게 우리를 움직이는지 물을 것입니다. 음악 이론은 필요 없습니다. 아는 곡을 예로 들어 견해를 옹호하세요. 모르면 \"모르겠습니다\"라고 말씀하세요.",
         "objectives": { "expression-or-form": "음악이 표현하는지 형식일 뿐인지 판단하기", "sad-music": "음악이 어떻게 슬플 수 있는지 설명하기", "contested-meaning": "작품의 의미를 누가 정하는지 판단하기", "music-character": "음악이 성품을 형성하는지 평가하기" } },
-      "es": { "title": "La música y el significado", "instructions": "El examinador le preguntará qué significa la música, si significa algo, y cómo nos conmueve. No hace falta teoría musical; defienda su postura con obras que conozca y diga \"No lo sé\" si no lo sabe.",
+      "es": { "title": "La música y el significado", "description": "Trata las teorías formalistas y expresivas de la música. Usted explicará cómo la música puede ser triste, argumentará quién decide el significado de una obra y juzgará la tesis de Platón de que la música forma el carácter.", "instructions": "El examinador le preguntará qué significa la música, si significa algo, y cómo nos conmueve. No hace falta teoría musical; defienda su postura con obras que conozca y diga \"No lo sé\" si no lo sabe.",
         "objectives": { "expression-or-form": "Decidir si la música expresa o es solo forma", "sad-music": "Explicar cómo puede ser triste la música", "contested-meaning": "Juzgar quién decide lo que significa una obra", "music-character": "Evaluar si la música forma el carácter" } }
     }
   }

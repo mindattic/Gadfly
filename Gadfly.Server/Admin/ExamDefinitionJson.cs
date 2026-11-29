@@ -29,6 +29,8 @@ public sealed class ExamDefinition
     public string? Title { get; set; }
     public string? Subject { get; set; }
     public string? Topic { get; set; }
+    /// <summary>GAD-T879: the exam card's description.</summary>
+    public string? Description { get; set; }
     public string? Instructions { get; set; }
     /// <summary>"Examination" or "Learning".</summary>
     public string? AssessmentMode { get; set; }
@@ -161,6 +163,7 @@ public static class ExamDefinitionJson
                 Title = exam.Title,
                 Subject = exam.Subject,
                 Topic = exam.Topic,
+                Description = exam.Description,
                 Instructions = exam.Instructions,
                 AssessmentMode = exam.AssessmentMode.ToString(),
                 Mode = exam.Mode.ToString(),
@@ -280,6 +283,7 @@ public static class ExamDefinitionJson
         if ((e.Subject?.Trim().Length ?? 0) > 200) errors.Add("Details: keep the subject under 200 characters.");
         if ((e.Topic?.Trim().Length ?? 0) > 200) errors.Add("Details: keep the topic under 200 characters.");
         if ((e.Instructions?.Length ?? 0) > 4000) errors.Add("Details: keep the instructions under 4000 characters.");
+        if ((e.Description?.Trim().Length ?? 0) > ExamDescriptions.MaxLength) errors.Add($"Details: keep the description under {ExamDescriptions.MaxLength} characters.");
         if ((e.VoiceId?.Trim().Length ?? 0) > 100) errors.Add("Details: the examiner voice id is longer than 100 characters.");
         else if (!string.IsNullOrWhiteSpace(e.VoiceId) && !Voice.ExaminerVoice.IsWellFormed(e.VoiceId))
             errors.Add("Details: the examiner voice id is not an ElevenLabs voice id (letters and digits only).");

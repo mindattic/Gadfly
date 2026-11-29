@@ -9,10 +9,11 @@ namespace Gadfly.Server.Student;
 /// <summary>
 /// One exam on the student's list (GAD-T845): its title in the student's language, its category's name in that language
 /// (empty when uncategorized), its offered languages and the category's slug, the stable key the list's category filter keeps in
-/// the URL (GAD-T871; empty when uncategorized).
+/// the URL (GAD-T871; empty when uncategorized), and its card description in the student's language (approved text, else the
+/// English; null when the exam has none, GAD-T879).
 /// </summary>
 public sealed record CatalogExam(Guid ExamId, string Title, Guid? CategoryId, string CategoryName, IReadOnlyList<string> Languages,
-    string CategorySlug = "");
+    string CategorySlug = "", string? Description = null);
 
 /// <summary>
 /// Every published exam in the organization (GAD-T845): none is assigned to anyone, any student can take any of them, and the
@@ -31,19 +32,23 @@ public static class StudentCatalog
 
         var exams = await db.Exams.AsNoTracking()
             .Where(e => e.OrganizationId == organizationId && e.Status == ExamStatus.Published)
-            .Select(e => new { e.Id, e.Title, e.CategoryId, e.Languages })
+            .Select(e => new { e.Id, e.Title, e.CategoryId, e.Languages, e.Description })
             .ToListAsync(ct);
         if (exams.Count == 0) return [];
 
         var lang = ExamLanguage.Normalize(language);
         var titles = new Dictionary<Guid, string>();
+        var descriptions = new Dictionary<Guid, string>();
         if (!ExamLanguage.IsEnglish(lang))
         {
             var ids = exams.Select(e => e.Id).ToList();
-            titles = await db.ExamLocalizations.AsNoTracking()
+            var texts = await db.ExamLocalizations.AsNoTracking()
                 .Where(l => l.OrganizationId == organizationId && l.Language == lang && l.Status == ExamLocalizationStatus.Approved
-                            && ids.Contains(l.ExamId) && l.Title != "")
-                .ToDictionaryAsync(l => l.ExamId, l => l.Title, ct);
+                            && ids.Contains(l.ExamId))
+                .Select(l => new { l.ExamId, l.Title, l.Description })
+                .ToListAsync(ct);
+            titles = texts.Where(t => t.Title != "").ToDictionary(t => t.ExamId, t => t.Title);
+            descriptions = texts.Where(t => !string.IsNullOrWhiteSpace(t.Description)).ToDictionary(t => t.ExamId, t => t.Description!);
         }
 
         var categories = await db.ExamCategories.AsNoTracking().Where(c => c.OrganizationId == organizationId)
@@ -56,7 +61,8 @@ public static class StudentCatalog
             {
                 var category = e.CategoryId is { } c ? categories.FirstOrDefault(x => x.Id == c) : null;
                 return new CatalogExam(e.Id, titles.GetValueOrDefault(e.Id) ?? e.Title, category?.Id,
-                    category is null ? "" : DisplayName(category, lang), ExamLanguage.ParseList(e.Languages), category?.Slug ?? "");
+                    category is null ? "" : DisplayName(category, lang), ExamLanguage.ParseList(e.Languages), category?.Slug ?? "",
+                    descriptions.GetValueOrDefault(e.Id) ?? (string.IsNullOrWhiteSpace(e.Description) ? null : e.Description));
             })
             .OrderBy(r => r.CategoryId is { } c ? order[c] : int.MaxValue)
             .ThenBy(r => r.Title, comparer)

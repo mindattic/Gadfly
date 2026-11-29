@@ -156,7 +156,7 @@ public sealed class AssessmentService(GadflyDbContext db, ITenantContext tenant,
         {
             Id = e.Id, CourseId = e.CourseId, CollectionId = e.CollectionId, Title = e.Title, Subject = e.Subject, Topic = e.Topic,
             Mode = e.AssessmentMode, DurationMinutes = (int)Math.Round(p.TimeBudget.TotalMinutes), QuestionLimit = p.MaxTurns,
-            Difficulty = p.Difficulty, Instructions = e.Instructions,
+            Difficulty = p.Difficulty, Description = e.Description, Instructions = e.Instructions,
         };
         var courseTitle = e.CourseId is { } cid ? await db.Courses.AsNoTracking().Where(c => c.Id == cid && c.OrganizationId == org).Select(c => c.Title).FirstOrDefaultAsync(ct) : null;
         var collectionTitle = await db.SourceCollections.AsNoTracking().Where(c => c.Id == e.CollectionId && c.OrganizationId == org).Select(c => c.Title).FirstOrDefaultAsync(ct);
@@ -231,6 +231,7 @@ public sealed class AssessmentService(GadflyDbContext db, ITenantContext tenant,
         if (d.Difficulty is < 1 or > 5) return new(false, "Difficulty must be 1 to 5.");
         if (!Enum.IsDefined(d.Mode)) return new(false, "Choose Examination or Learning mode.");
         if (d.Instructions?.Length > 4000) return new(false, "Keep the instructions under 4000 characters.");
+        if (d.Description?.Trim().Length > ExamDescriptions.MaxLength) return new(false, $"Keep the description under {ExamDescriptions.MaxLength} characters.");
         if (d.CourseId is not { } courseId) return new(false, "Choose the course this assessment belongs to.");
         var course = await db.Courses.AsNoTracking().FirstOrDefaultAsync(c => c.Id == courseId && c.OrganizationId == org, ct);
         if (course is null) return new(false, "That course no longer exists.");
@@ -269,6 +270,7 @@ public sealed class AssessmentService(GadflyDbContext db, ITenantContext tenant,
         exam.Topic = topic;
         exam.AssessmentMode = d.Mode;
         exam.Instructions = string.IsNullOrWhiteSpace(d.Instructions) ? null : d.Instructions.Trim();
+        exam.Description = string.IsNullOrWhiteSpace(d.Description) ? null : d.Description.Trim();
         exam.PromptSetId = ExamPrompts.SetId;
         exam.PromptSetVersion = ExamPrompts.Version;
         var sp = ExamService.ReadPolicy(exam.PolicyJson) with
@@ -842,7 +844,7 @@ public sealed class AssessmentService(GadflyDbContext db, ITenantContext tenant,
         var p = ExamService.ReadPolicy(e.PolicyJson);
         return new
         {
-            e.Title, e.CourseId, e.CollectionId, e.Subject, e.Topic, Mode = e.AssessmentMode.ToString(), e.Instructions,
+            e.Title, e.CourseId, e.CollectionId, e.Subject, e.Topic, Mode = e.AssessmentMode.ToString(), e.Description, e.Instructions,
             DurationMinutes = p.TimeBudget.TotalMinutes, QuestionLimit = p.MaxTurns, p.Difficulty,
         };
     }

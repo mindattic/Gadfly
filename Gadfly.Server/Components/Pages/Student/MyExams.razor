@@ -98,6 +98,10 @@ else
                                 <span class="badge badge-@r.Standing.ToString().ToLowerInvariant()">@StudentExams.Describe(r.Standing, T)</span>
                             }
                         </div>
+                        @if (!string.IsNullOrWhiteSpace(c.Description))
+                        {
+                            <p class="exam-description">@c.Description</p>
+                        }
                         @if (Facts(c, r) is { Count: > 0 } facts)
                         {
                             <p class="hint">@string.Join(" · ", facts)</p>
@@ -151,7 +155,7 @@ else
 
 @code {
     /// <summary>One card: a published exam, or an attempt record on an exam no longer published, with the student's attempt record when they have one.</summary>
-    private sealed record Card(Guid ExamId, string Title, string Category, IReadOnlyList<string> Languages, StudentAssignmentView? Row,
+    private sealed record Card(Guid ExamId, string Title, string Category, string? Description, StudentAssignmentView? Row,
         string CategorySlug = "");
 
     /// <summary>The chosen category's slug (GAD-T871), kept in the URL; null is All.</summary>
@@ -168,7 +172,8 @@ else
     // The text filter and the category filter together (AND).
     private List<Card> Visible() => category is null ? TextMatches() : TextMatches().Where(c => c.CategorySlug == category).ToList();
 
-    // Every word typed must appear somewhere in the card's title, category or languages (GAD-T846).
+    // Every word typed must appear somewhere in the card's title, description or category (GAD-T846; GAD-T879 dropped languages:
+    // every exam is offered in every language).
     private List<Card> TextMatches()
     {
         var words = filter.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
@@ -191,8 +196,7 @@ else
         Nav.NavigateTo(Nav.GetUriWithQueryParameter("category", slug), replace: true);
     }
 
-    private string Haystack(Card c) => string.Join(' ',
-        [c.Title, c.Category, .. c.Languages, .. c.Languages.Select(Gadfly.Engine.ExamLanguage.NativeName)]);
+    private static string Haystack(Card c) => string.Join(' ', c.Title, c.Description ?? "", c.Category);
 
     private async Task FilterKeyAsync(KeyboardEventArgs e)
     {
@@ -234,14 +238,14 @@ else
         published = await Gadfly.Server.Grading.GradingDb.RunAsync(Scopes, Tenant, g => g.MyResultsAsync());
 
         var byExam = rows.GroupBy(r => r.ExamId).ToDictionary(g => g.Key, g => g.First());
-        var listed = exams.Select(e => new Card(e.ExamId, e.Title, e.CategoryName, e.Languages, byExam.GetValueOrDefault(e.ExamId), e.CategorySlug)).ToList();
+        var listed = exams.Select(e => new Card(e.ExamId, e.Title, e.CategoryName, e.Description, byExam.GetValueOrDefault(e.ExamId), e.CategorySlug)).ToList();
         // The catalog comes ordered by the organization's categories, so first appearance is the category order.
         categories = exams.Where(e => e.CategorySlug.Length > 0).Select(e => (e.CategorySlug, e.CategoryName)).Distinct().ToList();
         // An exam archived or withdrawn after the student started it stays on their list while it has an attempt to finish or a result.
         var shown = exams.Select(e => e.ExamId).ToHashSet();
         var retired = rows.Where(r => !shown.Contains(r.ExamId)
                                       && (r.Standing is AssignmentStanding.InProgress or AssignmentStanding.Completed || Published(r.AssignmentId) is not null))
-            .Select(r => new Card(r.ExamId, r.ExamTitle, "", [], r));
+            .Select(r => new Card(r.ExamId, r.ExamTitle, "", null, r));
         cards = listed.Concat(retired)
             .OrderBy(c => c.Row?.Standing == AssignmentStanding.InProgress ? 0 : 1)
             .ToList();
@@ -261,7 +265,6 @@ else
     {
         var facts = new List<string>();
         if (c.Category.Length > 0) facts.Add(c.Category);
-        if (c.Languages.Count > 0) facts.Add($"{T["myExams.catalog.languages"]}: {string.Join(", ", c.Languages.Select(Gadfly.Engine.ExamLanguage.NativeName))}");
         if (r is not null && (r.OpensAt is not null || r.ClosesAt is not null)) facts.Add(Window(r));
         if (r is not null && r.AttemptsUsed > 0) facts.Add(T["myExams.attempts", r.AttemptsUsed, r.AttemptsAllowed]);
         if (r is { TypedAnswers: true }) facts.Add(T["myExams.typed"]);

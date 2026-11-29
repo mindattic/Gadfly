@@ -3,6 +3,7 @@
 [
   {
     "title": "Sophocles' Antigone: Law, Conscience and the State",
+    "description": "Sophocles' Antigone, where a sister defies a king to bury her brother. You'll weigh Creon's law against Antigone's duty, test the idea of two rightful claims, and argue whose tragedy it is.",
     "category": "literature",
     "subject": "Literature",
     "topic": "Greek tragedy",
@@ -33,14 +34,15 @@
         "misconceptions": ["The title character must be the protagonist.", "Only a character who dies can be tragic."] }
     ],
     "translations": {
-      "ko": { "title": "소포클레스의 안티고네: 법, 양심, 국가",
+      "ko": { "title": "소포클레스의 안티고네: 법, 양심, 국가", "description": "오빠를 묻기 위해 왕에게 맞서는 누이를 그린 소포클레스의 『안티고네』를 다룹니다. 크레온의 법과 안티고네의 의무를 견주고, 정당한 두 주장이라는 해석을 검토하며, 누구의 비극인지 논증합니다.",
         "objectives": { "law-vs-duty": "크레온의 법과 안티고네의 의무 판단하기", "hegel-reading": "정당한 두 주장의 충돌이라는 해석 평가하기", "antigone-character": "안티고네의 성격 판단하기", "whose-tragedy": "누구의 비극인지 논증하기" } },
-      "es": { "title": "Antígona de Sófocles: ley, conciencia y Estado",
+      "es": { "title": "Antígona de Sófocles: ley, conciencia y Estado", "description": "Antígona de Sófocles, donde una hermana desafía a un rey para enterrar a su hermano. Usted sopesará la ley de Creonte frente al deber de Antígona, pondrá a prueba la idea de dos derechos legítimos y argumentará de quién es la tragedia.",
         "objectives": { "law-vs-duty": "Juzgar la ley de Creonte frente al deber de Antígona", "hegel-reading": "Evaluar la lectura de dos derechos legítimos", "antigone-character": "Juzgar el carácter de Antígona", "whose-tragedy": "Argumentar de quién es la tragedia" } }
     }
   },
   {
     "title": "Crime and Punishment: Raskolnikov's Theory and Redemption",
+    "description": "Dostoevsky's Crime and Punishment. You'll argue why Raskolnikov really killed, test his theory of the extraordinary man and the one-for-many argument, and judge whether the epilogue's redemption convinces.",
     "category": "literature",
     "subject": "Literature",
     "topic": "Russian novel",
@@ -71,14 +73,15 @@
         "misconceptions": ["Confession alone means he has repented.", "The novel ends with Raskolnikov fully transformed."] }
     ],
     "translations": {
-      "ko": { "title": "죄와 벌: 라스콜니코프의 이론과 구원",
+      "ko": { "title": "죄와 벌: 라스콜니코프의 이론과 구원", "description": "도스토옙스키의 『죄와 벌』을 다룹니다. 라스콜니코프가 진짜로 살인한 이유를 논증하고, 비범인 이론과 '하나를 희생해 다수를 구한다'는 논리를 검토하며, 에필로그의 구원이 설득력 있는지 판단합니다.",
         "objectives": { "motive": "라스콜니코프가 살인한 이유 설명하기", "extraordinary-man": "비범인 이론 평가하기", "utilitarian-murder": "다수를 위한 한 사람의 희생 논리 따져 보기", "redemption": "에필로그의 구원 판단하기" } },
-      "es": { "title": "Crimen y castigo: la teoría y la redención de Raskólnikov",
+      "es": { "title": "Crimen y castigo: la teoría y la redención de Raskólnikov", "description": "Crimen y castigo de Dostoievski. Usted argumentará por qué mató realmente Raskólnikov, pondrá a prueba su teoría del hombre extraordinario y el argumento de uno por muchos, y juzgará si convence la redención del epílogo.",
         "objectives": { "motive": "Explicar por qué mató Raskólnikov", "extraordinary-man": "Evaluar la teoría del hombre extraordinario", "utilitarian-murder": "Sopesar el argumento de uno por muchos", "redemption": "Juzgar la redención del epílogo" } }
     }
   },
   {
     "title": "Pride and Prejudice: Marriage, Judgment and Irony",
+    "description": "Austen's Pride and Prejudice. You'll explain how Elizabeth misjudges Darcy, argue who is proud and who prejudiced, judge Charlotte Lucas's practical marriage, and decide whether the novel challenges its society.",
     "category": "literature",
     "subject": "Literature",
     "topic": "English novel",
@@ -108,14 +111,15 @@
         "misconceptions": ["The novel is only a love story.", "Because the heroine marries rich, the novel must approve of the system."] }
     ],
     "translations": {
-      "ko": { "title": "오만과 편견: 결혼, 판단, 아이러니",
+      "ko": { "title": "오만과 편견: 결혼, 판단, 아이러니", "description": "오스틴의 『오만과 편견』을 다룹니다. 엘리자베스가 다아시를 오판하는 과정을 설명하고, 누가 오만하고 누가 편견을 가졌는지 논증하며, 샬럿 루커스의 현실적인 결혼을 판단하고, 소설이 당대 사회에 도전하는지 결정합니다.",
         "objectives": { "first-impressions": "엘리자베스의 오판 설명하기", "pride-prejudice": "누가 오만하고 누가 편견을 가졌는지 판단하기", "charlotte": "샬럿 루카스의 결혼 판단하기", "irony-and-society": "소설이 당대 사회에 도전하는지 평가하기" } },
-      "es": { "title": "Orgullo y prejuicio: matrimonio, juicio e ironía",
+      "es": { "title": "Orgullo y prejuicio: matrimonio, juicio e ironía", "description": "Orgullo y prejuicio de Austen. Usted explicará cómo Elizabeth juzga mal a Darcy, argumentará quién es orgulloso y quién prejuicioso, juzgará el matrimonio práctico de Charlotte Lucas y decidirá si la novela desafía a su sociedad.",
         "objectives": { "first-impressions": "Explicar el error de juicio de Elizabeth", "pride-prejudice": "Decidir quién es orgulloso y quién prejuicioso", "charlotte": "Juzgar el matrimonio de Charlotte Lucas", "irony-and-society": "Evaluar si la novela cuestiona su sociedad" } }
     }
   },
   {
     "title": "Nineteen Eighty-Four: Power, Truth and Resistance",
+    "description": "Orwell's Nineteen Eighty-Four. You'll explain how the Party controls truth, weigh the idea of power pursued for its own sake, judge Winston's defeat, and decide what the novel is really warning against.",
     "category": "literature",
     "subject": "Literature",
     "topic": "Dystopian novel",
@@ -145,14 +149,15 @@
         "misconceptions": ["The novel is only about the Soviet Union.", "The novel predicts the future exactly."] }
     ],
     "translations": {
-      "ko": { "title": "1984: 권력, 진실, 저항",
+      "ko": { "title": "1984: 권력, 진실, 저항", "description": "오웰의 『1984』를 다룹니다. 당이 진실을 통제하는 방식을 설명하고, 권력 자체를 위한 권력이라는 생각을 따져 보며, 윈스턴의 패배를 판단하고, 소설이 진정으로 경고하는 것이 무엇인지 결정합니다.",
         "objectives": { "truth-and-power": "당의 진실 통제 설명하기", "power-for-itself": "권력 자체를 목적으로 하는 권력 평가하기", "winston-defeat": "윈스턴의 패배 판단하기", "warning-or-prophecy": "소설이 경고하는 대상 판단하기" } },
-      "es": { "title": "Mil novecientos ochenta y cuatro: poder, verdad y resistencia",
+      "es": { "title": "Mil novecientos ochenta y cuatro: poder, verdad y resistencia", "description": "1984 de Orwell. Usted explicará cómo el Partido controla la verdad, sopesará la idea del poder buscado por sí mismo, juzgará la derrota de Winston y decidirá contra qué advierte realmente la novela.",
         "objectives": { "truth-and-power": "Explicar el control de la verdad por el Partido", "power-for-itself": "Evaluar el poder buscado por sí mismo", "winston-defeat": "Juzgar la derrota de Winston", "warning-or-prophecy": "Decidir contra qué advierte la novela" } }
     }
   },
   {
     "title": "Brave New World: Happiness Against Freedom",
+    "description": "Huxley's Brave New World, a society kept happy by conditioning and soma. You'll weigh happiness against freedom, test Mustapha Mond's defense, judge John the Savage, and compare control by pleasure with control by fear.",
     "category": "literature",
     "subject": "Literature",
     "topic": "Dystopian novel",
@@ -182,14 +187,15 @@
         "misconceptions": ["If no one is hurt, there is no domination.", "The two novels describe the same kind of tyranny."] }
     ],
     "translations": {
-      "ko": { "title": "멋진 신세계: 행복 대 자유",
+      "ko": { "title": "멋진 신세계: 행복 대 자유", "description": "조건화와 소마로 행복이 유지되는 사회를 그린 헉슬리의 『멋진 신세계』를 다룹니다. 행복과 자유를 견주고, 무스타파 몬드의 변론을 검토하며, 야만인 존을 판단하고, 쾌락에 의한 통제와 공포에 의한 통제를 비교합니다.",
         "objectives": { "happiness-vs-freedom": "행복과 자유 저울질하기", "mond-argument": "무스타파 몬드의 변론 평가하기", "john-alternative": "대안으로서의 존 판단하기", "pleasure-vs-fear": "쾌락에 의한 통제와 공포에 의한 통제 비교하기" } },
-      "es": { "title": "Un mundo feliz: felicidad frente a libertad",
+      "es": { "title": "Un mundo feliz: felicidad frente a libertad", "description": "Un mundo feliz de Huxley, una sociedad mantenida feliz con condicionamiento y soma. Usted sopesará felicidad frente a libertad, pondrá a prueba la defensa de Mustafá Mond, juzgará a John el Salvaje y comparará el control por placer con el control por miedo.",
         "objectives": { "happiness-vs-freedom": "Sopesar la felicidad frente a la libertad", "mond-argument": "Evaluar la defensa de Mustafá Mond", "john-alternative": "Juzgar a John como alternativa", "pleasure-vs-fear": "Comparar el control por el placer y por el miedo" } }
     }
   },
   {
     "title": "Things Fall Apart: Okonkwo and Colonial Encounter",
+    "description": "Achebe's Things Fall Apart. You'll argue what brings about Okonkwo's downfall, assess his idea of manhood, explain why Igbo society comes apart under colonial rule, and judge the novel's answer to colonial writing.",
     "category": "literature",
     "subject": "Literature",
     "topic": "African novel",
@@ -219,14 +225,15 @@
         "misconceptions": ["Showing a culture's flaws weakens a defense of it.", "Writing in English means Achebe accepted the colonial view."] }
     ],
     "translations": {
-      "ko": { "title": "모든 것이 산산이 부서지다: 오콩코와 식민지적 만남",
+      "ko": { "title": "모든 것이 산산이 부서지다: 오콩코와 식민지적 만남", "description": "아체베의 『모든 것이 무너진다』를 다룹니다. 오콩코의 몰락을 가져온 원인을 논증하고, 그의 남성성 관념을 평가하며, 식민 지배 아래 이보 사회가 무너지는 이유를 설명하고, 식민주의 문학에 대한 소설의 응답을 판단합니다.",
         "objectives": { "okonkwo-flaw": "오콩코의 몰락 판단하기", "masculinity": "오콩코의 남성성 관념 평가하기", "colonial-encounter": "모든 것이 부서지는 이유 설명하기", "counter-narrative": "식민주의 서사에 대한 소설의 응답 평가하기" } },
-      "es": { "title": "Todo se desmorona: Okonkwo y el encuentro colonial",
+      "es": { "title": "Todo se desmorona: Okonkwo y el encuentro colonial", "description": "Todo se desmorona de Achebe. Usted argumentará qué provoca la caída de Okonkwo, evaluará su idea de la hombría, explicará por qué la sociedad igbo se desintegra bajo el dominio colonial y juzgará la respuesta de la novela a la literatura colonial.",
         "objectives": { "okonkwo-flaw": "Juzgar la caída de Okonkwo", "masculinity": "Evaluar la idea de hombría de Okonkwo", "colonial-encounter": "Explicar por qué todo se desmorona", "counter-narrative": "Evaluar la respuesta de la novela a la escritura colonial" } }
     }
   },
   {
     "title": "The Great Gatsby and the American Dream",
+    "description": "Fitzgerald's The Great Gatsby. You'll argue whether Gatsby is truly great, interpret what the novel says about the American dream, judge Daisy's choices, and assess how far Nick can be trusted as narrator.",
     "category": "literature",
     "subject": "Literature",
     "topic": "American novel",
@@ -256,14 +263,15 @@
         "misconceptions": ["The narrator's verdicts are the novel's final word.", "A biased narrator makes the story worthless as evidence."] }
     ],
     "translations": {
-      "ko": { "title": "위대한 개츠비와 아메리칸 드림",
+      "ko": { "title": "위대한 개츠비와 아메리칸 드림", "description": "피츠제럴드의 『위대한 개츠비』를 다룹니다. 개츠비가 정말 위대한지 논증하고, 소설이 아메리칸드림에 대해 말하는 바를 해석하며, 데이지의 선택을 판단하고, 화자인 닉을 얼마나 믿을 수 있는지 평가합니다.",
         "objectives": { "gatsby-hero": "개츠비가 위대한지 판단하기", "american-dream": "소설 속 아메리칸 드림 해석하기", "daisy-judgment": "데이지의 선택 판단하기", "nick-reliability": "화자로서의 닉 평가하기" } },
-      "es": { "title": "El gran Gatsby y el sueño americano",
+      "es": { "title": "El gran Gatsby y el sueño americano", "description": "El gran Gatsby de Fitzgerald. Usted argumentará si Gatsby es realmente grande, interpretará lo que la novela dice del sueño americano, juzgará las decisiones de Daisy y evaluará cuánto se puede confiar en Nick como narrador.",
         "objectives": { "gatsby-hero": "Juzgar si Gatsby es grande", "american-dream": "Interpretar el sueño americano en la novela", "daisy-judgment": "Juzgar las decisiones de Daisy", "nick-reliability": "Evaluar a Nick como narrador" } }
     }
   },
   {
     "title": "Macbeth: Ambition, Fate and Guilt",
+    "description": "Shakespeare's Macbeth. You'll argue whether fate or choice drives Macbeth to murder, judge Lady Macbeth's share of the guilt, assess ambition as his flaw, and decide whether he keeps our sympathy.",
     "category": "literature",
     "subject": "Literature",
     "topic": "Shakespearean tragedy",
@@ -293,14 +301,15 @@
         "misconceptions": ["A character must be good to be tragic.", "Macbeth's courage at the end redeems him."] }
     ],
     "translations": {
-      "ko": { "title": "맥베스: 야망, 운명, 죄책감",
+      "ko": { "title": "맥베스: 야망, 운명, 죄책감", "description": "셰익스피어의 『맥베스』를 다룹니다. 맥베스를 살인으로 이끈 것이 운명인지 선택인지 논증하고, 맥베스 부인의 책임을 판단하며, 야망이 그의 결함인지 평가하고, 그가 끝까지 우리의 연민을 받는지 결정합니다.",
         "objectives": { "fate-or-choice": "운명과 선택 중 무엇이 맥베스를 움직이는지 판단하기", "lady-macbeth": "맥베스 부인의 책임 판단하기", "ambition": "맥베스의 결함으로서의 야망 평가하기", "sympathy": "맥베스가 공감을 유지하는지 판단하기" } },
-      "es": { "title": "Macbeth: ambición, destino y culpa",
+      "es": { "title": "Macbeth: ambición, destino y culpa", "description": "Macbeth de Shakespeare. Usted argumentará si es el destino o la elección lo que lleva a Macbeth al asesinato, juzgará la parte de culpa de Lady Macbeth, evaluará la ambición como su defecto y decidirá si conserva nuestra simpatía.",
         "objectives": { "fate-or-choice": "Decidir si el destino o la elección mueve a Macbeth", "lady-macbeth": "Juzgar la responsabilidad de Lady Macbeth", "ambition": "Evaluar la ambición como defecto de Macbeth", "sympathy": "Juzgar si Macbeth conserva nuestra simpatía" } }
     }
   },
   {
     "title": "King Lear: Love, Power and Suffering",
+    "description": "Shakespeare's King Lear. You'll judge Cordelia's refusal to flatter, weigh Lear's own responsibility for his suffering, argue whether the play shows any justice, and decide whether suffering brings insight.",
     "category": "literature",
     "subject": "Literature",
     "topic": "Shakespearean tragedy",
@@ -330,14 +339,15 @@
         "misconceptions": ["Suffering always ennobles people.", "Late insight is worthless because it saves no one."] }
     ],
     "translations": {
-      "ko": { "title": "리어 왕: 사랑, 권력, 고통",
+      "ko": { "title": "리어 왕: 사랑, 권력, 고통", "description": "셰익스피어의 『리어 왕』을 다룹니다. 아첨을 거부한 코델리아를 판단하고, 고통에 대한 리어 자신의 책임을 따져 보며, 극에 정의가 있는지 논증하고, 고통이 깨달음을 가져오는지 결정합니다.",
         "objectives": { "cordelia-refusal": "코델리아의 거절 판단하기", "lear-responsibility": "리어의 고통에 대한 그의 책임 평가하기", "cosmic-justice": "극에 정의가 있는지 판단하기", "suffering-insight": "고통이 통찰을 주는지 평가하기" } },
-      "es": { "title": "El rey Lear: amor, poder y sufrimiento",
+      "es": { "title": "El rey Lear: amor, poder y sufrimiento", "description": "El rey Lear de Shakespeare. Usted juzgará la negativa de Cordelia a adular, sopesará la responsabilidad del propio Lear en su sufrimiento, argumentará si la obra muestra alguna justicia y decidirá si el sufrimiento trae lucidez.",
         "objectives": { "cordelia-refusal": "Juzgar la negativa de Cordelia", "lear-responsibility": "Evaluar la responsabilidad de Lear en su sufrimiento", "cosmic-justice": "Decidir si la obra muestra alguna justicia", "suffering-insight": "Evaluar si el sufrimiento trae comprensión" } }
     }
   },
   {
     "title": "Lord of the Flies: Civilization and Savagery",
+    "description": "Golding's Lord of the Flies. You'll judge the novel's view of human nature, compare Ralph's and Jack's leadership, interpret the beast and Simon's vision, and assess what the final rescue means.",
     "category": "literature",
     "subject": "Literature",
     "topic": "English novel",
@@ -367,14 +377,15 @@
         "misconceptions": ["The rescue means everything is now fine.", "Adults in the novel represent true civilization."] }
     ],
     "translations": {
-      "ko": { "title": "파리대왕: 문명과 야만",
+      "ko": { "title": "파리대왕: 문명과 야만", "description": "골딩의 『파리 대왕』을 다룹니다. 소설이 보는 인간 본성을 판단하고, 랠프와 잭의 지도력을 비교하며, 짐승과 사이먼의 환상을 해석하고, 마지막 구조가 의미하는 바를 평가합니다.",
         "objectives": { "human-nature": "소설의 인간 본성관 판단하기", "ralph-jack": "랠프와 잭의 지도력 비교하기", "simon-beast": "짐승과 사이먼 해석하기", "ending": "구조의 의미 평가하기" } },
-      "es": { "title": "El señor de las moscas: civilización y salvajismo",
+      "es": { "title": "El señor de las moscas: civilización y salvajismo", "description": "El señor de las moscas de Golding. Usted juzgará la visión de la naturaleza humana de la novela, comparará el liderazgo de Ralph y de Jack, interpretará a la bestia y la visión de Simon, y evaluará el significado del rescate final.",
         "objectives": { "human-nature": "Juzgar la visión de la naturaleza humana en la novela", "ralph-jack": "Comparar el liderazgo de Ralph y de Jack", "simon-beast": "Interpretar la bestia y a Simon", "ending": "Evaluar el significado del rescate" } }
     }
   },
   {
     "title": "Kafka's The Metamorphosis: Alienation and Family",
+    "description": "Kafka's The Metamorphosis. You'll interpret Gregor's transformation, judge how his family treats him, assess what the story says about work and human worth, and decide whether Gregor remains human.",
     "category": "literature",
     "subject": "Literature",
     "topic": "Modernist fiction",
@@ -404,14 +415,15 @@
         "misconceptions": ["Gregor's mind changes as completely as his body.", "Outward form decides whether someone is a person."] }
     ],
     "translations": {
-      "ko": { "title": "카프카의 변신: 소외와 가족",
+      "ko": { "title": "카프카의 변신: 소외와 가족", "description": "카프카의 『변신』을 다룹니다. 그레고르의 변신을 해석하고, 가족이 그를 대하는 방식을 판단하며, 이야기가 노동과 인간의 가치에 대해 말하는 바를 평가하고, 그레고르가 여전히 인간인지 결정합니다.",
         "objectives": { "meaning-of-transformation": "변신의 의미 해석하기", "family-judgment": "잠자 가족 판단하기", "work-and-worth": "노동과 인간의 가치 평가하기", "gregor-humanity": "그레고르가 인간으로 남는지 판단하기" } },
-      "es": { "title": "La metamorfosis de Kafka: alienación y familia",
+      "es": { "title": "La metamorfosis de Kafka: alienación y familia", "description": "La metamorfosis de Kafka. Usted interpretará la transformación de Gregor, juzgará cómo lo trata su familia, evaluará lo que el relato dice sobre el trabajo y el valor humano, y decidirá si Gregor sigue siendo humano.",
         "objectives": { "meaning-of-transformation": "Interpretar la transformación", "family-judgment": "Juzgar a la familia Samsa", "work-and-worth": "Evaluar el trabajo y el valor humano", "gregor-humanity": "Decidir si Gregor sigue siendo humano" } }
     }
   },
   {
     "title": "Moby-Dick: Ahab's Obsession and the White Whale",
+    "description": "Melville's Moby-Dick. You'll judge Captain Ahab's obsession, interpret what the white whale stands for, assess why Starbuck fails to stop him, and interpret why Ishmael alone survives.",
     "category": "literature",
     "subject": "Literature",
     "topic": "American novel",
@@ -441,14 +453,15 @@
         "misconceptions": ["The digressions are irrelevant padding.", "Ishmael survives because he is the hero."] }
     ],
     "translations": {
-      "ko": { "title": "모비 딕: 에이해브의 집착과 흰 고래",
+      "ko": { "title": "모비 딕: 에이해브의 집착과 흰 고래", "description": "멜빌의 『모비 딕』을 다룹니다. 에이해브 선장의 집착을 판단하고, 흰 고래가 상징하는 바를 해석하며, 스타벅이 그를 막지 못한 이유를 평가하고, 이슈메일만 살아남은 이유를 해석합니다.",
         "objectives": { "ahab-judgment": "에이해브 판단하기", "whale-meaning": "흰 고래 해석하기", "starbuck": "스타벅이 에이해브를 막지 못한 것 평가하기", "ishmael-survival": "이슈메일의 생존 해석하기" } },
-      "es": { "title": "Moby Dick: la obsesión de Ahab y la ballena blanca",
+      "es": { "title": "Moby Dick: la obsesión de Ahab y la ballena blanca", "description": "Moby Dick de Melville. Usted juzgará la obsesión del capitán Ahab, interpretará lo que representa la ballena blanca, evaluará por qué Starbuck no logra detenerlo e interpretará por qué solo sobrevive Ismael.",
         "objectives": { "ahab-judgment": "Juzgar a Ahab", "whale-meaning": "Interpretar la ballena blanca", "starbuck": "Evaluar el fracaso de Starbuck en detener a Ahab", "ishmael-survival": "Interpretar la supervivencia de Ishmael" } }
     }
   },
   {
     "title": "To Kill a Mockingbird: Justice and Moral Growth",
+    "description": "Harper Lee's To Kill a Mockingbird. You'll judge Atticus as a moral model, explain what Tom Robinson's trial shows about justice, judge the cover-up that protects Boo Radley, and assess whose story the novel tells.",
     "category": "literature",
     "subject": "Literature",
     "topic": "American novel",
@@ -478,9 +491,9 @@
         "misconceptions": ["Criticism of the novel means it has no value.", "A novel's sympathy for victims settles its view of race."] }
     ],
     "translations": {
-      "ko": { "title": "앵무새 죽이기: 정의와 도덕적 성장",
+      "ko": { "title": "앵무새 죽이기: 정의와 도덕적 성장", "description": "하퍼 리의 『앵무새 죽이기』를 다룹니다. 도덕적 모범으로서 애티커스를 판단하고, 톰 로빈슨의 재판이 정의에 대해 보여 주는 바를 설명하며, 부 래들리를 보호하는 은폐를 판단하고, 소설이 누구의 이야기를 하는지 평가합니다.",
         "objectives": { "atticus": "도덕적 본보기로서의 애티커스 판단하기", "trial-justice": "재판이 정의에 대해 보여 주는 것 설명하기", "boo-cover-up": "부 래들리를 위한 은폐 판단하기", "whose-story": "소설이 누구의 이야기를 하는지 평가하기" } },
-      "es": { "title": "Matar a un ruiseñor: justicia y crecimiento moral",
+      "es": { "title": "Matar a un ruiseñor: justicia y crecimiento moral", "description": "Matar a un ruiseñor de Harper Lee. Usted juzgará a Atticus como modelo moral, explicará lo que el juicio de Tom Robinson muestra sobre la justicia, juzgará el encubrimiento que protege a Boo Radley y evaluará de quién es la historia que cuenta la novela.",
         "objectives": { "atticus": "Juzgar a Atticus como modelo moral", "trial-justice": "Explicar lo que el juicio muestra sobre la justicia", "boo-cover-up": "Juzgar el encubrimiento de Boo Radley", "whose-story": "Evaluar de quién es la historia que cuenta la novela" } }
     }
   }

@@ -5,6 +5,7 @@
 [
   {
     "title": "The Neolithic Revolution",
+    "description": "The shift from foraging to farming: where and when it began, how it arose independently in several regions, how it reshaped societies, and whether its costs outweighed its gains.",
     "category": "history",
     "subject": "World History",
     "topic": "The origins of farming",
@@ -35,7 +36,7 @@
     ],
     "translations": {
       "ko": {
-        "title": "신석기 혁명",
+        "title": "신석기 혁명", "description": "수렵채집에서 농경으로의 전환: 언제 어디서 시작되었는지, 여러 지역에서 어떻게 독립적으로 생겨났는지, 사회를 어떻게 바꾸었는지, 그리고 그 대가가 이익보다 컸는지를 다룹니다.",
         "instructions": "시험관이 농경의 시작과 그로 인해 바뀐 점에 대해 이야기할 것입니다. 원인과 결과를 자신의 말로 설명해 주세요. 모르면 \"모르겠습니다\"라고 말해 주세요.",
         "objectives": {
           "definition-origins": "신석기 혁명이 무엇이며 어디에서 시작되었는지 설명하기",
@@ -45,7 +46,7 @@
         }
       },
       "es": {
-        "title": "La revolución neolítica",
+        "title": "La revolución neolítica", "description": "El paso de la recolección a la agricultura: dónde y cuándo comenzó, cómo surgió de forma independiente en varias regiones, cómo transformó las sociedades y si sus costos superaron sus beneficios.",
         "instructions": "El examinador conversará con usted sobre los inicios de la agricultura y lo que cambió a causa de ella. Explique las causas y las consecuencias con sus propias palabras. Diga \"No lo sé\" si no lo sabe.",
         "objectives": {
           "definition-origins": "Explicar qué fue la revolución neolítica y dónde comenzó",
@@ -58,6 +59,7 @@
   },
   {
     "title": "The Qin and Han Unification of China",
+    "description": "How the Qin unified China in 221 BCE and centralized power under Legalism, what the Han dynasty kept and changed, and how Han expansion shaped China's lasting legacy.",
     "category": "history",
     "subject": "World History",
     "topic": "Early imperial China",
@@ -88,7 +90,7 @@
     ],
     "translations": {
       "ko": {
-        "title": "진·한의 중국 통일",
+        "title": "진·한의 중국 통일", "description": "진나라가 기원전 221년에 중국을 통일하고 법가 사상으로 권력을 집중한 과정, 한나라가 계승하고 바꾼 것, 그리고 한나라의 팽창이 중국에 남긴 유산을 다룹니다.",
         "instructions": "시험관이 진나라와 한나라 아래에서 중국이 어떻게 통일되었는지 이야기할 것입니다. 각 왕조가 한 일과 그 의미를 자신의 말로 설명해 주세요. 모르면 \"모르겠습니다\"라고 말해 주세요.",
         "objectives": {
           "qin-unification": "진나라가 언제 어떻게 중국을 통일했는지 설명하기",
@@ -98,7 +100,7 @@
         }
       },
       "es": {
-        "title": "La unificación de China bajo los Qin y los Han",
+        "title": "La unificación de China bajo los Qin y los Han", "description": "Cómo la dinastía Qin unificó China en el 221 a. C. y centralizó el poder con el legalismo, qué conservó y qué cambió la dinastía Han, y cómo la expansión Han forjó un legado duradero.",
         "instructions": "El examinador conversará con usted sobre cómo se unificó China bajo las dinastías Qin y Han. Explique con sus propias palabras qué hizo cada dinastía y por qué fue importante. Diga \"No lo sé\" si no lo sabe.",
         "objectives": {
           "qin-unification": "Explicar cómo y cuándo los Qin unificaron China",
@@ -111,6 +113,7 @@
   },
   {
     "title": "The Fall of the Roman Republic",
+    "description": "How the Roman Republic collapsed: the social strains of conquest, armies loyal to their generals, Julius Caesar's rise and murder, and how Augustus quietly ended the Republic.",
     "category": "history",
     "subject": "World History",
     "topic": "Ancient Rome",
@@ -141,7 +144,7 @@
     ],
     "translations": {
       "ko": {
-        "title": "로마 공화정의 몰락",
+        "title": "로마 공화정의 몰락", "description": "로마 공화정이 무너진 과정: 정복이 낳은 사회적 긴장, 장군에게 충성하는 군대, 율리우스 카이사르의 부상과 암살, 그리고 아우구스투스가 조용히 공화정을 끝낸 방식을 다룹니다.",
         "instructions": "시험관이 로마 공화정이 어떻게 한 사람의 통치로 넘어갔는지 이야기할 것입니다. 원인과 전환점을 자신의 말로 설명해 주세요. 모르면 \"모르겠습니다\"라고 말해 주세요.",
         "objectives": {
           "social-strains": "공화정을 약화시킨 사회적 긴장을 설명하기",
@@ -151,7 +154,7 @@
         }
       },
       "es": {
-        "title": "La caída de la República romana",
+        "title": "La caída de la República romana", "description": "Cómo se derrumbó la República romana: las tensiones sociales de la conquista, los ejércitos leales a sus generales, el ascenso y asesinato de Julio César y cómo Augusto puso fin discretamente a la República.",
         "instructions": "El examinador conversará con usted sobre cómo la República romana dio paso al gobierno de un solo hombre. Explique las causas y los momentos decisivos con sus propias palabras. Diga \"No lo sé\" si no lo sabe.",
         "objectives": {
           "social-strains": "Explicar las tensiones sociales que debilitaron la República",
@@ -164,6 +167,7 @@
   },
   {
     "title": "The Mali Empire and Trans-Saharan Trade",
+    "description": "How Sundiata founded the Mali Empire, how gold and salt crossing the Sahara made it rich, how Islam spread there, and why Mansa Musa's pilgrimage to Mecca became famous.",
     "category": "history",
     "subject": "World History",
     "topic": "West African empires",
@@ -194,7 +198,7 @@
     ],
     "translations": {
       "ko": {
-        "title": "말리 제국과 사하라 횡단 무역",
+        "title": "말리 제국과 사하라 횡단 무역", "description": "순디아타가 말리 제국을 세운 과정, 사하라를 건너는 금과 소금 무역이 제국을 부유하게 만든 방식, 이슬람의 전파, 그리고 만사 무사의 메카 순례가 유명해진 이유를 다룹니다.",
         "instructions": "시험관이 말리 제국과 그 제국을 부유하게 만든 무역에 대해 이야기할 것입니다. 무역, 통치자, 종교가 어떻게 연결되었는지 자신의 말로 설명해 주세요. 모르면 \"모르겠습니다\"라고 말해 주세요.",
         "objectives": {
           "founding": "말리 제국이 어떻게 일어났는지 설명하기",
@@ -204,7 +208,7 @@
         }
       },
       "es": {
-        "title": "El Imperio de Malí y el comercio transahariano",
+        "title": "El Imperio de Malí y el comercio transahariano", "description": "Cómo Sundiata fundó el Imperio de Malí, cómo el oro y la sal que cruzaban el Sahara lo enriquecieron, cómo se difundió allí el islam y por qué se hizo famosa la peregrinación de Mansa Musa a La Meca.",
         "instructions": "El examinador conversará con usted sobre el Imperio de Malí y el comercio que lo enriqueció. Explique con sus propias palabras cómo se relacionaban el comercio, los gobernantes y la religión. Diga \"No lo sé\" si no lo sabe.",
         "objectives": {
           "founding": "Explicar cómo surgió el Imperio de Malí",
@@ -217,6 +221,7 @@
   },
   {
     "title": "The Mongol Empire",
+    "description": "How Chinggis Khan built Mongol power, the reach and cost of the conquests, how the empire split into khanates, and how the Pax Mongolica linked trade and ideas across Eurasia.",
     "category": "history",
     "subject": "World History",
     "topic": "Eurasian empires",
@@ -247,7 +252,7 @@
     ],
     "translations": {
       "ko": {
-        "title": "몽골 제국",
+        "title": "몽골 제국", "description": "칭기즈 칸이 몽골의 힘을 키운 방식, 정복의 범위와 대가, 제국이 여러 칸국으로 나뉜 과정, 그리고 팍스 몽골리카가 유라시아 전역의 교역과 사상을 이은 방식을 다룹니다.",
         "instructions": "시험관이 몽골 제국의 부상과 그 영향에 대해 이야기할 것입니다. 파괴와 유라시아 전역의 연결을 모두 자신의 말로 설명해 주세요. 모르면 \"모르겠습니다\"라고 말해 주세요.",
         "objectives": {
           "rise": "칭기즈 칸이 몽골의 힘을 어떻게 쌓았는지 설명하기",
@@ -257,7 +262,7 @@
         }
       },
       "es": {
-        "title": "El Imperio mongol",
+        "title": "El Imperio mongol", "description": "Cómo Gengis Kan construyó el poder mongol, el alcance y el costo de las conquistas, cómo el imperio se dividió en kanatos y cómo la Pax Mongolica unió el comercio y las ideas en Eurasia.",
         "instructions": "El examinador conversará con usted sobre el ascenso y el impacto del Imperio mongol. Explique con sus propias palabras tanto su destrucción como las conexiones que creó en Eurasia. Diga \"No lo sé\" si no lo sabe.",
         "objectives": {
           "rise": "Explicar cómo Gengis Kan construyó el poder mongol",
@@ -270,6 +275,7 @@
   },
   {
     "title": "The Columbian Exchange",
+    "description": "The exchange of crops, animals, people and diseases between the Americas and Afro-Eurasia after 1492, why epidemics were so deadly, and how it fed the Atlantic slave trade.",
     "category": "history",
     "subject": "World History",
     "topic": "Atlantic world",
@@ -300,7 +306,7 @@
     ],
     "translations": {
       "ko": {
-        "title": "콜럼버스의 교환",
+        "title": "콜럼버스의 교환", "description": "1492년 이후 아메리카와 아프로유라시아 사이에서 오간 작물, 동물, 사람, 질병의 교환, 전염병이 그토록 치명적이었던 이유, 그리고 그것이 대서양 노예무역을 키운 방식을 다룹니다.",
         "instructions": "시험관이 1492년 이후의 콜럼버스의 교환에 대해 이야기할 것입니다. 무엇이 대서양을 건넜고 그것이 어떤 차이를 만들었는지 자신의 말로 설명해 주세요. 모르면 \"모르겠습니다\"라고 말해 주세요.",
         "objectives": {
           "definition": "콜럼버스의 교환이 무엇이었는지 설명하기",
@@ -310,7 +316,7 @@
         }
       },
       "es": {
-        "title": "El intercambio colombino",
+        "title": "El intercambio colombino", "description": "El intercambio de cultivos, animales, personas y enfermedades entre América y Afroeurasia tras 1492, por qué las epidemias fueron tan mortíferas y cómo alimentó la trata atlántica de esclavos.",
         "instructions": "El examinador conversará con usted sobre el intercambio colombino después de 1492. Explique con sus propias palabras qué cruzó el Atlántico y qué cambios produjo. Diga \"No lo sé\" si no lo sabe.",
         "objectives": {
           "definition": "Explicar qué fue el intercambio colombino",
@@ -323,6 +329,7 @@
   },
   {
     "title": "The Haitian Revolution",
+    "description": "How enslaved people in Saint-Domingue overthrew slavery and French rule: the colony's brutal society, the 1791 uprising, Toussaint Louverture's leadership, and why Haiti's independence mattered.",
     "category": "history",
     "subject": "World History",
     "topic": "Age of revolutions",
@@ -353,7 +360,7 @@
     ],
     "translations": {
       "ko": {
-        "title": "아이티 혁명",
+        "title": "아이티 혁명", "description": "생도맹그의 노예들이 노예제와 프랑스의 지배를 무너뜨린 과정: 식민지의 가혹한 사회, 1791년 봉기, 투생 루베르튀르의 지도력, 그리고 아이티 독립의 의미를 다룹니다.",
         "instructions": "시험관이 아이티 혁명에 대해 이야기할 것입니다. 혁명이 왜 시작되었고, 어떻게 전개되었으며, 왜 중요했는지 자신의 말로 설명해 주세요. 모르면 \"모르겠습니다\"라고 말해 주세요.",
         "objectives": {
           "colony": "혁명 이전 생도맹그 사회를 설명하기",
@@ -363,7 +370,7 @@
         }
       },
       "es": {
-        "title": "La Revolución haitiana",
+        "title": "La Revolución haitiana", "description": "Cómo los esclavizados de Saint-Domingue derrocaron la esclavitud y el dominio francés: la brutal sociedad colonial, el levantamiento de 1791, el liderazgo de Toussaint Louverture y por qué importó la independencia de Haití.",
         "instructions": "El examinador conversará con usted sobre la Revolución haitiana. Explique con sus propias palabras por qué comenzó, cómo se desarrolló y por qué fue importante. Diga \"No lo sé\" si no lo sabe.",
         "objectives": {
           "colony": "Explicar la sociedad de Saint-Domingue antes de la revolución",
@@ -376,6 +383,7 @@
   },
   {
     "title": "The Meiji Restoration",
+    "description": "How Tokugawa Japan was ruled, how Western pressure brought down the shogunate, who really held power after 1868, and how the Meiji reforms rapidly modernized Japan.",
     "category": "history",
     "subject": "World History",
     "topic": "Modern Japan",
@@ -406,7 +414,7 @@
     ],
     "translations": {
       "ko": {
-        "title": "메이지 유신",
+        "title": "메이지 유신", "description": "도쿠가와 막부가 일본을 다스린 방식, 서양의 압력이 막부를 무너뜨린 과정, 1868년 이후 실제로 권력을 쥔 사람들, 그리고 메이지 개혁이 일본을 빠르게 근대화한 방식을 다룹니다.",
         "instructions": "시험관이 메이지 유신 동안 일본이 어떻게 변했는지 이야기할 것입니다. 왜 일어났고 새 정부가 무엇을 했는지 자신의 말로 설명해 주세요. 모르면 \"모르겠습니다\"라고 말해 주세요.",
         "objectives": {
           "tokugawa": "도쿠가와 시대 일본이 어떻게 통치되었는지 설명하기",
@@ -416,7 +424,7 @@
         }
       },
       "es": {
-        "title": "La Restauración Meiji",
+        "title": "La Restauración Meiji", "description": "Cómo se gobernaba el Japón Tokugawa, cómo la presión occidental derribó al shogunato, quién tuvo realmente el poder después de 1868 y cómo las reformas Meiji modernizaron Japón con rapidez.",
         "instructions": "El examinador conversará con usted sobre cómo cambió Japón durante la Restauración Meiji. Explique con sus propias palabras por qué ocurrió y qué hizo el nuevo gobierno. Diga \"No lo sé\" si no lo sabe.",
         "objectives": {
           "tokugawa": "Explicar cómo se gobernaba el Japón Tokugawa",
@@ -429,6 +437,7 @@
   },
   {
     "title": "The Causes of the First World War",
+    "description": "Why Europe went to war in 1914: the alliance system, militarism, imperialism and nationalism, how the July Crisis turned an assassination into a world war, and who bears the blame.",
     "category": "history",
     "subject": "World History",
     "topic": "Twentieth-century Europe",
@@ -459,7 +468,7 @@
     ],
     "translations": {
       "ko": {
-        "title": "제1차 세계 대전의 원인",
+        "title": "제1차 세계 대전의 원인", "description": "1914년 유럽이 전쟁에 뛰어든 이유: 동맹 체제, 군국주의, 제국주의, 민족주의, 7월 위기가 한 번의 암살을 세계대전으로 바꾼 과정, 그리고 책임이 누구에게 있는지를 다룹니다.",
         "instructions": "시험관이 1914년에 제1차 세계 대전이 왜 일어났는지 이야기할 것입니다. 장기적 원인과 전쟁을 촉발한 위기를 구분하여 자신의 말로 설명해 주세요. 모르면 \"모르겠습니다\"라고 말해 주세요.",
         "objectives": {
           "alliances": "동맹 체제를 설명하기",
@@ -469,7 +478,7 @@
         }
       },
       "es": {
-        "title": "Las causas de la Primera Guerra Mundial",
+        "title": "Las causas de la Primera Guerra Mundial", "description": "Por qué Europa fue a la guerra en 1914: el sistema de alianzas, el militarismo, el imperialismo y el nacionalismo, cómo la crisis de julio convirtió un asesinato en una guerra mundial y quién tiene la culpa.",
         "instructions": "El examinador conversará con usted sobre por qué estalló la Primera Guerra Mundial en 1914. Distinga con sus propias palabras las causas de largo plazo de la crisis que desencadenó la guerra. Diga \"No lo sé\" si no lo sabe.",
         "objectives": {
           "alliances": "Explicar el sistema de alianzas",
@@ -482,6 +491,7 @@
   },
   {
     "title": "Indian Independence and Partition",
+    "description": "How India won independence from Britain: the rise of the national movement, Gandhi's nonviolent campaigns, why the subcontinent was partitioned in 1947, and the human cost of Partition.",
     "category": "history",
     "subject": "World History",
     "topic": "Decolonization in South Asia",
@@ -512,7 +522,7 @@
     ],
     "translations": {
       "ko": {
-        "title": "인도의 독립과 분할",
+        "title": "인도의 독립과 분할", "description": "인도가 영국으로부터 독립을 얻은 과정: 민족운동의 성장, 간디의 비폭력 운동, 1947년 아대륙이 분할된 이유, 그리고 분할이 남긴 인간적 대가를 다룹니다.",
         "instructions": "시험관이 영국령 인도가 1947년에 어떻게 독립했고 왜 분할되었는지 이야기할 것입니다. 독립운동, 분할의 원인, 그리고 그 인간적 대가를 자신의 말로 설명해 주세요. 모르면 \"모르겠습니다\"라고 말해 주세요.",
         "objectives": {
           "nationalism": "인도 민족 운동의 성장을 설명하기",
@@ -522,7 +532,7 @@
         }
       },
       "es": {
-        "title": "La independencia y la partición de la India",
+        "title": "La independencia y la partición de la India", "description": "Cómo India obtuvo su independencia de Gran Bretaña: el auge del movimiento nacional, las campañas no violentas de Gandhi, por qué el subcontinente se dividió en 1947 y el costo humano de la Partición.",
         "instructions": "El examinador conversará con usted sobre cómo la India británica se independizó en 1947 y por qué fue dividida. Explique con sus propias palabras el movimiento independentista, las causas de la partición y su costo humano. Diga \"No lo sé\" si no lo sabe.",
         "objectives": {
           "nationalism": "Explicar el surgimiento del movimiento nacional indio",

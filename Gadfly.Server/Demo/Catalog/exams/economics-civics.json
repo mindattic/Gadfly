@@ -2,6 +2,7 @@
 [
   {
     "title": "Supply, Demand and Market Equilibrium",
+    "description": "How prices are set in a market: the laws of supply and demand, shifts versus movements along a curve, equilibrium, and what happens under price ceilings and floors.",
     "category": "economics-civics",
     "subject": "Economics",
     "topic": "Markets",
@@ -31,16 +32,17 @@
         "misconceptions": ["A price ceiling always makes a good more available to buyers."] }
     ],
     "translations": {
-      "ko": { "title": "수요, 공급과 시장 균형",
+      "ko": { "title": "수요, 공급과 시장 균형", "description": "시장에서 가격이 정해지는 방식: 수요와 공급의 법칙, 곡선의 이동과 곡선 위의 이동, 균형, 그리고 가격 상한제와 하한제가 있을 때 일어나는 일을 다룹니다.",
         "instructions": "시험관이 수요와 공급, 그리고 시장에서 가격이 어떻게 정해지는지에 대해 이야기를 나눕니다. 자신의 말로 답하고, 무엇인지뿐 아니라 왜 그런지도 설명하세요. 모르면 \"모르겠습니다\"라고 말하세요.",
         "objectives": { "laws": "수요의 법칙과 공급의 법칙 설명하기", "shifts": "곡선의 이동과 곡선 위의 이동 구별하기", "equilibrium": "균형과 그 변화 설명하기", "price-controls": "가격 상한제와 가격 하한제의 효과 설명하기" } },
-      "es": { "title": "Oferta, demanda y equilibrio de mercado",
+      "es": { "title": "Oferta, demanda y equilibrio de mercado", "description": "Cómo se fijan los precios en un mercado: las leyes de la oferta y la demanda, los desplazamientos frente a los movimientos a lo largo de una curva, el equilibrio y lo que ocurre con precios máximos y mínimos.",
         "instructions": "El examinador conversará con usted sobre la oferta, la demanda y cómo se fijan los precios en un mercado. Responda con sus propias palabras y explique por qué, no solo qué. Diga \"No lo sé\" si no lo sabe.",
         "objectives": { "laws": "Explicar las leyes de la demanda y de la oferta", "shifts": "Distinguir los desplazamientos de los movimientos a lo largo de una curva", "equilibrium": "Explicar el equilibrio y cómo cambia", "price-controls": "Explicar los efectos de los precios máximos y mínimos" } }
     }
   },
   {
     "title": "Market Structures and Competition",
+    "description": "The four market structures, from perfect competition to monopoly: how a monopolist sets price and output, why oligopolists depend on each other and may collude, and how monopolistic competition works.",
     "category": "economics-civics",
     "subject": "Economics",
     "topic": "Market structures",
@@ -70,16 +72,17 @@
         "misconceptions": ["Monopolistic competition is the same as monopoly."] }
     ],
     "translations": {
-      "ko": { "title": "시장 구조와 경쟁",
+      "ko": { "title": "시장 구조와 경쟁", "description": "완전경쟁에서 독점까지 네 가지 시장 구조: 독점 기업이 가격과 생산량을 정하는 방식, 과점 기업들이 서로 의존하고 담합하는 이유, 독점적 경쟁의 작동 방식을 다룹니다.",
         "instructions": "시험관이 기업의 수와 상품의 성격이 시장의 경쟁을 어떻게 형성하는지에 대해 이야기를 나눕니다. 자신의 말로 답하고, 무엇인지뿐 아니라 왜 그런지도 설명하세요. 모르면 \"모르겠습니다\"라고 말하세요.",
         "objectives": { "perfect-competition": "완전 경쟁 설명하기", "monopoly": "독점 기업이 가격과 생산량을 정하는 방식 설명하기", "oligopoly": "과점의 상호 의존성과 담합 설명하기", "monopolistic-competition": "독점적 경쟁 설명하기" } },
-      "es": { "title": "Estructuras de mercado y competencia",
+      "es": { "title": "Estructuras de mercado y competencia", "description": "Las cuatro estructuras de mercado, de la competencia perfecta al monopolio: cómo un monopolista fija precio y producción, por qué los oligopolistas dependen entre sí y pueden coludirse, y cómo funciona la competencia monopolística.",
         "instructions": "El examinador conversará con usted sobre cómo el número de empresas y el tipo de producto determinan la competencia en un mercado. Responda con sus propias palabras y explique por qué, no solo qué. Diga \"No lo sé\" si no lo sabe.",
         "objectives": { "perfect-competition": "Explicar la competencia perfecta", "monopoly": "Explicar cómo un monopolio fija el precio y la producción", "oligopoly": "Explicar la interdependencia y la colusión en el oligopolio", "monopolistic-competition": "Explicar la competencia monopolística" } }
     }
   },
   {
     "title": "Comparative Advantage and Trade",
+    "description": "Why trade pays: opportunity cost, absolute versus comparative advantage, how specialization creates gains, and who wins and who loses when countries trade.",
     "category": "economics-civics",
     "subject": "Economics",
     "topic": "International trade",
@@ -109,16 +112,17 @@
         "misconceptions": ["If trade benefits a country overall, it benefits every person in it."] }
     ],
     "translations": {
-      "ko": { "title": "비교 우위와 무역",
+      "ko": { "title": "비교 우위와 무역", "description": "무역이 이익이 되는 이유: 기회비용, 절대우위와 비교우위의 차이, 특화가 이익을 만드는 방식, 그리고 나라들이 무역할 때 누가 얻고 누가 잃는지를 다룹니다.",
         "instructions": "시험관이 기회비용, 비교 우위, 그리고 사람과 국가가 왜 교역하는지에 대해 이야기를 나눕니다. 자신의 말로 답하고, 무엇인지뿐 아니라 왜 그런지도 설명하세요. 모르면 \"모르겠습니다\"라고 말하세요.",
         "objectives": { "opportunity-cost": "기회비용 설명하기", "absolute-comparative": "절대 우위와 비교 우위 구별하기", "gains-from-trade": "특화와 교역이 이득을 만드는 방식 설명하기", "distribution": "무역으로 이득을 보는 쪽과 손해를 보는 쪽 설명하기" } },
-      "es": { "title": "Ventaja comparativa y comercio",
+      "es": { "title": "Ventaja comparativa y comercio", "description": "Por qué conviene comerciar: el costo de oportunidad, la ventaja absoluta frente a la comparativa, cómo la especialización genera ganancias y quién gana y quién pierde cuando los países comercian.",
         "instructions": "El examinador conversará con usted sobre el costo de oportunidad, la ventaja comparativa y por qué las personas y los países comercian. Responda con sus propias palabras y explique por qué, no solo qué. Diga \"No lo sé\" si no lo sabe.",
         "objectives": { "opportunity-cost": "Explicar el costo de oportunidad", "absolute-comparative": "Distinguir la ventaja absoluta de la ventaja comparativa", "gains-from-trade": "Explicar cómo la especialización y el comercio generan ganancias", "distribution": "Explicar quién gana y quién pierde con el comercio" } }
     }
   },
   {
     "title": "Measuring the Economy: GDP",
+    "description": "What GDP measures and leaves out: final goods, the expenditure approach, real versus nominal GDP, and why GDP is an imperfect measure of well-being.",
     "category": "economics-civics",
     "subject": "Economics",
     "topic": "Macroeconomic measurement",
@@ -148,16 +152,17 @@
         "misconceptions": ["Higher GDP per person proves that most people in a country are better off."] }
     ],
     "translations": {
-      "ko": { "title": "경제 측정: 국내총생산(GDP)",
+      "ko": { "title": "경제 측정: 국내총생산(GDP)", "description": "GDP가 측정하는 것과 빠뜨리는 것: 최종재, 지출 접근법, 실질 GDP와 명목 GDP의 차이, 그리고 GDP가 삶의 질을 재는 데 불완전한 이유를 다룹니다.",
         "instructions": "시험관이 국내총생산이 어떻게 정의되고 측정되며 활용되는지에 대해 이야기를 나눕니다. 자신의 말로 답하고, 무엇인지뿐 아니라 왜 그런지도 설명하세요. 모르면 \"모르겠습니다\"라고 말하세요.",
         "objectives": { "definition": "GDP를 정의하고 제외되는 것 설명하기", "expenditure": "지출 접근법 설명하기", "real-nominal": "실질 GDP와 명목 GDP 구별하기", "limits": "복지 척도로서 GDP의 한계 설명하기" } },
-      "es": { "title": "Medir la economía: el PIB",
+      "es": { "title": "Medir la economía: el PIB", "description": "Qué mide el PIB y qué deja fuera: los bienes finales, el enfoque del gasto, el PIB real frente al nominal y por qué el PIB es una medida imperfecta del bienestar.",
         "instructions": "El examinador conversará con usted sobre cómo se define, se mide y se usa el producto interno bruto. Responda con sus propias palabras y explique por qué, no solo qué. Diga \"No lo sé\" si no lo sabe.",
         "objectives": { "definition": "Definir el PIB y explicar qué excluye", "expenditure": "Explicar el enfoque del gasto", "real-nominal": "Distinguir el PIB real del PIB nominal", "limits": "Explicar los límites del PIB como medida de bienestar" } }
     }
   },
   {
     "title": "Inflation and the Price Level",
+    "description": "What inflation and deflation are, how a consumer price index measures them, what causes prices to rise across an economy, and who gains and who loses when they do.",
     "category": "economics-civics",
     "subject": "Economics",
     "topic": "Inflation",
@@ -187,16 +192,17 @@
         "misconceptions": ["Inflation hurts borrowers because they owe more money."] }
     ],
     "translations": {
-      "ko": { "title": "인플레이션과 물가 수준",
+      "ko": { "title": "인플레이션과 물가 수준", "description": "인플레이션과 디플레이션이 무엇인지, 소비자물가지수로 어떻게 측정하는지, 경제 전체의 물가가 오르는 원인은 무엇인지, 그리고 그때 누가 이익을 보고 누가 손해를 보는지를 다룹니다.",
         "instructions": "시험관이 인플레이션이 무엇인지, 어떻게 측정되는지, 원인은 무엇이며 누구에게 영향을 주는지에 대해 이야기를 나눕니다. 자신의 말로 답하고, 무엇인지뿐 아니라 왜 그런지도 설명하세요. 모르면 \"모르겠습니다\"라고 말하세요.",
         "objectives": { "definition": "인플레이션과 디플레이션 정의하기", "cpi": "인플레이션 측정 방법 설명하기", "causes": "인플레이션의 원인 설명하기", "effects": "인플레이션으로 이득을 보는 쪽과 손해를 보는 쪽 설명하기" } },
-      "es": { "title": "La inflación y el nivel de precios",
+      "es": { "title": "La inflación y el nivel de precios", "description": "Qué son la inflación y la deflación, cómo las mide un índice de precios al consumidor, qué hace subir los precios en toda una economía y quién gana y quién pierde cuando suben.",
         "instructions": "El examinador conversará con usted sobre qué es la inflación, cómo se mide, qué la causa y a quién afecta. Responda con sus propias palabras y explique por qué, no solo qué. Diga \"No lo sé\" si no lo sabe.",
         "objectives": { "definition": "Definir la inflación y la deflación", "cpi": "Explicar cómo se mide la inflación", "causes": "Explicar las causas de la inflación", "effects": "Explicar quién gana y quién pierde con la inflación" } }
     }
   },
   {
     "title": "Central Banks and Monetary Policy",
+    "description": "What central banks aim for and how they steer interest rates: expansionary and contractionary monetary policy, and why most central banks are kept independent of politicians.",
     "category": "economics-civics",
     "subject": "Economics",
     "topic": "Monetary policy",
@@ -226,16 +232,17 @@
         "misconceptions": ["An independent central bank answers to no one."] }
     ],
     "translations": {
-      "ko": { "title": "중앙은행과 통화 정책",
+      "ko": { "title": "중앙은행과 통화 정책", "description": "중앙은행이 추구하는 목표와 금리를 조절하는 방식: 확장적·긴축적 통화정책, 그리고 대부분의 중앙은행이 정치인으로부터 독립되어 있는 이유를 다룹니다.",
         "instructions": "시험관이 중앙은행이 하는 일과 통화 정책이 경제에 영향을 주는 방식에 대해 이야기를 나눕니다. 자신의 말로 답하고, 무엇인지뿐 아니라 왜 그런지도 설명하세요. 모르면 \"모르겠습니다\"라고 말하세요.",
         "objectives": { "goals": "중앙은행의 목표 설명하기", "tools": "중앙은행이 금리를 바꾸는 방식 설명하기", "transmission": "확장적 통화 정책과 긴축적 통화 정책 설명하기", "independence": "중앙은행이 흔히 독립적인 이유 설명하기" } },
-      "es": { "title": "Los bancos centrales y la política monetaria",
+      "es": { "title": "Los bancos centrales y la política monetaria", "description": "Qué buscan los bancos centrales y cómo orientan las tasas de interés: la política monetaria expansiva y contractiva, y por qué la mayoría de los bancos centrales son independientes de los políticos.",
         "instructions": "El examinador conversará con usted sobre lo que hacen los bancos centrales y cómo la política monetaria afecta la economía. Responda con sus propias palabras y explique por qué, no solo qué. Diga \"No lo sé\" si no lo sabe.",
         "objectives": { "goals": "Explicar los objetivos de un banco central", "tools": "Explicar cómo un banco central modifica las tasas de interés", "transmission": "Explicar la política monetaria expansiva y la contractiva", "independence": "Explicar por qué los bancos centrales suelen ser independientes" } }
     }
   },
   {
     "title": "Externalities and Public Goods",
+    "description": "When markets fail: negative and positive externalities and their remedies, public goods and the free-rider problem, and the tragedy of the commons.",
     "category": "economics-civics",
     "subject": "Economics",
     "topic": "Market failure",
@@ -265,16 +272,17 @@
         "misconceptions": ["Common resources are the same as public goods."] }
     ],
     "translations": {
-      "ko": { "title": "외부 효과와 공공재",
+      "ko": { "title": "외부 효과와 공공재", "description": "시장이 실패할 때: 부정적·긍정적 외부효과와 그 해결책, 공공재와 무임승차 문제, 그리고 공유지의 비극을 다룹니다.",
         "instructions": "시험관이 외부 효과, 공공재, 그리고 시장이 때때로 최선의 결과를 내지 못하는 이유에 대해 이야기를 나눕니다. 자신의 말로 답하고, 무엇인지뿐 아니라 왜 그런지도 설명하세요. 모르면 \"모르겠습니다\"라고 말하세요.",
         "objectives": { "externalities": "부정적 외부 효과와 긍정적 외부 효과 설명하기", "remedies": "외부 효과의 해결 방안 설명하기", "public-goods": "공공재와 무임승차 문제 설명하기", "commons": "공유지의 비극 설명하기" } },
-      "es": { "title": "Externalidades y bienes públicos",
+      "es": { "title": "Externalidades y bienes públicos", "description": "Cuando los mercados fallan: las externalidades negativas y positivas y sus remedios, los bienes públicos y el problema del polizón, y la tragedia de los comunes.",
         "instructions": "El examinador conversará con usted sobre las externalidades, los bienes públicos y por qué los mercados a veces no logran el mejor resultado. Responda con sus propias palabras y explique por qué, no solo qué. Diga \"No lo sé\" si no lo sabe.",
         "objectives": { "externalities": "Explicar las externalidades negativas y positivas", "remedies": "Explicar las soluciones a las externalidades", "public-goods": "Explicar los bienes públicos y el problema del polizón", "commons": "Explicar la tragedia de los comunes" } }
     }
   },
   {
     "title": "Separation of Powers and Checks and Balances",
+    "description": "Why government power is divided: the three branches and their roles, checks and balances with real examples, and how presidential and parliamentary systems compare.",
     "category": "economics-civics",
     "subject": "Civics",
     "topic": "Structure of government",
@@ -304,16 +312,17 @@
         "misconceptions": ["Parliamentary systems have no separation of powers at all."] }
     ],
     "translations": {
-      "ko": { "title": "권력 분립과 견제와 균형",
+      "ko": { "title": "권력 분립과 견제와 균형", "description": "정부 권력을 나누는 이유: 세 부의 역할, 실제 사례로 본 견제와 균형, 그리고 대통령제와 의원내각제의 비교를 다룹니다.",
         "instructions": "시험관이 정부가 권력을 여러 부로 나누는 방식과 각 부가 서로를 제한하는 방식에 대해 이야기를 나눕니다. 자신의 말로 답하고, 무엇인지뿐 아니라 왜 그런지도 설명하세요. 모르면 \"모르겠습니다\"라고 말하세요.",
         "objectives": { "purpose": "권력 분립의 목적 설명하기", "branches": "세 부와 그 역할 설명하기", "checks": "견제와 균형을 예를 들어 설명하기", "systems": "대통령제와 의원내각제 비교하기" } },
-      "es": { "title": "Separación de poderes y pesos y contrapesos",
+      "es": { "title": "Separación de poderes y pesos y contrapesos", "description": "Por qué se divide el poder del gobierno: los tres poderes y sus funciones, los pesos y contrapesos con ejemplos reales, y cómo se comparan los sistemas presidencial y parlamentario.",
         "instructions": "El examinador conversará con usted sobre cómo los gobiernos dividen el poder entre ramas y cómo cada rama limita a las demás. Responda con sus propias palabras y explique por qué, no solo qué. Diga \"No lo sé\" si no lo sabe.",
         "objectives": { "purpose": "Explicar el propósito de la separación de poderes", "branches": "Describir las tres ramas del poder y sus funciones", "checks": "Explicar los pesos y contrapesos con ejemplos", "systems": "Comparar los sistemas presidencial y parlamentario" } }
     }
   },
   {
     "title": "The Rule of Law and Constitutional Government",
+    "description": "What it means for law to rule: the qualities good law must have, due process, and how constitutions limit government and protect themselves from easy change.",
     "category": "economics-civics",
     "subject": "Civics",
     "topic": "Rule of law",
@@ -343,16 +352,17 @@
         "misconceptions": ["A country without a single written constitution document cannot have constitutional government."] }
     ],
     "translations": {
-      "ko": { "title": "법의 지배와 입헌 정부",
+      "ko": { "title": "법의 지배와 입헌 정부", "description": "법이 지배한다는 것의 의미: 좋은 법이 갖춰야 할 성질, 적법절차, 그리고 헌법이 정부를 제한하고 쉽게 바뀌지 않도록 스스로를 보호하는 방식을 다룹니다.",
         "instructions": "시험관이 법의 지배, 적법 절차, 그리고 헌법이 정부를 제한하는 방식에 대해 이야기를 나눕니다. 자신의 말로 답하고, 무엇인지뿐 아니라 왜 그런지도 설명하세요. 모르면 \"모르겠습니다\"라고 말하세요.",
         "objectives": { "principle": "법의 지배 원칙 설명하기", "qualities": "법이 갖추어야 할 성질 설명하기", "due-process": "적법 절차 설명하기", "constitutionalism": "입헌주의와 헌법의 경성 설명하기" } },
-      "es": { "title": "El Estado de derecho y el gobierno constitucional",
+      "es": { "title": "El Estado de derecho y el gobierno constitucional", "description": "Qué significa que gobierne la ley: las cualidades que debe tener una buena ley, el debido proceso y cómo las constituciones limitan al gobierno y se protegen de cambios fáciles.",
         "instructions": "El examinador conversará con usted sobre el Estado de derecho, el debido proceso y cómo las constituciones limitan al gobierno. Responda con sus propias palabras y explique por qué, no solo qué. Diga \"No lo sé\" si no lo sabe.",
         "objectives": { "principle": "Explicar el principio del Estado de derecho", "qualities": "Explicar las cualidades que debe tener la ley", "due-process": "Explicar el debido proceso", "constitutionalism": "Explicar el constitucionalismo y la rigidez constitucional" } }
     }
   },
   {
     "title": "Electoral Systems and Representation",
+    "description": "How votes become seats: plurality, majority and proportional systems, how each shapes the number of parties and the way governments form, and the trade-offs between them.",
     "category": "economics-civics",
     "subject": "Civics",
     "topic": "Elections",
@@ -382,16 +392,17 @@
         "misconceptions": ["One electoral system is the most democratic on every measure."] }
     ],
     "translations": {
-      "ko": { "title": "선거 제도와 대표",
+      "ko": { "title": "선거 제도와 대표", "description": "표가 의석이 되는 방식: 다수대표제, 과반수제, 비례대표제, 각 제도가 정당의 수와 정부 구성에 미치는 영향, 그리고 제도 간의 장단점을 다룹니다.",
         "instructions": "시험관이 민주 국가들이 표를 의석으로 바꾸는 주요 방식과 그 사이의 장단점에 대해 이야기를 나눕니다. 자신의 말로 답하고, 무엇인지뿐 아니라 왜 그런지도 설명하세요. 모르면 \"모르겠습니다\"라고 말하세요.",
         "objectives": { "plurality": "다수대표제와 과반 선거제 설명하기", "proportional": "비례대표제 설명하기", "party-systems": "선거 제도가 정당 체계를 형성하는 방식 설명하기", "trade-offs": "선거 제도 사이의 장단점 비교하기" } },
-      "es": { "title": "Sistemas electorales y representación",
+      "es": { "title": "Sistemas electorales y representación", "description": "Cómo los votos se convierten en escaños: los sistemas de mayoría relativa, de mayoría absoluta y proporcionales, cómo cada uno influye en el número de partidos y en la formación de gobiernos, y sus ventajas y desventajas.",
         "instructions": "El examinador conversará con usted sobre las principales formas en que las democracias convierten votos en escaños y las ventajas y desventajas de cada una. Responda con sus propias palabras y explique por qué, no solo qué. Diga \"No lo sé\" si no lo sabe.",
         "objectives": { "plurality": "Explicar los sistemas de mayoría relativa y de mayoría absoluta", "proportional": "Explicar la representación proporcional", "party-systems": "Explicar cómo los sistemas electorales moldean los sistemas de partidos", "trade-offs": "Sopesar las ventajas y desventajas de cada sistema" } }
     }
   },
   {
     "title": "Federalism and Levels of Government",
+    "description": "How power is shared between national and regional governments: unitary versus federal states, how federal constitutions divide powers, devolution, and the case for and against federalism.",
     "category": "economics-civics",
     "subject": "Civics",
     "topic": "Federal and unitary systems",
@@ -421,10 +432,10 @@
         "misconceptions": ["Federalism is always better than a unitary system, or always worse."] }
     ],
     "translations": {
-      "ko": { "title": "연방제와 정부의 층위",
+      "ko": { "title": "연방제와 정부의 층위", "description": "중앙정부와 지방정부가 권력을 나누는 방식: 단일국가와 연방국가, 연방 헌법의 권한 배분, 권한 이양, 그리고 연방제에 대한 찬반 논거를 다룹니다.",
         "instructions": "시험관이 국가가 중앙 정부와 지역 정부 사이에 권력을 나누는 방식에 대해 이야기를 나눕니다. 자신의 말로 답하고, 무엇인지뿐 아니라 왜 그런지도 설명하세요. 모르면 \"모르겠습니다\"라고 말하세요.",
         "objectives": { "unitary-federal": "단일 국가와 연방 국가 구별하기", "division": "연방 헌법이 권한을 나누는 방식 설명하기", "devolution": "권한 이양과 연방제 구별하기", "evaluation": "연방제에 대한 찬반 논거 비교하기" } },
-      "es": { "title": "El federalismo y los niveles de gobierno",
+      "es": { "title": "El federalismo y los niveles de gobierno", "description": "Cómo se reparte el poder entre los gobiernos nacional y regionales: Estados unitarios frente a federales, cómo las constituciones federales dividen las competencias, la descentralización y los argumentos a favor y en contra del federalismo.",
         "instructions": "El examinador conversará con usted sobre cómo los Estados dividen el poder entre el gobierno nacional y los gobiernos regionales. Responda con sus propias palabras y explique por qué, no solo qué. Diga \"No lo sé\" si no lo sabe.",
         "objectives": { "unitary-federal": "Distinguir los Estados unitarios de los federales", "division": "Explicar cómo las constituciones federales reparten las competencias", "devolution": "Distinguir la descentralización del federalismo", "evaluation": "Sopesar los argumentos a favor y en contra del federalismo" } }
     }

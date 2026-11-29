@@ -63,7 +63,8 @@ public static class CatalogSeeder
 
     /// <summary>One exam. <see cref="Passage"/> is the source material, one paragraph per entry (each becomes a passage).</summary>
     public sealed record CatalogExam(string Title, string Category, string Subject, string Topic, string? Instructions,
-        IReadOnlyList<string> Passage, IReadOnlyList<CatalogObjective> Objectives, Dictionary<string, CatalogTranslation>? Translations);
+        IReadOnlyList<string> Passage, IReadOnlyList<CatalogObjective> Objectives, Dictionary<string, CatalogTranslation>? Translations,
+        string? Description = null);
 
     /// <summary>
     /// One learning objective and the concept it is grounded in: <see cref="Facts"/> are what a full answer shows (the rubric's
@@ -76,10 +77,23 @@ public static class CatalogSeeder
     /// The student-facing texts in one other language (GAD-T661 adds ko and es), seeded as an approved <see cref="ExamLocalization"/>.
     /// <see cref="Objectives"/> maps an objective key to its title in that language.
     /// </summary>
-    public sealed record CatalogTranslation(string Title, string? Instructions, Dictionary<string, string>? Objectives);
+    public sealed record CatalogTranslation(string Title, string? Instructions, Dictionary<string, string>? Objectives, string? Description = null);
 
     public const string DefaultInstructions =
         "The examiner will talk with you about this topic. Answer in your own words and explain why, not only what. Say \"I don't know\" if you don't.";
+
+    /// <summary>
+    /// <see cref="DefaultInstructions"/> in each required language (GAD-T879): an exam that uses the default instructions reads them
+    /// in the student's language too.
+    /// </summary>
+    public static readonly IReadOnlyDictionary<string, string> DefaultInstructionsByLanguage = new Dictionary<string, string>(StringComparer.Ordinal)
+    {
+        ["ko"] = "시험관이 이 주제에 대해 이야기합니다. 무엇인지뿐 아니라 왜 그런지도 자신의 말로 설명하세요. 모르면 \"모르겠습니다\"라고 말하세요.",
+        ["es"] = "El examinador conversará con usted sobre este tema. Responda con sus propias palabras y explique el porqué, no solo el qué. Diga \"No sé\" si no lo sabe.",
+    };
+
+    /// <summary>Every catalog exam is offered in all of these languages (GAD-T879), so each needs complete texts in them.</summary>
+    public static readonly string[] RequiredTranslations = ["ko", "es"];
 
     public static CatalogData Load(string contentRoot)
     {
@@ -109,6 +123,19 @@ public static class CatalogSeeder
             else if (e.Objectives.Count > MaxObjectives) problems.Add($"\"{e.Title}\": {e.Objectives.Count} objectives; a catalog exam has at most {MaxObjectives} so the 16-turn session has room to cross-examine.");
             else if (e.Objectives.Select(o => o.Key).Distinct(StringComparer.Ordinal).Count() != e.Objectives.Count) problems.Add($"\"{e.Title}\": objective keys repeat.");
             foreach (var o in e.Objectives ?? []) if (o.Facts is not { Count: > 0 }) problems.Add($"\"{e.Title}\" / {o.Key}: no facts.");
+            // GAD-T879: a card description, and complete texts in every required language (every exam is offered in all of them).
+            if (string.IsNullOrWhiteSpace(e.Description)) problems.Add($"\"{e.Title}\": no description.");
+            else if (e.Description.Length > ExamDescriptions.MaxLength) problems.Add($"\"{e.Title}\": description over {ExamDescriptions.MaxLength} characters.");
+            foreach (var lang in RequiredTranslations)
+            {
+                if (e.Translations?.GetValueOrDefault(lang) is not { } t) { problems.Add($"\"{e.Title}\": no {lang} translation."); continue; }
+                if (string.IsNullOrWhiteSpace(t.Title)) problems.Add($"\"{e.Title}\" ({lang}): no title.");
+                if (string.IsNullOrWhiteSpace(t.Description)) problems.Add($"\"{e.Title}\" ({lang}): no description.");
+                else if (t.Description.Length > ExamDescriptions.MaxLength) problems.Add($"\"{e.Title}\" ({lang}): description over {ExamDescriptions.MaxLength} characters.");
+                if (!string.IsNullOrWhiteSpace(e.Instructions) && string.IsNullOrWhiteSpace(t.Instructions)) problems.Add($"\"{e.Title}\" ({lang}): no instructions.");
+                foreach (var o in e.Objectives ?? [])
+                    if (string.IsNullOrWhiteSpace(t.Objectives?.GetValueOrDefault(o.Key))) problems.Add($"\"{e.Title}\" ({lang}): no title for objective {o.Key}.");
+            }
         }
         return problems;
     }
@@ -170,6 +197,8 @@ public static class CatalogSeeder
             }
             else existing++;
             exam.CategoryId = categoryIds[e.Category];
+            // The card description is not part of what a student is examined on, so it is kept current on published exams too (GAD-T879).
+            exam.Description = e.Description?.Trim();
             await UpsertTranslationsAsync(db, now, orgId, actorId, exam.Id, e, ct);
             await db.SaveChangesAsync(ct);
         }
@@ -345,7 +374,9 @@ public static class CatalogSeeder
                 db.ExamLocalizations.Add(row);
             }
             row.Title = t.Title;
-            row.Instructions = t.Instructions;
+            row.Description = t.Description?.Trim();
+            row.Instructions = t.Instructions
+                ?? (string.IsNullOrWhiteSpace(e.Instructions) ? DefaultInstructionsByLanguage.GetValueOrDefault(tag) : null);
             row.ObjectiveTitlesJson = JsonSerializer.Serialize(t.Objectives ?? []);
             row.Status = ExamLocalizationStatus.Approved;
             row.UpdatedByUserId = row.ApprovedByUserId = actor;

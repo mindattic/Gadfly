@@ -39,6 +39,8 @@ public sealed class AssessmentDetails
     /// <summary>Most questions in one session (SessionPolicy.MaxTurns).</summary>
     public int QuestionLimit { get; set; } = 12;
     public int Difficulty { get; set; } = 3;
+    /// <summary>GAD-T879: one or two sentences on what the exam covers, for the student's exam card.</summary>
+    public string? Description { get; set; }
     public string? Instructions { get; set; }
 }
 
