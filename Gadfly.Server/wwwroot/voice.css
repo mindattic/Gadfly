@@ -91,17 +91,12 @@
 .voice-status { margin: 0; min-height: calc(2 * var(--leading) * 1em); color: var(--ink); font-size: var(--text-sm); font-weight: 500; line-height: var(--leading); }
 /* The examiner's subtitle (GAD-T723, GAD-T725): three lines, always the same height on every screen, so nothing under
    the stage jumps with each question. It follows her: once the word she is saying drops below the box, examiner-voice.js scrolls
-   its line to the top. No scrollbar; a soft shadow at the top or bottom edge says there is more, drawn only while there is. */
+   its line to the top. No scrollbar and no edge shadow (the owner found the shadow read as a stray line, GAD-T872). */
 .voice-caption {
     --caption-leading: 1.4;
     flex: none; width: 100%; max-width: calc(var(--stage-max-h) * 16 / 9); box-sizing: border-box; margin: 0; padding: 0 var(--space-4);
     height: calc(3 * var(--caption-leading) * 1em); overflow-y: auto; scrollbar-width: none; overscroll-behavior: contain;
     font-size: var(--text-xl); line-height: var(--caption-leading); text-align: center; text-wrap: balance; color: var(--ink);
-    background:
-        linear-gradient(var(--panel) 40%, transparent) top / 100% .75em no-repeat local,
-        linear-gradient(transparent, var(--panel) 60%) bottom / 100% .75em no-repeat local,
-        linear-gradient(color-mix(in srgb, var(--ink) 14%, transparent), transparent) top / 100% .4em no-repeat scroll,
-        linear-gradient(transparent, color-mix(in srgb, var(--ink) 14%, transparent)) bottom / 100% .4em no-repeat scroll;
 }
 .voice-caption::-webkit-scrollbar { display: none; }
 /* Medium screens: the controls stay beside the examiner and the transcript goes under her. */
