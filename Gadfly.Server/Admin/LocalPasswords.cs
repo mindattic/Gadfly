@@ -6,21 +6,32 @@ using MindAttic.Authentication.Services;
 namespace Gadfly.Server.Admin;
 
 /// <summary>
-/// Development-only: sets the password of every local account (or the names after <c>--users</c>, comma-separated) so the
-/// owner can sign in to a local copy (GAD-T801). The password comes from the <c>GADFLY_LOCAL_PASSWORD</c> environment variable,
-/// never the command line. Refused outside Development, so it can never touch a hosted database.
+/// Sets the password of every local account (or the names after <c>--users</c>, comma-separated) so the owner can sign in
+/// (GAD-T801). The password comes from the <c>GADFLY_LOCAL_PASSWORD</c> environment variable, never the command line. Runs in
+/// Development, or in Production with <c>Gadfly:Demo:AllowPasswordReset=true</c> (same override shape as PilotSeeder's
+/// <c>AllowPilotSeed</c>) and <c>--users</c> given explicitly -- an unscoped run never touches every account on a host.
+/// Also clears MustChangePassword and MustEnrollMfa for every account it touches, same as DemoSeeder does for the accounts
+/// it creates: this is for getting a named person signed in and working, not for issuing a temporary password they must
+/// change themselves.
 /// </summary>
 public static class LocalPasswords
 {
     public const string Argument = "--set-local-passwords";
     public const string PasswordVariable = "GADFLY_LOCAL_PASSWORD";
+    public const string AllowSetting = "Gadfly:Demo:AllowPasswordReset";
 
     public static async Task RunAsync(WebApplication app, string[] args, CancellationToken ct = default)
     {
+        var at0 = Array.IndexOf(args, "--users");
+        var namedUsers = at0 >= 0 && at0 + 1 < args.Length ? args[at0 + 1] : null;
         if (!app.Environment.IsDevelopment())
         {
-            app.Logger.LogError("{Argument} runs only in Development; nothing changed.", Argument);
-            return;
+            if (app.Configuration[AllowSetting] != "true" || string.IsNullOrWhiteSpace(namedUsers))
+            {
+                app.Logger.LogError("{Argument} runs only in Development, or in Production with {Setting}=true and --users given explicitly; nothing changed.",
+                    Argument, AllowSetting);
+                return;
+            }
         }
         var password = Environment.GetEnvironmentVariable(PasswordVariable);
         if (string.IsNullOrEmpty(password))
@@ -29,10 +40,7 @@ public static class LocalPasswords
             return;
         }
 
-        var at = Array.IndexOf(args, "--users");
-        var only = at >= 0 && at + 1 < args.Length
-            ? args[at + 1].Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).Select(IUserStore.Normalize).ToHashSet()
-            : null;
+        var only = namedUsers?.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).Select(IUserStore.Normalize).ToHashSet();
 
         using var scope = app.Services.GetRequiredService<IServiceScopeFactory>().CreateSystemScope();
         var sp = scope.ServiceProvider;
@@ -43,7 +51,9 @@ public static class LocalPasswords
         foreach (var a in accounts.Where(a => only is null || only.Contains(a.NormalizedUserName)))
         {
             await users.ResetPasswordAsync(a.Id, password, false, ct);
-            await db.AuthUsers.Where(u => u.Id == a.Id).ExecuteUpdateAsync(s => s.SetProperty(u => u.MustChangePassword, false), ct);
+            await db.AuthUsers.Where(u => u.Id == a.Id).ExecuteUpdateAsync(s => s
+                .SetProperty(u => u.MustChangePassword, false)
+                .SetProperty(u => u.MustEnrollMfa, false), ct);
             app.Logger.LogInformation("Local password set for {UserName}.", a.UserName);
         }
     }
