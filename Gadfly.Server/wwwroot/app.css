@@ -276,6 +276,16 @@ button.link { background: none; color: var(--accent); padding: 0; text-decoratio
 fieldset { min-width: 0; margin: 0; padding: var(--space-3) var(--space-4) var(--space-4); border: var(--border); border-radius: var(--radius-md); }
 legend { padding: 0 var(--space-1); font-weight: 600; }
 .form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
+/* Confirm on the right (GAD-T875): every row of buttons under a form, a card, a dialog or a step puts its primary action at the
+   inline-end edge (the right in English, the left in a right-to-left language) and its secondary actions and cancel links to
+   its left. Rows already list the primary action first in the markup, so the row runs reversed from the end edge: the primary
+   stays first in keyboard order and lands on the far right. A label, hint or note in the row (anything that isn't a button or
+   link) is ordered after the buttons, so it sits on their left. Table row actions (.row-actions, .as-row-actions), page-header
+   toolbars and inline links in text are not action rows and keep their own layout. */
+:is(.actions, .form-actions, .dialog-actions, .eb-actions, .gr-actions, .src-actions, .lang-actions, .live-actions) {
+    flex-direction: row-reverse; justify-content: flex-start;
+}
+:is(.actions, .form-actions, .dialog-actions, .eb-actions, .gr-actions, .src-actions, .lang-actions, .live-actions) > :not(button, .button, a, form) { order: 1; }
 
 /* A touch screen gets 44px controls (WCAG 2.5.5 advisory; 2.5.8's 24px is the floor everywhere). */
 @media (pointer: coarse) {
@@ -339,7 +349,7 @@ h4 { font-size: var(--text-base); line-height: var(--leading-tight); margin: var
 .dialog-backdrop { position: fixed; inset: 0; z-index: 1500; display: flex; align-items: center; justify-content: center; padding: var(--space-4); background: var(--scrim); }
 .dialog-box { width: min(32rem, 100%); max-height: calc(100vh - 2rem); overflow: auto; background: var(--panel); color: var(--ink); border: var(--border); border-radius: var(--radius-lg); padding: var(--space-5) clamp(var(--space-4), 4vw, var(--space-5)); box-shadow: var(--shadow-3); }
 .dialog-box h2 { margin-top: 0; }
-.dialog-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); justify-content: flex-end; margin-top: var(--space-4); }
+.dialog-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-4); }   /* primary on the right: the GAD-T875 rule above */
 
 /* A toast (GAD-T318): a brief, dismissable confirmation or warning that doesn't block the page. Markup: an element with
    class toast (plus a variant) inside a fixed-position container the page supplies once near its root. */

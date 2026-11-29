@@ -55,7 +55,9 @@
 .site .lede { font-size: var(--text-xl); color: var(--muted); max-width: 54ch; }
 .site section.band { padding: clamp(3rem, 6vw, 5.5rem) 0; border-top: var(--border); }
 .site section.band:first-of-type { border-top: 0; }
-.site .actions { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-5); align-items: center; margin-top: var(--space-5); }
+/* A marketing call to action follows the left-aligned headline above it, so it keeps reading order rather than the app's
+   confirm-on-the-right rows (GAD-T875). */
+.site .actions { display: flex; flex-direction: row; justify-content: flex-start; flex-wrap: wrap; gap: var(--space-3) var(--space-5); align-items: center; margin-top: var(--space-5); }
 
 /* ---- hero: headline beside the examiner card on a plain ground. */
 .site .hero { background: var(--paper); padding: clamp(2.5rem, 6vw, 5rem) 0 clamp(3rem, 7vw, 5.5rem); }
