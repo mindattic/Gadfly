@@ -109,8 +109,11 @@ public sealed record AnswerDelivery
         var hedges = HedgesIn(answer.Text);
         var vague = VagueIn(answer.Text);
         bool? reasoned = AsksForReason(turn.Move) && !string.IsNullOrWhiteSpace(answer.Text) ? HasReasonOrExample(answer.Text) : null;
-        var recited = turn.Judgment?.Recitation;
-        var score = turn.Judgment?.OverallScore;
+        // The fast model's provisional judgment until the panel's arrives (GAD-T960): the next question is written before the panel
+        // has judged the last answer, and without this it saw only the regex cues above.
+        var judged = SocraticSession.SteeringJudgment(turn);
+        var recited = judged?.Recitation;
+        var score = judged?.OverallScore;
         var analysis = turn.Analysis is { IsValid: true } an ? an : null;
 
         var cues = new List<string>();
@@ -122,7 +125,8 @@ public sealed record AnswerDelivery
             cues.Add($"no reason or example given, though the {turn.Move} question asked for one");
         // A recited answer is left out of the evidence, so its score says nothing about understanding.
         if (recited is null && score is { } sc && sc < ConvincingScore)
-            cues.Add($"the judges did not find it convincing (score {Num(sc)})");
+            cues.Add($"the judges did not find it convincing (score {Num(sc)})"
+                + (string.IsNullOrWhiteSpace(judged!.Summary) ? "" : $": {judged.Summary.Trim()}"));
         if (analysis is not null)
         {
             var against = analysis.Misconceptions.Select(m => m.Text)

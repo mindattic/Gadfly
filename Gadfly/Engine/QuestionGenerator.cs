@@ -562,7 +562,7 @@ public sealed partial class QuestionGenerator(ISocraticVotingClient panel, Promp
                 guardOn ? LeakGuardResult.Safe : LeakGuardResult.Skipped);
         }
         // Something was said already: what failed is never said, and the plain question for the move follows what was.
-        (LastMove, var fallback) = Fallback(r, Language.Exam);
+        (LastMove, var fallback) = Fallback(r, Language.Exam, engage: false);
         speech.Say(fallback, LastMove);
         var question = string.Join(" ", spoken.Append(fallback));
         speech.Finish(question);
@@ -849,11 +849,39 @@ public sealed partial class QuestionGenerator(ISocraticVotingClient panel, Promp
     /// The fixed fallback question for <paramref name="r"/>'s move and the move it actually asks (GAD-T814). A Contradiction quotes
     /// the two claims it confronts from the ledger (the student's own words, so nothing can leak); see <see cref="FallbackMove"/>.
     /// </summary>
-    internal static (MoveKind Move, string Question) Fallback(QuestionRequest r, string? language)
+    internal static (MoveKind Move, string Question) Fallback(QuestionRequest r, string? language, bool engage = true)
     {
         var quotes = ContradictionQuotes(r);
-        return (FallbackMove(r.Decision.Move, quotes is not null), Fallback(r.Decision.Move, r.ConceptTitle, r.RelatedConceptTitle, language, quotes));
+        var move = FallbackMove(r.Decision.Move, quotes is not null);
+        var question = Fallback(r.Decision.Move, r.ConceptTitle, r.RelatedConceptTitle, language, quotes);
+        // Even a fixed question first shows the examiner heard the last answer (GAD-T960), by quoting it, as a drafted turn does.
+        return (move, engage && quotes is null && EngagementQuote(r, move) is { } said ? Engage(said, language) + " " + question : question);
     }
+
+    /// <summary>The most words of the student's last answer a fallback quotes back (GAD-T960).</summary>
+    public const int EngagementQuoteWords = 12;
+
+    /// <summary>
+    /// The start of the student's last answer on this objective, at most <see cref="EngagementQuoteWords"/> words of its first sentence,
+    /// for a follow-up's fallback to quote; null for an opening move, a Contradiction (it quotes its two claims), or no usable answer.
+    /// </summary>
+    internal static string? EngagementQuote(QuestionRequest r, MoveKind move)
+    {
+        if (!MoveProfiles.IsFollowUp(move) || move is MoveKind.Contradiction or MoveKind.Apply or MoveKind.Synthesize) return null;
+        var key = r.Decision.ObjectiveKey;
+        var last = r.Session.Turns.LastOrDefault(t => t.Answer is not null && (key is null || ExamObjectives.KeyOf(t) == key));
+        var text = last?.Answer?.Text?.Trim();
+        if (string.IsNullOrEmpty(text)) return null;
+        var sentence = text.Split(['.', '?', '!', '。', '？'], 2, StringSplitOptions.RemoveEmptyEntries).FirstOrDefault()?.Trim() ?? "";
+        var words = sentence.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        if (words.Length < 3) return null;
+        return string.Join(' ', words.Take(EngagementQuoteWords)).Trim('"', '“', '”', ',', ';') + (words.Length > EngagementQuoteWords ? "…" : "");
+    }
+
+    private static string Engage(string said, string? language) =>
+        ExamLanguage.IsKorean(language) ? $"“{said}”라고 하셨어요."
+        : ExamLanguage.IsSpanish(language) ? $"Usted dijo: «{said}»."
+        : $"You said, “{said}.”";
 
     /// <summary>The first two target claims' quotes for a Contradiction; null for another move or when the ledger has fewer.</summary>
     private static (string First, string Second)? ContradictionQuotes(QuestionRequest r)
