@@ -32,6 +32,9 @@ public class TenancyTests : ServerTest
         // before any tenant is known; it must see every row or a re-sent event would be applied twice. Ids only, read by no
         // organization (GAD-T525).
         typeof(ProcessedStripeEvent),
+        // A person's UI language (GAD-T877): kept with their account, not any one organization, so it holds no organization
+        // data; keyed by user id and only ever read or written for the signed-in person's own id (UserLanguage) (GAD-T881).
+        typeof(UserPreference),
     ];
 
     [Test]
