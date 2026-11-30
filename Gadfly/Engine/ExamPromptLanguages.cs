@@ -25,7 +25,7 @@ public static class ExamPromptLanguages
     /// (GAD-T610) was added under the same version: its blocks are new and no existing block's text changed, so the English, Korean and
     /// plain sets keep their hashes.
     /// </summary>
-    public const int RulesVersion = 1;
+    public const int RulesVersion = 2;
 
     /// <summary>The line every language rule block starts with; the mock panel reads the tag after it.</summary>
     public const string LanguageLine = "Exam language:";
@@ -59,7 +59,7 @@ public static class ExamPromptLanguages
     }
 
     /// <summary>The examiner-side prompts: the question writers and the clarification writer.</summary>
-    private static bool Examiner(string key) => key is ExamPrompts.QuestionKey or ExamPrompts.LearningQuestionKey or ExamPrompts.ClarificationKey;
+    private static bool Examiner(string key) => key is ExamPrompts.QuestionKey or ExamPrompts.LearningQuestionKey or ExamPrompts.ClarificationKey or ExamPrompts.StudentQuestionKey;
 
     private static string? ForeignRules(string key, string exam)
     {
@@ -75,11 +75,11 @@ public static class ExamPromptLanguages
         var terms = $" Translate technical terms into the established {name} term; when the field usually keeps the English term, or {name} has no settled equivalent, say the {name} term followed by the English term in parentheses once.";
         return key switch
         {
-            ExamPrompts.QuestionKey or ExamPrompts.LearningQuestionKey => $"""
+            ExamPrompts.QuestionKey or ExamPrompts.LearningQuestionKey or ExamPrompts.StudentQuestionKey => $"""
                 {header}
-                {source} Write the question in natural spoken {name}, as a native {name}-speaking examiner would say it aloud.{register}{terms}
+                {source} Write what you say in natural spoken {name}, as a native {name}-speaking examiner would say it aloud, quoting the student's own {name} words exactly.{register}{terms}
                 Every rule above still applies in {name}: never reveal, hint at or confirm an answer point, and never translate a rubric point into the question.
-                Reply with the {name} question only.
+                Reply in {name} only, with only what you say aloud.
                 """,
             ExamPrompts.ClarificationKey => $"""
                 {header}

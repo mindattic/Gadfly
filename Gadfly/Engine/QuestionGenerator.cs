@@ -382,9 +382,9 @@ public sealed partial class QuestionGenerator(ISocraticVotingClient panel, Promp
         return verdict == false ? draft : null;
     }
 
-    /// <summary>The live model's system prompt: one spoken question, nothing around it.</summary>
+    /// <summary>The live model's system prompt: what the examiner says aloud (GAD-T958: a short engagement with the student's words, then one question).</summary>
     public const string LiveSystemPrompt =
-        "You are the examiner in a spoken Socratic exam. Follow the instructions in the message and reply with only the one question to ask next, as you would say it aloud: no label, no quotes, no commentary.";
+        "You are the examiner in a spoken Socratic exam, holding a conversation with the student. Follow the instructions in the message and reply with only what you say aloud next, on one line: no label, no commentary.";
 
     /// <summary>The live guard's system prompt: a one-word verdict.</summary>
     public const string LiveGuardSystemPrompt =
@@ -793,11 +793,11 @@ public sealed partial class QuestionGenerator(ISocraticVotingClient panel, Promp
     }
 
     /// <summary>The default for <see cref="MaxQuestionWords"/>.</summary>
-    public const int DefaultMaxQuestionWords = 50;
+    public const int DefaultMaxQuestionWords = 70;
 
     /// <summary>
-    /// The most words a drafted question may run to, up to the end of its first question (GAD-T815). The prompt asks for at most 40;
-    /// a draft well past that is redrafted.
+    /// The most words a drafted turn may run to, up to the end of its first question (GAD-T815): the prompt asks for an engagement of at
+    /// most 20 words and a question of at most 40 (GAD-T958); a draft well past that is redrafted.
     /// </summary>
     public int MaxQuestionWords { get; init; } = DefaultMaxQuestionWords;
 
@@ -808,8 +808,8 @@ public sealed partial class QuestionGenerator(ISocraticVotingClient panel, Promp
     /// </summary>
     internal static string Usable(string draft, int maxWords = DefaultMaxQuestionWords)
     {
-        // One question per turn (GAD-T815; ElenchusAtScale 3.1, 3.2, 4.3.4): a second question is cut off, and a first question that
-        // runs well past the prompt's 40 words is redrafted like an empty draft.
+        // One question per turn (GAD-T815; ElenchusAtScale 3.1, 3.2, 4.3.4): a second question is cut off, and a turn that runs well
+        // past the prompt's 20-word engagement plus 40-word question (GAD-T958) is redrafted like an empty draft.
         draft = FirstQuestion(draft);
         var words = LanguageText.WordCount(draft);   // Korean words in English-word units (GAD-T537); English unchanged
         if (words < 4 || words > maxWords) return "";
