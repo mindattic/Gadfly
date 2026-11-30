@@ -11,8 +11,8 @@ one page, whether you are a student about to sit an exam or someone deciding whe
    and shows a plain-language notice to agree to.
 4. A **talking examiner**, shown as a glowing orb, asks you one question at a time, out loud. You answer out loud, on camera.
 5. Each next question grows out of your last answer: the examiner quotes a few of your words and presses on them. If a
-   question isn't clear, ask it back out loud; asking is never graded. The exam ends when the topics are covered, time runs out, or
-   you choose to finish.
+   question isn't clear, ask it back out loud; asking is never graded. There is no countdown: the exam ends when the conversation
+   reaches its natural conclusion, every topic explored, or when you choose to finish.
 6. **People grade your answers.** An AI panel gives a preliminary view; an examiner scores independently; large
    differences are reconciled; an authorized person approves; then the result is published to you.
 

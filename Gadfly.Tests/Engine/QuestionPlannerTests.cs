@@ -360,25 +360,14 @@ public class QuestionPlannerTests
     }
 
     [Test]
-    public void Capacity_IsTheLowerOfTurnsAndTimeAtThePace()
+    public void Capacity_IsTheQuestionsLeft_TimeDoesNotCount()
     {
+        // GAD-T975: no clock ends or shortens an exam.
         var s = Session(new SessionPolicy { TimeBudget = TimeSpan.FromMinutes(20), MaxTurns = 40 });
-        Assert.That(QuestionPlanner.Capacity(s, T0), Is.EqualTo(13), "20 minutes at the assumed 90 s a turn");
+        Assert.That(QuestionPlanner.Capacity(s), Is.EqualTo(40));
         s.Judged("a", MoveKind.Elicit, 0.5, 0.5);
-        Assert.That(QuestionPlanner.Capacity(s, T0.AddMinutes(5)), Is.EqualTo(3), "15 minutes left at 5 minutes a turn");
-        Assert.That(QuestionPlanner.Capacity(Session(new SessionPolicy { MaxTurns = 4 }), T0), Is.EqualTo(4));
-        Assert.That(QuestionPlanner.Capacity(s, T0.AddHours(1)), Is.Zero);
-    }
-
-    [Test]
-    public void Capacity_PaceLeavesOutPausedTime()
-    {
-        // GAD-T322: a three-minute pause is added back to the clock and must not slow the pace either.
-        var s = Session(new SessionPolicy { TimeBudget = TimeSpan.FromMinutes(20), MaxTurns = 40 });
-        s.Judged("a", MoveKind.Elicit, 0.5, 0.5);
-        Assert.That(s.PauseClock(T0.AddMinutes(1)), Is.True);
-        Assert.That(s.ResumeClock(T0.AddMinutes(4)), Is.True);
-        Assert.That(QuestionPlanner.Capacity(s, T0.AddMinutes(5)), Is.EqualTo(9), "18 minutes left at 2 minutes of running clock a turn");
+        Assert.That(QuestionPlanner.Capacity(s), Is.EqualTo(39));
+        Assert.That(Planner("a").Next(s, T0.AddHours(3)).End, Is.Not.EqualTo(EndReason.TimeUp), "hours past the old budget, still no time-out");
     }
 
     [Test]

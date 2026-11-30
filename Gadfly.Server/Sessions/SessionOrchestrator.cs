@@ -165,8 +165,6 @@ public sealed partial class SessionOrchestrator(
 
     private static readonly JsonSerializerOptions Json = new() { PropertyNamingPolicy = JsonNamingPolicy.CamelCase };
 
-    /// <summary>How late an answer may arrive after time runs out and still be judged (network and typing lag).</summary>
-    public static readonly TimeSpan AnswerGrace = TimeSpan.FromSeconds(20);
 
     /// <summary>
     /// Starts the student's next attempt at an assignment, or returns the attempt already in
@@ -458,8 +456,6 @@ public sealed partial class SessionOrchestrator(
     /// <summary>Meaning clarifications per session: beyond this, an unclear answer goes to a human instead of interrupting again.</summary>
     public const int MaxMeaningClarificationsPerSession = 3;
 
-    /// <summary>With less time than this left, the student is not interrupted; an unclear answer goes to a human.</summary>
-    public static readonly TimeSpan MinTimeForClarification = TimeSpan.FromSeconds(60);
 
     /// <summary>
     /// Submits the answer to the waiting question. It is recorded as an immutable response (GAD-T86) and
@@ -496,12 +492,7 @@ public sealed partial class SessionOrchestrator(
                 return await live.Engine.NextQuestionAsync(ct);
             }
             var open = s.OpenTurn ?? throw new SessionRefusedException(new StudentText("refusal.noOpenQuestion"));
-            // The server's clock is the authority: an answer arriving well after time ran out is not judged.
-            if (TooLate(live))
-            {
-                await live.Engine.EndAsync(EndReason.TimeUp, CancellationToken.None);   // earlier answers' full judgments first (GAD-T508)
-                return null;
-            }
+            // No clock cuts an answer off (GAD-T975): the exam ends at its natural conclusion, so every answer is judged.
 
             using var scope = scopes.CreateScopeFor(TenantSnapshot.ForOrganization(live.OrganizationId));
             var db = scope.ServiceProvider.GetRequiredService<GadflyDbContext>();
@@ -618,7 +609,6 @@ public sealed partial class SessionOrchestrator(
                     throw new SessionRefusedException(new StudentText("refusal.spokenNotCorrected"));
                 if (CorrectionRules.Check(p.Response.VerifiedText, text, voice: false) is { Allowed: false } refused)
                     throw new SessionRefusedException(new StudentText(refused.ReasonKey!, refused.ReasonArgs));
-                if (TooLate(live)) return await ExpireAsync(live, db, ledger, p, open, ct);
                 if (p.Request is { } request)
                     ledger.Answer(request, p.Response, request.Type == ClarificationType.Transcription ? text : null, studentUserId,
                         request.Type == ClarificationType.Transcription
@@ -666,7 +656,7 @@ public sealed partial class SessionOrchestrator(
             if (text.Length == 0 || text.Length > 20_000) throw new SessionRefusedException(new StudentText("refusal.changeNeedsText"));
             // A step failed between recording and judging: finish judging that answer before anything can be changed.
             if (s.OpenTurn is null && s.AwaitingJudgment is not null) return await NextAsync(live, ct);
-            if (TooLate(live)) throw new SessionRefusedException(new StudentText("refusal.timeUp"));
+
             using var scope = scopes.CreateScopeFor(TenantSnapshot.ForOrganization(live.OrganizationId));
             var db = scope.ServiceProvider.GetRequiredService<GadflyDbContext>();
             var ledger = new ResponseLedger(db, clock);
@@ -691,15 +681,11 @@ public sealed partial class SessionOrchestrator(
             return await live.Engine.NextQuestionAsync(ct);
         }, ct);
 
-    /// <summary>Ends a session early (student finished early, time ran out, or the host stopped it).</summary>
+    /// <summary>Ends a session early (the student finished early, the host stopped it, or it was abandoned).</summary>
     public Task<SessionStep> EndAsync(Guid organizationId, Guid sessionId, Guid studentUserId, EndReason reason, CancellationToken ct = default) =>
         StepAsync(organizationId, sessionId, studentUserId, async live =>
         {
-            // The server's clock decides when time is up: an exam room counting down an older deadline (staff added time or paused the
-            // exam since its last step, GAD-T299) gets the open question back with the real time left instead of an ended exam.
-            if (reason == EndReason.TimeUp && !live.Engine.Session.IsEnded && live.Engine.Session.OpenTurn is { } stillOpen
-                && live.Engine.Session.Remaining(clock.GetUtcNow()) > TimeSpan.FromSeconds(5)) return stillOpen;
-            // An answer waiting on a clarification was given in time: it is judged as recorded and flagged for a human.
+            // An answer waiting on a clarification: it is judged as recorded and flagged for a human.
             if (!live.Engine.Session.IsEnded && live.Engine.Session.OpenTurn is { } open)
             {
                 using var scope = scopes.CreateScopeFor(TenantSnapshot.ForOrganization(live.OrganizationId));
@@ -708,7 +694,7 @@ public sealed partial class SessionOrchestrator(
                 if (await TurnIdAsync(db, live.Engine.Session.Id, open.Index, ct) is { } openId)
                 {
                     if (await ledger.PendingAsync(live.Engine.Session.Id, openId, ct) is { } p)
-                        await ExpireAsync(live, db, ledger, p, open, ct, ended: true);
+                        await ExpireAsync(live, db, ledger, p, ct);
                     // An answer saved for the open question whose step then failed (verification or judging threw) and was never resent:
                     // it was given in time, so it is attached to its turn and judged as recorded, flagged for a human because it was never
                     // checked with the student (GAD-T323). A panel still failing never stops the student finishing.
@@ -787,13 +773,6 @@ public sealed partial class SessionOrchestrator(
 
     // ------------------------------------------------------------------ verification flow (GAD-T86..T88)
 
-    private bool TooLate(Live live)
-    {
-        var s = live.Engine.Session;
-        var now = clock.GetUtcNow();
-        // The deadline moves with the paused time added back (GAD-T263) and with staff extra time and pauses (GAD-T299).
-        return s.Remaining(now) <= TimeSpan.Zero && now - s.Deadline(now) > AnswerGrace;
-    }
 
     private static Task<Guid?> TurnIdAsync(GadflyDbContext db, Guid sessionId, int index, CancellationToken ct) =>
         db.SessionTurns.Where(t => t.SessionId == sessionId && t.Index == index).Select(t => (Guid?)t.Id).FirstOrDefaultAsync(ct);
@@ -840,8 +819,7 @@ public sealed partial class SessionOrchestrator(
             return false;
         }
 
-        // Part 4.5: no interruption when there is no time for it; an unclear answer then goes to a human.
-        var shortOnTime = s.Remaining(clock.GetUtcNow()) < MinTimeForClarification;
+        // Part 4.5: no more interruptions once the exam's clarifications are spent; an unclear answer then goes to a human.
         var budgetSpent = await ledger.MeaningClarificationsAsync(s.Id, ct) >= MaxMeaningClarificationsPerSession;
         var verifier = VerifierFor(live);
         var decision = await verifier.DecideAsync(input with { Grounding = (await live.Engine.Subject.GetGroundingAsync(concept.Key, text, ct)).Text }, ct);
@@ -852,9 +830,9 @@ public sealed partial class SessionOrchestrator(
                 hints = hints.Select(h => ResponseVerifier.TriggerName(h.Trigger)),
             }), decision.Reason, "System");
         if (!decision.NeedsClarification) return false;
-        if (shortOnTime || budgetSpent)
+        if (budgetSpent)
         {
-            ledger.MovePath(response, $"{ResponseVerifier.TriggerName(decision.Trigger)}: {decision.Reason} Not asked ({(shortOnTime ? "too little time left" : "clarification limit for this exam reached")}); a human reviews it.",
+            ledger.MovePath(response, $"{ResponseVerifier.TriggerName(decision.Trigger)}: {decision.Reason} Not asked (clarification limit for this exam reached); a human reviews it.",
                 null, "System", VerificationState.VerificationRequired, VerificationState.FlaggedForHumanReview);
             return false;
         }
@@ -908,24 +886,22 @@ public sealed partial class SessionOrchestrator(
             var p = await TurnIdAsync(db, s.Id, open.Index, ct) is { } openId ? await ledger.PendingAsync(s.Id, openId, ct) : null;
             if (p is not { Request: { } request } pending || pending.Response.Id != responseId || request.Type != type)
                 throw new SessionRefusedException(new StudentText("refusal.requestAnswered"));
-            if (TooLate(live)) return await ExpireAsync(live, db, ledger, pending, open, ct);
+
             var judgeText = await resolve(live, ledger, pending);
             await db.SaveChangesAsync(ct);
             await JudgePendingAsync(live, ledger, pending.Response, judgeText, ct);
             return await live.Engine.NextQuestionAsync(ct);
         }, ct);
 
-    /// <summary>Time ran out (or the exam ended) with a request open: the answer is judged as recorded and flagged for a human.</summary>
-    private async Task<Turn?> ExpireAsync(Live live, GadflyDbContext db, ResponseLedger ledger, (StudentResponse Response, ClarificationEvent? Request) p,
-        Turn open, CancellationToken ct, bool ended = false)
+    /// <summary>The exam ended with a request open: the answer is judged as recorded and flagged for a human.</summary>
+    private async Task ExpireAsync(Live live, GadflyDbContext db, ResponseLedger ledger, (StudentResponse Response, ClarificationEvent? Request) p,
+        CancellationToken ct)
     {
         if (p.Request is { } request) ledger.Answer(request, p.Response, null, live.StudentUserId, "The exam ended before the student replied.");
         ledger.MovePath(p.Response, "The exam ended before the student replied; a human reviews the answer as recorded.", null, "System",
             VerificationState.Unresolved, VerificationState.FlaggedForHumanReview);
         await db.SaveChangesAsync(ct);
         await JudgePendingAsync(live, ledger, p.Response, Compose(p.Response.VerifiedText, null, null), ct);
-        if (!ended) await live.Engine.EndAsync(EndReason.TimeUp, CancellationToken.None);
-        return null;
     }
 
     /// <summary>Records the pending answer in the engine (with its capture timings) and judges it.</summary>

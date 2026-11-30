@@ -167,7 +167,7 @@ What you see:
 - **Not yourself.** Your own camera picture is hidden during the exam (watching yourself while being examined is distracting
   and tiring). A small **Camera on** indicator shows the camera is running; **Show my camera** opens a small preview for a few
   seconds. No picture is recorded or sent.
-- The **countdown** (it turns red in the last two minutes) and **Topics finished X of Y**.
+- **Topics finished X of Y** (there is no exam countdown).
 - A **Transcript** that reads like a chat: the examiner's lines on the left, yours on the right, newest at the bottom. While you
   answer it is tucked away so you can focus on the examiner; it comes back when your answer is in.
 - **Response delay**: how long you took to start speaking. It is shown for your information.
@@ -238,7 +238,7 @@ the exam.
 ### If you leave the exam window
 
 If you switch to another window, tab or app, the exam pauses: the examiner stops, your words so far are kept and nothing is sent
-while you are away. When you come back, the examiner repeats the end of the question and you carry on. The clock keeps running. If the
+while you are away. When you come back, the examiner repeats the end of the question and you carry on. If the
 window is left three or more times, or once for a minute or more, your instructor is asked to look at the attempt and you may
 leave an explanation. Your exam is never cancelled automatically and your answers are always kept. See
 [Leaving the exam window](leaving-the-exam-window.md).
@@ -249,20 +249,18 @@ Your microphone and camera must stay on. If either stops working (unplugged, blo
 connection to the examiner drops, the exam shows **The exam is paused** with what went wrong and how to fix it.
 Fix it and press **Try again**; the examiner repeats the question.
 
-The clock stops while the exam is paused, for up to **10 minutes in all** (or half the exam time, if that is
-shorter). After that it keeps running.
+Take the time you need: there is no exam clock to lose.
 
 If something goes wrong on our side you see "Your progress is saved; press Try again to continue". If an exam
 can't continue at all, ask your instructor to reset it.
 
 ## Time
 
-- Your time starts when the examiner begins asking the first question, not when you press **Begin exam**.
-- The time limit is set by your instructor and kept on the server, so the clock **keeps running** if you close the
-  page. If you reload or lose your connection, sign back in and you return to the same question.
-- When time runs out the exam ends; an answer you are still speaking is not handed in. An answer that arrives more
-  than about 20 seconds after time is up isn't judged.
-- The exam can also end early when every topic is covered.
+- There is no countdown and no time limit that cuts you off. The exam is a conversation, and it ends when it reaches
+  its natural conclusion: once the examiner has explored every topic, it asks you one last reflection question.
+- Your instructor's exam length is only a guide to how long it usually takes.
+- If you reload or lose your connection, sign back in and you return to the same question. An exam left with no
+  activity for 30 minutes is closed, with what you answered so far submitted.
 - **Finish and leave the exam** ends it now (you are asked **Finish the exam now?** first). What you've answered
   so far is submitted and that attempt is used up; you can't come back to it.
 

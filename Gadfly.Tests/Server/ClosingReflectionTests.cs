@@ -131,19 +131,6 @@ public class ClosingReflectionTests : ServerTest
     }
 
     [Test]
-    public async Task TimeRunningOut_OffersIt()
-    {
-        var w = await Seed.ExamAsync(policy: new SessionPolicy { ConceptIds = ["photosynthesis"], TimeBudget = TimeSpan.FromMinutes(5) });
-        var id = await StartedAsync(w);
-        await Orchestrator.CurrentAsync(w.Org, id, w.StudentId);
-        await Orchestrator.StartClockAsync(w.Org, id, w.StudentId);
-        Clock.Advance(TimeSpan.FromMinutes(5) + SessionOrchestrator.AnswerGrace + TimeSpan.FromSeconds(5));
-        var step = await Orchestrator.EndAsync(w.Org, id, w.StudentId, EndReason.TimeUp);
-        Assert.That(step.EndReason, Is.EqualTo(nameof(EndReason.TimeUp)));
-        Assert.That(step.Reflection, Is.EqualTo(ClosingReflection.English));
-    }
-
-    [Test]
     public async Task FinishingEarly_OrStaffEnding_DoesNotOfferIt()
     {
         var w = await Seed.ExamAsync();

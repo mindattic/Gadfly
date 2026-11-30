@@ -9,13 +9,14 @@ namespace Gadfly.Server.Sessions;
 
 /// <summary>
 /// Closes an exam session a student abandoned outright (closed the tab or lost power and never came back: no pause, no
-/// reload, no staff action) once it has sat well past its own deadline (GAD-T306). Without this, such a session stays
+/// reload, no staff action) once nothing has happened in it for <see cref="Grace"/> (GAD-T306; since GAD-T975 an exam has no
+/// deadline, so idleness is the only sign it was left). Without this, such a session stays
 /// "in progress" forever: nothing else ever calls <see cref="SessionOrchestrator.EndAsync"/> for it, since every other
 /// path to an end runs from the student's own browser or from a staff action on the live monitor (GAD-T299).
 /// </summary>
 /// <remarks>
 /// Closing (rather than only flagging it for an admin) is the less disruptive choice here: it runs through the very
-/// same end path the client's own "time's up" check already uses, so the attempt is graded exactly as it would have
+/// same end path as a student finishing early, ended as Abandoned, so the attempt is graded exactly as it would have
 /// been had the student's browser stayed open to report it, counts fairly as a used attempt (not thrown away), and the
 /// student's record is never left blocking a retake while nobody has noticed. A session staff are actively holding
 /// (<see cref="SocraticSession.IsHeld"/>, GAD-T299) is left alone: that is a deliberate, visible staff action with its
@@ -24,16 +25,18 @@ namespace Gadfly.Server.Sessions;
 public sealed class StaleSessionSweep(IServiceScopeFactory scopes, SessionOrchestrator orchestrator, TimeProvider clock, ILogger<StaleSessionSweep> log)
 {
     /// <summary>
-    /// How long past a session's own deadline (its time budget, any staff extra time, and pause credit already
-    /// included) it must sit before counting as abandoned rather than a student who merely stepped away, or is
-    /// between a dropped connection and reconnecting (GAD-T306). Generous on purpose: the exam's own clock has
-    /// already run out by this point, so nothing here cuts a student's time shorter than the exam itself allowed.
+    /// How long a session must sit with no activity (no question asked, no answer finished) before counting as abandoned rather
+    /// than a student who merely stepped away, or is between a dropped connection and reconnecting (GAD-T306, GAD-T975).
     /// </summary>
     public static readonly TimeSpan Grace = TimeSpan.FromMinutes(30);
 
+    /// <summary>The last moment anything happened in <paramref name="s"/>: its start, a question asked, or an answer finished.</summary>
+    internal static DateTimeOffset LastActivity(SocraticSession s) =>
+        s.Turns.SelectMany(t => t.Answer is { } a ? new[] { t.AskedAt, a.CompletedAt } : [t.AskedAt]).Append(s.StartedAt).Max();
+
     private static readonly SessionState[] Candidates = [SessionState.Running, SessionState.Paused];
 
-    /// <summary>Finds and closes every session abandoned past its deadline plus <see cref="Grace"/>. Returns how many were closed.</summary>
+    /// <summary>Finds and closes every session idle for <see cref="Grace"/> or longer. Returns how many were closed.</summary>
     public async Task<int> SweepAsync(CancellationToken ct = default)
     {
         using var systemScope = scopes.CreateSystemScope();
@@ -58,14 +61,14 @@ public sealed class StaleSessionSweep(IServiceScopeFactory scopes, SessionOrches
                 continue;
             }
             if (session.IsEnded || session.IsHeld) continue;   // already over, or staff are actively managing it (GAD-T299)
-            var overdueBy = now - session.Deadline(now);
+            var overdueBy = now - LastActivity(session);
             if (overdueBy < Grace) continue;
             try
             {
-                var step = await orchestrator.EndAsync(row.OrganizationId, row.Id, row.StudentUserId, EndReason.TimeUp, ct);
+                var step = await orchestrator.EndAsync(row.OrganizationId, row.Id, row.StudentUserId, EndReason.Abandoned, ct);
                 await AuditAsync(row.OrganizationId, row.Id, row.State, step, overdueBy, ct);
                 closed++;
-                log.LogInformation("Closed abandoned exam session {SessionId} (organization {OrganizationId}): {Overdue} past its deadline.",
+                log.LogInformation("Closed abandoned exam session {SessionId} (organization {OrganizationId}): no activity for {Overdue}.",
                     row.Id, row.OrganizationId, Humanize(overdueBy));
             }
             catch (Exception ex) when (ex is not OperationCanceledException)
@@ -85,7 +88,7 @@ public sealed class StaleSessionSweep(IServiceScopeFactory scopes, SessionOrches
         var auditor = new AssessmentGuard(db, scope.ServiceProvider.GetRequiredService<ITenantContext>(), clock);
         auditor.Audit(Admin.LiveSessionService.AutoClosedAction, "ExamSession", sessionId.ToString(),
             new { state = before.ToString() }, new { state = after.State.ToString(), endReason = after.EndReason },
-            $"closed: abandoned past time limit (no activity, {Humanize(overdueBy)} past its deadline)", sessionId);
+            $"closed: abandoned (no activity for {Humanize(overdueBy)})", sessionId);
         await db.SaveChangesAsync(ct);
     }
 

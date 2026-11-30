@@ -114,7 +114,7 @@ public sealed partial class SessionOrchestrator
         try
         {
             var s = live.Engine.Session;
-            if (s.IsEnded || s.OpenTurn?.Index != turnIndex || s.IsHeld || TooLate(live)) return;
+            if (s.IsEnded || s.OpenTurn?.Index != turnIndex || s.IsHeld) return;
             transcript = SessionTranscriptSerializer.Serialize(s);
             ledger = live.Engine.Ledger.ToJson();
         }

@@ -155,33 +155,35 @@ public sealed class QuestionPlanner
         if (session.OpenTurn is not null || session.AwaitingJudgment is not null)
             throw new InvalidOperationException("Answer and judge the last turn before planning the next one.");
 
+        // No clock ends an exam (GAD-T975): it ends when the conversation reaches its natural conclusion, every objective closed.
         var p = session.Policy;
-        if (session.Remaining(now) <= TimeSpan.Zero) return PlanDecision.Ending(EndReason.TimeUp, "The time budget is spent.");
-        if (session.Turns.Count >= p.MaxTurns) return PlanDecision.Ending(EndReason.TurnLimit, "The turn limit is reached.");
-
         var objectives = ObjectivesFor(session);
         var assessments = objectives.ToDictionary(o => o.Key, o => ObjectiveAssessor.Assess(session, o, contradictions), StringComparer.Ordinal);
         var notStarted = objectives.Count(o => assessments[o.Key].Status == ObjectiveStatus.NotStarted);
-        var capacity = Capacity(session, now);
+        var capacity = Capacity(session);
+        var current = session.Turns.Count > 0 ? ExamObjectives.KeyOf(session.Turns[^1]) : null;
+        var currentOpen = current is not null && assessments.TryGetValue(current, out var a) && a.Status == ObjectiveStatus.Open;
+
+        // The question limit is a backstop, reached only at a topic's end: the objective in progress is finished first (its own
+        // MaxTurnsPerConcept still closes it), so the examiner never stops in the middle of a line of questioning.
+        if (session.Turns.Count >= p.MaxTurns)
+            return currentOpen ? FollowUp(session, objectives.First(o => o.Key == current), assessments[current!], contradictions)
+                : PlanDecision.Ending(EndReason.TurnLimit, "The question limit is reached at the end of a topic.");
 
         // Stay on the objective in progress until its evidence is sufficient or its limits are hit, and for at least
         // MinThreadDepth questions (GAD-T959); past that, leave every unstarted objective room for a corroborated conclusion.
-        var current = session.Turns.Count > 0 ? ExamObjectives.KeyOf(session.Turns[^1]) : null;
-        if (current is not null && assessments.TryGetValue(current, out var a) && a.Status == ObjectiveStatus.Open)
-        {
-            if (ObjectiveAssessor.TurnsOn(session, current).Count < MinThreadDepth
-                || notStarted == 0 || capacity > notStarted * p.MinCorroboratingAnswers)
-                return FollowUp(session, objectives.First(o => o.Key == current), a, contradictions);
-        }
+        if (currentOpen && (ObjectiveAssessor.TurnsOn(session, current!).Count < MinThreadDepth
+                || notStarted == 0 || capacity > notStarted * p.MinCorroboratingAnswers))
+            return FollowUp(session, objectives.First(o => o.Key == current), assessments[current!], contradictions);
 
-        var synth = TrySynthesize(session, objectives, assessments, now, capacity, notStarted);
+        var synth = TrySynthesize(session, objectives, assessments, capacity, notStarted);
         if (synth is not null) return synth;
 
         var next = objectives.FirstOrDefault(o => assessments[o.Key].Status == ObjectiveStatus.NotStarted);
         if (next is not null)
         {
-            var leaving = current is not null && assessments.TryGetValue(current, out var cur) && cur.Status == ObjectiveStatus.Open
-                ? $" Leaving '{assessments[current].Title}' inconclusive to keep time for {notStarted} more objective(s)." : "";
+            var leaving = currentOpen
+                ? $" Leaving '{assessments[current!].Title}' inconclusive to keep questions for {notStarted} more objective(s)." : "";
             return new PlanDecision
             {
                 ObjectiveKey = next.Key, ConceptId = GroundingConcept(session, next), Move = MoveKind.Elicit,
@@ -195,19 +197,8 @@ public sealed class QuestionPlanner
             $"Every objective closed: {sufficient} with sufficient evidence, {closed.Count - sufficient} inconclusive (Level 0, Insufficient Evidence).");
     }
 
-    /// <summary>How many more questions fit: the lower of the turn limit and the time left at the session's pace so far.</summary>
-    public static int Capacity(SocraticSession session, DateTimeOffset now)
-    {
-        var p = session.Policy;
-        var byTurns = p.MaxTurns - session.Turns.Count;
-        var asked = session.Turns.Count;
-        // Pace over the time the clock actually ran: paused time that was added back (GAD-T263) is not exam time (GAD-T322).
-        var active = now - session.StartedAt - session.PausedCredit(now);
-        if (active < TimeSpan.Zero) active = TimeSpan.Zero;
-        var pace = asked == 0 ? DefaultTurnDuration : TimeSpan.FromTicks(Math.Max(TimeSpan.FromSeconds(15).Ticks, active.Ticks / asked));
-        var byTime = (int)Math.Floor(session.Remaining(now) / pace);
-        return Math.Max(0, Math.Min(byTurns, byTime));
-    }
+    /// <summary>How many more questions the question limit leaves; time no longer counts (GAD-T975).</summary>
+    public static int Capacity(SocraticSession session) => Math.Max(0, session.Policy.MaxTurns - session.Turns.Count);
 
     /// <summary>The objective's concept with the fewest questions so far (in order), so grounding rotates.</summary>
     public static string GroundingConcept(SocraticSession session, ExamObjective objective)
@@ -371,13 +362,11 @@ public sealed class QuestionPlanner
     private static string F(double v) => v.ToString("0.00", CultureInfo.InvariantCulture);
 
     private PlanDecision? TrySynthesize(SocraticSession session, IReadOnlyList<ExamObjective> objectives,
-        IReadOnlyDictionary<string, ObjectiveAssessment> assessments, DateTimeOffset now, int capacity, int notStarted)
+        IReadOnlyDictionary<string, ObjectiveAssessment> assessments, int capacity, int notStarted)
     {
         var p = session.Policy;
-        // Leave room: only when a quarter of the budget remains, and never at the cost of an unstarted objective.
-        if (session.Remaining(now) < p.EffectiveTimeBudget / 4 || p.MaxTurns - session.Turns.Count < 2) return null;
-        if (capacity - 1 < notStarted * p.MinCorroboratingAnswers) return null;
-        if (notStarted > 0 && session.Remaining(now) < p.EffectiveTimeBudget / 2) return null;
+        // Never at the cost of an unstarted objective, and never as the last question the limit allows.
+        if (capacity < 2 || capacity - 1 < notStarted * p.MinCorroboratingAnswers) return null;
         var done = new HashSet<string>(session.Turns.Where(t => t.Move == MoveKind.Synthesize).Select(ExamObjectives.KeyOf), StringComparer.Ordinal);
         bool Strong(ExamObjective x) => assessments[x.Key] is { Status: ObjectiveStatus.Sufficient, Level: >= MasteryLevel.ConceptualUnderstanding };
         foreach (var o in objectives)

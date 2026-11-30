@@ -262,16 +262,16 @@ public class SessionOrchestratorTests : ServerTest
     }
 
     [Test]
-    public async Task AnswerAfterTheTimeLimitAndGrace_IsNotJudged_TheSessionEndsTimeUp()
+    public async Task AnswerLongAfterTheTimeBudget_IsStillJudged_NoTimeOut()
     {
+        // GAD-T975: the exam ends at its natural conclusion, never because a clock ran out.
         var w = await Seed.ExamAsync(policy: new SessionPolicy { ConceptIds = ["photosynthesis"], TimeBudget = TimeSpan.FromMinutes(5) });
         var id = await StartedAsync(w);
         await Orchestrator.CurrentAsync(w.Org, id, w.StudentId);
-        Clock.Advance(TimeSpan.FromMinutes(5) + SessionOrchestrator.AnswerGrace + TimeSpan.FromSeconds(5));
-        var step = await Orchestrator.AnswerAsync(w.Org, id, w.StudentId, Typed("A late answer about light and sugar."));
-        Assert.That(step.State, Is.EqualTo(SessionState.Ended));
-        Assert.That(step.EndReason, Is.EqualTo(nameof(EndReason.TimeUp)));
-        Assert.That(Panel.Count(ScriptedPanel.Kind.Judge), Is.Zero);
+        Clock.Advance(TimeSpan.FromMinutes(25));
+        var step = await Orchestrator.AnswerAsync(w.Org, id, w.StudentId, Typed("Plants turn light energy into chemical energy in sugar."));
+        Assert.That(step.EndReason, Is.Not.EqualTo(nameof(EndReason.TimeUp)));
+        Assert.That(Panel.Count(ScriptedPanel.Kind.Judge), Is.GreaterThan(0));
     }
 
     [Test]

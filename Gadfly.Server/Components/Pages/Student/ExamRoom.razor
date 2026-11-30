@@ -29,7 +29,6 @@
        one live region that stays on the page, since the question card is rebuilt between phases and her caption is aria-hidden. *@
     <p class="exam-announce" role="status" aria-live="polite" aria-atomic="true">@announced</p>
     @* The visible timer is silent (role=timer, aria-live=off); only the minutes in TimeWarnings are said, once each, in their own region. *@
-    <p class="exam-announce" role="status" aria-live="polite" aria-atomic="true">@timeAnnounced</p>
     <header class="exam-head">
         <h1>@(examTitle ?? T["examRoom.defaultTitle"])</h1>
         @* The camera, eye-contact and integrity lines share the title's row (GAD-T416), each one short line until opened. *@
@@ -56,7 +55,6 @@
         @if (phase is Phase.Answering or Phase.Thinking && step is { Reflection: null })
         {
             <div class="exam-status">
-                <span class="timer @(TimeLeft <= TimeSpan.FromMinutes(2) ? "timer-low" : "")" role="timer" aria-live="off" title="@T["examRoom.timer.title"]">@Format(TimeLeft)</span>
                 <span class="progress-line">
                     @T["examRoom.progress", step.ConceptsClosed, step.ConceptsTotal]
                     <progress max="@Math.Max(1, step.ConceptsTotal)" value="@step.ConceptsClosed" aria-hidden="true"></progress>
@@ -383,51 +381,13 @@
     private SessionStep? step;
     private string? examTitle, error, endNote;
     private DateTimeOffset? answerStartedAt;
+    /// <summary>Kept for the device-pause allowance only (GAD-T263): no countdown is shown and no clock ends the exam (GAD-T975).</summary>
     private DateTimeOffset deadline;
-    private bool busy, confirmFinish, timeUpHandled;
+    private bool busy, confirmFinish;
     /// <summary>The answer to resend when a step failed partway (e.g. a panel call timed out).</summary>
     private string? pendingAnswer;
 
     private readonly CancellationTokenSource stop = new();
-    private PeriodicTimer? ticker;
-
-    private TimeSpan TimeLeft
-    {
-        get
-        {
-            // Held until the examiner begins the first question (GAD-T239): shown, but not counting down.
-            if (step is { ClockStarted: false } held) return held.Remaining;
-            // Paused for a lost microphone or camera (GAD-T263): standing still until the pause allowance is spent, then counting again.
-            if (step is { ClockPaused: true } paused)
-            {
-                var pausedFor = Clock.GetUtcNow() - (deadline - paused.Remaining);
-                var over = pausedFor - paused.PauseAllowanceLeft;
-                var stillLeft = over > TimeSpan.Zero ? paused.Remaining - over : paused.Remaining;
-                return stillLeft < TimeSpan.Zero ? TimeSpan.Zero : stillLeft;
-            }
-            var left = deadline - Clock.GetUtcNow();
-            return left < TimeSpan.Zero ? TimeSpan.Zero : left;
-        }
-    }
-
-    /// <summary>The minutes left at which a screen reader hears the time (WCAG 4.1.3): never every second.</summary>
-    private static readonly int[] TimeWarnings = [5, 2, 1];
-    private string? timeAnnounced;
-    /// <summary>The smallest warning the time left is already under, or null before the clock is first seen.</summary>
-    private int? timeWarnedAt;
-
-    /// <summary>Says the time once as it falls under each warning. The first reading only notes where the clock stands, so a
-    /// short exam or a reload doesn't open with a warning for a mark it was already past.</summary>
-    private void WarnTime()
-    {
-        if (step is not { ClockStarted: true }) return;
-        var left = TimeLeft;
-        if (left <= TimeSpan.Zero) return;
-        var under = TimeWarnings.Where(m => left <= TimeSpan.FromMinutes(m)).DefaultIfEmpty(int.MaxValue).Min();
-        if (timeWarnedAt is { } last && under < last)
-            timeAnnounced = under == 1 ? T["examRoom.timer.warn.one"] : T["examRoom.timer.warn", under];
-        timeWarnedAt = under;
-    }
 
     private ElementReference confirmDialogRef;
     private bool confirmDialogFocused;
@@ -440,7 +400,6 @@
             await LoadExaminerAsync();   // the examiner's pronouns (GAD-T606)
             await LoadAsync();
             StateHasChanged();
-            _ = TickAsync();
             WatchReconnect();
             _ = StartWindowWatchAsync();   // leaving the exam window pauses it (GAD-T511)
         }
@@ -672,7 +631,6 @@
             typedAnswer = "";
             shownTurn = next.TurnIndex;
         }
-        timeUpHandled = false;
         phase = Phase.Answering;
     }
 
@@ -765,54 +723,12 @@
         else await LoadAsync();
     }
 
-    /// <summary>Ticks the countdown locally between steps; the server's Remaining resets it on every step.</summary>
-    private async Task TickAsync()
-    {
-        ticker = new PeriodicTimer(TimeSpan.FromSeconds(1));
-        try
-        {
-            while (await ticker.WaitForNextTickAsync(stop.Token))
-            {
-                await InvokeAsync(async () =>
-                {
-                    if (phase is not (Phase.Answering or Phase.Thinking)) return;
-                    if (phase == Phase.Answering && !busy && !timeUpHandled && step is { ClockStarted: true } && TimeLeft <= TimeSpan.Zero)
-                    {
-                        timeUpHandled = true;
-                        await TimeUpAsync();
-                    }
-                    WarnTime();
-                    StateHasChanged();
-                });
-            }
-        }
-        catch (OperationCanceledException) { }
-        catch (ObjectDisposedException) { }
-    }
-
-    /// <summary>Time's up: the session ends (an answer still being spoken is not handed in; answers are spoken, never typed).</summary>
-    private async Task TimeUpAsync()
-    {
-        if (Tenant.OrganizationId is not { } org || Tenant.UserId is not { } user) return;
-        // Under the typed-answer accommodation (GAD-T260) what is typed is handed in, as before GAD-T239 (the server then ends it).
-        if (typedAnswers && step?.Verification is null && !string.IsNullOrWhiteSpace(typedAnswer))
-        {
-            await SubmitTypedAsync();
-            return;
-        }
-        // A request about the last answer still open: the server judges that answer as recorded and flags it for a human.
-        await RunStepAsync(ThinkingAbout.Finish, () => Sessions.EndAsync(org, SessionId, user, EndReason.TimeUp));
-    }
-
-    private static string Format(TimeSpan t) =>
-        t.TotalHours >= 1 ? $"{(int)t.TotalHours}:{t.Minutes:00}:{t.Seconds:00}" : $"{t.Minutes:00}:{t.Seconds:00}";
 
     public async ValueTask DisposeAsync()
     {
         stop.Cancel();
         DisposeReconnectWatch();
         await DisposeWindowWatchAsync();
-        ticker?.Dispose();
         if (integrityModule is not null)
         {
             try

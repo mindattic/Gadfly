@@ -31,7 +31,7 @@ Five steps from your invitation to a submitted exam.
 
 - The get-ready page shows ✗: [microphone](troubleshooting-microphone.md), [camera](troubleshooting-camera.md),
   [browser and connection](troubleshooting-browser.md).
-- The exam pauses: fix what it says and press **Try again**. The clock stops for up to 10 minutes in all.
+- The exam pauses: fix what it says and press **Try again**. There is no exam countdown, so nothing is lost.
 - The page freezes: reload it, then **Resume** from **My exams**. Your answers so far are saved.
 
 The [Student guide](STUDENT_GUIDE.md) has everything in detail.

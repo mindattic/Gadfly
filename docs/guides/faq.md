@@ -40,13 +40,13 @@ it again in your own words.
 ### Can I pause the exam?
 
 Not on purpose. (Staff can pause an exam from their live monitor, for example to deal with a problem; the exam then
-says so and keeps what you were saying.) The exam pauses by itself if your microphone, camera or connection stops, and the clock stops for
-up to 10 minutes in all while you fix it. You can always take a moment to think before you answer.
+says so and keeps what you were saying.) The exam pauses by itself if your microphone, camera or connection stops; there is no exam countdown, so take
+the time you need to fix it. You can always take a moment to think before you answer.
 
 ### What happens if my internet drops or I close the page?
 
 Your answers so far are saved. Sign back in and press **Resume** on **My exams** to return to the same question.
-The clock keeps running while the page is closed, so come back quickly.
+There is no exam countdown, but an exam left with no activity for 30 minutes is closed with what you answered so far.
 
 ### Can I go back to an earlier question?
 
