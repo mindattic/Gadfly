@@ -11,7 +11,9 @@ Five steps from your invitation to a submitted exam.
    (Nothing is recorded and no attempt is used until you press Begin exam.)
 4. **Talk with the examiner.** It asks one question at a time, out loud. Answer out loud in your own words while
    looking at the examiner. Stop talking and your answer is sent after a short pause, taken as heard: there is no
-   read-back or do-over, so say what you mean before it goes. "I don't know" is an honest answer.
+   read-back or do-over, so say what you mean before it goes. "I don't know" is an honest answer. If a question isn't
+   clear, ask the examiner out loud ("what do you mean by...?"): it answers without giving anything away, and asking is
+   never graded.
 5. **Wait for your result.** People grade your answers. When the result is published, it appears on **My exams**
    with a full report. You can appeal it.
 

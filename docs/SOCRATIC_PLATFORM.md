@@ -105,6 +105,7 @@ A live spoken cross-examination is far harder to fake:
    | Contradiction | Confront the student with two of their own claims that conflict. |
    | Apply / Transfer | A new situation that needs the concept rather than its definition. |
    | Synthesize | Connect two concepts. |
+   | Premise | A principle the student's own claims rely on, put to them to hold or reject in their own words (the elenchus's agreed premise). |
    | Close | End the concept: mastery shown, aporia reached, or the time budget spent. |
 
 3. **Each turn**: the student's spoken answer → transcript plus speech metrics → **claim extraction**
@@ -117,10 +118,27 @@ A live spoken cross-examination is far harder to fake:
      claims put to them. On every other move `PanelAnswerJudge.WeightsFor` weighs accuracy, reasoning and
      completeness (0.35/0.25/0.25, renormalised) and ignores a consistency score returned anyway; a
      contradiction detected but never put to the student counts against nothing.
+   - **A conversation, not a questionnaire** (GAD-T956; prompt set v12, v13). Each examiner turn first engages with the
+     student's last answer by quoting a few of their exact words (never a paraphrase, never a verdict: no "right" or
+     "good"), then asks one question that presses that same claim. The leak guard treats the student's quoted words and a
+     neutral lead-in as safe. The examiner may ask how sure the student is and what would change their mind. A fixed
+     fallback for a follow-up quotes the student the same way (`QuestionGenerator.EngagementQuote`).
+   - **Depth before breadth** (GAD-T959). An open objective gets at least `QuestionPlanner.MinThreadDepth` (3)
+     questions before the planner leaves it for an unstarted one, and the exam form allows no fewer follow-ups; when time
+     cannot give every objective that depth, fewer are examined and the rest are reported without evidence. Once per
+     objective, after two answers, the **Premise** move puts to the student a principle their claims rely on; what they
+     accept enters the ledger, so a conflict with their earlier claims is then confronted as a Contradiction.
+   - **The next question reads the last answer** (GAD-T960). Under deferred judging the cues in the question prompt come
+     from the steering judgment: the fast model's provisional verdict, and its one-sentence reading when the answer was
+     not convincing, until the panel's full judgment arrives.
+   - **The student can ask back** (GAD-T961). A short, question-like utterance gets a one-word QUESTION/ANSWER check;
+     a question to the examiner is answered by the StudentQuestion prompt (restate, reword, explain a word of the question,
+     say what kind of answer is wanted; never an answer point) through the fail-closed leak guard, recorded on the turn
+     (`Turn.StudentQuestions`), and the same question stays open and unjudged, up to three times per turn.
    - **One question per turn** (GAD-T815; ElenchusAtScale 3.1, 3.2, 4.3.4). A draft is cut after its first
      question (the first `?`, the full-width `？` in Korean, the closing mark of a Spanish `¿…?` pair; a
      question mark inside a quotation belongs to the quoted words), and a first question longer than
-     `QuestionGenerator.MaxQuestionWords` (50 by default; the prompt asks for 40) is redrafted like an empty
+     `QuestionGenerator.MaxQuestionWords` (70 by default; the prompt asks for a 20-word engagement and a 40-word question) is redrafted like an empty
      draft. On the streamed path nothing after the first question is read, guarded or said, so the recorded
      question is what the student heard.
    - **Fallback questions follow the same rules** (GAD-T814; ElenchusAtScale 2.3.1, 3.3, 3.4). When no draft

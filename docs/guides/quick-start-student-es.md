@@ -27,7 +27,8 @@ examen lo ofrece).
    vuelta ni se puede rehacer después, así que diga lo que quiere decir antes de que se envíe. Hasta entonces puede seguir
    hablando o presionar **Borrar y responder de nuevo**. Decir "No lo sé" es una respuesta honesta. Si una pregunta no le
    queda clara, presione **Repetir la pregunta** o **Decirlo de otra forma**: la IA examinadora hace la misma pregunta con
-   otras palabras. Puede usarlo cuando quiera, y nunca cuenta en su contra.
+   otras palabras. Puede usarlo cuando quiera, y nunca cuenta en su contra. También puede preguntarle en voz alta ("¿qué
+   quiere decir con...?"): le responde sin darle la respuesta, y preguntar nunca se califica.
 5. **Espere su resultado.** Personas califican sus respuestas. Cuando se publique el resultado, aparecerá en **Mis exámenes**
    con un informe completo, y podrá presentar una apelación. En un examen hecho en español, una persona aprueba cada
    calificación antes de que usted la vea.
