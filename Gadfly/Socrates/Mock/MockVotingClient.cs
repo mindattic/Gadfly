@@ -98,7 +98,7 @@ public sealed partial class MockVotingClient : ISocraticVotingClient, IPanelInfo
 
     internal static (string Text, string Why) Ask(string prompt)
     {
-        if (prompt.Contains("Write the next question for this move:", StringComparison.Ordinal)) return (Question(prompt), "template question for the planned move");
+        if (prompt.Contains("Write the next turn for this move:", StringComparison.Ordinal)) return (Question(prompt), "template question for the planned move");
         if (prompt.Contains("You are a Socratic tutor in learning mode", StringComparison.Ordinal)) return (LearningTurn(prompt), "template learning-mode hint");
         if (prompt.Contains("You are one analyst on a panel examining", StringComparison.Ordinal)) return (Analysis(prompt), "keyword evidence analysis");
         if (prompt.Contains("Extract the factual or conceptual claims", StringComparison.Ordinal)) return (Claims(prompt), "one claim per asserted sentence");
@@ -154,7 +154,7 @@ public sealed partial class MockVotingClient : ISocraticVotingClient, IPanelInfo
         if (prompt.Contains("Write the grading rubric for one concept", StringComparison.Ordinal)) return Rubric(prompt);
         if (prompt.Contains("You check whether the examiner understood", StringComparison.Ordinal)) return Verification(prompt);
         if (prompt.Contains("You are one analyst on a panel examining", StringComparison.Ordinal)) return Analysis(prompt);
-        if (prompt.Contains("Write the next question for this move:", StringComparison.Ordinal)) return Question(prompt);
+        if (prompt.Contains("Write the next turn for this move:", StringComparison.Ordinal)) return Question(prompt);
         if (prompt.Contains("You are a Socratic tutor in learning mode", StringComparison.Ordinal)) return LearningTurn(prompt);
         // Text style (an integrity signal) is not simulated: a fabricated signal would mislead a reviewer.
         return JsonSerializer.Serialize(new { mock = true, note = $"{Marker} not simulated in mock mode" }, Json);
@@ -166,7 +166,7 @@ public sealed partial class MockVotingClient : ISocraticVotingClient, IPanelInfo
     {
         if (IsKorean(prompt)) return KoreanQuestion(prompt);
         if (IsSpanish(prompt)) return SpanishQuestion(prompt);
-        var move = Line(prompt, "Write the next question for this move:");
+        var move = Line(prompt, "Write the next turn for this move:");
         var concept = Line(prompt, "Concept:");
         if (concept.Length == 0) concept = "this idea";
         var related = Line(prompt, "Second concept (Synthesize only):");
@@ -221,6 +221,10 @@ public sealed partial class MockVotingClient : ISocraticVotingClient, IPanelInfo
                 $"What must be true for your explanation of {concept} to hold?",
                 "What are you assuming in that answer, and what would happen if the assumption were false?",
             ],
+            "Premise" =>
+            [
+                $"Everything you've said about {concept} seems to rest on one idea: that a cause always comes before its effect. Do you hold that, and why?",
+            ],
             "IndependentExplanation" =>
             [
                 $"Without using a textbook definition, how would you rebuild the idea of {concept} from your own reasoning?",
@@ -248,7 +252,7 @@ public sealed partial class MockVotingClient : ISocraticVotingClient, IPanelInfo
     /// </summary>
     private static string KoreanQuestion(string prompt)
     {
-        var move = Line(prompt, "Write the next question for this move:");
+        var move = Line(prompt, "Write the next turn for this move:");
         var concept = Line(prompt, "Concept:");
         if (concept.Length == 0) concept = "이 개념";
         var related = Line(prompt, "Second concept (Synthesize only):");
@@ -297,6 +301,7 @@ public sealed partial class MockVotingClient : ISocraticVotingClient, IPanelInfo
                 $"{concept}에 대한 설명이 맞으려면 무엇이 사실이어야 하나요?",
                 "그 답변에서 무엇을 가정하고 계시고, 그 가정이 틀리면 어떻게 될까요?",
             ],
+            "Premise" => [$"{concept}에 대해 하신 말씀은 모두 원인이 결과보다 먼저 온다는 생각에 기대고 있는 것 같아요. 그 생각에 동의하시나요, 그리고 왜 그런가요?"],
             "IndependentExplanation" => [$"교과서 정의를 쓰지 않고, {concept}에 대해 자신의 생각으로 어떻게 설명하시겠어요?"],
             _ =>
             [
@@ -320,7 +325,7 @@ public sealed partial class MockVotingClient : ISocraticVotingClient, IPanelInfo
     /// </summary>
     private static string SpanishQuestion(string prompt)
     {
-        var move = Line(prompt, "Write the next question for this move:");
+        var move = Line(prompt, "Write the next turn for this move:");
         var concept = Line(prompt, "Concept:");
         if (concept.Length == 0) concept = "esta idea";
         var related = Line(prompt, "Second concept (Synthesize only):");
@@ -369,6 +374,7 @@ public sealed partial class MockVotingClient : ISocraticVotingClient, IPanelInfo
                 $"¿Qué tiene que ser cierto para que su explicación de {concept} funcione?",
                 "¿Qué está suponiendo en esa respuesta, y qué pasaría si ese supuesto fuera falso?",
             ],
+            "Premise" => [$"Todo lo que ha dicho sobre {concept} parece apoyarse en una idea: que una causa siempre va antes que su efecto. ¿Sostiene esa idea, y por qué?"],
             "IndependentExplanation" => [$"Sin usar una definición de libro, ¿cómo reconstruiría la idea de {concept} a partir de su propio razonamiento?"],
             _ =>
             [

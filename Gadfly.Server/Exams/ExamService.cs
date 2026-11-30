@@ -478,7 +478,8 @@ public sealed class ExamService(GadflyDbContext db, ITenantContext tenant, IOrga
     public static SessionPolicy BuildPolicy(ExamDraft d, SessionPolicy basis)
     {
         var keys = d.ConceptKeys.Where(k => !string.IsNullOrWhiteSpace(k)).Distinct(StringComparer.Ordinal).ToList();
-        var perConcept = Math.Clamp(d.MaxFollowUps, 0, MaxFollowUpsLimit) + 1;
+        // At least the planner's minimum depth (GAD-T959): fewer follow-ups turn the exam back into a questionnaire.
+        var perConcept = Math.Clamp(d.MaxFollowUps, QuestionPlanner.MinThreadDepth - 1, MaxFollowUpsLimit) + 1;
         return basis with
         {
             ConceptIds = keys,

@@ -37,6 +37,11 @@ public enum MoveKind
     Hint,
     /// <summary>Learning Mode only: a short guided explanation, then a reassessment question. Assisted evidence.</summary>
     GuidedExplanation,
+    /// <summary>
+    /// The elenchus's second step (GAD-T959): a general principle the student's own claims rely on, put to them to accept or
+    /// reject in their own words. What they state enters the ledger as their claim, so a conflict with an earlier claim is confronted.
+    /// </summary>
+    Premise,
 }
 
 /// <summary>Why a session (or one concept within it) ended.</summary>

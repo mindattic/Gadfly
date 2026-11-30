@@ -875,6 +875,8 @@ public sealed partial class QuestionGenerator(ISocraticVotingClient panel, Promp
         MoveKind.Counterexample => MoveKind.AssumptionTesting,
         MoveKind.Apply => MoveKind.IndependentExplanation,
         MoveKind.Contradiction when !quotesBothClaims => MoveKind.AssumptionTesting,
+        // A premise has to be worded from the student's own claims, which no fixed text can do (GAD-T959).
+        MoveKind.Premise => MoveKind.AssumptionTesting,
         _ => planned,
     };
 

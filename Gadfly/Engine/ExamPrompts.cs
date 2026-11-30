@@ -38,8 +38,10 @@ public static partial class ExamPrompts
     /// 12: a conversation, not a questionnaire (GAD-T958): each examiner turn first engages with the student's own words (quoted,
     /// never paraphrased or evaluated), then asks one question that presses that same claim; the examiner may ask how sure the
     /// student is and what would change their mind; the guard treats the student's own quoted words as safe; and a student's
-    /// question to the examiner is answered by the StudentQuestion prompt without giving anything away.</summary>
-    public const int Version = 12;
+    /// question to the examiner is answered by the StudentQuestion prompt without giving anything away.
+    /// 13: the Premise move (GAD-T959): a principle the student's own claims rely on, put to them to hold or reject in their own
+    /// words, never an expected answer point, so the elenchus can test their position against what they themselves accept.</summary>
+    public const int Version = 13;
 
     /// <summary>Delimits text the student wrote or said; <see cref="Student"/> strips forged copies of these tags from the text it wraps.</summary>
     public const string StudentOpen = "<student_text>", StudentClose = "</student_text>";
@@ -107,6 +109,9 @@ public static partial class ExamPrompts
         - IndependentExplanation: ask them to rebuild the explanation from their own reasoning, without
           repeating a textbook definition.
         - Synthesize: ask how this concept relates to the second concept named below.
+        - Premise: name one general principle that their own claims so far seem to rely on, worded from
+          what they said, and ask whether they hold it and why. Never make an expected answer point the
+          principle; choose one whose consequences can be checked against what they have already said.
 
         Rules:
         - One question only, at most 40 words, natural spoken English: it will be read aloud.

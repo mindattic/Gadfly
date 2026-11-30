@@ -83,6 +83,12 @@ public sealed class QuestionPlanner
     public const double ClarifyBelow = 0.35;
     /// <summary>At or above this score an answer is strong: uncertainties about it are not worth a clarification.</summary>
     public const double PushAbove = 0.7;
+    /// <summary>
+    /// The fewest questions an open objective gets before the planner may leave it for an unstarted one (GAD-T959): with fewer,
+    /// every objective got an opening and a single follow-up, which students heard as a questionnaire. When time cannot give
+    /// every objective this depth, fewer objectives are examined and the rest are reported without evidence.
+    /// </summary>
+    public const int MinThreadDepth = 3;
     /// <summary>Assumed seconds per turn before any turn has been timed.</summary>
     public static readonly TimeSpan DefaultTurnDuration = TimeSpan.FromSeconds(90);
 
@@ -158,12 +164,13 @@ public sealed class QuestionPlanner
         var notStarted = objectives.Count(o => assessments[o.Key].Status == ObjectiveStatus.NotStarted);
         var capacity = Capacity(session, now);
 
-        // Stay on the objective in progress until its evidence is sufficient or its limits are hit, but leave
-        // every unstarted objective room for a corroborated conclusion.
+        // Stay on the objective in progress until its evidence is sufficient or its limits are hit, and for at least
+        // MinThreadDepth questions (GAD-T959); past that, leave every unstarted objective room for a corroborated conclusion.
         var current = session.Turns.Count > 0 ? ExamObjectives.KeyOf(session.Turns[^1]) : null;
         if (current is not null && assessments.TryGetValue(current, out var a) && a.Status == ObjectiveStatus.Open)
         {
-            if (notStarted == 0 || capacity > notStarted * p.MinCorroboratingAnswers)
+            if (ObjectiveAssessor.TurnsOn(session, current).Count < MinThreadDepth
+                || notStarted == 0 || capacity > notStarted * p.MinCorroboratingAnswers)
                 return FollowUp(session, objectives.First(o => o.Key == current), a, contradictions);
         }
 
@@ -280,7 +287,13 @@ public sealed class QuestionPlanner
                 $"to tell a held misconception from a slip (value {F(value)}).");
         }
 
-        // 6. Information value: the strategy that best separates the competing hypotheses about the level.
+        // 6. The elenchus's agreed premise (GAD-T959), once per objective after two answers: a principle the student's own claims
+        // rely on, accepted or rejected in their own words, so their position can be tested against what they themselves hold.
+        if (p.Mode != AssessmentMode.Learning && onObjective.Count >= 2 && !lastAporia && last.Move is not (MoveKind.Clarify or MoveKind.Contradiction)
+            && !MoveProfiles.IsAssistance(last.Move) && !onObjective.Any(t => t.Move == MoveKind.Premise))
+            return Decide(MoveKind.Premise, $"The elenchus: putting to the student a principle their own claims rely on; {MoveProfiles.Tests(MoveKind.Premise)}.");
+
+        // 7. Information value: the strategy that best separates the competing hypotheses about the level.
         var (best, bestValue, why2) = Best(session, o, a, MoveProfiles.Strategies);
         return Decide(best, why2);
     }

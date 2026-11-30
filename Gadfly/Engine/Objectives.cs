@@ -123,6 +123,7 @@ public static class MoveProfiles
         // Connecting two objectives shows relational understanding, not transfer: only Apply credits transfer (GAD-T268).
         MoveKind.Synthesize => [AssessmentDimension.ConceptualUnderstanding, AssessmentDimension.LogicalReasoning],
         MoveKind.Contradiction => [AssessmentDimension.Consistency],
+        MoveKind.Premise => [AssessmentDimension.LogicalReasoning],
         _ => [],
     };
 
@@ -197,6 +198,7 @@ public static class MoveProfiles
         MoveKind.Synthesize => "how two objectives connect",
         MoveKind.Hint => "a retry after a hint (assisted)",
         MoveKind.GuidedExplanation => "understanding after a guided explanation (assisted)",
+        MoveKind.Premise => "whether the student holds a principle their own claims rely on (the elenchus's agreed premise)",
         _ => move.ToString(),
     };
 }

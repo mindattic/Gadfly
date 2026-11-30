@@ -31,7 +31,7 @@ public static class ExaminerStyle
     {
         MoveKind.Elicit or MoveKind.Apply or MoveKind.Synthesize or MoveKind.ScenarioVariation or MoveKind.IndependentExplanation => Open,
         MoveKind.Clarify or MoveKind.Probe or MoveKind.Counterexample or MoveKind.Contradiction
-            or MoveKind.CausalReasoning or MoveKind.AssumptionTesting => Probe,
+            or MoveKind.CausalReasoning or MoveKind.AssumptionTesting or MoveKind.Premise => Probe,
         _ => Neutral,
     };
 }

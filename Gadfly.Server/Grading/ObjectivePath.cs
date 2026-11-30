@@ -153,6 +153,7 @@ public sealed record ObjectivePath(int Questions, int FollowUps, IReadOnlyList<P
         MoveKind.IndependentExplanation => "explain in own reasoning",
         MoveKind.Hint => "hint (assisted)",
         MoveKind.GuidedExplanation => "guided explanation (assisted)",
+        MoveKind.Premise => "test a premise they rely on",
         _ => move.ToString(),
     };
 

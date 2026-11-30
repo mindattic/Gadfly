@@ -30,6 +30,7 @@ public static class MasteryModel
             MoveKind.CausalReasoning => 0.5,
             MoveKind.ScenarioVariation => 0.65,
             MoveKind.AssumptionTesting => 0.65,
+            MoveKind.Premise => 0.6,
             MoveKind.Hint or MoveKind.GuidedExplanation => 0.3,
             _ => 0.5,
         };
