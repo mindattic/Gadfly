@@ -153,8 +153,11 @@ public class PermissionMatrixTests
         Assert.That(OrgRoles.IsValid("owner"), Is.False);
         Assert.That(OrgRoles.IsValid("PlatformAdmin"), Is.False);
         Assert.That(OrgRoles.RequiresMfa(OrgRoles.Student), Is.False);
-        foreach (var staff in new[] { OrgRoles.Owner, OrgRoles.Admin, OrgRoles.Instructor, OrgRoles.Examiner, OrgRoles.SecondReviewer })
-            Assert.That(OrgRoles.RequiresMfa(staff), Is.True, staff);
+        // Only the roles that reach org secrets (OrgAdmin pages) must use MFA (GAD-T861).
+        foreach (var admin in new[] { OrgRoles.Owner, OrgRoles.Admin })
+            Assert.That(OrgRoles.RequiresMfa(admin), Is.True, admin);
+        foreach (var staff in new[] { OrgRoles.Instructor, OrgRoles.Examiner, OrgRoles.SecondReviewer })
+            Assert.That(OrgRoles.RequiresMfa(staff), Is.False, staff);
         Assert.That(OrgRoles.RequiresMfa(OrgRoles.Api), Is.False);
     }
 }
