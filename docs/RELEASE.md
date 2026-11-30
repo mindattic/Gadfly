@@ -35,7 +35,7 @@ grade. Underneath sit the Socratic engine and the original personal-introspectio
 |---|---|---|---|
 | done | GAD-T784 Move Gadfly to Hetzner | Gadfly hosted on the MindAttic Hetzner server (closed: children done) | GAD-T785, GAD-T786 |
 | done | GAD-T826 Pilot readiness | A local pilot host and the owner's pilot decisions (closed) | GAD-T827, GAD-T828 |
-| 800 | GAD-T829 Pilot with Erin | The pilot run end to end, the grading-quality evidence it yields, a verified live host | GAD-T66 Pilot with Erin (890: T664 demo org, T665 course, T666 five sessions, T667 feedback), GAD-T884 Live host verified (870: T868), GAD-T830 Grading quality evidence (880: T670 fast-model agreement, T614 Spanish tester validation) |
+| 800 | GAD-T829 Proven with a real instructor | The pilot run end to end, the grading-quality evidence it yields, a verified live host | GAD-T66 Pilot with Erin (890: T664 demo org, T665 course, T666 five sessions, T667 feedback), GAD-T884 Live host verified (870: T868), GAD-T830 Grading quality evidence (880: T670 fast-model agreement, T614 Spanish tester validation) |
 
 After this milestone come MS-158 "Gadfly 1.1: the known gaps closed" and MS-159 "Gadfly 2.0: ready for institutions",
 the finished product. Both are approved and queued; [SPEC.md](SPEC.md) holds every story.
@@ -74,3 +74,4 @@ the finished product. Both are approved and queued; [SPEC.md](SPEC.md) holds eve
 - 2026-11-30 — MAT-T360 consolidation: 12 open → done 1 (GAD-T867, 177b0f6), superseded 1 (GAD-T869 by Agency
   MAT-T221), wont-do 0, kept 10 (GAD-T868 reworded, Azure parity dropped, now under new feature GAD-T884); MS-2..MS-6
   accepted as reached (every member closed); spec: built 37, active 7 tasks, next milestones 14 stories (MS-158, MS-159).
+- 2026-11-30 — MAT-T462 source-to-sea pass (MAT-T469): epics renamed to outcomes; GAD-T953 folded into GAD-T948; see SPEC.md section 8.

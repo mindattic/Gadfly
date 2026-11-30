@@ -10,6 +10,8 @@ status: living
 > in the tree. `docs/RELEASE.md` says which part of this the current milestone delivers.
 
 ## 1. Product definition
+**Place in the ecosystem:** a product (Apps) in the MindAttic ecosystem, the one sold to institutions. It owns no platform concern: the panel runs on MindAttic.Legion, sign-in on MindAttic.Authentication, keys and settings in MindAttic.Vault, voice and face on SpeechRecognition, Avatar and Webcam.
+
 Gadfly Exams finds out whether a student understands, not whether they can produce an answer. A talking examiner
 runs a spoken Socratic exam over an instructor's own course material, writing every follow-up from the student's own
 words; a multi-provider AI panel recommends a grade, people grade blind, reconcile and approve, and nothing reaches the
@@ -136,7 +138,7 @@ Features GAD-T834, GAD-T838, GAD-T842, GAD-T844, GAD-T847, GAD-T856 (closed).
 Features GAD-T827 Local pilot host, GAD-T828 Owner pilot decisions (closed). Hosting moved to Hetzner:
 GAD-T784 (closed).
 
-### E11. Pilot with Erin — GAD-T829 — MS-7 (active)
+### E11. Proven with a real instructor — GAD-T829 — MS-7 (active)
 #### F11.1 Pilot with Erin — GAD-T66 — MS-7
 - Tasks: GAD-T664 demo org, GAD-T665 course from Erin's material, GAD-T666 five real voice sessions, GAD-T667 review
   and file Erin's feedback. Given Erin's own course, when she runs five voice sessions, then her feedback is tickets.
@@ -146,7 +148,7 @@ GAD-T784 (closed).
 - Task: GAD-T868. Given the pilot host on mindattic-01, then Gadfly.Worker's jobs run, Vault settings resolve and
   docs/DEPLOY.md says how.
 
-### E12. Known gaps closed — GAD-T925 — MS-158
+### E12. Complete for the pilot's school — GAD-T925 — MS-158
 #### F12.1 Per-objective LMS grades — GAD-T926 — MS-158
 - **S12.1.1 Gradebook per objective** — GAD-T927. As an instructor in an LMS, I see one gradebook column per
   objective once a result is released.
@@ -180,10 +182,8 @@ GAD-T784 (closed).
 - **S15.1.1 Published validity results** — GAD-T950. Master plan Part 15.3, with a real institution, in SCIENCE.md.
 #### F15.2 Fairness results — GAD-T951 — MS-159
 - **S15.2.1 Published fairness results** — GAD-T952. Recognition and score gaps by group on real sessions.
-
-### E16. 2.0 polish and release — GAD-T953 — MS-159
-#### F16.1 Polish and release 2.0 — GAD-T954 — MS-159
-- **S16.1.1 Public launch signed off** — GAD-T955.
+#### F15.3 Polish and release 2.0 — GAD-T954 — MS-159
+- **S15.3.1 Public launch signed off** — GAD-T955.
 
 ## 5. Non-functional requirements
 - ASP.NET Core 10, Blazor Server, EF Core 10 on SQL Server; NUnit tests and the Gadfly.Tour demo tour.
@@ -195,6 +195,7 @@ GAD-T784 (closed).
 - WCAG 2.2 AA as the target; English, Korean and Spanish.
 
 ## 6. Interfaces and dependencies
+- **Platform owners ([docs/ECOSYSTEM.md](../../docs/ECOSYSTEM.md)):** LLM panel — MindAttic.Legion; sign-in, including institutional SSO (GAD-T943, a story MindAttic.Authentication does not have yet) — MindAttic.Authentication; credentials and settings — MindAttic.Vault; speech, voice and on-device signals — MindAttic.SpeechRecognition, MindAttic.Avatar, MindAttic.Webcam; logging — MindAttic.Log; public hosting — the Hetzner server (Agency MS-94).
 - Uses MindAttic.Legion (panel), MindAttic.Authentication, MindAttic.Vault, MindAttic.SpeechRecognition,
   MindAttic.Avatar (voice), MindAttic.Webcam (on-device signals), MindAttic.Log; ElevenLabs and OpenAI for speech.
 - Hosted on `mindattic-01` (Agency MAT-T221, docs/ops/hetzner-deploy-pipeline.md); local pilot host on
@@ -207,9 +208,10 @@ Reached: MS-2 (CLI exam), MS-3 (voice and vision building blocks), MS-4 (platfor
 (exam); all accepted 2026-11-30 with every member closed.
 1. **MS-7 Gadfly local pilot with Erin** (active): E11 (800).
 2. **MS-158 Gadfly 1.1: the known gaps closed**: E12 (700), ending with F12.5 polish and release.
-3. **MS-159 Gadfly 2.0: ready for institutions**: E13 (600), E14 (500), E15 (400), E16 (300). The finished product.
+3. **MS-159 Gadfly 2.0: ready for institutions**: E13 (600), E14 (500), E15 (400, ending with the 2.0 polish and release). The finished product.
 
 ## 8. Change log
 | Date | Change to scope | Ticket |
 |---|---|---|
 | 2026-11-30 | Specification written from BIBLE, PRODUCT, MASTER-PLAN-STATUS, PILOT, DEPLOY, the code and the ticket history; MS-2..MS-6 accepted as reached; the master plan's known gaps became MS-158 and the "before contracts" items became MS-159 | MAT-T392 |
+| 2026-11-30 | MAT-T462 source-to-sea pass: 3 renamed (E11 "Proven with a real instructor", E12 "Complete for the pilot's school", task GAD-T868); single-feature epic E16 (GAD-T953) closed, its polish-and-release feature now F15.3 under E15; MS-158 requires the pilot (GAD-T925 requires GAD-T829), MS-159 epics require the 1.1 sign-off (GAD-T935); institutional SSO needs a MindAttic.Authentication story | MAT-T469 |
