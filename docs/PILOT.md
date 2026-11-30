@@ -8,18 +8,45 @@ feedback becomes tickets. It is ready to start as soon as the owner says go. Not
 | Step | Who | Notes |
 |---|---|---|
 | Decide live AI or mock (D23) — **decided: live** | — | In mock mode the questions and judgments are simulated: enough to try the workflow and the screens, not to judge question quality. **D23 = live** for real pilot sessions. Evidence: GAD-T831 (commit e9ef120) made Run Release — the local pilot host — default to `Gadfly:AiMode=live` and `Gadfly:Voice:Mode=live`; the live Hetzner deployment (GAD-T784/GAD-T786, `https://2-31-204-8.sslip.io`) is likewise run with `Gadfly:AiMode=live` and `Gadfly:Voice:Mode=Live` in its env file. Nothing further to configure. |
-| Pick the ElevenLabs voice (D4) — **still open, owner input needed** | Owner | Needed for every live session: every exam is spoken by the examiner, also for a student granted typed answers. Mock mode needs no voice. Checked and **not settled**: the one voice id this checkout can actually confirm is the local pilot host's (`run.ps1`, GAD-T831/commit e9ef120), `MindAttic:Avatar:ElevenLabs:VoiceId=pqHfZKP75CvOlQylNhV4` — not the Rachel voice (`21m00Tcm4TlvDq8ikWAM`) sometimes assumed. `docs/VOICE.md` only lists Rachel among several premade female voice options (Sarah, Charlotte, Alice), it does not record a choice. The live Hetzner deployment's own env file is root-only on that server and wasn't reachable from this checkout to confirm what it actually sets. The owner needs to say which id is the real pilot voice (and whether the local host's `pqHfZKP75CvOlQylNhV4` and the Hetzner host should match). See ticket note on GAD-T832. |
-| Answer D24 (staff MFA) — **decided (org roles); second half still open** | Owner | Erin's teacher account needs an authenticator app unless D24 = B. **Settled:** GAD-T861 (commit 4d39694) — only Owner and org Admin require MFA (`OrgRoles.RequiresMfa`, `Gadfly.Server/Tenancy/Tenancy.cs`); Instructor/Examiner/SecondReviewer (Erin's own role, once she's not also Owner) do not. **Still open:** MindAttic.Agency's `docs/ops/hetzner-deploy-pipeline.md` (step 14) documents a supported per-app override, `MindAttic__Auth__Mfa__RequireForAdmin=false`, for a deployment's bootstrapped platform-admin account — but this checkout found no evidence it has actually been set in Gadfly's own Hetzner env file, and no ticket note recording that it was (the doc itself says to record *why* when it's flipped; none exists yet). The platform admin account currently still requires MFA by the library default. See ticket note on GAD-T832. |
+| Pick the ElevenLabs voice (D4) — **decided: Rachel** | — | Needed for every live session: every exam is spoken by the examiner, also for a student granted typed answers. Mock mode needs no voice. **D4 = Rachel (`21m00Tcm4TlvDq8ikWAM`).** Confirmed directly on the live Hetzner box (`100.78.183.37` / `https://2-31-204-8.sslip.io`, GAD-T870's audit, 2026-11-30): `/etc/gadfly/env` sets `MindAttic__Avatar__ElevenLabs__VoiceId=21m00Tcm4TlvDq8ikWAM`. The local pilot host's `run.ps1` (GAD-T831) previously hardcoded a different id, `pqHfZKP75CvOlQylNhV4`, predating this decision; GAD-T883 updates it to match Rachel so every environment uses the same voice. |
+| Answer D24 (staff MFA) — **decided, both halves** | — | Erin's teacher account needs an authenticator app unless D24 = B. **Org-role half:** GAD-T861 (commit 4d39694) — only Owner and org Admin require MFA (`OrgRoles.RequiresMfa`, `Gadfly.Server/Tenancy/Tenancy.cs`); Instructor/Examiner/SecondReviewer (Erin's own role, once she's not also Owner) do not. **Platform-admin half:** confirmed directly on the live Hetzner box (same audit as above, GAD-T870, 2026-11-30): `/etc/gadfly/env` sets `MindAttic__Auth__Mfa__RequireForAdmin=false` — the owner already flipped the per-app override documented in MindAttic.Agency's `docs/ops/hetzner-deploy-pipeline.md` step 14 ("I just want to take exams", no forced admin MFA on this deployment). Both halves settled; nothing further to configure. |
 | Create Erin's organization and teacher account | Claude, on the owner's word | Her own organization, separate from the "Gadfly Classroom" test data. She gets an email invitation (or a temporary password if email isn't set up). |
 | Seed the accounts (GAD-T226) | Claude, on the owner's word | `Gadfly.Server --seed-pilot --then-exit` (development, or `Gadfly:Demo:AllowPilotSeed=true`) creates the organization "Erin's Pilot" with `erin` as Owner and `ryan` as a Student. Existing `erin` and `ryan` accounts are reused with their passwords. |
 | Seed the exam catalog (GAD-T659) | Claude, on the owner's word | `Gadfly.Server --seed-catalog --then-exit` with `Gadfly:Demo:AllowCatalogSeed=true` set for that run only (switch it off after) creates the categories and published, open-to-all-students voice exams in `Gadfly.Server/Demo/Catalog` (`categories.json`, `exams/*.json`). No LLM calls: each exam's passage, concept map and rubric come from the data. Target organization: `--catalog-org "Name"`, else `Gadfly:Demo:CatalogOrganization`, else the one holding most of `admin`, `ryan` and `erin`. Safe to re-run: existing exams are kept and only gain their category and approved translations. |
 | Reset user data (GAD-T789) | Claude, on the owner's word | `Gadfly.Server --reset-user-data --dry-run --then-exit` prints, table by table, what would go; without `--dry-run`, and with `Gadfly:Admin:AllowUserDataReset=true` set for that run only, it erases every user's exam activity in one transaction: attempts and everything hanging off them (turns, responses, judgments, grades, reports, integrity events, appeals, inbox, usage), the job queue except source processing, webhook deliveries, queued and result/appeal emails, released-result marks, LTI passback state and voice calibrations. Accounts, organizations, courses, exams, assignments and the audit log stay; the audit log gains a `privacy.user-data-reset` entry. Note the UTC time first: Azure SQL point-in-time restore is the way back. |
 | Students | Erin | Real students, or the owner and friends playing students. At least five sessions in total (the ticket's target). |
 
+## Reaching the local pilot host (GAD-T831)
+
+The owner starts it from `D:\Projects\MindAttic\Gadfly`: `.\run.ps1 -RunRelease` runs the already-deployed copy,
+`.\run.ps1 -Redeploy -RunRelease` rebuilds first (`run.bat`, pick `3` or `13`, works the same from a double-click).
+It launches detached as `R:\MindAttic\Apps\Gadfly\Release\Gadfly.Server.exe` with live AI and live voice
+(`--Gadfly:AiMode=live --Gadfly:Voice:Mode=live`) and a `DataProtection:KeysPath` shared with `Gadfly.Worker`
+outside `\Debug`/`\Release` (docs/DEPLOY.md). It binds every network interface, not just `localhost` (GAD-T831),
+so it is reachable at:
+
+- **On the owner's machine:** `https://localhost:7311`.
+- **From Erin's machine:** `https://100.64.100.7:7311` — this machine's Tailscale address (same tailnet Gadfly's
+  Hetzner host, GAD-T870, already uses), once the owner has added Erin's device to the tailnet (Tailscale admin
+  console, or a share invite). Her browser warns about the self-signed development certificate the first time;
+  she clicks through (Advanced > Proceed, or "visit this website") rather than treating it as a real warning.
+
+**To stop it:** close the `Gadfly.Server.exe` console window, or from an admin PowerShell on the host machine,
+`Stop-Process -Name Gadfly.Server -Force`. `Gadfly.Worker.exe` (grading, source processing, email, webhooks) is a
+separate process deployed beside it; stop it the same way if it was started on its own.
+
+**One-time setup on the host machine (admin PowerShell):** a fresh install has no inbound rule for the port, so
+Windows Firewall blocks Erin's connection until one exists:
+
+```powershell
+New-NetFirewallRule -DisplayName "Gadfly Pilot Host (7311)" -Direction Inbound -Protocol TCP -LocalPort 7311 -Action Allow -Profile Private
+```
+
+Verify it took: `Get-NetFirewallRule -DisplayName "Gadfly Pilot Host (7311)"` shows `Enabled True`, `Action Allow`.
+
 ## What Erin does
 
-1. Signs in to the local pilot host (`run.ps1 -RunRelease` on the owner's machine, `https://localhost:7311`; live AI
-   and voice, GAD-T831) and sets up her authenticator app.
+1. Signs in to the local pilot host (above) and sets up her authenticator app.
 2. Creates a course and uploads her source material: Markdown, text, PDF, Word (.docx), EPUB or HTML, up to 20 MB each.
 3. Processes it and reads the concept map. She fixes any concept that is wrong or missing and adjusts the rubric.
 4. Builds an exam on two or three concepts and picks the integrity level (Strict adds the camera integrity checks, with the student's consent). Every exam is spoken to the examiner on camera; a student who cannot answer aloud can be granted typed answers on that one exam (GAD-T260), and the examiner still speaks every question.

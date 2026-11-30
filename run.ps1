@@ -48,9 +48,11 @@ $ErrorActionPreference = 'Stop'
 $Override = @{
     Exe         = 'Gadfly.Server.exe'
     DebugArgs   = @('--environment', 'Development', '--urls', 'https://localhost:7311;http://localhost:5311', '--Gadfly:AiMode=mock')
-    ReleaseArgs = @('--environment', 'Development', '--urls', 'https://localhost:7311;http://localhost:5311',
+    # Release binds every interface, not just localhost, so Erin's machine can reach it (GAD-T831); Run Debug stays
+    # on localhost only.
+    ReleaseArgs = @('--environment', 'Development', '--urls', 'https://+:7311;http://+:5311',
         '--Gadfly:AiMode=live', '--Gadfly:Voice:Mode=live',
-        '--MindAttic:Avatar:ElevenLabs:VoiceId=pqHfZKP75CvOlQylNhV4',
+        '--MindAttic:Avatar:ElevenLabs:VoiceId=21m00Tcm4TlvDq8ikWAM',
         '--DataProtection:KeysPath=R:\MindAttic\Apps\Gadfly\DataProtection-Keys')
     Plan        = @{ Kind = 'dotnet'; Projects = @(
             "$PSScriptRoot\Gadfly.Server\Gadfly.Server.csproj",
