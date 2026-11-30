@@ -11,7 +11,7 @@ public static class PublicSite
 {
     /// <summary>The public pages, in sitemap order; each is a static page with <c>[AllowAnonymous]</c>.</summary>
     public static readonly IReadOnlyList<string> Pages =
-        ["", "how-it-works", "science", "pricing", "contact", "security", "privacy", "terms", "accessibility"];
+        ["", "about", "how-it-works", "science", "pricing", "contact", "security", "privacy", "terms", "accessibility"];
 
     /// <summary>Every signed-out route the site adds: its pages, robots and sitemap, and the not-found catch-all.</summary>
     public static readonly IReadOnlyList<string> AnonymousRoutes = [.. Pages, "robots.txt", "sitemap.xml", NotFoundRoute];
