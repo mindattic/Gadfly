@@ -185,6 +185,9 @@ GAD-T784 (closed).
 #### F15.3 Polish and release 2.0 — GAD-T954 — MS-159
 - **S15.3.1 Public launch signed off** — GAD-T955.
 
+### Added by MAT-T477 (owner stories and cross-repo links)
+- **F GAD-T976 Main suite stays green** (epic GAD-T829, MS-7): holds the auto-filed test fixes GAD-T969..GAD-T974 (re-parented only).
+
 ## 5. Non-functional requirements
 - ASP.NET Core 10, Blazor Server, EF Core 10 on SQL Server; NUnit tests and the Gadfly.Tour demo tour.
 - Conflict order (GAD-LAW-1): student safety, privacy and fairness; transcript and evidence integrity; assessment
@@ -215,3 +218,4 @@ Reached: MS-2 (CLI exam), MS-3 (voice and vision building blocks), MS-4 (platfor
 |---|---|---|
 | 2026-11-30 | Specification written from BIBLE, PRODUCT, MASTER-PLAN-STATUS, PILOT, DEPLOY, the code and the ticket history; MS-2..MS-6 accepted as reached; the master plan's known gaps became MS-158 and the "before contracts" items became MS-159 | MAT-T392 |
 | 2026-11-30 | MAT-T462 source-to-sea pass: 3 renamed (E11 "Proven with a real instructor", E12 "Complete for the pilot's school", task GAD-T868); single-feature epic E16 (GAD-T953) closed, its polish-and-release feature now F15.3 under E15; MS-158 requires the pilot (GAD-T925 requires GAD-T829), MS-159 epics require the 1.1 sign-off (GAD-T935); institutional SSO needs a MindAttic.Authentication story | MAT-T469 |
+| 2026-11-30 | MAT-T477 owner story for orphaned test fixes | MAT-T477 |
