@@ -68,12 +68,15 @@ public class OrgRolePolicyTests
     [TestCase(OrgRoles.Owner)]
     [TestCase(OrgRoles.Admin)]
     [TestCase(OrgRoles.Examiner)]
-    [TestCase(OrgRoles.SecondReviewer)]
     public void StaffWithoutMfa_AreRefused(string role) => Assert.That(Allowed("Member", role, mfa: false), Is.False);
 
     // GAD-T861: only Owner/Admin (the roles that reach org secrets) require MFA; Instructors only grade.
     [Test]
     public void InstructorsDoNotNeedMfa() => Assert.That(Allowed("Member", OrgRoles.Instructor, mfa: false), Is.True);
+
+    // GAD-T861: second reviewers only review exams and never see org secrets, so they are not forced into MFA.
+    [Test]
+    public void SecondReviewersDoNotNeedMfa() => Assert.That(Allowed("Member", OrgRoles.SecondReviewer, mfa: false), Is.True);
 
     [Test]
     public void StudentsDoNotNeedMfa() => Assert.That(Allowed("Student", OrgRoles.Student, mfa: false), Is.True);
