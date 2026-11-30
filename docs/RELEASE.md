@@ -33,19 +33,23 @@ grade. Underneath sit the Socratic engine and the original personal-introspectio
 ## 4. Epics, in priority order
 | Priority | Epic (ticket) | What it delivers | Features |
 |---|---|---|---|
-| 950 | GAD-T784 Move Gadfly to Hetzner | Gadfly hosted on the MindAttic Hetzner server instead of the local pilot host | GAD-T785 Move Gadfly database, GAD-T786 Host Gadfly on Hetzner |
-| 900 | GAD-T826 Pilot readiness | A local pilot host and the owner's pilot decisions | GAD-T827 Local pilot host (990), GAD-T828 Owner pilot decisions (980) |
-| 800 | GAD-T829 Pilot with Erin | The pilot run end to end and the grading-quality evidence it yields | GAD-T66 Pilot with Erin (890: T664 demo org, T665 course, T666 five sessions, T667 feedback), GAD-T830 Grading quality evidence (880: T670 fast-model agreement, T614 Spanish tester validation) |
+| done | GAD-T784 Move Gadfly to Hetzner | Gadfly hosted on the MindAttic Hetzner server (closed: children done) | GAD-T785, GAD-T786 |
+| done | GAD-T826 Pilot readiness | A local pilot host and the owner's pilot decisions (closed) | GAD-T827, GAD-T828 |
+| 800 | GAD-T829 Pilot with Erin | The pilot run end to end, the grading-quality evidence it yields, a verified live host | GAD-T66 Pilot with Erin (890: T664 demo org, T665 course, T666 five sessions, T667 feedback), GAD-T884 Live host verified (870: T868), GAD-T830 Grading quality evidence (880: T670 fast-model agreement, T614 Spanish tester validation) |
+
+After this milestone come MS-158 "Gadfly 1.1: the known gaps closed" and MS-159 "Gadfly 2.0: ready for institutions",
+the finished product. Both are approved and queued; [SPEC.md](SPEC.md) holds every story.
 
 ## 5. Out of scope (not before this milestone)
 - Azure hosting: decommissioned 2026-11-26 (MAT-T297) and not coming back. Hetzner hosting (GAD-T784..T786)
   is in scope as of 2026-11-28 (owner override; see Decision record).
-- Public launch, billing and marketing site work: wait for the pilot's verdict.
+- Public launch, billing, SSO and the legal set: not before the pilot's verdict. They are MS-159 in SPEC.md, after
+  the known gaps (MS-158).
 - New exam languages beyond English, Korean and Spanish; Spanish stays human-approved until a native tester
   validates it (GAD-T614).
-- New examiner avatars, art or voice options beyond what ships today.
-- Audit-generated test sweeps, bughunts and "continuous" re-run tickets.
-- New features from the master plan's deferred list until the pilot's feedback tickets are prioritised.
+- Permanent rejections (Azure, automated integrity verdicts, AI-text detection, stored video or audio, a typed quiz
+  mode, spoken read-back, human or bust avatars and the Greek theme, audit-generated sweeps) are on the **Never in
+  the product** list in [SPEC.md](SPEC.md).
 
 ## 6. Current verified state
 - MS-2 reached: `gadfly exam` runs a grounded, Legion-judged Socratic exam in the terminal (GAD-T26..T38).
@@ -67,3 +71,6 @@ grade. Underneath sit the Socratic engine and the original personal-introspectio
 - 2026-11-28 — owner override: reopened GAD-T784..T786 (and the portfolio-wide MAT-T221/T222/T223/T227/T228/T246)
   to host Gadfly on a new Hetzner server, ahead of the local pilot milestone this charter had scoped it against.
   Direct owner instruction, not a Legion vote.
+- 2026-11-30 — MAT-T360 consolidation: 12 open → done 1 (GAD-T867, 177b0f6), superseded 1 (GAD-T869 by Agency
+  MAT-T221), wont-do 0, kept 10 (GAD-T868 reworded, Azure parity dropped, now under new feature GAD-T884); MS-2..MS-6
+  accepted as reached (every member closed); spec: built 37, active 7 tasks, next milestones 14 stories (MS-158, MS-159).

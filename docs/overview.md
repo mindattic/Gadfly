@@ -37,6 +37,13 @@ Underneath is a general **Socratic engine** that other apps can use, and the ori
 introspection CLI** (`gadfly`), which cross-examines you about your own Claude Code transcripts and
 claude.ai export. It is documented further down.
 
+## Scope
+
+[SPEC.md](SPEC.md) is the complete product: every epic, feature and story, built or not, and what is never in it.
+[RELEASE.md](RELEASE.md) is the current finish line (MS-7, the local pilot with Erin), followed by MS-158 "Gadfly 1.1:
+the known gaps closed" and MS-159 "Gadfly 2.0: ready for institutions", the finished product. Azure is gone
+(2026-11-26); the live host is the MindAttic Hetzner server.
+
 ## Why
 
 - Know whether a student understands, from their own reasoning, when a pasted answer proves nothing.
