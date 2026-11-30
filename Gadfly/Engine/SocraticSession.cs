@@ -428,6 +428,14 @@ public sealed class SocraticSession
         return true;
     }
 
+    /// <summary>Records a student's question to the examiner and its reply on the open turn (GAD-T961); false when no question is open.</summary>
+    public bool RecordStudentQuestion(StudentExchange exchange)
+    {
+        if (OpenTurn is not { } open) return false;
+        Replace(open with { StudentQuestions = [.. open.StudentQuestions, exchange] });
+        return true;
+    }
+
     /// <summary>Ends the session. An unanswered open turn is kept as asked.</summary>
     public void End(EndReason reason, DateTimeOffset endedAt)
     {

@@ -202,6 +202,24 @@ public sealed class SourceExamEngine
         return text;
     }
 
+    /// <summary>The most questions to the examiner one turn takes before what the student says is judged as the answer (GAD-T961).</summary>
+    public const int MaxStudentQuestionsPerTurn = 3;
+
+    /// <summary>
+    /// When <paramref name="said"/> asks the examiner something instead of answering the open question (GAD-T961): the examiner's
+    /// reply, recorded on the turn, which stays open and unjudged. Null when it is an answer (judge it as usual), when no question is
+    /// open, or when this turn already took <see cref="MaxStudentQuestionsPerTurn"/> questions.
+    /// </summary>
+    public async Task<StudentExchange?> AnswerStudentQuestionAsync(string said, CancellationToken ct = default)
+    {
+        if (Session.OpenTurn is not { } open || open.StudentQuestions.Count >= MaxStudentQuestionsPerTurn) return null;
+        if (!await _generator.AsksExaminerAsync(open.Question, said, ct)) return null;
+        var exchange = await _generator.AnswerStudentAsync(open.Question, said, _subject.Rubric(open.ConceptId).Describe(), Session, ct);
+        Session.RecordStudentQuestion(exchange);
+        Diagnostics?.Report($"[Turn {open.Index + 1}: the student asked the examiner \"{Clip(said, 200)}\"; replied ({exchange.Guard}): \"{Clip(exchange.Reply, 200)}\". The question stays open; nothing is judged.]");
+        return exchange;
+    }
+
     /// <summary>The objective a turn examines.</summary>
     public ExamObjective ObjectiveOf(Turn turn)
     {

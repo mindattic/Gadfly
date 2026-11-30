@@ -135,4 +135,12 @@ public sealed record Turn
     /// or a time penalty; kept so reviewers see what the student heard and fairness views can count requests per question.
     /// </summary>
     public IReadOnlyList<string> Rephrasings { get; init; } = [];
+    /// <summary>
+    /// What the student asked the examiner instead of answering, and what the examiner replied (GAD-T961), in order. Never judged;
+    /// kept so reviewers see the whole conversation and can check no reply gave anything away.
+    /// </summary>
+    public IReadOnlyList<StudentExchange> StudentQuestions { get; init; } = [];
 }
+
+/// <summary>A student's question to the examiner during a turn and the examiner's reply (GAD-T961); <see cref="Guard"/> is the leak guard's verdict on the reply.</summary>
+public sealed record StudentExchange(string Asked, string Reply, LeakGuardResult Guard);

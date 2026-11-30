@@ -49,6 +49,11 @@ public sealed record SessionStep
     /// <see cref="Question"/> stays the question as first asked. Null on every other step.
     /// </summary>
     public string? Rephrased { get; init; }
+    /// <summary>
+    /// The examiner's reply when the student asked something instead of answering (GAD-T961); the examiner says this and the same
+    /// question stays open, unjudged. Null on every other step.
+    /// </summary>
+    public string? StudentReply { get; init; }
     /// <summary>The attempt's exam language, a BCP-47 tag (GAD-T534).</summary>
     public string Language { get; init; } = ExamLanguage.English;
     /// <summary>False while the exam clock waits for the examiner to begin the first question (GAD-T239); the student's time isn't counting yet.</summary>
@@ -119,6 +124,8 @@ public sealed partial class SessionOrchestrator(
         public void SetNotice(string key, string english) { NoticeKey = key; Notice = english; }
         /// <summary>The rewording a "say it another way" step produced (cleared on every step, GAD-T555).</summary>
         public string? Rephrased { get; set; }
+        /// <summary>The reply to a student's question to the examiner (cleared on every step, GAD-T961).</summary>
+        public string? StudentReply { get; set; }
         public SourceExamEngine Engine { get; set; } = engine;
         public Guid OrganizationId { get; } = organizationId;
         /// <summary>The session's owner: a cached engine is only handed to them (GAD-T74).</summary>
@@ -511,6 +518,15 @@ public sealed partial class SessionOrchestrator(
             // An answer given while the clock is still held (the examiner-speaks signal never arrived) releases it where it stands,
             // counting from when the session started: a later start can't hand out a fresh time budget (GAD-T239).
             if (s.ClockHeld) s.StartClock(s.StartedAt);
+
+            // A question to the examiner instead of an answer (GAD-T961): replied to, recorded on the turn, and the same question stays
+            // open. Checked before anything is captured, so the answer that follows is the turn's one original.
+            if (await ledger.OriginalForTurnAsync(s.Id, turnId, ct) is null
+                && await live.Engine.AnswerStudentQuestionAsync(answer.Text, ct) is { } exchange)
+            {
+                live.StudentReply = exchange.Reply;
+                return s.OpenTurn;
+            }
 
             // A resend after a step failed past the capture reuses the original already recorded for this turn (one original per turn);
             // one that already got past verification is judged as it stands.
@@ -953,6 +969,7 @@ public sealed partial class SessionOrchestrator(
             live.Notice = null;
             live.NoticeKey = null;
             live.Rephrased = null;
+            live.StudentReply = null;
             using var usage = Gadfly.Socrates.PanelUsage.Track(out var calls);
             try
             {
@@ -1037,6 +1054,7 @@ public sealed partial class SessionOrchestrator(
             Notice = live.Notice,
             NoticeKey = live.NoticeKey,
             Rephrased = live.Rephrased,
+            StudentReply = live.StudentReply,
             Language = live.Engine.Subject.Language.Exam,
             ClockStarted = !s.ClockHeld,
             ClockPaused = s.IsPaused && !s.IsEnded,

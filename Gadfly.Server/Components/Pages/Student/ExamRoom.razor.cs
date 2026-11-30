@@ -274,10 +274,15 @@ public partial class ExamRoom
                 // The next question is spoken as it is written (GAD-T495): the step's question generator hands each guarded part to the
                 // examiner's voice while it writes the rest. Ambient for this step only; null speaks the question whole, as before.
                 var speech = voiceRoom?.OpenQuestionSpeech(payload.Turn ?? step.TurnIndex, committedAt, committedAtUtc);
-                return await RunStepAsync(ThinkingAbout.Answer, () =>
+                var ran = await RunStepAsync(ThinkingAbout.Answer, () =>
                 {
                     using (QuestionSpeech.Begin(speech)) return Sessions.AnswerAsync(org, SessionId, user, answer, expectedTurn: payload.Turn);
                 });
+                // The student asked the examiner something instead of answering (GAD-T961): she replies, said like a reworded question
+                // (into the transcript, the microphone opening again after), and the same question waits for the answer.
+                if (ran && step is { StudentReply: { Length: > 0 } reply } && voiceRoom is not null)
+                    await voiceRoom.SpeakAnotherWayAsync(reply);
+                return ran;
             case { Kind: ResponseLedger.MeaningKind } request:
                 await ClarifyAsync(request, text);
                 return true;

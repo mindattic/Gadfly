@@ -111,8 +111,16 @@ public sealed partial class MockVotingClient : ISocraticVotingClient, IPanelInfo
                 : prompt.Contains("Write it in Spanish", StringComparison.Ordinal) ? $"Dicho de otra manera: {question}" : $"Put another way: {question}",
                 "the question behind a plain lead-in");
         }
+        // A student's question to the examiner (GAD-T961): a question mark makes it one; the reply only hands the question back.
+        if (prompt.Contains("QUESTION if the student is asking the examiner", StringComparison.Ordinal))
+            return (AsksExaminer(prompt) ? "QUESTION" : "ANSWER", "a question mark in what the student said");
+        if (prompt.Contains("Reply the way a fair human examiner would", StringComparison.Ordinal))
+            return ("That's a fair thing to ask. It's the part I'd like to hear your own thinking on, so answer it the way you understand it.",
+                "a reply that hands the question back and adds nothing");
         return ($"{Marker} The mock panel has no reply for this request.", "unrecognized prompt");
     }
+
+    private static bool AsksExaminer(string prompt) => StudentAfter(prompt, "What the student said:").TrimEnd().EndsWith('?');
 
     internal static (string Choice, string Why) Decide(string prompt, IReadOnlyList<string> options)
     {
@@ -132,6 +140,8 @@ public sealed partial class MockVotingClient : ISocraticVotingClient, IPanelInfo
             var answer = StudentAfter(prompt, "Answer:");
             return (Pick(SaysDontKnow(answer) ? "APORIA" : "ANSWER"), "phrase match for \"I don't know\"");
         }
+        if (prompt.Contains("QUESTION if the student is asking the examiner", StringComparison.Ordinal))
+            return (Pick(AsksExaminer(prompt) ? "QUESTION" : "ANSWER"), "a question mark in what the student said");
         // The ballot over several drafts (only one draft exists in mock mode) and anything else: the first option.
         return (options.FirstOrDefault() ?? "", "first option");
     }
