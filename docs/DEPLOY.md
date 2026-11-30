@@ -49,14 +49,16 @@ it from there with `--environment Development --Gadfly:AiMode=mock`, and start t
 `run.ps1` at the repo root (or a double-click on `run.bat`) is the MindAttic standard run menu: `1` Redeploy builds
 Gadfly.Server, Gadfly.Worker and the CLI (`gadfly.exe`) into `R:\MindAttic\Apps\Gadfly\Debug` and `\Release`, `2` Run
 Debug starts the Debug server in this console, `3` Run Release starts the Release one on its own, and `13` redeploys
-then runs Release. Both runs are Development on `https://localhost:7311` against LocalDB (database `Gadfly`, migrated
-on start). Run Debug passes `--Gadfly:AiMode=mock`, so no provider is called and nothing is billed. **Run Release is
-the pilot host (GAD-T831)**: it passes `--Gadfly:AiMode=live --Gadfly:Voice:Mode=live`, a voice id
-(`MindAttic:Avatar:ElevenLabs:VoiceId`, until an exam or org picks its own) and a `DataProtection:KeysPath` outside
-`\Debug`/`\Release` so a redeploy does not invalidate the key ring — every exam taken against it calls the real LLM
-and ElevenLabs providers and is billed; the keys it needs (`MindAttic:Vault:LLM:{elevenlabs,openai,claude,...}:apiKey`)
-come from MindAttic.Vault's `LLM` bucket on this machine, already loaded by `AddMindAtticVaultFiles`. Arguments after
-the switches go to the Debug server, so a seed flag goes last:
+then runs Release. Both runs are Development against LocalDB (database `Gadfly`, migrated on start). Run Debug binds
+`localhost` only (`https://localhost:7311`) and passes `--Gadfly:AiMode=mock`, so no provider is called and nothing
+is billed. **Run Release is the pilot host (GAD-T831)**: it binds every interface (`--urls
+https://+:7311;http://+:5311`), not just `localhost`, so it is reachable from another machine, and passes
+`--Gadfly:AiMode=live --Gadfly:Voice:Mode=live`, a voice id (`MindAttic:Avatar:ElevenLabs:VoiceId`, until an exam or
+org picks its own) and a `DataProtection:KeysPath` outside `\Debug`/`\Release` so a redeploy does not invalidate the
+key ring — every exam taken against it calls the real LLM and ElevenLabs providers and is billed; the keys it needs
+(`MindAttic:Vault:LLM:{elevenlabs,openai,claude,...}:apiKey`) come from MindAttic.Vault's `LLM` bucket on this
+machine, already loaded by `AddMindAtticVaultFiles`. Arguments after the switches go to the Debug server, so a seed
+flag goes last:
 
 ```powershell
 .\run.ps1                                  # the menu
@@ -69,3 +71,18 @@ the switches go to the Debug server, so a seed flag goes last:
 The seeders use `Gadfly:Demo:Password` (for example `$env:Gadfly__Demo__Password`) as every account's password, or
 generate one and print it once in the log. The demo tour runs from source: `dotnet run --project Gadfly.Tour -- --fresh`
 (docs/TOUR.md).
+
+**Reachable from Erin's machine (GAD-T831).** The owner's machine (`snowcrash`) is `100.64.100.7` on the same
+Tailscale network Gadfly's Hetzner host already uses (GAD-T870, `https://2-31-204-8.sslip.io`); once Erin's device
+is on that tailnet (Tailscale admin console, or a share invite — a one-time owner step), she reaches the Release
+host at `https://100.64.100.7:7311` and accepts the self-signed development certificate warning once. A fresh
+machine needs one inbound firewall rule first (admin PowerShell, once):
+
+```powershell
+New-NetFirewallRule -DisplayName "Gadfly Pilot Host (7311)" -Direction Inbound -Protocol TCP -LocalPort 7311 -Action Allow -Profile Private
+```
+
+**Start:** `.\run.ps1 -RunRelease` (already-built copy) or `.\run.ps1 -Redeploy -RunRelease` (rebuild first), from
+`D:\Projects\MindAttic\Gadfly`, or `run.bat` picking `3`/`13`; it launches `Gadfly.Server.exe` detached. **Stop:**
+close its console window, or `Stop-Process -Name Gadfly.Server -Force` (add `-Name Gadfly.Worker` too if the worker
+was started separately). See docs/PILOT.md, "Reaching the local pilot host", for Erin's side of this.
