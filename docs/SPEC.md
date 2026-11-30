@@ -188,6 +188,32 @@ GAD-T784 (closed).
 ### Added by MAT-T477 (owner stories and cross-repo links)
 - **F GAD-T976 Main suite stays green** (epic GAD-T829, MS-7): holds the auto-filed test fixes GAD-T969..GAD-T974 (re-parented only).
 
+### Filed after this spec was written (MAT-T478)
+Open tickets filed after the last spec pass, listed under their parent until the spec tree is rendered from the plan (M.TIX-T535).
+- Under **GAD-T925** Complete for the pilot's school
+  - GAD-T956 (feature) Conversational elenchus
+- Under **GAD-T956** Conversational elenchus
+  - GAD-T957 (task) Live AI-mode and fallback audit
+  - GAD-T962 (task) Docs for the conversational exam
+- Under **(none)** 
+  - GAD-T1000 () Fails on main: Gadfly.Tests.Engine.QuestionPlannerTests.TimeIsCheckedBeforeTheTu
+  - GAD-T1001 () Fails on main: Gadfly.Tests.Server.SessionOrchestratorTests.AnsweringPersistsThe
+  - GAD-T993 () Fails on main: Gadfly.Tests.Server.ClosingReflectionTests.Retention_RedactsTheTe
+  - GAD-T994 () Fails on main: Gadfly.Tests.Server.StaleSessionSweepTests.AbandonedSession_PastI
+  - GAD-T995 () Fails on main: Gadfly.Tests.Engine.PlannerSimulationTests.ScenarioH_LimitsHitFir
+  - GAD-T996 () Fails on main: Gadfly.Tests.Engine.QuestionPlannerTests.TurnLimit_EndsTheSession
+  - GAD-T997 () Fails on main: Gadfly.Tests.Server.Scenarios.MasterPlanScenarioTests.Scenario_H_
+  - GAD-T998 () Fails on main: Gadfly.Tests.Engine.QuestionPlannerTests.TimeMultiplier_ExtendsTh
+  - GAD-T999 () Fails on main: Gadfly.Tests.Server.ClosingReflectionTests.Skipping_OrAnEmptyAnsw
+- Under **(none)** 
+  - GAD-T1002 () Fails on main: Gadfly.Tests.Engine.QuestionPlannerTests.NoSynthesis_WhenLessThan
+  - GAD-T1003 () Fails on main: Gadfly.Tests.Server.ClosingReflectionTests.SkipReflection_ClosesI
+  - GAD-T1004 () Fails on main: Gadfly.Tests.Engine.QuestionPlannerTests.TimeUp_EndsTheSession — 
+  - GAD-T1005 () Fails on main: Gadfly.Tests.Server.ClosingReflectionTests.Answering_StoresItOnTh
+  - GAD-T1006 () Fails on main: Gadfly.Tests.Server.LiveSessionTests.TimeUpFromAnOldCountdown_Doe
+  - GAD-T1007 () Fails on main: Gadfly.Tests.Server.ClosingReflectionTests.AfterTheLastQuestion_T
+  - GAD-T1008 () Fails on main: Gadfly.Tests.Server.Scenarios.MasterPlanScenarioTests.Scenario_H_
+
 ## 5. Non-functional requirements
 - ASP.NET Core 10, Blazor Server, EF Core 10 on SQL Server; NUnit tests and the Gadfly.Tour demo tour.
 - Conflict order (GAD-LAW-1): student safety, privacy and fairness; transcript and evidence integrity; assessment
@@ -219,3 +245,4 @@ Reached: MS-2 (CLI exam), MS-3 (voice and vision building blocks), MS-4 (platfor
 | 2026-11-30 | Specification written from BIBLE, PRODUCT, MASTER-PLAN-STATUS, PILOT, DEPLOY, the code and the ticket history; MS-2..MS-6 accepted as reached; the master plan's known gaps became MS-158 and the "before contracts" items became MS-159 | MAT-T392 |
 | 2026-11-30 | MAT-T462 source-to-sea pass: 3 renamed (E11 "Proven with a real instructor", E12 "Complete for the pilot's school", task GAD-T868); single-feature epic E16 (GAD-T953) closed, its polish-and-release feature now F15.3 under E15; MS-158 requires the pilot (GAD-T925 requires GAD-T829), MS-159 epics require the 1.1 sign-off (GAD-T935); institutional SSO needs a MindAttic.Authentication story | MAT-T469 |
 | 2026-11-30 | MAT-T477 owner story for orphaned test fixes | MAT-T477 |
+| 2026-11-30 | MAT-T478 spec drift repaired: 12 open tickets filed after the spec listed in section 4 | MAT-T478 |
