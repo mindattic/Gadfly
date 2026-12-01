@@ -224,16 +224,18 @@ public class MasterPlanScenarioTests
     }
 
     [Test]
-    public async Task Scenario_H_TimeRunsOutBeforeEvidenceSettles()
+    public async Task Scenario_H_TimePassingAloneDoesNotEndTheExam()
     {
+        // GAD-T975: no clock ends an exam; it ends at its natural conclusion. Running past the old time
+        // budget just means the examiner keeps probing until the evidence settles or the question limit does.
         var clock = new ManualClock(T0);
         var engine = await Start(new ScriptedPanel { JudgeScore = 5 }, new SessionPolicy { ConceptIds = ["photosynthesis"], TimeBudget = TimeSpan.FromMinutes(2) }, clock);
         await engine.NextQuestionAsync();
         await engine.SubmitAnswerAsync(Say("Light is involved somehow in how plants grow.", clock));
         clock.Advance(TimeSpan.FromMinutes(5));
-        Assert.That(await engine.NextQuestionAsync(), Is.Null);
-        Assert.That(engine.Session.EndReason, Is.EqualTo(EndReason.TimeUp));
-        Assert.That(engine.Report().Recommendation, Is.Not.EqualTo(Gadfly.Engine.SessionReport.Mastered));
+        var followUp = await engine.NextQuestionAsync();
+        Assert.That(followUp, Is.Not.Null, "the examiner keeps probing past the old time budget");
+        Assert.That(engine.Session.EndReason, Is.Not.EqualTo(EndReason.TimeUp));
     }
 
     [Test]
