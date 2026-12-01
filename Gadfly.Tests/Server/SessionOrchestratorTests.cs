@@ -204,7 +204,9 @@ public class SessionOrchestratorTests : ServerTest
     [Test]
     public async Task AnsweringPersistsTheJudgment_ThenEndsWithAReport()
     {
-        var w = await Seed.ExamAsync(policy: new SessionPolicy { ConceptIds = ["photosynthesis"], MaxTurns = 2 });
+        // MaxTurnsPerConcept matches MaxTurns so the one objective closes right at the backstop (GAD-T975: the question
+        // limit never cuts a line of questioning off mid-objective, only once the objective in progress has closed).
+        var w = await Seed.ExamAsync(policy: new SessionPolicy { ConceptIds = ["photosynthesis"], MaxTurns = 2, MaxTurnsPerConcept = 2 });
         var id = await StartedAsync(w);
         Panel.JudgeScore = 9;
         await Orchestrator.CurrentAsync(w.Org, id, w.StudentId);
