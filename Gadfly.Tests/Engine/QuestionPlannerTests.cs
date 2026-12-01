@@ -102,12 +102,13 @@ public class QuestionPlannerTests
     }
 
     [Test]
-    public void TimeUp_EndsTheSession()
+    public void TimeBudget_NeverEndsTheSession()
     {
+        // GAD-T975: no clock ends an exam; a time budget is tracked for display only.
         var s = Session(new SessionPolicy { TimeBudget = TimeSpan.FromMinutes(10) });
-        Assert.That(Planner("a").Next(s, T0.AddMinutes(10)).End, Is.EqualTo(EndReason.TimeUp));
-        Assert.That(Planner("a").Next(s, T0.AddMinutes(30)).End, Is.EqualTo(EndReason.TimeUp));
         Assert.That(Planner("a").Next(s, T0.AddMinutes(9.9)).EndsSession, Is.False);
+        Assert.That(Planner("a").Next(s, T0.AddMinutes(10)).EndsSession, Is.False);
+        Assert.That(Planner("a").Next(s, T0.AddMinutes(30)).EndsSession, Is.False, "far past the budget, still no time-out");
     }
 
     [Test]
