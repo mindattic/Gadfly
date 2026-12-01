@@ -44,6 +44,33 @@ retried 8 times, 15 s apart, in case a serverless database is still resuming.
 it from there with `--environment Development --Gadfly:AiMode=mock`, and start the server with
 `.\run.ps1 -RunDebug --Gadfly:Jobs:RunInWeb=false` beside it to try the split.
 
+## The Hetzner pilot host (mindattic-01)
+
+The pilot's live host is `mindattic-01` (Tailscale `100.78.183.37`, public `https://2-31-204-8.sslip.io`), stood up
+per MindAttic.Agency's `docs/ops/hetzner-deploy-pipeline.md` (GAD-T786). There is no Azure parity to keep: the Azure
+deployment is gone (MAT-T297, GAD-T804), so this is the only production config. `Gadfly.Server` and `Gadfly.Worker`
+run as separate systemd units (`gadfly-server.service`, `gadfly-worker.service`) with `Gadfly:Jobs:RunInWeb=false`
+in the env file, so only the worker runs the job queue and schedulers. Secrets come from `/etc/gadfly/env`, a
+root-only `EnvironmentFile` holding the same `MindAttic:Vault:<bucket>:...`-shaped keys `AddMindAtticVaultFiles`
+reads locally (LLM provider keys, SMTP, `DataProtection:KeysPath`, the auth pepper/reset/bootstrap tokens) — no Key
+Vault or App Service config of any kind.
+
+**Verify it's actually working** (not just "the service started"), over Tailscale SSH:
+
+```bash
+ssh -i <key> root@100.78.183.37 "systemctl is-active gadfly-server gadfly-worker"
+# "web app runs jobs too: False" in the worker's own startup line confirms the RunInWeb split:
+ssh -i <key> root@100.78.183.37 "journalctl -u gadfly-worker --no-pager -n 50 | grep 'Gadfly.Worker.*started:'"
+# scheduled jobs actually firing, not just registered -- session.stale-sweep runs every ~15 min:
+ssh -i <key> root@100.78.183.37 "journalctl -u gadfly-worker --since '2 hours ago' | grep 'Running job'"
+# Vault-sourced settings resolved (AI panel/voice/SMTP report live providers) and nothing failed since boot:
+ssh -i <key> root@100.78.183.37 "journalctl -u gadfly-server -u gadfly-worker --since '24 hours ago' -p warning"
+```
+
+Confirmed 2026-12-01 (GAD-T868): both units active, the worker runs every job kind with the web app's own queue
+off, `session.stale-sweep` and `notify.reminder-sweep` jobs ran on schedule, the AI panel/voice/SMTP lines all
+report live providers, and there were no warnings or errors in the prior 24h.
+
 ## Running it locally
 
 `run.ps1` at the repo root (or a double-click on `run.bat`) is the MindAttic standard run menu: `1` Redeploy builds
