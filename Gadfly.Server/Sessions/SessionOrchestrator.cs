@@ -685,6 +685,10 @@ public sealed partial class SessionOrchestrator(
     public Task<SessionStep> EndAsync(Guid organizationId, Guid sessionId, Guid studentUserId, EndReason reason, CancellationToken ct = default) =>
         StepAsync(organizationId, sessionId, studentUserId, async live =>
         {
+            // A stale client-side countdown (from before a policy change, or one that never caught up) says time is up, but the exam's
+            // own budget says otherwise: the open question comes back instead of ending an exam that still has time (GAD-T299).
+            if (reason == EndReason.TimeUp && !live.Engine.Session.IsEnded && live.Engine.Session.OpenTurn is { } stillOpen
+                && live.Engine.Session.Remaining(clock.GetUtcNow()) > TimeSpan.FromSeconds(5)) return stillOpen;
             // An answer waiting on a clarification: it is judged as recorded and flagged for a human.
             if (!live.Engine.Session.IsEnded && live.Engine.Session.OpenTurn is { } open)
             {
