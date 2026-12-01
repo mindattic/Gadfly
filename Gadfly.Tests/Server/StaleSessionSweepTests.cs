@@ -56,9 +56,9 @@ public class StaleSessionSweepTests : ServerTest
         await using var db = SystemDb();
         var row = await db.ExamSessions.AsNoTracking().FirstAsync(s => s.Id == id);
         Assert.That(row.State, Is.EqualTo(SessionState.Ended));
-        Assert.That(row.EndReason, Is.EqualTo(nameof(EndReason.TimeUp)), "graded fairly, the same as a real time-up");
+        Assert.That(row.EndReason, Is.EqualTo(nameof(EndReason.Abandoned)), "graded fairly, the same as a student finishing early (GAD-T975)");
         var audit = await db.AuditEvents.AsNoTracking().FirstAsync(a => a.SessionId == id && a.Action == LiveSessionService.AutoClosedAction);
-        Assert.That(audit.Reason, Does.Contain("abandoned past time limit"));
+        Assert.That(audit.Reason, Does.Contain("abandoned (no activity for"));
         Assert.That(audit.ActorUserId, Is.Null, "closed by the sweep, not by a staff member");
     }
 
