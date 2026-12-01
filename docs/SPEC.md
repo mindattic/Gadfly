@@ -243,6 +243,6 @@ Reached: MS-2 (CLI exam), MS-3 (voice and vision building blocks), MS-4 (platfor
 | Date | Change to scope | Ticket |
 |---|---|---|
 | 2026-11-30 | Specification written from BIBLE, PRODUCT, MASTER-PLAN-STATUS, PILOT, DEPLOY, the code and the ticket history; MS-2..MS-6 accepted as reached; the master plan's known gaps became MS-158 and the "before contracts" items became MS-159 | MAT-T392 |
-| 2026-11-30 | MAT-T462 source-to-sea pass: 3 renamed (E11 "Proven with a real instructor", E12 "Complete for the pilot's school", task GAD-T868); single-feature epic E16 (GAD-T953) closed, its polish-and-release feature now F15.3 under E15; MS-158 requires the pilot (GAD-T925 requires GAD-T829), MS-159 epics require the 1.1 sign-off (GAD-T935); institutional SSO needs a MindAttic.Authentication story | MAT-T469 |
+| 2026-11-30 | MAT-T462 single-source pass: 3 renamed (E11 "Proven with a real instructor", E12 "Complete for the pilot's school", task GAD-T868); single-feature epic E16 (GAD-T953) closed, its polish-and-release feature now F15.3 under E15; MS-158 requires the pilot (GAD-T925 requires GAD-T829), MS-159 epics require the 1.1 sign-off (GAD-T935); institutional SSO needs a MindAttic.Authentication story | MAT-T469 |
 | 2026-11-30 | MAT-T477 owner story for orphaned test fixes | MAT-T477 |
 | 2026-11-30 | MAT-T478 spec drift repaired: 12 open tickets filed after the spec listed in section 4 | MAT-T478 |
