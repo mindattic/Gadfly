@@ -142,11 +142,13 @@ public class QuestionPlannerTests
     }
 
     [Test]
-    public void TimeIsCheckedBeforeTheTurnLimit()
+    public void TimeNeverEndsTheSession_TheTurnLimitDoesOnceTheObjectiveIsClosed()
     {
-        var s = Session(new SessionPolicy { MaxTurns = 1, TimeBudget = TimeSpan.FromMinutes(1) });
+        // GAD-T975: no clock ends an exam; what used to be TimeUp here is now the turn limit, reached once the
+        // current objective has closed, no matter how far past the old time budget the clock has gone.
+        var s = Session(new SessionPolicy { MaxTurns = 1, MaxTurnsPerConcept = 1, TimeBudget = TimeSpan.FromMinutes(1) });
         s.Judged("a", MoveKind.Elicit, 0.5, 0.5);
-        Assert.That(Planner("a").Next(s, T0.AddMinutes(2)).End, Is.EqualTo(EndReason.TimeUp));
+        Assert.That(Planner("a").Next(s, T0.AddMinutes(2)).End, Is.EqualTo(EndReason.TurnLimit));
     }
 
     [TestCase(0.2, true)]
@@ -399,12 +401,13 @@ public class QuestionPlannerTests
     }
 
     [Test]
-    public void NoSynthesis_WhenLessThanAQuarterOfTheTimeIsLeft()
+    public void Synthesis_StillHappens_PastTheOldQuarterTimeThreshold()
     {
+        // GAD-T975: no clock gates synthesis anymore; only questions left and leaving room for unstarted objectives.
         var s = Session(new SessionPolicy { TimeBudget = TimeSpan.FromMinutes(20) });
         Excellent(s, "a");
         Excellent(s, "b");
-        Assert.That(Related().Next(s, T0.AddMinutes(16)).End, Is.EqualTo(EndReason.EvidenceComplete));
+        Assert.That(Related().Next(s, T0.AddMinutes(16)).Move, Is.EqualTo(MoveKind.Synthesize), "16 of 20 minutes gone no longer blocks it");
     }
 
     [Test]
