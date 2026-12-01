@@ -33,7 +33,9 @@ public class ClosingReflectionTests : ServerTest
     /// <summary>Runs a two-question exam to its end by the examiner; returns the ending step.</summary>
     private async Task<(Seed.ExamWorld World, Guid Id, SessionStep End)> ExaminerEndedAsync()
     {
-        var w = await Seed.ExamAsync(policy: new SessionPolicy { ConceptIds = ["photosynthesis"], MaxTurns = 2 });
+        // MaxTurnsPerConcept matches MaxTurns so the one objective closes right at the backstop (GAD-T975: the question
+        // limit never cuts a line of questioning off mid-objective, only once the objective in progress has closed).
+        var w = await Seed.ExamAsync(policy: new SessionPolicy { ConceptIds = ["photosynthesis"], MaxTurns = 2, MaxTurnsPerConcept = 2 });
         var id = await StartedAsync(w);
         await Orchestrator.CurrentAsync(w.Org, id, w.StudentId);
         await Orchestrator.AnswerAsync(w.Org, id, w.StudentId, Typed("Plants capture light energy and store it as chemical energy in glucose."));
