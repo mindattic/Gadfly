@@ -52,7 +52,7 @@ public class OneQuestionPerTurnTests
         var past = "Suppose " + at;
         Assert.That(QuestionGenerator.Usable(at), Is.EqualTo(at));
         Assert.That(QuestionGenerator.Usable(past), Is.Empty);
-        Assert.That(QuestionGenerator.Usable(past, maxWords: 60), Is.EqualTo(past), "the limit is a setting");
+        Assert.That(QuestionGenerator.Usable(past, maxWords: QuestionGenerator.DefaultMaxQuestionWords + 10), Is.EqualTo(past), "the limit is a setting");
         // Only the first question counts: a short question followed by a long second one is cut, not dropped.
         Assert.That(QuestionGenerator.Usable("Why does a leaf need light? " + past), Is.EqualTo("Why does a leaf need light?"));
     }
