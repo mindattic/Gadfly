@@ -183,7 +183,7 @@ public class QuestionStreamingTests
     public async Task AReplyRunningPastTheWordLimit_IsNeverSaid_AndIsRedrafted()
     {
         var drafts = 0;
-        var overlong = "Suppose " + string.Join(" ", Enumerable.Repeat("leaf", 55)) + " why?";
+        var overlong = "Suppose " + string.Join(" ", Enumerable.Repeat("leaf", QuestionGenerator.DefaultMaxQuestionWords)) + " why?";
         var model = new StreamingModel { Question = _ => ++drafts == 1 ? overlong : "What happens to the light a leaf absorbs?" };
         var speech = new RecordingSpeech();
         var gen = new QuestionGenerator(new ScriptedPanel()) { LiveModel = model };
