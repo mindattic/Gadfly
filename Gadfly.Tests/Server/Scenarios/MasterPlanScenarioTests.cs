@@ -106,7 +106,8 @@ public class MasterPlanScenarioTests
     [Test]
     public async Task Scenario_C_AmbiguousAnswer()
     {
-        // 1. In the dialogue: an unclear answer gets a Clarify move, and a draft that would teach the answer is replaced.
+        // 1. In the dialogue: an unclear answer gets a Clarify move, and a draft that would teach the answer is replaced. The
+        // fixed fallback first quotes the student's own words back to them (GAD-T960), then asks the fallback question.
         var clock = new ManualClock(T0);
         var panel = new ScriptedPanel
         {
@@ -122,7 +123,8 @@ public class MasterPlanScenarioTests
         var clarify = await engine.NextQuestionAsync();
         Assert.That(clarify!.Move, Is.EqualTo(MoveKind.Clarify));
         Assert.That(clarify.Question, Does.Not.Contain("chemical").And.Not.Contain("glucose").And.Not.Contain("Do you mean"));
-        Assert.That(clarify.Question, Is.EqualTo(QuestionGenerator.Fallback(MoveKind.Clarify, "Photosynthesis", null)));
+        Assert.That(clarify.Question, Does.StartWith("You said, “It is when the plant"));
+        Assert.That(clarify.Question, Does.EndWith(QuestionGenerator.Fallback(MoveKind.Clarify, "Photosynthesis", null)));
 
         // 2. In verification: a clarification that offers an interpretation is never asked; only the student's words are quoted.
         var verifierPanel = new ScriptedPanel
