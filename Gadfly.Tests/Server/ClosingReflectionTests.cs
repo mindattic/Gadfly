@@ -30,16 +30,17 @@ public class ClosingReflectionTests : ServerTest
         return id;
     }
 
-    /// <summary>Runs a two-question exam to its end by the examiner; returns the ending step.</summary>
+    /// <summary>Runs a three-question exam to its end by the examiner; returns the ending step.</summary>
     private async Task<(Seed.ExamWorld World, Guid Id, SessionStep End)> ExaminerEndedAsync()
     {
-        // MaxTurnsPerConcept matches MaxTurns so the one objective closes right at the backstop (GAD-T975: the question
-        // limit never cuts a line of questioning off mid-objective, only once the objective in progress has closed).
-        var w = await Seed.ExamAsync(policy: new SessionPolicy { ConceptIds = ["photosynthesis"], MaxTurns = 2, MaxTurnsPerConcept = 2 });
+        // MaxTurnsPerConcept matches MaxTurns, and both reach MinThreadDepth (GAD-T959/GAD-T1011): the backstop
+        // never closes the one objective before its own MinThreadDepth questions, so it needs three, not two.
+        var w = await Seed.ExamAsync(policy: new SessionPolicy { ConceptIds = ["photosynthesis"], MaxTurns = 3, MaxTurnsPerConcept = 3 });
         var id = await StartedAsync(w);
         await Orchestrator.CurrentAsync(w.Org, id, w.StudentId);
         await Orchestrator.AnswerAsync(w.Org, id, w.StudentId, Typed("Plants capture light energy and store it as chemical energy in glucose."));
-        var end = await Orchestrator.AnswerAsync(w.Org, id, w.StudentId, Typed("The light reactions split water, and the energy builds sugar from carbon dioxide."));
+        await Orchestrator.AnswerAsync(w.Org, id, w.StudentId, Typed("The light reactions split water, and the energy builds sugar from carbon dioxide."));
+        var end = await Orchestrator.AnswerAsync(w.Org, id, w.StudentId, Typed("The glucose made this way stores the energy so the plant can use it later for growth and repair."));
         return (w, id, end);
     }
 
