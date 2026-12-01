@@ -70,7 +70,7 @@ public class OneQuestionPerTurnTests
     public async Task AnOverlongDraft_IsRedrafted()
     {
         var drafts = 0;
-        var overlong = "Suppose " + string.Join(" ", Enumerable.Repeat("leaf", 55)) + " why?";
+        var overlong = "Suppose " + string.Join(" ", Enumerable.Repeat("leaf", QuestionGenerator.DefaultMaxQuestionWords)) + " why?";
         var gen = new QuestionGenerator(new ScriptedPanel { QuestionText = _ => ++drafts == 1 ? overlong : "What happens to the light a leaf absorbs?" });
         var q = await gen.GenerateAsync(Request());
         Assert.That(q, Is.EqualTo("What happens to the light a leaf absorbs?"));
