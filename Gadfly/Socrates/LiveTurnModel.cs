@@ -127,7 +127,8 @@ public sealed class ClaudeStreamingLiveTurnModel(LegionVotingClient legion, stri
             try
             {
                 var key = _apiKey();
-                if (string.IsNullOrWhiteSpace(key)) throw new InvalidOperationException("No API key configured for provider 'claude'.");
+                if (string.IsNullOrWhiteSpace(key)) throw new InvalidOperationException(
+                    "No usable API key for provider 'claude': none is configured, or MindAttic Vault's shared key health marks every configured key failed (a 401/403/402 from any app). Fix or re-test it on Vault's Keys tab.");
                 using var request = new HttpRequestMessage(HttpMethod.Post, Endpoint) { Content = new StringContent(Body(systemPrompt, userMessage, maxTokens), Encoding.UTF8, "application/json") };
                 request.Headers.Add("x-api-key", key);
                 request.Headers.Add("anthropic-version", ApiVersion);
