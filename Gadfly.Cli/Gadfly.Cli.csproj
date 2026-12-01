@@ -11,6 +11,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="MindAttic.Vault" Version="7.0.0" />
     <ProjectReference Include="..\Gadfly\Gadfly.csproj" />
     <ProjectReference Include="..\Gadfly.Personal\Gadfly.Personal.csproj" />
     <ProjectReference Include="..\Gadfly.Sources\Gadfly.Sources.csproj" />
