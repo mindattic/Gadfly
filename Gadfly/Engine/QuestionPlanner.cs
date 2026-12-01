@@ -163,18 +163,21 @@ public sealed class QuestionPlanner
         var capacity = Capacity(session);
         var current = session.Turns.Count > 0 ? ExamObjectives.KeyOf(session.Turns[^1]) : null;
         var currentOpen = current is not null && assessments.TryGetValue(current, out var a) && a.Status == ObjectiveStatus.Open;
+        var turnsOnCurrent = currentOpen ? ObjectiveAssessor.TurnsOn(session, current!).Count : 0;
 
-        // The question limit is a backstop, reached only at a topic's end: the objective in progress is finished first (its own
-        // MaxTurnsPerConcept still closes it), so the examiner never stops in the middle of a line of questioning.
+        // The question limit is a backstop, reached only at a topic's end, never mid-line of questioning (GAD-T975): the
+        // objective in progress gets to its own natural stopping point, MinThreadDepth questions (GAD-T959), before the
+        // backstop closes it. Past that depth the backstop always ends the session (GAD-T1011): it cannot wait on
+        // MaxTurnsPerConcept, which may be configured well above MaxTurns and let the overrun run unbounded.
         if (session.Turns.Count >= p.MaxTurns)
-            return currentOpen ? FollowUp(session, objectives.First(o => o.Key == current), assessments[current!], contradictions)
+            return currentOpen && turnsOnCurrent < MinThreadDepth
+                ? FollowUp(session, objectives.First(o => o.Key == current), assessments[current!], contradictions)
                 : PlanDecision.Ending(EndReason.TurnLimit, "The question limit is reached at the end of a topic.");
 
         // Stay on the objective in progress until its evidence is sufficient or its limits are hit, and for at least
         // MinThreadDepth questions (GAD-T959); past that, leave every unstarted objective room for a corroborated conclusion.
         // MinThreadDepth never costs an unstarted objective its own room (GAD-T971): when capacity cannot reach the depth
         // AND still leave every unstarted objective its MinCorroboratingAnswers, leaving now wins.
-        var turnsOnCurrent = currentOpen ? ObjectiveAssessor.TurnsOn(session, current!).Count : 0;
         if (currentOpen && (notStarted == 0
                 || (turnsOnCurrent < MinThreadDepth && capacity - (MinThreadDepth - turnsOnCurrent) >= notStarted * p.MinCorroboratingAnswers)
                 || capacity > notStarted * p.MinCorroboratingAnswers))
