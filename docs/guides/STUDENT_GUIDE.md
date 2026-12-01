@@ -11,7 +11,8 @@ help pages from the sign-in screen without signing in.
 
 A Gadfly exam is a **spoken conversation**, not a written test. A talking examiner on your screen asks you one
 question at a time, out loud, about the topics your instructor chose. You answer out loud, in your own words, with
-your camera on. The examiner builds each next question from **what you just said**. It might:
+your camera on. The examiner builds each next question from **what you just said**: it quotes a few of your own words
+and presses on them, staying with a topic for at least three questions before moving on. It might:
 
 - ask you to explain an idea in your own words;
 - ask what you meant by a word you used;
@@ -19,6 +20,7 @@ your camera on. The examiner builds each next question from **what you just said
 - offer a tricky case that doesn't fit your explanation;
 - give you a new situation where you have to use the idea, not just define it;
 - ask how two ideas connect;
+- put to you a principle your answers seem to rely on, and ask whether you accept it;
 - point out, politely, when two of your answers seem to disagree.
 
 That is the method Socrates used: keep asking until it is clear what you understand and what you don't. Each
@@ -200,6 +202,9 @@ under **What I heard** as you speak.
 - **Switch to hold-to-talk** if your room is noisy: then only what you say while holding **Hold to talk** (or Space or
   Enter) counts.
   **Switch to hands-free** goes back.
+- **Ask the examiner.** If a question isn't clear, ask it out loud ("what do you mean by...?"). The examiner answers
+  without giving anything away (it may reword the question or explain one of its words), and the same question stays
+  open for your answer. Asking is never graded.
 - **I don't know** is a real answer. Socrates called that moment *aporia*: honest puzzlement, the start of real
   learning. The examiner notes it and tries another angle or moves on.
 

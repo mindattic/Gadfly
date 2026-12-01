@@ -124,8 +124,9 @@ A live spoken cross-examination is far harder to fake:
      neutral lead-in as safe. The examiner may ask how sure the student is and what would change their mind. A fixed
      fallback for a follow-up quotes the student the same way (`QuestionGenerator.EngagementQuote`).
    - **Depth before breadth** (GAD-T959). An open objective gets at least `QuestionPlanner.MinThreadDepth` (3)
-     questions before the planner leaves it for an unstarted one, and the exam form allows no fewer follow-ups; when time
-     cannot give every objective that depth, fewer are examined and the rest are reported without evidence. Once per
+     questions before the planner leaves it for an unstarted one, and the exam form allows no fewer follow-ups; when the
+     question limit cannot give every objective that depth, fewer are examined and the rest are reported without
+     evidence. No clock ends the exam (GAD-T975): the question limit is a backstop reached only at an objective's end. Once per
      objective, after two answers, the **Premise** move puts to the student a principle their claims rely on; what they
      accept enters the ledger, so a conflict with their earlier claims is then confronted as a Contradiction.
    - **The next question reads the last answer** (GAD-T960). Under deferred judging the cues in the question prompt come
@@ -154,7 +155,7 @@ A live spoken cross-examination is far harder to fake:
    level below Level 3. Stored rows written as Mastered, Aporia or Exhausted read as the new names
    (`ConceptStatusNames.Parse`).
 5. **Closing reflection** (GAD-T817, GAD-T818; ElenchusAtScale 3.4, 2.6.1). When the examiner ends the exam
-   (EvidenceComplete, TurnLimit, TimeUp), it asks one fixed question aloud in the exam language: which claim
+   (EvidenceComplete, TurnLimit), it asks one fixed question aloud in the exam language: which claim
    the student is least sure they could defend, and why. The student answers aloud (typed only under the
    typed-answer accommodation) or skips. It is stored on the session (`ClosingReflectionState`, `Text`,
    `Mode`, `At`), never as a turn, ledger entry, judgment or grade input.

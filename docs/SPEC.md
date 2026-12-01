@@ -159,6 +159,14 @@ GAD-T784 (closed).
 - **S12.3.1 Metered speech** — GAD-T931. Plan & usage shows speech minutes and characters per organization.
 #### F12.4 Pilot feedback worked — GAD-T932 — MS-158
 - **S12.4.1 Pilot feedback fixed** — GAD-T933. Erin confirms the problems she reported are fixed.
+#### F12.6 Conversational elenchus — GAD-T956 — MS-158
+- **S12.6.1 A conversation, not a questionnaire** — built (GAD-T958, GAD-T959, GAD-T960, GAD-T975). As a student, the
+  examiner quotes my own words and presses that claim at least three questions deep, may put a premise to me, and
+  ends the exam at the conversation's natural conclusion, never on a clock. Evidence: prompt sets v12 and v13,
+  `QuestionPlanner.MinThreadDepth`, docs/SOCRATIC_PLATFORM.md.
+- **S12.6.2 Ask the examiner back** — built (GAD-T961). As a student, when a question isn't clear I ask it out loud
+  and get an answer that gives nothing away; asking is never graded and the question stays open.
+- Tasks: GAD-T957 live AI-mode and fallback audit (closed), GAD-T962 docs for the conversational exam.
 #### F12.5 Polish and release 1.1 — GAD-T934 — MS-158
 - **S12.5.1 Owner signs off 1.1** — GAD-T935.
 
@@ -190,11 +198,6 @@ GAD-T784 (closed).
 
 ### Filed after this spec was written (MAT-T478)
 Open tickets filed after the last spec pass, listed under their parent until the spec tree is rendered from the plan (M.TIX-T535).
-- Under **GAD-T925** Complete for the pilot's school
-  - GAD-T956 (feature) Conversational elenchus
-- Under **GAD-T956** Conversational elenchus
-  - GAD-T957 (task) Live AI-mode and fallback audit
-  - GAD-T962 (task) Docs for the conversational exam
 - Under **(none)** 
   - GAD-T1000 () Fails on main: Gadfly.Tests.Engine.QuestionPlannerTests.TimeIsCheckedBeforeTheTu
   - GAD-T1001 () Fails on main: Gadfly.Tests.Server.SessionOrchestratorTests.AnsweringPersistsThe
@@ -246,3 +249,4 @@ Reached: MS-2 (CLI exam), MS-3 (voice and vision building blocks), MS-4 (platfor
 | 2026-11-30 | MAT-T462 single-source pass: 3 renamed (E11 "Proven with a real instructor", E12 "Complete for the pilot's school", task GAD-T868); single-feature epic E16 (GAD-T953) closed, its polish-and-release feature now F15.3 under E15; MS-158 requires the pilot (GAD-T925 requires GAD-T829), MS-159 epics require the 1.1 sign-off (GAD-T935); institutional SSO needs a MindAttic.Authentication story | MAT-T469 |
 | 2026-11-30 | MAT-T477 owner story for orphaned test fixes | MAT-T477 |
 | 2026-11-30 | MAT-T478 spec drift repaired: 12 open tickets filed after the spec listed in section 4 | MAT-T478 |
+| 2026-12-01 | Conversational elenchus written in as F12.6 (GAD-T956) with its two stories; no clock ends an exam (GAD-T975) | GAD-T962 |
