@@ -113,16 +113,29 @@ public class QuestionPlannerTests
     [Test]
     public void TimeMultiplier_ExtendsTheBudget()
     {
+        // GAD-T975: Remaining() still honors the accommodation for display, but no clock ends the session.
         var s = Session(new SessionPolicy { TimeBudget = TimeSpan.FromMinutes(10), TimeMultiplier = 1.5 });
         Assert.That(s.Remaining(T0), Is.EqualTo(TimeSpan.FromMinutes(15)));
         Assert.That(Planner("a").Next(s, T0.AddMinutes(12)).EndsSession, Is.False, "an accommodation is honored");
-        Assert.That(Planner("a").Next(s, T0.AddMinutes(15)).End, Is.EqualTo(EndReason.TimeUp));
+        Assert.That(Planner("a").Next(s, T0.AddMinutes(15)).EndsSession, Is.False, "past even the extended budget, still no time-out");
     }
 
     [Test]
-    public void TurnLimit_EndsTheSession_EvenMidObjective()
+    public void TurnLimit_NeverEndsMidObjective_FollowsUpInstead()
     {
+        // GAD-T975: the question limit is a backstop reached only at a topic's end, never mid-line of questioning.
         var s = Session(new SessionPolicy { MaxTurns = 2 });
+        s.Judged("a", MoveKind.Elicit, 0.5, 0.5);
+        s.Judged("a", MoveKind.Probe, 0.5, 0.5);
+        var d = Planner("a", "b").Next(s, T0.AddMinutes(1));
+        Assert.That(d.EndsSession, Is.False);
+        Assert.That(d.ConceptId, Is.EqualTo("a"));
+    }
+
+    [Test]
+    public void TurnLimit_EndsTheSession_OnceTheCurrentObjectiveHasClosed()
+    {
+        var s = Session(new SessionPolicy { MaxTurns = 2, MaxTurnsPerConcept = 2 });
         s.Judged("a", MoveKind.Elicit, 0.5, 0.5);
         s.Judged("a", MoveKind.Probe, 0.5, 0.5);
         Assert.That(Planner("a", "b").Next(s, T0.AddMinutes(1)).End, Is.EqualTo(EndReason.TurnLimit));
