@@ -172,8 +172,12 @@ public sealed class QuestionPlanner
 
         // Stay on the objective in progress until its evidence is sufficient or its limits are hit, and for at least
         // MinThreadDepth questions (GAD-T959); past that, leave every unstarted objective room for a corroborated conclusion.
-        if (currentOpen && (ObjectiveAssessor.TurnsOn(session, current!).Count < MinThreadDepth
-                || notStarted == 0 || capacity > notStarted * p.MinCorroboratingAnswers))
+        // MinThreadDepth never costs an unstarted objective its own room (GAD-T971): when capacity cannot reach the depth
+        // AND still leave every unstarted objective its MinCorroboratingAnswers, leaving now wins.
+        var turnsOnCurrent = currentOpen ? ObjectiveAssessor.TurnsOn(session, current!).Count : 0;
+        if (currentOpen && (notStarted == 0
+                || (turnsOnCurrent < MinThreadDepth && capacity - (MinThreadDepth - turnsOnCurrent) >= notStarted * p.MinCorroboratingAnswers)
+                || capacity > notStarted * p.MinCorroboratingAnswers))
             return FollowUp(session, objectives.First(o => o.Key == current), assessments[current!], contradictions);
 
         var synth = TrySynthesize(session, objectives, assessments, capacity, notStarted);
