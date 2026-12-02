@@ -168,20 +168,20 @@ public sealed class QuestionPlanner
         // The question limit is a backstop, reached only at a topic's end, never mid-line of questioning (GAD-T975): the
         // objective in progress gets to its own natural stopping point, MinThreadDepth questions (GAD-T959), before the
         // backstop closes it. Past that depth the backstop always ends the session (GAD-T1011): it cannot wait on
-        // MaxTurnsPerConcept, which may be configured well above MaxTurns and let the overrun run unbounded.
+        // MaxTurnsPerConcept, which may be configured well above MaxTurns and let the overrun run unbounded. That grace is
+        // only for the line of questioning that has run since turn one (every turn so far is on it, GAD-T1022): once a
+        // later objective has taken its own turn at the podium, the limit it already used up does not come back for the
+        // next one, so the backstop ends outright rather than pushing the session past MaxTurns a second time.
         if (session.Turns.Count >= p.MaxTurns)
-            return currentOpen && turnsOnCurrent < MinThreadDepth
+            return currentOpen && turnsOnCurrent < MinThreadDepth && turnsOnCurrent == session.Turns.Count
                 ? FollowUp(session, objectives.First(o => o.Key == current), assessments[current!], contradictions)
                 : PlanDecision.Ending(EndReason.TurnLimit, "The question limit is reached at the end of a topic.");
 
         // Stay on the objective in progress until its evidence is sufficient or its limits are hit, and for at least
         // MinThreadDepth questions (GAD-T959); past that, leave every unstarted objective room for a corroborated conclusion.
         // MinThreadDepth never costs an unstarted objective its own room (GAD-T971): when capacity cannot reach the depth
-        // AND still leave every unstarted objective its MinCorroboratingAnswers, leaving now wins. Below MinThreadDepth this
-        // also bounds the catch-up itself (GAD-T1013): with an unstarted objective to protect room for, the capacity check
-        // still has to hold (as capacity - gap >= 0), so a freshly-opened objective that capacity cannot carry to
-        // MinThreadDepth is left short rather than pushed to MaxTurns for the backstop to overrun fixing up afterwards.
-        // With none to protect (GAD-T1020), that check never applies: the backstop at MaxTurns ends it, not this one.
+        // AND still leave every unstarted objective its MinCorroboratingAnswers, leaving now wins. With none to protect,
+        // that check never applies (GAD-T1020): the backstop at MaxTurns ends it, not this one.
         if (currentOpen && (turnsOnCurrent < MinThreadDepth
                 ? notStarted == 0 || capacity - (MinThreadDepth - turnsOnCurrent) >= notStarted * p.MinCorroboratingAnswers
                 : notStarted == 0 || capacity > notStarted * p.MinCorroboratingAnswers))
