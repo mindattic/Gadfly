@@ -6,9 +6,9 @@
 .DESCRIPTION
     Copied from MindAttic.Agency\shared\templates\run.ps1 (Write-RunPs1 in deploy-lib.ps1). run.bat beside it
     (Write-RunBat) opens the same menu on a double-click. Everything else lives in deploy-lib.ps1's Invoke-AppRun:
-      1) Redeploy     build and deploy Debug and Release to R:\MindAttic\Apps\<repo>\{Debug,Release}
-      2) Run Debug    the dev/test copy, in this console; extra arguments pass through to the app
-      3) Run Release  the standalone copy, started the way a double-click would start it
+      1) Redeploy     build Release and deploy it, flat, to <Release folder>\<repo>\ (what /release does)
+      2) Run Debug    the Debug build from the repo's bin folder, in this console; extra arguments pass through
+      3) Run Release  the deployed copy, started the way a double-click would start it
     Picks combine: 13 is Deploy & Run (redeploy, then run the installed Release copy).
 
     Finding deploy-lib.ps1, first match wins:
@@ -42,8 +42,8 @@ $ErrorActionPreference = 'Stop'
 # Gadfly runs locally only (LocalDB 'Gadfly'): both runs are Development.
 # Run Debug is mock mode; seed with a pass-through flag, last: .\run.ps1 -RunDebug --seed-demo (or --seed-classroom).
 # Run Release is the pilot host (GAD-T831): live AI panel and live voice (real ElevenLabs/OpenAI/Claude calls, billed),
-# a voice id until an exam or org picks its own, and a DataProtection key ring outside Debug/Release so a redeploy
-# (which replaces both folders) does not invalidate it.
+# a voice id until an exam or org picks its own, and a DataProtection key ring in <Release folder>\Gadfly\DataProtection-Keys,
+# which a redeploy keeps (deploy-lib's $DeployLibKeep), so it is not invalidated.
 # Gadfly.Worker.exe and the CLI (gadfly.exe) deploy beside the server; the tour runs from source (docs/TOUR.md).
 $Override = @{
     Exe         = 'Gadfly.Server.exe'
@@ -52,8 +52,7 @@ $Override = @{
     # on localhost only.
     ReleaseArgs = @('--environment', 'Development', '--urls', 'https://+:7311;http://+:5311',
         '--Gadfly:AiMode=live', '--Gadfly:Voice:Mode=live',
-        '--MindAttic:Avatar:ElevenLabs:VoiceId=21m00Tcm4TlvDq8ikWAM',
-        '--DataProtection:KeysPath=R:\MindAttic\Apps\Gadfly\DataProtection-Keys')
+        '--MindAttic:Avatar:ElevenLabs:VoiceId=21m00Tcm4TlvDq8ikWAM')
     Plan        = @{ Kind = 'dotnet'; Projects = @(
             "$PSScriptRoot\Gadfly.Server\Gadfly.Server.csproj",
             "$PSScriptRoot\Gadfly.Worker\Gadfly.Worker.csproj",
@@ -76,5 +75,6 @@ function Find-DeployLib {
 }
 
 . (Find-DeployLib)
+$Override.ReleaseArgs += "--DataProtection:KeysPath=$(Join-Path $DeployLibAppsRoot 'Gadfly\DataProtection-Keys')"
 Invoke-AppRun -Repo $PSScriptRoot -Redeploy:$Redeploy -RunDebug:$RunDebug -RunRelease:$RunRelease -DryRun:$DryRun `
     -AppArgs $AppArgs -Override $Override

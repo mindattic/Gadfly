@@ -18,7 +18,7 @@ grade. Underneath sit the Socratic engine and the original personal-introspectio
   all 15 members closed) and takes over the earlier "Production and pilot" plan, whose Azure hosting is gone.
 - **Published means:** not a public release. Gadfly is reachable by Erin for the pilot, hosted on the
   MindAttic Hetzner server (owner override, 2026-11-28, GAD-T784..T786 reopened) rather than from
-  `R:\MindAttic\Apps\Gadfly\Release` as originally planned post-Azure-decommission (MAT-T297).
+  the local Release deploy (now `<Release folder>\Gadfly`) as originally planned post-Azure-decommission (MAT-T297).
 - **The natural stopping point:** the product is built (docs/MASTER-PLAN-STATUS.md, docs/DESIGN.md mark almost
   every part "built"); what is missing is a real teacher using it. When Erin has built an exam from her own
   material, run at least five real voice sessions, and her feedback is filed as tickets, Gadfly has answered the
@@ -26,7 +26,7 @@ grade. Underneath sit the Socratic engine and the original personal-introspectio
 
 ## 3. Done when (acceptance checks)
 1. build — `Gadfly.slnx` builds clean on main.
-2. exists — `R:\MindAttic\Apps\Gadfly\Release\Gadfly.Server.exe` (the local pilot host).
+2. exists — `<Release folder>\Gadfly\Gadfly.Server.exe` (the local pilot host).
 3. signoff — Erin's pilot: her course and exam exist, five or more real voice sessions are reviewed, and her
    feedback is filed as Gadfly tickets (GAD-T66).
 
@@ -57,7 +57,7 @@ the finished product. Both are approved and queued; [SPEC.md](SPEC.md) holds eve
   (docs/DESIGN.md §1, docs/MASTER-PLAN-STATUS.md); English, Korean and Spanish exams (GAD-T596's children
   GAD-T607..T613 closed).
 - Shared run menu: `run.ps1 -Redeploy` puts Gadfly.Server, Gadfly.Worker and `gadfly.exe` in
-  `R:\MindAttic\Apps\Gadfly\{Debug,Release}` (commit 80248d3; both folders present 2026-11-27).
+  `<Release folder>\Gadfly\`, one flat Release copy (commit 80248d3; flattened by MAT-T550).
 - Azure deploy scripts removed after the decommission (commit 1789669, GAD-T804).
 
 ## 7. Decision record

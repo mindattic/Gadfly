@@ -20,9 +20,9 @@ feedback becomes tickets. It is ready to start as soon as the owner says go. Not
 
 The owner starts it from `D:\Projects\MindAttic\Gadfly`: `.\run.ps1 -RunRelease` runs the already-deployed copy,
 `.\run.ps1 -Redeploy -RunRelease` rebuilds first (`run.bat`, pick `3` or `13`, works the same from a double-click).
-It launches detached as `R:\MindAttic\Apps\Gadfly\Release\Gadfly.Server.exe` with live AI and live voice
-(`--Gadfly:AiMode=live --Gadfly:Voice:Mode=live`) and a `DataProtection:KeysPath` shared with `Gadfly.Worker`
-outside `\Debug`/`\Release` (docs/DEPLOY.md). It binds every network interface, not just `localhost` (GAD-T831),
+It launches detached as `<Release folder>\Gadfly\Gadfly.Server.exe` with live AI and live voice
+(`--Gadfly:AiMode=live --Gadfly:Voice:Mode=live`) and a `DataProtection:KeysPath` shared with `Gadfly.Worker`,
+`<Release folder>\Gadfly\DataProtection-Keys`, which a redeploy keeps (docs/DEPLOY.md). It binds every network interface, not just `localhost` (GAD-T831),
 so it is reachable at:
 
 - **On the owner's machine:** `https://localhost:7311`.

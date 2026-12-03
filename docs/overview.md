@@ -223,9 +223,9 @@ dotnet build Gadfly.slnx
 dotnet run --project Gadfly.Server
 ```
 
-`.\run.ps1` (or `run.bat`) is the MindAttic run menu: `1` Redeploy builds the server, worker and CLI into
-`R:\MindAttic\Apps\Gadfly\Debug` and `\Release`, `2` Run Debug serves the Debug copy in mock mode, `3` Run Release
-starts the Release copy, `13` redeploys then runs it. Details in [docs/DEPLOY.md](DEPLOY.md#running-it-locally).
+`.\run.ps1` (or `run.bat`) is the MindAttic run menu: `1` Redeploy builds the Release server, worker and CLI into
+`<Release folder>\Gadfly\` (one flat copy), `2` Run Debug serves the Debug build from the repo in mock mode, `3` Run
+Release starts the deployed copy, `13` redeploys then runs it. Details in [docs/DEPLOY.md](DEPLOY.md#running-it-locally).
 
 Open `https://localhost:7311` (HTTP on 5311). In Development the database `Gadfly` on
 `(localdb)\MSSQLLocalDB` is created and migrated on start, and the AI panel is the mock: every page shows

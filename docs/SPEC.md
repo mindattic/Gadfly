@@ -231,7 +231,7 @@ Open tickets filed after the last spec pass, listed under their parent until the
 - Uses MindAttic.Legion (panel), MindAttic.Authentication, MindAttic.Vault, MindAttic.SpeechRecognition,
   MindAttic.Avatar (voice), MindAttic.Webcam (on-device signals), MindAttic.Log; ElevenLabs and OpenAI for speech.
 - Hosted on `mindattic-01` (Agency MAT-T221, docs/ops/hetzner-deploy-pipeline.md); local pilot host on
-  `R:\MindAttic\Apps\Gadfly`.
+  `<Release folder>\Gadfly`.
 - Offers LTI 1.3 to Canvas, Moodle, Blackboard and Brightspace, the Platform API v1 (`/openapi/v1.json`), signed
   webhooks, and `Gadfly.Core` / `Gadfly.Sources` as packages.
 

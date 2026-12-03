@@ -1085,3 +1085,5 @@ _Nothing recorded yet._
 | GAD-T1023 | 2026-12-03 | chore | closed | Commit regenerated USER_STORIES and the pending quicksave handoff, ignore __pycache__, delete stray empty en/es/ko.json at the repo root (MAT-T541) | aeca979 |
 | GAD-T1024 | 2026-12-03 | chore | open | Where a non-epic ticket filed without a parent is seated and flagged, so none enters the plan unseated; move its children to where they really belong | — |
 | GAD-T1025 | 2026-12-03 | chore | closed | Where a non-epic ticket filed without a parent is seated and flagged, so none enters the plan unseated; move its children to where they really belong | children done |
+| GAD-T1026 | 2026-12-03 | fix | open | Use the Release folder: one flat Release deploy, no C:\Apps or Debug/Release paths (MAT-T550) | — |
+| GAD-T1027 | 2026-12-03 | chore | open | Where a non-epic ticket filed without a parent is seated and flagged, so none enters the plan unseated; move its children to where they really belong | — |
