@@ -34,8 +34,17 @@ public sealed record VoiceTier(string Id, string ModelId, string Label, string H
     public static readonly VoiceTier Quality = new(QualityId, "eleven_multilingual_v2", "Quality",
         "The most natural-sounding voice, but slower to start: often a second or more of extra pause before each question.");
 
+    public const string GeminiId = "gemini";
+
+    /// <summary>
+    /// PROTOTYPE (GAD-T1034): Google's Gemini 4 Live voice (<see cref="GeminiLiveTts"/>), not an ElevenLabs model; its captions follow
+    /// estimated word timings rather than measured ones.
+    /// </summary>
+    public static readonly VoiceTier Gemini = new(GeminiId, GeminiLiveTts.DefaultModel, "Gemini 4 Live (preview)",
+        "Google's new realtime voice, about three times cheaper per minute; a preview: captions are timed by estimate and each line opens its own session.");
+
     /// <summary>Every tier, in the order an admin sees them.</summary>
-    public static readonly IReadOnlyList<VoiceTier> All = [Fast, Quality];
+    public static readonly IReadOnlyList<VoiceTier> All = [Fast, Quality, Gemini];
 
     /// <summary>The tier stored as <paramref name="id"/> (any case, trimmed), or null for none or an unknown one.</summary>
     public static VoiceTier? Find(string? id) =>

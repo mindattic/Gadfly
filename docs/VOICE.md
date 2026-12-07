@@ -693,6 +693,25 @@ time from its first part being handed to ElevenLabs to the first audio back, so 
 Organization settings shows each tier's platform-wide median and count over the last 30 days (`VoiceTierLatency`), or "No
 measurements yet"; `/healthz/call-timings` lists the rows too.
 
+## Gemini 4 Live voice tier (prototype, GAD-T1034)
+
+A third voice tier, **Gemini 4 Live (preview)** (`gemini`), speaks the examiner through Google's Gemini 4 Live
+(`gemini-4-live`, the Gemini Live API, preview since 2026-12-02), which is about three times cheaper per minute than
+ElevenLabs' realtime voice. An organization or one exam picks it like any other tier; nothing else changes.
+
+- **How it works.** `GeminiLiveTts` opens one Live session per line with a system instruction to read the text aloud
+  word for word, sends the text as one turn, and streams the 24 kHz PCM it answers with, resampled to the examiner's
+  `pcm_*` rate. `ExaminerTts` routes the tier's sessions there; questions, fixed lines and warmup all follow.
+- **Limits of the prototype.** Gemini returns no word timings, so captions and the orb's pulse follow timings
+  estimated from the text (rescaled to the real audio length for cached lines). Each line pays a session setup. The
+  speed setting only shapes the estimate. Speech recognition stays on ElevenLabs Scribe.
+- **Measured (2026-12-07, one line, local):** first audio 0.7 s including connection and setup, 5.5 s of speech for a
+  20-word question.
+- **Keys and settings.** `MindAttic:Vault:LLM:gemini:apiKey` (Vault; on the Hetzner host,
+  `MindAttic__Vault__LLM__gemini__apiKey` in `/etc/gadfly/env`, not yet set there). Optional: `Gadfly:Voice:Gemini:Model`,
+  `Gadfly:Voice:Gemini:Voice` (preset voice, default `Kore`), `Gadfly:Voice:Gemini:Endpoint`. Mock voice mode never
+  calls Gemini.
+
 ## Configuration
 
 | Setting | Meaning |

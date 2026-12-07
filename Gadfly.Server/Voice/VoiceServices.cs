@@ -34,6 +34,7 @@ public static class VoiceServices
         services.AddSingleton<ExaminerSpeechWarmup>();   // a no-op while voice is off
         services.AddSingleton<QuestionVoiceStreams>();   // questions spoken as they are written (GAD-T495); unused while voice is off
         services.AddSingleton<ExaminerTts>();            // a session's own voice model and speed (GAD-T530, GAD-T555); unused while voice is off
+        services.AddSingleton<GeminiLiveTts>();          // the Gemini 4 Live voice tier (GAD-T1034, prototype); only for that tier
         if (!settings.Available) return settings;
 
         var mock = settings.Mode == VoiceMode.Mock;

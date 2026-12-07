@@ -93,6 +93,16 @@ public sealed class ExaminerTts(IServiceProvider services, VoiceSettings setting
     public async IAsyncEnumerable<SpeechChunk> StreamAsync(Profile profile, string text, string? voiceId, bool cacheable,
         [EnumeratorCancellation] CancellationToken ct = default)
     {
+        // The Gemini 4 Live tier (GAD-T1034, prototype) speaks through its own client, at the library's PCM rate.
+        if (GeminiLiveTts.IsGeminiModel(profile.ModelId))
+        {
+            var rate = Base?.OutputFormat is { } format && format.StartsWith("pcm_", StringComparison.Ordinal)
+                && int.TryParse(format.AsSpan(4), out var r) ? r
+                : throw new InvalidOperationException($"The Gemini voice needs a pcm_* examiner output format, not {Base?.OutputFormat}.");
+            await foreach (var chunk in services.GetRequiredService<GeminiLiveTts>().StreamAsync(text, rate, profile.Speed, cacheable, ct))
+                yield return chunk;
+            yield break;
+        }
         var client = Client(profile);
         if (cacheable)
         {

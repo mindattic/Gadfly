@@ -31,7 +31,7 @@ public class VoiceTierTests
     [Test]
     public void The_catalog_is_fast_by_default_then_quality_and_every_tier_speaks_every_exam_language()
     {
-        Assert.That(VoiceTier.All.Select(t => t.Id), Is.EqualTo(new[] { "fast", "quality" }));
+        Assert.That(VoiceTier.All.Select(t => t.Id), Is.EqualTo(new[] { "fast", "quality", "gemini" }));
         Assert.That(VoiceTier.Fast.ModelId, Is.EqualTo(Settings().TtsModel), "the fast tier is the deployment default");
         Assert.That(VoiceTier.Quality.ModelId, Is.EqualTo("eleven_multilingual_v2"));
         Assert.That(VoiceTier.All.All(t => t.Id.Length <= VoiceTier.MaxIdLength), Is.True);
