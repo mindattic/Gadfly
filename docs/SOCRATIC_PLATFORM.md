@@ -98,7 +98,7 @@ A live spoken cross-examination is far harder to fake:
 
    | Move | Purpose |
    |---|---|
-   | Elicit | "What is X? In your own words." |
+   | Elicit | "What do you think about X, and why?" The student's own position, which the following turns test; never a definition or a recalled fact (GAD-T1031). No examiner question may be answerable by recall alone (`QuestionGenerator.IsRecallOnly`, GAD-T1032). |
    | Clarify | Pin down a vague term the student used. |
    | Probe | "Why does that follow?" / "What would happen if…" |
    | Counterexample | Offer a case that breaks the student's definition. |

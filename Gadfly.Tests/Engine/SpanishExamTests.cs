@@ -146,7 +146,7 @@ public class SpanishExamTests
             Assert.That(q, Does.Contain("?"), move.ToString());
             Assert.That((" " + q.ToLowerInvariant() + " ").Contains(" tú ", StringComparison.Ordinal), Is.False, "usted, never tú");
         }
-        Assert.That(QuestionGenerator.Fallback(MoveKind.Elicit, "A", null), Is.EqualTo("In your own words, what is A?"));
+        Assert.That(QuestionGenerator.Fallback(MoveKind.Elicit, "A", null), Is.EqualTo("In your own words, what do you think about A, and why?"));
         Assert.That(QuestionGenerator.IsIntrospective("¿Cómo llegó a esa conclusión?"), Is.True);
         Assert.That(QuestionGenerator.IsIntrospective("¿Por qué piensa que eso es cierto?"), Is.False);
     }

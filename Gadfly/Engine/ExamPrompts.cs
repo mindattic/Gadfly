@@ -40,8 +40,11 @@ public static partial class ExamPrompts
     /// student is and what would change their mind; the guard treats the student's own quoted words as safe; and a student's
     /// question to the examiner is answered by the StudentQuestion prompt without giving anything away.
     /// 13: the Premise move (GAD-T959): a principle the student's own claims rely on, put to them to hold or reject in their own
-    /// words, never an expected answer point, so the elenchus can test their position against what they themselves accept.</summary>
-    public const int Version = 13;
+    /// words, never an expected answer point, so the elenchus can test their position against what they themselves accept.
+    /// 14: position first, never a factoid (GAD-T1031, GAD-T1032): Elicit asks what the student thinks about the objective and why,
+    /// their own view or explanation for the elenchus to test, never "what is X?"; and no question may be answerable by recall alone
+    /// (a name, date, number, list or a definition read back), which <see cref="QuestionGenerator.IsRecallOnly"/> also refuses.</summary>
+    public const int Version = 14;
 
     /// <summary>Delimits text the student wrote or said; <see cref="Student"/> strips forged copies of these tags from the text it wraps.</summary>
     public const string StudentOpen = "<student_text>", StudentClose = "</student_text>";
@@ -90,7 +93,9 @@ public static partial class ExamPrompts
 
         Write the next turn for this move: {move}
         Move meanings:
-        - Elicit: ask the student to explain the concept in their own words.
+        - Elicit: ask what the student thinks about the learning objective and why: their own view, position or
+          explanation, with their reasons, which the following turns will test. Never ask for a definition
+          ("what is X?") or a fact to recall; ask what they make of it ("What do you think ..., and why?").
         - Clarify: ask, neutrally, what they meant by a specific vague, ambiguous or unclear phrase in their
           last answer. Point to their own words; never suggest a meaning or offer options to choose from.
         - Probe (conceptual probing): ask why their last claim is true, or what principle lies underneath it.
@@ -121,6 +126,9 @@ public static partial class ExamPrompts
           follows from it, or what happens if it is false, so it could not have been prepared in advance.
         - You may ask how sure they are of a claim, or what would change their mind about it.
         - Do not repeat a question already asked. Do not ask yes/no questions.
+        - Never ask a recall question, one a student could answer with a name, a date, a number, a list or a
+          definition read back ("who wrote...?", "in what year...?", "how many...?", "name the...", "define...").
+          Every question asks them to explain, justify, or take and defend a position in their own reasoning.
         - Never include rubric points, definitions, causes, examples or facts the student has not already
           said themselves, and never say whether an earlier answer was right.
         - Never let the form of the question presuppose an answer the student has not given: "what makes X

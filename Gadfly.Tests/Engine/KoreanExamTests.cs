@@ -151,7 +151,7 @@ public class KoreanExamTests
     {
         foreach (var move in Enum.GetValues<MoveKind>())
             Assert.That(LanguageText.HasHangul(QuestionGenerator.Fallback(move, "Photosynthesis", null, ExamLanguage.Korean)), Is.True, move.ToString());
-        Assert.That(QuestionGenerator.Fallback(MoveKind.Elicit, "A", null), Is.EqualTo("In your own words, what is A?"));
+        Assert.That(QuestionGenerator.Fallback(MoveKind.Elicit, "A", null), Is.EqualTo("In your own words, what do you think about A, and why?"));
     }
 
     // ------------------------------------------------------------------ a Korean session on the mock panel

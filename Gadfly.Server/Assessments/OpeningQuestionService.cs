@@ -78,6 +78,8 @@ public sealed class OpeningQuestionService(GadflyDbContext db, ITenantContext te
             return new(false, "That is too short to be an opening question. Ask the student to explain the idea in their own words.");
         if (QuestionGenerator.IsIntrospective(question))
             return new(false, "That asks how the student arrived at an answer, which people cannot reliably report. Ask for the reasons behind a claim instead.");
+        if (QuestionGenerator.IsRecallOnly(question))
+            return new(false, "That can be answered by recalling a fact (a name, a date, a number, a list or a definition). Ask what the student thinks and why, so the examiner has a position to examine.");
 
         var (exam, objective, subject, refusal) = await LoadAsync(examId, objectiveId, "Approving an opening question", ct);
         if (refusal is not null) return new(false, refusal);

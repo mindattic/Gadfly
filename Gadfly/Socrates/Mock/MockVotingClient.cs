@@ -241,9 +241,9 @@ public sealed partial class MockVotingClient : ISocraticVotingClient, IPanelInfo
             ],
             _ =>
             [
-                $"In your own words, what is {concept}, and how would you explain it with an example?",
+                $"What do you think about {concept}, and why? Explain it with an example of your own.",
                 $"Let's turn to {concept}. How would you describe it in your own words?",
-                $"What is the most important thing to understand about {concept}, and why?",
+                $"What is your own view of {concept}, and what makes you hold it?",
             ],
         };
         // Never repeat a question already asked in this session; rotate through the variants by turn count.
@@ -388,9 +388,9 @@ public sealed partial class MockVotingClient : ISocraticVotingClient, IPanelInfo
             "IndependentExplanation" => [$"Sin usar una definición de libro, ¿cómo reconstruiría la idea de {concept} a partir de su propio razonamiento?"],
             _ =>
             [
-                $"Con sus propias palabras, ¿qué es {concept} y cómo lo explicaría con un ejemplo?",
+                $"¿Qué piensa usted sobre {concept}, y por qué? Explíquelo con un ejemplo propio.",
                 $"Pasemos a {concept}. ¿Cómo lo describiría con sus propias palabras?",
-                $"¿Qué es lo más importante que hay que entender sobre {concept}, y por qué?",
+                $"¿Cuál es su propia opinión sobre {concept}, y qué le hace sostenerla?",
             ],
         };
         var start = asked.Count % candidates.Length;

@@ -7,7 +7,7 @@ namespace Gadfly.Engine;
 /// </summary>
 public enum MoveKind
 {
-    /// <summary>"What is X? In your own words." Opens a concept.</summary>
+    /// <summary>"What do you think about X, and why?" Opens a concept on the student's own position (GAD-T1031).</summary>
     Elicit,
     /// <summary>Pins down a vague or ambiguous term the student just used.</summary>
     Clarify,

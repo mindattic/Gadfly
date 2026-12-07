@@ -149,7 +149,7 @@ public class QuestionGeneratorTests
         }
         Assert.That(QuestionGenerator.Fallback(MoveKind.Synthesize, "A", "B"), Does.Contain("A").And.Contain("B"));
         Assert.That(QuestionGenerator.Fallback(MoveKind.Synthesize, "A", null), Does.Contain("the other ideas"));
-        Assert.That(QuestionGenerator.Fallback(MoveKind.Elicit, "A", null), Is.EqualTo("In your own words, what is A?"));
+        Assert.That(QuestionGenerator.Fallback(MoveKind.Elicit, "A", null), Is.EqualTo("In your own words, what do you think about A, and why?"));
     }
 }
 

@@ -579,6 +579,7 @@ public sealed partial class QuestionGenerator(ISocraticVotingClient panel, Promp
         if (first && Enum.TryParse<MoveKind>(part.Trim('.', '?', ' '), ignoreCase: true, out _)) return "empty draft (a move name)";
         if (part.Contains("the student", StringComparison.OrdinalIgnoreCase)) return "draft talked about the student instead of to them";
         if (IsIntrospective(part)) return "draft asked about the student's own thought process";
+        if (IsRecallOnly(part)) return "draft asked a recall-only question";
         return null;
     }
 
@@ -819,6 +820,8 @@ public sealed partial class QuestionGenerator(ISocraticVotingClient panel, Promp
         if (draft.Contains("the student", StringComparison.OrdinalIgnoreCase)) return "";
         // A question about the student's own mental process asks for a report people cannot reliably give (GAD-T445).
         if (IsIntrospective(draft)) return "";
+        // A question a bare fact answers tests recall, not understanding; the elenchus needs a position to examine (GAD-T1032).
+        if (IsRecallOnly(draft)) return "";
         return draft;
     }
 
@@ -844,6 +847,42 @@ public sealed partial class QuestionGenerator(ISocraticVotingClient panel, Promp
         + @"|\bqu[ée]\s+estaba\s+pensando\b|\bqu[ée]\s+(le\s+)?pas[óo]\s+por\s+la\s+(mente|cabeza)\b|\bsu\s+proceso\s+de\s+pensamiento\b",
         System.Text.RegularExpressions.RegexOptions.IgnoreCase)]
     private static partial System.Text.RegularExpressions.Regex Introspection();
+
+    /// <summary>
+    /// True when a question can be answered by recall alone (a name, a date, a number, a list or a definition read back: "who wrote
+    /// it?", "in what year...?", "how many...?", "name the three...", "define X") and asks for no reasoning (no why, how, explain,
+    /// reason, think, would/should, suppose). Such a question tests a factoid, not understanding, and gives the elenchus no position
+    /// to examine, so the examiner never asks one and an instructor's opening question can't be one (GAD-T1032). The student's own
+    /// quoted words are ignored, so an engagement that quotes "who wrote it" is not mistaken for the examiner asking it.
+    /// </summary>
+    public static bool IsRecallOnly(string? question)
+    {
+        if (string.IsNullOrWhiteSpace(question)) return false;
+        var asked = Quoted().Replace(question, " ");
+        return RecallCue().IsMatch(asked) && !ReasoningCue().IsMatch(asked);
+    }
+
+    [System.Text.RegularExpressions.GeneratedRegex("\"[^\"]*\"|“[^”]*”|«[^»]*»|‘[^’]*’")]
+    private static partial System.Text.RegularExpressions.Regex Quoted();
+
+    [System.Text.RegularExpressions.GeneratedRegex(
+        @"\b(in\s+)?(what|which)\s+(year|date|century|decade)\b|\bwhen\s+(did|was|were)\b"
+        + @"|\bwho\s+(was|were|wrote|invented|discovered|founded|coined|said|first|led|won|developed|proposed)\b"
+        + @"|\bhow\s+many\b|\bname\s+(the|a|an|one|two|three|four|five|some|any|all)\b|\blist\s+(the|all|some|three|two|four|five)\b"
+        + @"|\bdefine\b|\bwhat\s+is\s+the\s+(definition|name|date|term|formula|capital|value)\b|\bwhat\s+does\s+\S+\s+stand\s+for\b"
+        + @"|\bwhat\s+(term|word|name)\s+(is|do|does|describes)\b|\brecite\b"
+        // Spanish (GAD-T610's register): "¿en qué año...?", "¿quién escribió...?", "¿cuántos...?", "defina", "nombre los...".
+        + @"|\ben\s+qu[ée]\s+(a[ñn]o|fecha|siglo)\b|\bqui[ée]n\s+(fue|escribi[óo]|invent[óo]|descubri[óo]|fund[óo]|dijo)\b"
+        + @"|\bcu[áa]nt[oa]s\b|\bdefina\b|\bnombre\s+(los|las|el|la|un|una|tres|dos)\b",
+        System.Text.RegularExpressions.RegexOptions.IgnoreCase)]
+    private static partial System.Text.RegularExpressions.Regex RecallCue();
+
+    [System.Text.RegularExpressions.GeneratedRegex(
+        @"\bwhy\b|\bhow\b(?!\s+(many|much|long|old|often|far)\b)|\bexplain|\breason|\bjustif|\bbecause\b|\bthink\b|\bbelieve\b"
+        + @"|\bview\b|\bargue|\bdefend|\bwould\b|\bshould\b|\bcould\b|\bsuppose\b|\bwhat\s+if\b|\bwhat\s+follows\b|\bmatter"
+        + @"|\bpor\s+qu[ée]\b|\bc[óo]mo\b|\bexpli|\braz[óo]n|\bpiensa\b|\bcree\b|\bsupongamos\b",
+        System.Text.RegularExpressions.RegexOptions.IgnoreCase)]
+    private static partial System.Text.RegularExpressions.Regex ReasoningCue();
 
     /// <summary>
     /// The fixed fallback question for <paramref name="r"/>'s move and the move it actually asks (GAD-T814). A Contradiction quotes
@@ -929,7 +968,7 @@ public sealed partial class QuestionGenerator(ISocraticVotingClient panel, Promp
             MoveKind.IndependentExplanation => $"Without using a textbook definition, how would you explain {concept} from your own reasoning?",
             MoveKind.Hint => $"Here is a hint: think about what {concept} needs in order to happen. With that in mind, how would you explain it now?",
             MoveKind.GuidedExplanation => $"Let's look at {concept} step by step, starting from what you already said. Which step comes first, and why?",
-            _ => $"In your own words, what is {concept}?",
+            _ => $"In your own words, what do you think about {concept}, and why?",
         };
     }
 
@@ -949,7 +988,7 @@ public sealed partial class QuestionGenerator(ISocraticVotingClient panel, Promp
         MoveKind.IndependentExplanation => $"Sin usar una definición de libro, ¿cómo explicaría {concept} a partir de su propio razonamiento?",
         MoveKind.Hint => $"Le doy una pista: piense en qué necesita {concept} para ocurrir. Con eso en mente, ¿cómo lo explicaría ahora?",
         MoveKind.GuidedExplanation => $"Veamos {concept} paso a paso, a partir de lo que ya dijo. ¿Qué paso va primero y por qué?",
-        _ => $"Con sus propias palabras, ¿qué es {concept}?",
+        _ => $"Con sus propias palabras, ¿qué piensa usted sobre {concept}, y por qué?",
     };
 
     /// <summary>The plain fallback questions in Korean (GAD-T535), polite 해요체, worded so any concept title (English or Korean) fits.</summary>
@@ -965,6 +1004,6 @@ public sealed partial class QuestionGenerator(ISocraticVotingClient panel, Promp
         MoveKind.IndependentExplanation => $"교과서 정의를 쓰지 않고, {concept}에 대해 자신의 생각으로 어떻게 설명하시겠어요?",
         MoveKind.Hint => $"힌트를 드릴게요. {concept}에 무엇이 필요한지 생각해 보세요. 그렇다면 이제 어떻게 설명하시겠어요?",
         MoveKind.GuidedExplanation => $"이미 말씀하신 내용에서 시작해서 {concept}에 대해 한 단계씩 살펴볼게요. 어떤 단계가 먼저 오고, 왜 그런가요?",
-        _ => $"{concept}은(는) 자신의 말로 하면 무엇인가요?",
+        _ => $"{concept}에 대해 자신의 말로 어떻게 생각하시고, 왜 그렇게 생각하세요?",
     };
 }
