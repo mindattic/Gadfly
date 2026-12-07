@@ -36,9 +36,9 @@ public sealed class GeminiLiveTts(IConfiguration config, VoiceSettings settings,
         "wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent";
 
     /// <summary>Milliseconds per character at the examiner's normal pace (about 15 characters a second), for the estimated timings.</summary>
-    internal const double MsPerChar = 66;
+    public const double MsPerChar = 66;
 
-    internal const string ReadAloudInstruction =
+    public const string ReadAloudInstruction =
         "You are a text-to-speech voice for a spoken oral exam. Read the user's message aloud exactly as written, word for word, "
         + "in a calm, clear, warm examiner's voice. Do not answer it, comment on it, add, drop or change any word, or say anything else.";
 
@@ -117,7 +117,7 @@ public sealed class GeminiLiveTts(IConfiguration config, VoiceSettings settings,
             _cache[key] = new SpeechChunk(all.ToArray(), Rescale(estimate, actualMs));
     }
 
-    internal static string SetupMessage(string model, string voice) => new JsonObject
+    public static string SetupMessage(string model, string voice) => new JsonObject
     {
         ["setup"] = new JsonObject
         {
@@ -134,7 +134,7 @@ public sealed class GeminiLiveTts(IConfiguration config, VoiceSettings settings,
         },
     }.ToJsonString();
 
-    internal static string TurnMessage(string text) => new JsonObject
+    public static string TurnMessage(string text) => new JsonObject
     {
         ["clientContent"] = new JsonObject
         {
@@ -148,7 +148,7 @@ public sealed class GeminiLiveTts(IConfiguration config, VoiceSettings settings,
     }.ToJsonString();
 
     /// <summary>Word timings estimated from the text: each word's share of the characters at <see cref="MsPerChar"/>, faster or slower by <paramref name="speed"/>.</summary>
-    internal static IReadOnlyList<WordTiming> EstimateTimings(string text, double? speed)
+    public static IReadOnlyList<WordTiming> EstimateTimings(string text, double? speed)
     {
         var words = text.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
         var perChar = MsPerChar / (speed is > 0 ? speed.Value : 1.0);
@@ -164,7 +164,7 @@ public sealed class GeminiLiveTts(IConfiguration config, VoiceSettings settings,
     }
 
     /// <summary><paramref name="words"/> stretched or shrunk so they end at <paramref name="totalMs"/>.</summary>
-    internal static IReadOnlyList<WordTiming> Rescale(IReadOnlyList<WordTiming> words, double totalMs)
+    public static IReadOnlyList<WordTiming> Rescale(IReadOnlyList<WordTiming> words, double totalMs)
     {
         if (words.Count == 0 || totalMs <= 0) return words;
         var end = words[^1].StartMs + words[^1].DurationMs;
@@ -195,7 +195,7 @@ public sealed class GeminiLiveTts(IConfiguration config, VoiceSettings settings,
     private static string Describe(JsonNode? node) => node?.ToJsonString() is { } s ? (s.Length > 300 ? s[..300] + "…" : s) : "the socket closed";
 
     /// <summary>Linear resampling of 16-bit little-endian mono PCM, carrying its position across chunks.</summary>
-    internal sealed class Resampler(int from, int to)
+    public sealed class Resampler(int from, int to)
     {
         private readonly double _step = (double)from / to;
         private double _pos;          // position in the input stream, in samples, relative to _prev's index
