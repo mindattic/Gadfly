@@ -74,7 +74,7 @@ public sealed partial class QuestionGenerator
     /// </summary>
     public async Task<StudentExchange> AnswerStudentAsync(string question, string asked, string rubric, SocraticSession session, CancellationToken ct = default)
     {
-        var dialogue = Dialogue(session);
+        var dialogue = Dialogue(session) + OpenTurnExchanges(session);
         var prompt = ExamPrompts.Fill(_prompts[ExamPrompts.StudentQuestionKey], new Dictionary<string, string?>
         {
             ["rubric"] = string.IsNullOrWhiteSpace(rubric) ? "(none)" : rubric,
@@ -97,19 +97,72 @@ public sealed partial class QuestionGenerator
         var words = LanguageText.WordCount(draft);
         if (words >= 3 && words <= 80 && !draft.Contains("the student", StringComparison.OrdinalIgnoreCase))
         {
-            if (string.IsNullOrWhiteSpace(rubric)) return new StudentExchange(asked, draft, LeakGuardResult.Skipped);
+            // A drafted reply explained or reworded and asked whether that makes sense (GAD-T1047): the turn waits for the student.
+            if (string.IsNullOrWhiteSpace(rubric)) return new StudentExchange(asked, draft, LeakGuardResult.Skipped, StudentExchangeKind.Explained);
             var verdict = viaLive ? await CheckLeakLiveAsync(draft, rubric, dialogue, ct) : await CheckLeakAsync(draft, rubric, dialogue, ct);
-            if (verdict == false) return new StudentExchange(asked, draft, LeakGuardResult.Safe);
+            if (verdict == false) return new StudentExchange(asked, draft, LeakGuardResult.Safe, StudentExchangeKind.Explained);
             return new StudentExchange(asked, HandBack(question, Language.Exam), verdict == true ? LeakGuardResult.LeakedReplaced : LeakGuardResult.UndecidedReplaced);
         }
         return new StudentExchange(asked, HandBack(question, Language.Exam), LeakGuardResult.Skipped);
     }
+
+    /// <summary>
+    /// The clarifying conversation so far on the open turn (GAD-T1047), after <see cref="Dialogue"/>'s line for its question, so a
+    /// student who still doesn't understand gets the explanation another way rather than the same words again.
+    /// </summary>
+    private static string OpenTurnExchanges(SocraticSession session) =>
+        session.OpenTurn is not { StudentQuestions.Count: > 0 } open ? ""
+            : "\n" + string.Join("\n", open.StudentQuestions.SelectMany(e => new[] { $"Student: {ExamPrompts.Student(e.Asked)}", $"Examiner: {e.Reply}" }));
+
+    /// <summary>
+    /// After the student says they understand (GAD-T1047): the examiner asks them to put the question in their own words before
+    /// answering it. Fixed text, so it adds nothing a model could leak.
+    /// </summary>
+    public static string AskToRestate(string? language) =>
+        ExamLanguage.IsKorean(language) ? "좋아요. 답하시기 전에, 이 질문이 무엇을 묻고 있는지 자신의 말로 한번 말씀해 주시겠어요?"
+        : ExamLanguage.IsSpanish(language) ? "Muy bien. Antes de responder, ¿podría decirme con sus propias palabras qué le pide la pregunta?"
+        : "Good. Before you answer, could you tell me in your own words what the question is asking?";
+
+    /// <summary>After the student restated the question (GAD-T1047): the examiner thanks them and hands the question back, unchanged.</summary>
+    public static string InviteAnswer(string question, string? language) =>
+        ExamLanguage.IsKorean(language) ? $"고마워요. 그럼 천천히 답해 주세요. {question}"
+        : ExamLanguage.IsSpanish(language) ? $"Gracias. Ahora, con calma, respóndame: {question}"
+        : $"Thank you. Now, in your own time: {question}";
+
+    /// <summary>
+    /// True when <paramref name="said"/> is a short "yes, I understand" after the examiner explained (GAD-T1047): "yes", "got it",
+    /// "that makes sense", "sí, entiendo", "네, 이해했어요". A longer reply, or one that starts answering, is not taken for it.
+    /// </summary>
+    public static bool SaysUnderstood(string? said)
+    {
+        if (string.IsNullOrWhiteSpace(said) || LanguageText.WordCount(said) > 8 || StillConfused(said)) return false;
+        return UnderstoodCue().IsMatch(said);
+    }
+
+    /// <summary>
+    /// True when <paramref name="said"/> is a short "I still don't understand" after the examiner explained (GAD-T1047), which is a
+    /// question to the examiner however it is phrased: it is explained again another way.
+    /// </summary>
+    public static bool StillConfused(string? said) =>
+        !string.IsNullOrWhiteSpace(said) && LanguageText.WordCount(said) <= 12 && ConfusedCue().IsMatch(said);
 
     /// <summary>The fixed reply when no drafted one can be said: it adds nothing and asks the question again.</summary>
     internal static string HandBack(string question, string? language) =>
         ExamLanguage.IsKorean(language) ? $"좋은 질문이에요. 그 부분은 바로 제가 학생의 생각을 듣고 싶은 부분이에요. 다시 여쭤볼게요. {question}"
         : ExamLanguage.IsSpanish(language) ? $"Es una pregunta justa. Eso es justamente lo que quiero escuchar de su propio razonamiento. Se lo pregunto otra vez: {question}"
         : $"That's a fair thing to ask. It's exactly the part I'd like to hear your own thinking on. Here's the question again: {question}";
+
+    [GeneratedRegex(
+        @"^\s*(yes|yeah|yep|yup|ok|okay|sure|right|alright|all\s+right|i\s+see|got\s+it|i\s+get\s+it|i\s+understand|understood|(that|it)\s+makes\s+sense|makes\s+sense|that'?s\s+clear|clear|s[íi]|vale|de\s+acuerdo|entiendo|ya\s+entiendo|entendido|claro|tiene\s+sentido|네|예|응|알겠|이해했|이해가\s*(돼|됐|되))(?:\b|(?<=[가-힣]))",
+        RegexOptions.IgnoreCase)]
+    private static partial Regex UnderstoodCue();
+
+    [GeneratedRegex(
+        @"\b(no|not\s+really|nope|still\s+(don'?t|do\s+not)|(don'?t|do\s+not)\s+(understand|get\s+it)|i'?m\s+(still\s+)?(confused|lost)|doesn'?t\s+make\s+sense|not\s+sure)\b"
+        + @"|\b(no\s+entiendo|todav[íi]a\s+no|sigo\s+sin|no\s+tiene\s+sentido)\b"
+        + @"|(모르겠|이해가\s*안|이해\s*못|아니요|아직)",
+        RegexOptions.IgnoreCase)]
+    private static partial Regex ConfusedCue();
 
     private static string FirstWord(string? reply) =>
         ((reply ?? "").Trim().Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries).FirstOrDefault() ?? "").Trim('"', '\'', '*', '.', ',', ':');

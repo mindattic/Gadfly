@@ -142,5 +142,26 @@ public sealed record Turn
     public IReadOnlyList<StudentExchange> StudentQuestions { get; init; } = [];
 }
 
-/// <summary>A student's question to the examiner during a turn and the examiner's reply (GAD-T961); <see cref="Guard"/> is the leak guard's verdict on the reply.</summary>
-public sealed record StudentExchange(string Asked, string Reply, LeakGuardResult Guard);
+/// <summary>
+/// A student's question to the examiner during a turn and the examiner's reply (GAD-T961); <see cref="Guard"/> is the leak guard's
+/// verdict on the reply, and <see cref="Kind"/> where the exchange leaves the clarifying conversation (GAD-T1047).
+/// </summary>
+public sealed record StudentExchange(string Asked, string Reply, LeakGuardResult Guard, StudentExchangeKind Kind = StudentExchangeKind.HandedBack);
+
+/// <summary>
+/// The steps of a clarifying conversation inside one turn (GAD-T1047): the examiner explains or rewords and asks whether that makes
+/// sense; once the student says it does, the examiner asks them to put the question in their own words; after that it hands the
+/// question back. Nothing in it is judged.
+/// </summary>
+public enum StudentExchangeKind
+{
+    /// <summary>The examiner handed the open question straight back (a request for the answer itself, a reply the leak guard
+    /// refused, or a transcript from before GAD-T1047). The next thing the student says is an answer or another question.</summary>
+    HandedBack,
+    /// <summary>The examiner explained or reworded and asked whether that makes sense: it waits for the student to say they understand.</summary>
+    Explained,
+    /// <summary>The student said they understand; the examiner asked them to put the question in their own words.</summary>
+    Understood,
+    /// <summary>The student restated the question in their own words; the examiner handed the question back to be answered.</summary>
+    Restated,
+}

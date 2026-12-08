@@ -166,6 +166,11 @@ GAD-T784 (closed).
   `QuestionPlanner.MinThreadDepth`, docs/SOCRATIC_PLATFORM.md.
 - **S12.6.2 Ask the examiner back** — built (GAD-T961). As a student, when a question isn't clear I ask it out loud
   and get an answer that gives nothing away; asking is never graded and the question stays open.
+- **S12.6.3 A clarifying conversation** — built (GAD-T1047). As a student, when I ask what a question or a word means,
+  the examiner explains or rewords it (never giving the answer away), asks whether that makes sense and waits; when I
+  say it does, it asks me to put the question in my own words, and only then hands the question back to be answered.
+  If I still don't understand, it explains another way. Starting to answer is never held up. Evidence: prompt set v15,
+  `StudentExchangeKind`, `SourceExamRunner.AnswerStudentQuestionAsync`.
 - Tasks: GAD-T957 live AI-mode and fallback audit (closed), GAD-T962 docs for the conversational exam.
 #### F12.5 Polish and release 1.1 — GAD-T934 — MS-158
 - **S12.5.1 Owner signs off 1.1** — GAD-T935.

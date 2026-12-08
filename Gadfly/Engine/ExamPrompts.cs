@@ -43,8 +43,11 @@ public static partial class ExamPrompts
     /// words, never an expected answer point, so the elenchus can test their position against what they themselves accept.
     /// 14: position first, never a factoid (GAD-T1031, GAD-T1032): Elicit asks what the student thinks about the objective and why,
     /// their own view or explanation for the elenchus to test, never "what is X?"; and no question may be answerable by recall alone
-    /// (a name, date, number, list or a definition read back), which <see cref="QuestionGenerator.IsRecallOnly"/> also refuses.</summary>
-    public const int Version = 14;
+    /// (a name, date, number, list or a definition read back), which <see cref="QuestionGenerator.IsRecallOnly"/> also refuses.
+    /// 15: a clarifying conversation (GAD-T1047): after explaining or rewording for a student who asked, the examiner asks whether
+    /// that makes sense instead of handing the question straight back, explains again another way when it still doesn't, and the
+    /// conversation on the open turn reaches the StudentQuestion prompt.</summary>
+    public const int Version = 15;
 
     /// <summary>Delimits text the student wrote or said; <see cref="Student"/> strips forged copies of these tags from the text it wraps.</summary>
     public const string StudentOpen = "<student_text>", StudentClose = "</student_text>";
@@ -503,8 +506,14 @@ public static partial class ExamPrompts
         definition, example or term that is not already in your question or the student's own words;
         say whether anything they said is right.
 
-        At most 60 words, natural spoken English, one line. End by inviting their answer to the open
-        question, without asking a new question. Output only what you say aloud.
+        When you explained or reworded something, end by asking whether that makes it clearer ("Does that
+        make sense?"), without asking a new question about the topic: the student will be asked to put the
+        question in their own words before they answer it. When the conversation shows you already
+        explained and they still do not understand, explain it another, simpler way, never by adding
+        anything from the expected answer points. When you only handed the question back (they asked for
+        the answer itself), end by inviting their answer to the open question instead.
+
+        At most 60 words, natural spoken English, one line. Output only what you say aloud.
 
         {{ExamPrompts.StudentTextRule}}
 

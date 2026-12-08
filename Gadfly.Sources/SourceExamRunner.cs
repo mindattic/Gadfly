@@ -210,13 +210,41 @@ public sealed class SourceExamEngine
     /// reply, recorded on the turn, which stays open and unjudged. Null when it is an answer (judge it as usual), when no question is
     /// open, or when this turn already took <see cref="MaxStudentQuestionsPerTurn"/> questions.
     /// </summary>
+    /// <remarks>
+    /// A clarifying conversation (GAD-T1047): after the examiner explains or rewords it asks whether that makes sense and waits; a
+    /// short "yes, I understand" gets "put the question in your own words", a short "I still don't" another explanation, and the
+    /// restatement that follows is thanked and the question handed back. None of it is judged. A student who simply starts
+    /// answering is never held up: anything else is judged as the answer, as before.
+    /// </remarks>
     public async Task<StudentExchange?> AnswerStudentQuestionAsync(string said, CancellationToken ct = default)
     {
-        if (Session.OpenTurn is not { } open || open.StudentQuestions.Count >= MaxStudentQuestionsPerTurn) return null;
-        if (!await _generator.AsksExaminerAsync(open.Question, said, ct)) return null;
+        if (Session.OpenTurn is not { } open) return null;
+        var language = _subject.Language.Exam;
+        switch (open.StudentQuestions.LastOrDefault()?.Kind)
+        {
+            case StudentExchangeKind.Understood:
+                return Record(open, new StudentExchange(said, QuestionGenerator.InviteAnswer(open.Question, language), LeakGuardResult.Skipped, StudentExchangeKind.Restated),
+                    "restated the question in their own words");
+            case StudentExchangeKind.Explained when QuestionGenerator.SaysUnderstood(said):
+                return Record(open, new StudentExchange(said, QuestionGenerator.AskToRestate(language), LeakGuardResult.Skipped, StudentExchangeKind.Understood),
+                    "said they understand");
+        }
+
+        var questions = open.StudentQuestions.Count(e => e.Kind is StudentExchangeKind.HandedBack or StudentExchangeKind.Explained);
+        if (questions >= MaxStudentQuestionsPerTurn) return null;
+        var stillConfused = open.StudentQuestions.LastOrDefault()?.Kind == StudentExchangeKind.Explained && QuestionGenerator.StillConfused(said);
+        if (!stillConfused && !await _generator.AsksExaminerAsync(open.Question, said, ct)) return null;
         var exchange = await _generator.AnswerStudentAsync(open.Question, said, _subject.Rubric(open.ConceptId).Describe(), Session, ct);
         Session.RecordStudentQuestion(exchange);
         Diagnostics?.Report($"[Turn {open.Index + 1}: the student asked the examiner \"{Clip(said, 200)}\"; replied ({exchange.Guard}): \"{Clip(exchange.Reply, 200)}\". The question stays open; nothing is judged.]");
+        return exchange;
+    }
+
+    /// <summary>Records one step of the clarifying conversation (GAD-T1047) on the open turn, which stays open and unjudged.</summary>
+    private StudentExchange Record(Turn open, StudentExchange exchange, string what)
+    {
+        Session.RecordStudentQuestion(exchange);
+        Diagnostics?.Report($"[Turn {open.Index + 1}: the student {what}: \"{Clip(exchange.Asked, 200)}\"; the examiner replied \"{Clip(exchange.Reply, 200)}\". The question stays open; nothing is judged.]");
         return exchange;
     }
 

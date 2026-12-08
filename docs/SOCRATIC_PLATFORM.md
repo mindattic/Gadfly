@@ -136,6 +136,11 @@ A live spoken cross-examination is far harder to fake:
      a question to the examiner is answered by the StudentQuestion prompt (restate, reword, explain a word of the question,
      say what kind of answer is wanted; never an answer point) through the fail-closed leak guard, recorded on the turn
      (`Turn.StudentQuestions`), and the same question stays open and unjudged, up to three times per turn.
+   - **A clarifying conversation** (GAD-T1047, prompt set v15). An explaining reply ends "Does that make sense?"
+     (`StudentExchangeKind.Explained`). A short "yes, I understand" then gets a fixed "put the question in your own words"
+     (`Understood`); the restatement is thanked and the question handed back unchanged (`Restated`); a short "I still
+     don't" gets another explanation, with the open turn's exchanges in the prompt. Nothing in it is judged, and an
+     utterance that is none of these is judged as the answer, so a student who starts answering is never held up.
    - **One question per turn** (GAD-T815; ElenchusAtScale 3.1, 3.2, 4.3.4). A draft is cut after its first
      question (the first `?`, the full-width `？` in Korean, the closing mark of a Spanish `¿…?` pair; a
      question mark inside a quotation belongs to the quoted words), and a first question longer than
