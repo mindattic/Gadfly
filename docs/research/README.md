@@ -19,6 +19,8 @@ Feasibility note: [corneal-reflection-and-room-sweep.md](corneal-reflection-and-
 
 Engineering note (not part of the literature review): [stt-alternatives.md](stt-alternatives.md) compares the speech-to-text integrations in the Prose repo (Groq and OpenAI Whisper) with Gadfly's ElevenLabs Scribe recognizer (GAD-T414).
 
+Engineering note: [gemini-4-live.md](gemini-4-live.md) evaluates Google's Gemini 4 Live as the examiner's voice: about half the cost of ElevenLabs Flash on Gadfly's usage, not a third; kept as an opt-in preview tier until it can be checked for reading lines word for word, given a speed setting and given real caption timing (GAD-T1034).
+
 ## What the evidence supports
 
 - **Writing each follow-up from the student's own words has a long lineage.** It follows the elenchus's rule of examining only what the answerer actually believes (01) and Piaget's clinical method of following the child's answer without suggesting one (01).

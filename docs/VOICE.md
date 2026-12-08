@@ -706,8 +706,12 @@ An **Examiner** choice sits beside it, locked to **Sphere**: the examiner is alw
 ## Gemini 4 Live voice tier (prototype, GAD-T1034)
 
 A third voice tier, **Gemini 4 Live (preview)** (`gemini`), speaks the examiner through Google's Gemini 4 Live
-(`gemini-4-live`, the Gemini Live API, preview since 2026-12-02), which is about three times cheaper per minute than
-ElevenLabs' realtime voice. An organization or one exam picks it like any other tier; nothing else changes.
+(`gemini-4-live`, the Gemini Live API, preview since 2026-12-02). On Gadfly's usage the examiner's voice costs about
+half as much on it as on ElevenLabs Flash (about $0.09 against $0.18 for a 20-minute exam); the "three times cheaper"
+in the news compares it with ElevenLabs Realtime, which Gadfly does not use. An organization, one exam or the student
+picks it like any other tier; nothing else changes. It stays an opt-in preview: the evaluation, the open risks (no
+guarantee the line is read word for word, no speed setting, no word timings) and what making it the default would
+take are in [research/gemini-4-live.md](research/gemini-4-live.md).
 
 - **How it works.** `GeminiLiveTts` opens one Live session per line with a system instruction to read the text aloud
   word for word, sends the text as one turn, and streams the 24 kHz PCM it answers with, resampled to the examiner's

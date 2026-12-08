@@ -41,7 +41,7 @@ public sealed record VoiceTier(string Id, string ModelId, string Label, string H
     /// estimated word timings rather than measured ones.
     /// </summary>
     public static readonly VoiceTier Gemini = new(GeminiId, GeminiLiveTts.DefaultModel, "Gemini 4 Live (preview)",
-        "Google's new realtime voice, about three times cheaper per minute; a preview: captions are timed by estimate and each line opens its own session.");
+        "Google's new realtime voice, about half the cost per minute of speech; a preview: captions are timed by estimate, the speed setting does not change the voice, and each line opens its own session.");
 
     /// <summary>Every tier, in the order an admin sees them.</summary>
     public static readonly IReadOnlyList<VoiceTier> All = [Fast, Quality, Gemini];
