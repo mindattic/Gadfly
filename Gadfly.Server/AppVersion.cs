@@ -14,6 +14,28 @@ public static class AppVersion
         typeof(AppVersion).Assembly.GetCustomAttributes<AssemblyMetadataAttribute>()
             .FirstOrDefault(a => a.Key == "GadflyVersion")?.Value is { Length: > 0 } v ? v : "dev";
 
+    /// <summary>When this build was made, in UTC: the last write time of the server's own assembly (GAD-T1072).</summary>
+    public static DateTime BuiltUtc { get; } = BuildTime();
+
+    /// <summary>
+    /// What ends every browser tab title (GAD-T1072): "Gadfly v13 (2026-12-08 16:18 UTC)", or "Gadfly v13 dev (...)"
+    /// on a local build, or "Gadfly dev (...)" before the first version tag.
+    /// </summary>
+    public static string TitleLabel { get; } =
+        $"Gadfly {(Label.StartsWith('V') ? "v" + Label[1..] : Label)} ({BuiltUtc:yyyy-MM-dd HH:mm} UTC)";
+
+    private static DateTime BuildTime()
+    {
+        try
+        {
+            return typeof(AppVersion).Assembly.Location is { Length: > 0 } path ? File.GetLastWriteTimeUtc(path) : DateTime.UtcNow;
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException or NotSupportedException)
+        {
+            return DateTime.UtcNow;
+        }
+    }
+
     /// <summary>
     /// The full commit hash a deployed build was made from (the deploy passes /p:GadflyCommit=&lt;sha&gt;, GAD-T336),
     /// or empty on a local build. Served by <c>/healthz/version</c> so a deploy can check which build is running.

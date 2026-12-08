@@ -30,9 +30,10 @@
        Blazor navigates between pages without reloading the head. Carries the CSP nonce on the sign-in pages that send one. *@
     <script type="importmap" nonce="@CspNonce">{"imports":{"three":"/lib/voice/three/build/three.module.js","three/addons/":"/lib/voice/three/examples/jsm/","@@met4citizen/talkinghead":"/lib/voice/talkinghead/modules/talkinghead.mjs","@@mindattic/avatar":"/lib/voice/avatar/index.js"}}</script>
     <HeadOutlet @rendermode="PageRenderMode" />
-    @* The version ends every tab title (GAD-T291): each page's own <PageTitle> gets " · V<N>" appended here, also after
-       Blazor or an enhanced navigation sets a new title, so no page has to remember it. *@
-    <script nonce="@CspNonce">(function(){var s=" · @AppVersion.Label";function f(){var t=document.title;if(t&&t.slice(-s.length)!==s)document.title=t+s;}f();new MutationObserver(f).observe(document.head,{subtree:true,childList:true,characterData:true});})();</script>
+    @* The version ends every tab title (GAD-T291, GAD-T1072): each page's own <PageTitle> has its "Gadfly Exams" tail
+       replaced by "Gadfly v<N> (<build time, UTC>)" here, also after Blazor or an enhanced navigation sets a new title,
+       so no page has to remember it. "Sign in · Gadfly Exams" becomes "Sign in · Gadfly v13 (2026-12-08 16:18 UTC)". *@
+    <script nonce="@CspNonce">(function(){var v="@AppVersion.TitleLabel",n="Gadfly Exams";function f(){var t=document.title;if(!t||t.slice(-v.length)===v)return;if(t.slice(-n.length)===n)t=t.slice(0,-n.length).replace(/ · $/,"");document.title=t?t+" · "+v:v;}f();new MutationObserver(f).observe(document.head,{subtree:true,childList:true,characterData:true});})();</script>
 </head>
 <body>
     <Routes @rendermode="PageRenderMode" />

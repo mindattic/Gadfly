@@ -16,7 +16,8 @@ were removed in GAD-T804; the resource names, slots, Key Vault and Blob key-ring
   server once with `--migrate` before the new code serves (GAD-T63).
 - **Versions** (GAD-T291, GAD-T336): a release build passes `/p:GadflyVersion=N` (the next whole number after the
   highest `vN` tag) and `/p:GadflyCommit=<sha>`, and the deploy tags that commit `vN`; the app shows `V<N>` and
-  `/healthz/version` answers `V<N> <sha>`. A local build shows the highest tag plus " dev".
+  `/healthz/version` answers `V<N> <sha>`. A local build shows the highest tag plus " dev". Every browser tab title
+  ends with `Gadfly v<N> (<build time> UTC)` (GAD-T1072), the build time being the server assembly's last write time.
 
 ## The worker
 
