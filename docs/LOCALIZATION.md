@@ -55,7 +55,8 @@ means a prompt rule block, heuristics, a voice check, a lip-sync module, a strin
   changed its list keeps it as they left it. Staff turn Spanish off like any other language. Machine drafts into Spanish are
   asked for neutral Latin American Spanish addressing the student as usted; the English and Korean translation prompts are
   unchanged. Grader translations from Spanish, the review list's language tag and the fairness views (Spanish by exam or
-  primary language) need nothing Spanish-specific.
+  primary language) need nothing Spanish-specific. Spanish has not been checked by a native speaker: the protocol for
+  that session, and what lifting the review hold needs, is [SPANISH_VALIDATION.md](SPANISH_VALIDATION.md) (GAD-T614).
 - **Students only see offered languages.** Student pages read `ExamLanguageService.Offered(exam.Languages)`; the get-ready
   picker and the session start must offer and accept only those (GAD-T546, in progress).
 
