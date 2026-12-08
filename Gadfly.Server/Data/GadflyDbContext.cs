@@ -272,6 +272,7 @@ public sealed class GadflyDbContext : DbContext, IOrganizationDataContext
             e.Property(x => x.AiMode).HasMaxLength(8);
             e.Property(x => x.ClosingReflectionState).HasMaxLength(16);
             e.Property(x => x.ClosingReflectionMode).HasMaxLength(8);
+            e.Property(x => x.VoiceTier).HasMaxLength(Gadfly.Server.Voice.VoiceTier.MaxIdLength);   // GAD-T1035
             e.Property(x => x.RowVersion).IsRowVersion();
             e.HasOne(x => x.Assignment).WithMany().HasForeignKey(x => x.AssignmentId);
             e.HasOne<Exam>().WithMany().HasForeignKey(x => x.ExamId);

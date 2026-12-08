@@ -203,6 +203,24 @@ public static class ExaminerCatalog
         return (exam, await OrganizationAvatarIdAsync(db, organizationId, ct));
     }
 
+    /// <summary>
+    /// The examiner voice tier an assignment gets when the student picks none (GAD-T1035): the exam's, else the organization's, else
+    /// null (the deployment's own). The get-ready page preselects it.
+    /// </summary>
+    public static async Task<string?> VoiceTierForAssignmentAsync(
+        IServiceScopeFactory scopes, Guid organizationId, Guid studentUserId, Guid assignmentId, CancellationToken ct = default)
+    {
+        await using var scope = scopes.CreateAsyncScopeFor(TenantSnapshot.ForOrganization(organizationId));
+        var db = scope.ServiceProvider.GetRequiredService<GadflyDbContext>();
+        var exam = await (from a in db.ExamAssignments.AsNoTracking()
+                          join e in db.Exams.AsNoTracking() on a.ExamId equals e.Id
+                          where a.Id == assignmentId && a.OrganizationId == organizationId && a.StudentUserId == studentUserId && e.OrganizationId == organizationId
+                          select e.VoiceTier).FirstOrDefaultAsync(ct);
+        var organization = await db.OrganizationSettings.AsNoTracking()
+            .Where(o => o.OrganizationId == organizationId).Select(o => o.VoiceTier).FirstOrDefaultAsync(ct);
+        return Voice.VoiceTier.Resolve(exam, organization)?.Id;
+    }
+
     /// <summary>The exam's AvatarId and its organization's DefaultAvatarId for one session, tenant-scoped.</summary>
     public static async Task<(string? Exam, string? Organization)> AvatarIdsForSessionAsync(
         GadflyDbContext db, Guid organizationId, Guid sessionId, CancellationToken ct = default)

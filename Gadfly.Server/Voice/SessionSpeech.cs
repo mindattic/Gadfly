@@ -87,7 +87,7 @@ public sealed record SessionSpeech(string ExamLanguage, string? PrimaryLanguage,
                          where s.Id == session && s.OrganizationId == org
                          join e in db.Exams.AsNoTracking().Where(e => e.OrganizationId == org) on s.ExamId equals e.Id into exams
                          from e in exams.DefaultIfEmpty()
-                         select new { s.Language, s.PrimaryLanguage, s.StudentUserId, ExamTier = e == null ? null : e.VoiceTier }).FirstOrDefaultAsync(ct);
+                         select new { s.Language, s.PrimaryLanguage, s.StudentUserId, StudentTier = s.VoiceTier, ExamTier = e == null ? null : e.VoiceTier }).FirstOrDefaultAsync(ct);
         if (row is null) return Default;
         // The voice tier is read before the default case returns (GAD-T616): an exam or organization may pick one for an English exam too.
         var organizationTier = Voice.VoiceTier.Find(row.ExamTier) is null
@@ -96,7 +96,8 @@ public sealed record SessionSpeech(string ExamLanguage, string? PrimaryLanguage,
         var speech = new SessionSpeech(Engine.ExamLanguage.Normalize(row.Language),
             string.IsNullOrWhiteSpace(row.PrimaryLanguage) ? null : Engine.ExamLanguage.Normalize(row.PrimaryLanguage))
         {
-            VoiceTier = Voice.VoiceTier.Resolve(row.ExamTier, organizationTier)?.Id,
+            // The student's own pick on the get-ready page comes first (GAD-T1035), then the exam's, then the organization's.
+            VoiceTier = (Voice.VoiceTier.Find(row.StudentTier) ?? Voice.VoiceTier.Resolve(row.ExamTier, organizationTier))?.Id,
         };
         if (speech.IsDefault) return speech;
         var profile = await db.StudentLanguageProfiles.AsNoTracking()

@@ -693,6 +693,16 @@ time from its first part being handed to ElevenLabs to the first audio back, so 
 Organization settings shows each tier's platform-wide median and count over the last 30 days (`VoiceTierLatency`), or "No
 measurements yet"; `/healthz/call-timings` lists the rows too.
 
+## The student picks the examiner voice (GAD-T1035)
+
+The get-ready page shows an **Examiner voice** choice beside the camera and microphone pickers: Fast, Natural (the Quality tier) and
+Gemini (preview). It is preselected with the exam's tier, else the organization's, else the deployment's model. When the student
+presses Begin, the pick is stored on the attempt (`ExamSession.VoiceTier`, migration `StudentVoiceTier`) and `SessionSpeech` reads it
+ahead of the exam's and the organization's tiers. A tier that cannot speak the exam's language still falls back as before. Only the
+examiner's voice changes; questions, scoring and the student's speech-to-text are the same on every tier.
+
+An **Examiner** choice sits beside it, locked to **Sphere**: the examiner is always the orb (GAD-T839).
+
 ## Gemini 4 Live voice tier (prototype, GAD-T1034)
 
 A third voice tier, **Gemini 4 Live (preview)** (`gemini`), speaks the examiner through Google's Gemini 4 Live

@@ -333,6 +333,23 @@ public sealed partial class SessionOrchestrator(
     }
 
     /// <summary>
+    /// The examiner voice the student picked on the get-ready page (GAD-T1035): a <see cref="Voice.VoiceTier"/> id, stored on the attempt
+    /// and read by <see cref="Voice.SessionSpeech"/> ahead of the exam's and the organization's. An unknown id clears the pick. Only the
+    /// examiner's own voice changes: the questions, the scoring and the student's speech-to-text are the same on every tier.
+    /// </summary>
+    public async Task ChooseVoiceAsync(Guid organizationId, Guid sessionId, Guid studentUserId, string? voiceTier, CancellationToken ct = default)
+    {
+        using var scope = scopes.CreateScopeFor(TenantSnapshot.ForOrganization(organizationId));
+        var db = scope.ServiceProvider.GetRequiredService<GadflyDbContext>();
+        var row = await Owned(db, organizationId, sessionId, studentUserId, ct);
+        var tier = Voice.VoiceTier.Normalize(voiceTier);
+        if (tier == row.VoiceTier) return;
+        row.VoiceTier = tier;
+        await db.SaveChangesAsync(ct);
+        log.LogInformation("Exam session {SessionId} will use examiner voice {VoiceTier}.", sessionId, tier ?? "(default)");
+    }
+
+    /// <summary>
     /// "Say it another way" (GAD-T555; research note esl-and-korean R4.1): the open question reworded, through the same fail-closed
     /// leak guard as any question, for the examiner to say. Free and outside scoring: it is no hint, no pressure cue and no time
     /// penalty, and the question as first asked stays the record. When no rewording passes the guard, the question itself comes back.

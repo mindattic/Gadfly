@@ -164,8 +164,33 @@ else
                             </select>
                         </label>
                     }
+                    @* The examiner's voice (GAD-T1035): the student picks it here, preselected with the exam's or organization's choice; it is
+                       stored on the attempt when the exam begins. Only her voice changes, never the questions or the scoring. *@
+                    @if (VoiceConfig.Available)
+                    {
+                        <label>
+                            @T["getReady.devices.voice"]
+                            <select @bind="voiceTier">
+                                @foreach (var tier in Gadfly.Server.Voice.VoiceTier.All)
+                                {
+                                    <option value="@tier.Id">@T[$"getReady.voice.{tier.Id}"]</option>
+                                }
+                            </select>
+                        </label>
+                    }
+                    @* The examiner is always the orb (GAD-T839, GAD-T1035): shown as a choice so the student sees it, but locked. *@
+                    <label>
+                        @T["getReady.devices.avatar"]
+                        <select disabled title="@T["getReady.devices.avatarLocked"]">
+                            <option selected>@T["getReady.devices.sphere"]</option>
+                        </select>
+                    </label>
                 </div>
                 <p class="hint">@T["getReady.devices.hint"]</p>
+                @if (VoiceConfig.Available)
+                {
+                    <p class="hint">@T["getReady.devices.voiceHint"]</p>
+                }
                 @* Microphone test (GAD-T359): noise floor, clipping and an echo hint, filled by js/mic-check.js once the
                    microphone is open. Advice only, like the eye-tracking panel below; never blocks Begin exam. *@
                 @if (!TypedAnswers)
@@ -569,6 +594,9 @@ else
     /// <summary>The examiner whose voice and pronouns the student meets (GAD-T839): the exam's or organization's, else the default.</summary>
     private ExaminerOption examiner = null!;
 
+    /// <summary>The examiner voice tier the student picked (GAD-T1035), stored on the attempt when the exam begins.</summary>
+    private string voiceTier = Gadfly.Server.Voice.VoiceTier.FastId;
+
     /// <summary>A sentence about the examiner, its pronouns following the one chosen (GAD-T606: "her", or "him" for the male examiner).</summary>
     private string Ex(string key) => new ExamRoomText(T, examiner is { IsMale: true })[key];
 
@@ -597,6 +625,9 @@ else
                 // An exam's or its organization's examiner (GAD-T504) gives the voice; otherwise the default examiner's.
                 var (examAvatar, orgAvatar) = await ExaminerCatalog.AvatarIdsForAssignmentAsync(Scopes, org, user, AssignmentId);
                 if (ExaminerCatalog.Fixed(examiners, examAvatar, orgAvatar) is { } fixedExaminer) examiner = fixedExaminer;
+                // The voice preselected (GAD-T1035): the exam's or organization's tier, else the deployment's model, else Fast.
+                voiceTier = await ExaminerCatalog.VoiceTierForAssignmentAsync(Scopes, org, user, AssignmentId)
+                    ?? Gadfly.Server.Voice.VoiceTier.ForModel(VoiceConfig.TtsModel)?.Id ?? Gadfly.Server.Voice.VoiceTier.FastId;
                 (orgName, retentionDays) = await StudentExams.OrganizationAsync(Scopes, org);
                 await LoadLanguagesAsync(org, user);
                 BuildNotice();
@@ -874,6 +905,7 @@ else
                 await Sessions.ChooseLanguageAsync(org, sessionId, user, examLanguage);
             }
             else sessionId = await Sessions.CreateOrResumeAsync(org, assignment.AssignmentId, user, clientInfo, examLanguage);
+            if (VoiceConfig.Available) await Sessions.ChooseVoiceAsync(org, sessionId, user, voiceTier);   // GAD-T1035
             await Sessions.RecordConsentAsync(org, sessionId, user, notice.Sha256);
             if (research is not null) await research.RecordAsync(sessionId);   // optional; never blocks the exam (GAD-T452)
             // Hand the microphone and camera over to the exam room, which opens them again straight away (GAD-T239).

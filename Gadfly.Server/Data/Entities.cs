@@ -438,6 +438,11 @@ public sealed class ExamSession : ITenantOwned
     /// </summary>
     public string? PrimaryLanguage { get; set; }
     /// <summary>
+    /// The examiner voice the student picked on the get-ready page (GAD-T1035, a <see cref="Gadfly.Server.Voice.VoiceTier"/> id); null = the
+    /// exam's, else the organization's, else the deployment's.
+    /// </summary>
+    public string? VoiceTier { get; set; }
+    /// <summary>
     /// A person must look at this attempt before its result stands (GAD-T511: repeated or long absences from the exam window, and any
     /// other reason the system will not decide alone). The results are kept; nothing is cancelled automatically (GDPR Art. 22).
     /// </summary>

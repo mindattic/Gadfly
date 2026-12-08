@@ -1089,6 +1089,10 @@ namespace Gadfly.Server.Data.Migrations
                     b.Property<string>("TranscriptJson")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("VoiceTier")
+                        .HasMaxLength(40)
+                        .HasColumnType("nvarchar(40)");
+
                     b.HasKey("Id");
 
                     b.HasIndex("ExamId");
