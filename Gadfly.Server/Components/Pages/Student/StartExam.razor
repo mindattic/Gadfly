@@ -4,6 +4,7 @@
 @attribute [Authorize(Policy = GadflyPolicies.Student)]
 @implements IAsyncDisposable
 @using Gadfly.Server.Data
+@using Gadfly.Server.Integrity
 @using Gadfly.Server.Localization
 @using Gadfly.Server.Sessions
 @using Gadfly.Server.Student
@@ -295,12 +296,12 @@ else
                 @if (assignment.TypedAnswers)
                 {
                     @* Typed-answer accommodation (GAD-T260): granted by an instructor or admin, never chosen here. *@
-                    <li>@T["getReady.rules.typed"]</li>
+                    <li>@T[CameraRequired ? "getReady.rules.typed" : "getReady.rules.typed.cameraOptional"]</li>
                     <li>@T["getReady.rules.typedOwnWords"]</li>
                 }
                 else
                 {
-                    <li>@T["getReady.rules.spoken"]</li>
+                    <li>@T[CameraRequired ? "getReady.rules.spoken" : "getReady.rules.spoken.cameraOptional"]</li>
                 }
                 <li>@T["getReady.rules.clock"]</li>
                 <li>@T["getReady.rules.ownWords"]</li>
@@ -414,7 +415,8 @@ else
     /// <summary>Every check must pass (a warning is fine): a check still waiting, like a microphone not yet heard, keeps Begin exam off.</summary>
     private bool ChecksPass => checks is not null && AllChecks.All(c => c.Status is CheckStatus.Pass or CheckStatus.Warn);
 
-    /// <summary>The microphone is checked only for spoken answers: a student granted typed answers (GAD-T260) needs only the camera.</summary>
+    /// <summary>The microphone is checked only for spoken answers: a student granted typed answers (GAD-T260) needs only the camera,
+    /// and with the camera optional (GAD-T1046) nothing device-wise.</summary>
     private IEnumerable<Check> AllChecks => (checks ?? []).Select(Render)
         .Concat(TypedAnswers ? new[] { CameraCheck } : new[] { MicrophoneCheck, CameraCheck });
 
@@ -443,7 +445,14 @@ else
         _ => Device("microphone", CheckStatus.Later, "waitingBrowser", "waiting"),
     };
 
-    private Check CameraCheck => camera switch
+    /// <summary>Whether a working camera is needed to begin (GAD-T1046, <see cref="CameraPolicy"/>).</summary>
+    private bool CameraRequired => CameraPolicy.Required(Config);
+
+    /// <summary>With the camera optional (GAD-T1046) a camera that isn't working is advice, never a blocker.</summary>
+    private Check CameraCheck => CameraRequired || camera == "ok" ? RequiredCameraCheck
+        : RequiredCameraCheck with { Status = CheckStatus.Warn, Fix = $"{RequiredCameraCheck.Fix} {T["getReady.check.camera.optional"]}" };
+
+    private Check RequiredCameraCheck => camera switch
     {
         "ok" => Device("camera", CheckStatus.Pass, "working"),
         "denied" => Device("camera", CheckStatus.Fail, "notAllowed", "denied"),
@@ -640,7 +649,7 @@ else
     private void BuildNotice()
     {
         if (assignment is null || orgName is null) return;
-        notice = ConsentNotice.For(orgName, assignment.ExamTitle, retentionDays, assignment.Mode, assignment.Integrity, assignment.TypedAnswers, T.Language);
+        notice = ConsentNotice.For(orgName, assignment.ExamTitle, retentionDays, assignment.Mode, assignment.Integrity, assignment.TypedAnswers, T.Language, CameraRequired);
     }
 
     /// <summary>The page's language changed: the notice is rebuilt in it, and the agreement to the old wording is withdrawn.</summary>

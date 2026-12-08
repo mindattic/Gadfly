@@ -370,13 +370,17 @@ public sealed record ConsentNotice(string Title, IReadOnlyList<string> Paragraph
     /// The page's language (GAD-T544): "ko" gives the Korean notice, the same terms in natural formal Korean, and "es" the Spanish
     /// one (GAD-T612, neutral Latin American Spanish, usted); anything else the English, unchanged. The hash covers the exact words shown, so the record says which language the student read.
     /// </param>
+    /// <param name="cameraRequired">
+    /// <see cref="Gadfly.Server.Integrity.CameraPolicy"/> (GAD-T1046): when false the notice says the exam goes ahead without a camera and only
+    /// the microphone pauses it. True keeps the wording unchanged.
+    /// </param>
     public static ConsentNotice For(string organizationName, string examTitle, int retentionDays, ExamMode mode,
-        IntegrityLevel integrity = IntegrityLevel.Standard, bool typedAnswers = false, string? language = null)
+        IntegrityLevel integrity = IntegrityLevel.Standard, bool typedAnswers = false, string? language = null, bool cameraRequired = true)
     {
         if (Gadfly.Server.Localization.UiCatalog.Normalize(language) == Gadfly.Server.Localization.UiCatalog.Korean)
-            return KoreanFor(organizationName, examTitle, retentionDays, integrity, typedAnswers);
+            return KoreanFor(organizationName, examTitle, retentionDays, integrity, typedAnswers, cameraRequired);
         if (Gadfly.Server.Localization.UiCatalog.Normalize(language) == Gadfly.Server.Localization.UiCatalog.Spanish)
-            return SpanishFor(organizationName, examTitle, retentionDays, integrity, typedAnswers);
+            return SpanishFor(organizationName, examTitle, retentionDays, integrity, typedAnswers, cameraRequired);
         var paragraphs = new List<string>
         {
             $"This is an oral-style exam for {organizationName}: \"{examTitle}\". An AI examiner asks you questions and follows up on your own answers to see how well you understand the material.",
@@ -393,21 +397,28 @@ public sealed record ConsentNotice(string Title, IReadOnlyList<string> Paragraph
         {
             // The camera is on for this exam: say plainly what is and isn't collected (GAD-T57), instead of the voice-mode line.
             paragraphs.RemoveAll(p => p.StartsWith("What is not recorded:", StringComparison.Ordinal));
-            paragraphs.InsertRange(paragraphs.FindIndex(p => p.StartsWith("How long it is kept:", StringComparison.Ordinal)), CameraNotice());
+            paragraphs.InsertRange(paragraphs.FindIndex(p => p.StartsWith("How long it is kept:", StringComparison.Ordinal)), CameraNotice(cameraRequired));
         }
         if (typedAnswers)
         {
             paragraphs.Add("Your instructor has given you an accommodation: you type your answers instead of speaking them. The examiner still speaks each question out loud and shows it on screen, "
-                + "and your camera must be on for the whole exam, with the same eye-contact check as everyone else unless you also have the eye-contact accommodation. Your microphone is not used. "
+                + (cameraRequired
+                    ? "and your camera must be on for the whole exam, with the same eye-contact check as everyone else unless you also have the eye-contact accommodation. Your microphone is not used. "
+                    : "and if you have a camera it is used, with the same eye-contact check as everyone else unless you also have the eye-contact accommodation. Your microphone is not used. ")
                 + "Each answer is kept as typed, and pasting text into the answer box is noted for your instructor to review (never blocked, never an automatic fail). "
-                + "If your camera stops working during the exam, the exam pauses until you bring it back, and the clock stops while it is paused (for up to 10 minutes in all, or half the exam time if that is shorter; after that it keeps running). Your time starts when the examiner asks the first question.");
+                + (cameraRequired
+                    ? "If your camera stops working during the exam, the exam pauses until you bring it back, and the clock stops while it is paused (for up to 10 minutes in all, or half the exam time if that is shorter; after that it keeps running). Your time starts when the examiner asks the first question."
+                    : "Without a camera, or if it stops working, the exam carries on. Your time starts when the examiner asks the first question."));
             return new ConsentNotice("Before you begin", paragraphs);
         }
-        paragraphs.Add("This exam is spoken, and your microphone and camera must be on for the whole exam. The examiner speaks the questions and you answer out loud; there is no typed answer. "
+        paragraphs.Add((cameraRequired
+                ? "This exam is spoken, and your microphone and camera must be on for the whole exam. "
+                : "This exam is spoken, and your microphone must be on for the whole exam; your camera is used if you have one, and the exam carries on without it. ")
+            + "The examiner speaks the questions and you answer out loud; there is no typed answer. "
             + "Your microphone audio is streamed to a speech-to-text service to make a transcript, and the audio itself is not recorded or kept. "
             + "What is kept is the transcript (with how confident the recognizer was), how it was spoken (pace, pauses, hesitations, and whether more than one voice was heard), and what you confirm. "
             + "Notes such as \"a second voice was heard\" are for your instructor to read as weak evidence, never an automatic fail. "
-            + "If your microphone or camera stops working during the exam, the exam pauses until you bring it back, and the clock stops while it is paused (for up to 10 minutes in all, or half the exam time if that is shorter; after that it keeps running). Your time starts when the examiner asks the first question.");
+            + (cameraRequired ? "If your microphone or camera stops" : "If your microphone stops") + " working during the exam, the exam pauses until you bring it back, and the clock stops while it is paused (for up to 10 minutes in all, or half the exam time if that is shorter; after that it keeps running). Your time starts when the examiner asks the first question.");
         return new ConsentNotice("Before you begin", paragraphs);
     }
 
@@ -430,18 +441,21 @@ public sealed record ConsentNotice(string Title, IReadOnlyList<string> Paragraph
     /// What the camera checks collect and don't (GAD-T57), in plain words. Face geometry can count as biometric
     /// data, so this is the notice the student's consent has to cover before the camera is turned on.
     /// </summary>
-    private static IEnumerable<string> CameraNotice()
+    private static IEnumerable<string> CameraNotice(bool cameraRequired)
     {
         yield return "Camera: this exam uses your camera. Your browser will ask you to allow it. The camera is analysed on your own device only. No video, photo, screenshot, audio or image of your face is recorded, stored or sent anywhere, and the face data used for the checks is held in your browser's memory and discarded when the exam ends.";
         yield return "What is sent and kept from the camera: only short event notes, each with a type, a start and end time, a confidence and one plain sentence, for example \"no face in view for 12 seconds\", \"a second face appeared\", \"looked to the left for 8 seconds\", \"eye movements like reading something off-screen\", or \"the camera was not used\". The device also checks that the same face stays in front of the camera; if it may have changed, a note saying so is sent like the others, but the face data used for the check never leaves your device.Short glances away while you think are noted as normal. Nothing is made of your emotions, mood or honesty: the camera is not used to judge any of that.";
-        yield return "Camera notes are for your instructor to read alongside your answers, as low-confidence evidence, never an automatic fail. The camera must be on to take this exam: without it the exam can't start, and it pauses if the camera stops.";
+        yield return "Camera notes are for your instructor to read alongside your answers, as low-confidence evidence, never an automatic fail. "
+            + (cameraRequired
+                ? "The camera must be on to take this exam: without it the exam can't start, and it pauses if the camera stops."
+                : "You can take this exam without a camera: if there is none, or it can't be opened or stops, the exam carries on and only the neutral note \"the camera was not used\" is kept.");
     }
 
     /// <summary>
     /// The Korean notice (GAD-T544): the same terms, paragraph for paragraph, in the formal 합쇼체 a consent notice calls for.
     /// Wording follows docs/LOCALIZATION.md's glossary (시험관, 응시, 대화 기록, 담당 교수자).
     /// </summary>
-    private static ConsentNotice KoreanFor(string organizationName, string examTitle, int retentionDays, IntegrityLevel integrity, bool typedAnswers)
+    private static ConsentNotice KoreanFor(string organizationName, string examTitle, int retentionDays, IntegrityLevel integrity, bool typedAnswers, bool cameraRequired)
     {
         const string pause = "시험 중 {0}가 멈추면 다시 켤 때까지 시험이 일시 정지되고, 일시 정지된 동안에는 시간이 멈춥니다(모두 합해 최대 10분 또는 시험 시간의 절반 중 더 짧은 시간까지이며, 그 뒤에는 시간이 계속 흐릅니다). 시험 시간은 시험관이 첫 질문을 할 때부터 시작됩니다.";
         var paragraphs = new List<string>
@@ -471,19 +485,29 @@ public sealed record ConsentNotice(string Title, IReadOnlyList<string> Paragraph
             [
                 "카메라: 이 시험은 카메라를 사용합니다. 브라우저가 카메라 사용 허용 여부를 물을 것입니다. 카메라 영상은 학생의 기기 안에서만 분석됩니다. 영상, 사진, 화면 캡처, 음성, 얼굴 이미지는 어디에도 기록·저장·전송되지 않으며, 확인에 쓰이는 얼굴 데이터는 브라우저 메모리에만 있다가 시험이 끝나면 삭제됩니다.",
                 "카메라에서 전송되고 보관되는 것: 짧은 이벤트 기록만 전송됩니다. 각 기록에는 종류, 시작 및 종료 시각, 신뢰도, 그리고 \"12초 동안 얼굴이 보이지 않음\", \"두 번째 얼굴이 나타남\", \"8초 동안 왼쪽을 봄\", \"화면 밖의 무언가를 읽는 듯한 눈의 움직임\", \"카메라가 사용되지 않음\" 같은 한 문장 설명이 들어 있습니다. 기기는 같은 얼굴이 계속 카메라 앞에 있는지도 확인합니다. 얼굴이 바뀌었을 가능성이 있으면 그 사실을 알리는 기록이 다른 기록처럼 전송되지만, 확인에 쓰인 얼굴 데이터는 기기 밖으로 나가지 않습니다. 생각하는 동안 잠깐 시선을 돌리는 것은 정상적인 일로 기록됩니다. 감정, 기분, 정직성은 판단하지 않으며, 카메라는 그런 판단에 전혀 쓰이지 않습니다.",
-                "카메라 기록은 담당 교수자가 답변과 함께 참고하는 신뢰도 낮은 자료일 뿐, 자동으로 불합격 처리되지 않습니다. 이 시험을 보려면 카메라가 켜져 있어야 합니다. 카메라가 없으면 시험을 시작할 수 없고, 카메라가 멈추면 시험이 일시 정지됩니다.",
+                "카메라 기록은 담당 교수자가 답변과 함께 참고하는 신뢰도 낮은 자료일 뿐, 자동으로 불합격 처리되지 않습니다. "
+                + (cameraRequired
+                    ? "이 시험을 보려면 카메라가 켜져 있어야 합니다. 카메라가 없으면 시험을 시작할 수 없고, 카메라가 멈추면 시험이 일시 정지됩니다."
+                    : "카메라 없이도 이 시험을 볼 수 있습니다. 카메라가 없거나, 열리지 않거나, 멈추더라도 시험은 계속되며 \"카메라가 사용되지 않음\"이라는 중립적인 기록만 남습니다."),
             ]);
         }
         paragraphs.Add(typedAnswers
             ? "담당 교수자가 편의 지원을 제공했습니다. 답변을 말하는 대신 입력합니다. 시험관은 여전히 각 질문을 소리 내어 말하고 화면에도 보여 줍니다. "
-              + "카메라는 시험 내내 켜져 있어야 하며, 시선 맞추기 편의 지원을 따로 받지 않았다면 다른 학생과 같은 시선 확인이 적용됩니다. 마이크는 사용하지 않습니다. "
+              + (cameraRequired
+                  ? "카메라는 시험 내내 켜져 있어야 하며, 시선 맞추기 편의 지원을 따로 받지 않았다면 다른 학생과 같은 시선 확인이 적용됩니다. 마이크는 사용하지 않습니다. "
+                  : "카메라가 있으면 사용되며, 시선 맞추기 편의 지원을 따로 받지 않았다면 다른 학생과 같은 시선 확인이 적용됩니다. 마이크는 사용하지 않습니다. ")
               + "각 답변은 입력한 그대로 보관되며, 답변 칸에 글을 붙여 넣으면 담당 교수자가 검토할 수 있도록 기록됩니다(차단되거나 자동으로 불합격 처리되지 않습니다). "
-              + string.Format(pause, "카메라")
-            : "이 시험은 말로 진행되며, 시험 내내 마이크와 카메라가 켜져 있어야 합니다. 시험관이 질문을 말하면 소리 내어 답합니다. 입력 답변은 없습니다. "
+              + (cameraRequired
+                  ? string.Format(pause, "카메라")
+                  : "카메라가 없거나 멈추더라도 시험은 계속됩니다. 시험 시간은 시험관이 첫 질문을 할 때부터 시작됩니다.")
+            : (cameraRequired
+                  ? "이 시험은 말로 진행되며, 시험 내내 마이크와 카메라가 켜져 있어야 합니다. "
+                  : "이 시험은 말로 진행되며, 시험 내내 마이크가 켜져 있어야 합니다. 카메라가 있으면 사용되며, 카메라가 없어도 시험은 계속됩니다. ")
+              + "시험관이 질문을 말하면 소리 내어 답합니다. 입력 답변은 없습니다. "
               + "대화 기록을 만들기 위해 마이크 음성이 음성 인식 서비스로 전송되지만, 음성 자체는 녹음되거나 보관되지 않습니다. "
               + "보관되는 것은 대화 기록(인식 신뢰도 포함), 말하는 방식(속도, 쉼, 머뭇거림, 두 사람 이상의 목소리가 들렸는지 여부), 그리고 학생이 확인한 내용입니다. "
               + "\"두 번째 목소리가 들림\" 같은 기록은 담당 교수자가 약한 증거로 참고할 뿐, 자동으로 불합격 처리되지 않습니다. "
-              + string.Format(pause, "마이크나 카메라"));
+              + string.Format(pause, cameraRequired ? "마이크나 카메라" : "마이크"));
         return new ConsentNotice("시작하기 전에", paragraphs);
     }
 
@@ -491,7 +515,7 @@ public sealed record ConsentNotice(string Title, IReadOnlyList<string> Paragraph
     /// The Spanish notice (GAD-T612): the same terms, paragraph for paragraph, in neutral Latin American Spanish addressing the
     /// student as usted. Wording follows docs/LOCALIZATION.md's Spanish glossary (la IA examinadora, intento, transcripción, su docente).
     /// </summary>
-    private static ConsentNotice SpanishFor(string organizationName, string examTitle, int retentionDays, IntegrityLevel integrity, bool typedAnswers)
+    private static ConsentNotice SpanishFor(string organizationName, string examTitle, int retentionDays, IntegrityLevel integrity, bool typedAnswers, bool cameraRequired)
     {
         const string pause = "Si {0} deja de funcionar durante el examen, el examen se pausa hasta que vuelva a activarlo, y el tiempo se detiene mientras está en pausa (hasta 10 minutos en total, o la mitad del tiempo del examen si eso es menos; después, el tiempo sigue corriendo). Su tiempo empieza cuando la IA examinadora hace la primera pregunta.";
         var paragraphs = new List<string>
@@ -521,19 +545,29 @@ public sealed record ConsentNotice(string Title, IReadOnlyList<string> Paragraph
             [
                 "Cámara: este examen usa su cámara. Su navegador le pedirá permiso. La imagen de la cámara se analiza solo en su propio dispositivo. No se graba, guarda ni envía ningún video, foto, captura de pantalla, audio ni imagen de su rostro, y los datos faciales que se usan para las comprobaciones se mantienen en la memoria de su navegador y se descartan cuando termina el examen.",
                 "Qué se envía y se conserva de la cámara: solo notas breves de eventos, cada una con un tipo, una hora de inicio y de fin, un nivel de confianza y una frase sencilla, por ejemplo \"no hubo un rostro a la vista durante 12 segundos\", \"apareció un segundo rostro\", \"miró hacia la izquierda durante 8 segundos\", \"movimientos de los ojos como si leyera algo fuera de la pantalla\" o \"no se usó la cámara\". El dispositivo también comprueba que el mismo rostro siga frente a la cámara; si pudo haber cambiado, se envía una nota que lo indica, como las demás, pero los datos faciales usados para la comprobación nunca salen de su dispositivo. Las miradas breves hacia otro lado mientras piensa se anotan como algo normal. No se saca ninguna conclusión sobre sus emociones, su estado de ánimo ni su honestidad: la cámara no se usa para juzgar nada de eso.",
-                "Las notas de la cámara son para que su docente las lea junto con sus respuestas, como evidencia de baja confianza, nunca un reprobado automático. La cámara debe estar encendida para presentar este examen: sin ella, el examen no puede comenzar, y se pausa si la cámara deja de funcionar.",
+                "Las notas de la cámara son para que su docente las lea junto con sus respuestas, como evidencia de baja confianza, nunca un reprobado automático. "
+                + (cameraRequired
+                    ? "La cámara debe estar encendida para presentar este examen: sin ella, el examen no puede comenzar, y se pausa si la cámara deja de funcionar."
+                    : "Puede presentar este examen sin cámara: si no tiene una, o no se puede abrir o deja de funcionar, el examen continúa y solo se conserva la nota neutral \"no se usó la cámara\"."),
             ]);
         }
         paragraphs.Add(typedAnswers
             ? "Su docente le ha dado una adaptación: usted escribe sus respuestas en lugar de decirlas. La IA examinadora sigue diciendo cada pregunta en voz alta y la muestra en pantalla. "
-              + "Su cámara debe estar encendida durante todo el examen, con la misma comprobación de contacto visual que el resto de estudiantes, salvo que también tenga la adaptación de contacto visual. No se usa su micrófono. "
+              + (cameraRequired
+                  ? "Su cámara debe estar encendida durante todo el examen, con la misma comprobación de contacto visual que el resto de estudiantes, salvo que también tenga la adaptación de contacto visual. No se usa su micrófono. "
+                  : "Si tiene cámara, se usa, con la misma comprobación de contacto visual que el resto de estudiantes, salvo que también tenga la adaptación de contacto visual. No se usa su micrófono. ")
               + "Cada respuesta se conserva tal como la escribió, y pegar texto en el cuadro de respuesta se anota para que su docente lo revise (nunca se bloquea ni es un reprobado automático). "
-              + string.Format(pause, "su cámara")
-            : "Este examen es hablado, y su micrófono y su cámara deben estar encendidos durante todo el examen. La IA examinadora dice las preguntas y usted responde en voz alta; no hay respuestas escritas. "
+              + (cameraRequired
+                  ? string.Format(pause, "su cámara")
+                  : "Sin cámara, o si deja de funcionar, el examen continúa. Su tiempo empieza cuando la IA examinadora hace la primera pregunta.")
+            : (cameraRequired
+                  ? "Este examen es hablado, y su micrófono y su cámara deben estar encendidos durante todo el examen. "
+                  : "Este examen es hablado, y su micrófono debe estar encendido durante todo el examen; su cámara se usa si tiene una, y el examen continúa sin ella. ")
+              + "La IA examinadora dice las preguntas y usted responde en voz alta; no hay respuestas escritas. "
               + "El audio de su micrófono se transmite a un servicio de voz a texto para hacer una transcripción, y el audio en sí no se graba ni se conserva. "
               + "Lo que se conserva es la transcripción (con el nivel de confianza del reconocimiento), cómo se habló (ritmo, pausas, titubeos y si se oyó más de una voz) y lo que usted confirma. "
               + "Notas como \"se oyó una segunda voz\" son para que su docente las lea como evidencia débil, nunca un reprobado automático. "
-              + string.Format(pause, "su micrófono o su cámara"));
+              + string.Format(pause, cameraRequired ? "su micrófono o su cámara" : "su micrófono"));
         return new ConsentNotice("Antes de comenzar", paragraphs);
     }
 

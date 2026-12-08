@@ -494,6 +494,8 @@
                 backchannelMs = Settings.BackchannelMs,
                 // Typed answers (GAD-T260): the examiner and the camera without a microphone.
                 typed = TypedAnswers,
+                // Whether a camera problem pauses the exam (GAD-T1046); when optional only the microphone does.
+                cameraRequired = Gadfly.Server.Integrity.CameraPolicy.Required(Config),
                 // Per-exam language and vocabulary hints (GAD-T357, GAD-T358): computed here, on the server, from the exam
                 // itself; VoiceHubFilter refuses a StartSession call that asks for anything else.
                 language,

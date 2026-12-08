@@ -257,10 +257,10 @@ async function start() {
             denied ? "The microphone was not allowed." : "The microphone could not be opened.", s);
     }
 
-    // 1b. The camera is required too (GAD-T239): no camera, no exam.
+    // 1b. The camera, required only when the server says so (GAD-T239, GAD-T1046): otherwise the exam goes on without one.
     const camera = await startSelfView(s);
     if (S !== s || !s.running) return;
-    if (camera !== "on") {
+    if (camera !== "on" && s.cfg.cameraRequired) {
         return fail(camera === "denied" ? "camera-denied" : "camera",
             camera === "denied" ? "The camera was not allowed." : "The camera could not be opened.", s);
     }
@@ -536,7 +536,8 @@ function watchVisibility(s) {
         const micDead = s.mic && s.mic.stream && !s.mic.stream.getAudioTracks().some((t) => t.readyState === "live");
         const cameraDead = s.selfStream && !s.selfStream.getVideoTracks().some((t) => t.readyState === "live");
         if (micDead) fail("mic-lost", "The microphone stopped working.", s);
-        else if (cameraDead) fail("camera-lost", "The camera stopped working.", s);
+        else if (cameraDead && s.cfg.cameraRequired) fail("camera-lost", "The camera stopped working.", s);
+        else if (cameraDead) stopSelfView(s, "unavailable");
     };
     document.addEventListener("visibilitychange", s.onVisibility);
 }
@@ -1841,7 +1842,8 @@ async function startSelfView(s) {
         s.selfStream = stream;
         video.srcObject = stream;
         try { await video.play(); } catch { }
-        watchTracks(s, stream, "camera-lost", "The camera stopped working.");
+        if (s.cfg.cameraRequired) watchTracks(s, stream, "camera-lost", "The camera stopped working.");
+        else stream.getTracks().forEach((t) => t.addEventListener("ended", () => { if (S === s && s.running && s.selfStream === stream) stopSelfView(s, "unavailable"); }));
         selfState(s, "on");
         return "on";
     } catch (err) {
