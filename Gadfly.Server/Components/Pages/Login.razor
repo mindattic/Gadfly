@@ -9,7 +9,12 @@
 <section class="auth-card" aria-labelledby="login-heading">
     <h1 id="login-heading">Gadfly <span>Exams</span></h1>
     <p class="subtitle">Show what you understand, in your own words.</p>
-    @if (Reset == "sent")
+    @if (Expired == 1)
+    {
+        @* GAD-T1044: the form had gone stale (an old tab, or another sign-in since), so nothing was checked. *@
+        <p role="status">This sign-in page had expired. Please sign in again.</p>
+    }
+    else if (Reset == "sent")
     {
         <p role="status">If an account matches, we've emailed a password-reset link.</p>
     }
@@ -30,6 +35,7 @@
 @code {
     [SupplyParameterFromQuery] public string? ReturnUrl { get; set; }
     [SupplyParameterFromQuery] public int Error { get; set; }
+    [SupplyParameterFromQuery] public int Expired { get; set; }
     [SupplyParameterFromQuery] public string? Reset { get; set; }
     [SupplyParameterFromQuery] public string? Invite { get; set; }
 }

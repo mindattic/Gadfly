@@ -164,6 +164,7 @@ app.UseMindAtticAuthentication();   // authn + authz + forced steps (change pass
 app.UseGadflySecurityHeaders();   // CSP and the rest of the security headers for every other page (GAD-T385)
 app.UseRateLimiter();
 app.UseAntiforgery();
+app.UseStaleSignInFormRedirect();   // a stale sign-in form returns to sign-in, not a bare 400 page (GAD-T1044)
 
 GadflyEndpoints.Map(app);
 Gadfly.Server.Localization.LocalizationSetup.MapUiStrings(app);   // UI strings for scripts (GAD-T543)
