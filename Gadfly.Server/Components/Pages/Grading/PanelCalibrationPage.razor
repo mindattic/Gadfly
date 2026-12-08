@@ -54,6 +54,48 @@ else
         }
     </section>
 
+    @* GAD-T1061: each non-English language the exam offers has its own calibration, which is what releases that language's attempts. *@
+    @if (languages.Count > 0)
+    {
+        <section class="gr-section">
+            <h2>Calibration by language</h2>
+            <p>An attempt taken in a language other than English is held for instructor review, and every grade the panel gives it is flagged, because the panel reads those answers against an English rubric. A language's attempts are released from that hold only while this exam has a calibration in that language that was built here from double-marked answers, met every threshold and has not expired. A person still approves every grade either way.</p>
+            @foreach (var l in languages)
+            {
+                var name = Gadfly.Engine.ExamLanguage.EnglishName(l.Tag);
+                <h3>@name</h3>
+                @if (l.Status is not { } ls)
+                {
+                    <p>No @name calibration is recorded: @name attempts stay held for review.</p>
+                }
+                else
+                {
+                    <p>@(Releases(ls)
+                        ? $"Accepted and current: new {name} attempts are not held for review, and the panel's grades for them are not flagged as uncalibrated."
+                        : ls.Expired ? $"Expired ({string.Join("; ", ls.ExpiryReasons)}): {name} attempts are held for review again until it is re-run."
+                        : ls.Effective ? $"Recorded from levels posted through the API, which does not release the hold: {name} attempts stay held for review until a calibration is recorded here from double-marked answers."
+                        : $"Did not meet the thresholds: {name} attempts stay held for review.")</p>
+                    <div class="gr-summary">
+                        <div><span class="hint">Recorded</span>@AdminDbWhen(ls.At) · @(ls.Source == PanelCalibrationService.SourceDoubleMarking ? "from in-app double marking" : "from levels posted through the API")</div>
+                        <div><span class="hint">Answers</span>@ls.Report.Items</div>
+                        <div><span class="hint">Panel-human QWK</span>@Num(ls.Report.PanelHumanQwk) (human-human @Num(ls.Report.HumanHumanQwk))</div>
+                        <div><span class="hint">SMD</span>@Num(ls.Report.Smd)</div>
+                        <div><span class="hint">Models covered</span>@PanelModelSet.Describe(ls.Models)</div>
+                    </div>
+                    @if (ls.Report.Failures.Count > 0)
+                    {
+                        <ul class="gr-flags">@foreach (var f in ls.Report.Failures) { <li>@f</li> }</ul>
+                    }
+                }
+                <div class="gr-actions">
+                    <button type="button" disabled="@busy" @onclick="() => RecordLanguageAsync(l.Tag)">Record the @name calibration</button>
+                    <span class="hint">Uses only the double-marked answers of attempts taken in @name. Needs the permission to approve grading-policy changes.</span>
+                </div>
+            }
+            <p class="hint">Attempts already held stay held until a person reviews them; a calibration changes what happens to attempts started after it. A calibration built from mock panel grades is never accepted.</p>
+        </section>
+    }
+
     <section class="gr-section">
         <h2>Settings for this exam</h2>
         <div class="gr-form-row">
@@ -178,6 +220,7 @@ else
     private PanelCalibrationStatus? status;
     private DoubleMarkingSummary? summary;
     private IReadOnlyDictionary<string, string>? currentModels;
+    private IReadOnlyList<LanguageCalibration> languages = [];
     private string examTitle = "";
     private string grouping = "";
     private Gadfly.Server.Analytics.FairnessGrouping? byLanguage;
@@ -188,22 +231,33 @@ else
     protected override Task OnParametersSetAsync() => LoadAsync();
 
     private sealed record Loaded(ExamPanelSettings? Settings, string Title, PanelCalibrationStatus? Status, DoubleMarkingSummary? Summary,
-        IReadOnlyDictionary<string, string>? Models, int RecheckDays);
+        IReadOnlyDictionary<string, string>? Models, int RecheckDays, IReadOnlyList<LanguageCalibration> Languages);
+
+    /// <summary>One non-English language the exam offers and its calibration, if any (GAD-T1061).</summary>
+    private sealed record LanguageCalibration(string Tag, PanelCalibrationStatus? Status);
+
+    /// <summary>What PanelCalibrationService.LanguageReleasedAsync asks of a calibration; a mock panel never has an accepted one.</summary>
+    private static bool Releases(PanelCalibrationStatus s) => s is { Effective: true, Source: PanelCalibrationService.SourceDoubleMarking };
 
     private async Task LoadAsync()
     {
         var l = await PanelDb.RunAsync(Scopes, Tenant, async sp =>
         {
             var s = await sp.GetRequiredService<PanelGovernanceService>().SettingsAsync(ExamId);
-            if (s is null) return new Loaded(null, "", null, null, null, 0);
-            var title = await sp.GetRequiredService<Gadfly.Server.Data.GadflyDbContext>().Exams
-                .Where(e => e.Id == ExamId && e.OrganizationId == Tenant.OrganizationId).Select(e => e.Title).FirstOrDefaultAsync() ?? "";
-            var c = await sp.GetRequiredService<PanelCalibrationService>().StatusAsync(ExamId);
+            if (s is null) return new Loaded(null, "", null, null, null, 0, []);
+            var exam = await sp.GetRequiredService<Gadfly.Server.Data.GadflyDbContext>().Exams
+                .Where(e => e.Id == ExamId && e.OrganizationId == Tenant.OrganizationId).Select(e => new { e.Title, e.Languages }).FirstOrDefaultAsync();
+            var title = exam?.Title ?? "";
+            var calibrations = sp.GetRequiredService<PanelCalibrationService>();
+            var c = await calibrations.StatusAsync(ExamId);
+            var perLanguage = new List<LanguageCalibration>();
+            foreach (var tag in Gadfly.Server.Translation.ExamLanguageService.Offered(exam?.Languages).Where(t => !Gadfly.Engine.ExamLanguage.IsEnglish(t)))
+                perLanguage.Add(new LanguageCalibration(tag, await calibrations.LanguageStatusAsync(ExamId, tag)));
             var d = await sp.GetRequiredService<DoubleMarkingService>().SummaryAsync(ExamId, byLanguage is null ? grouping : null, byLanguage: byLanguage);
             return new Loaded(s, title, c, d, sp.GetRequiredService<PanelModelInventory>().Current,
-                PanelCalibrationService.RecheckDays(sp.GetRequiredService<IConfiguration>()));
+                PanelCalibrationService.RecheckDays(sp.GetRequiredService<IConfiguration>()), perLanguage);
         });
-        (settings, examTitle, status, summary, currentModels, recheckDays) = (l.Settings, l.Title, l.Status, l.Summary, l.Models, l.RecheckDays);
+        (settings, examTitle, status, summary, currentModels, recheckDays, languages) = (l.Settings, l.Title, l.Status, l.Summary, l.Models, l.RecheckDays, l.Languages);
         if (settings is not null) (gate, doubleMarking) = (settings.GateUntilCalibrated, settings.DoubleMarking);
         loaded = true;
     }
@@ -228,6 +282,20 @@ else
         try
         {
             var (r, _) = await PanelDb.RunAsync(Scopes, Tenant, sp => sp.GetRequiredService<DoubleMarkingService>().RecordCalibrationAsync(ExamId));
+            (ok, message) = (r.Ok, r.Message);
+            await LoadAsync();
+        }
+        finally { busy = false; }
+    }
+
+    /// <summary>Records <paramref name="language"/>'s calibration from the double-marked answers of attempts taken in it (GAD-T1061).</summary>
+    private async Task RecordLanguageAsync(string language)
+    {
+        if (busy) return;
+        busy = true;
+        try
+        {
+            var (r, _) = await PanelDb.RunAsync(Scopes, Tenant, sp => sp.GetRequiredService<DoubleMarkingService>().RecordCalibrationAsync(ExamId, default, language));
             (ok, message) = (r.Ok, r.Message);
             await LoadAsync();
         }
