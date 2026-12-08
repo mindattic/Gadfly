@@ -270,11 +270,11 @@ public static class HelpCatalog
             "Reading integrity notes", "What each note means, how weak the evidence is, and why none of it is ever a verdict or part of a grade.",
             "integrity flags gaze camera voice measurements text style tab switch cheating proctoring low confidence"),
         new(HelpTopics.MarkedForReview, "attempts-marked-for-review.md", HelpAudience.Grader, HelpSectionId.TeachingAndGrading,
-            "Attempts marked for instructor review", "Why an attempt is marked (window absences, uncalibrated Korean scores), where you see it, and how to clear it or approve with a note.",
-            "needs instructor review flag marked held window absence explanation cross-lingual uncalibrated korean clear approve note publish"),
+            "Attempts marked for instructor review", "Why an attempt is marked (window absences, non-English scores held until that language is calibrated), where you see it, and how to clear it or approve with a note.",
+            "needs instructor review flag marked held window absence explanation cross-lingual uncalibrated korean spanish calibration clear approve note publish"),
         new(HelpTopics.ExamLanguages, "exams-in-other-languages.md", HelpAudience.Grader, HelpSectionId.TeachingAndGrading,
-            "Exams in English and Korean (for staff)", "Offering languages, approving translated exam texts, second-language speakers, grading a Korean attempt and fairness by language.",
-            "language languages korean english translation machine translation approve draft esl second language primary language fairness calibration"),
+            "Exams in English and Korean (for staff)", "Offering languages, approving translated exam texts, second-language speakers, grading a Korean attempt, fairness by language, and the per-language calibration that lifts the review hold.",
+            "language languages korean spanish english translation machine translation approve draft esl second language primary language fairness calibration hold release"),
 
         // Running your organization
         new(HelpTopics.AdminGuide, "ADMIN_GUIDE.md", HelpAudience.Admin, HelpSectionId.RunningYourOrganization,

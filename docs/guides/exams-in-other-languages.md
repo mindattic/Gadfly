@@ -71,9 +71,15 @@ record.
   reads the language. Translations are never saved with the session or put in any download.
 - **You are not shown the student's primary language.** It is not evidence of understanding and could prime a grade. It is used
   only in aggregate, for the fairness views.
-- **Korean and Spanish attempts are held for a person.** Until a bilingual calibration shows the AI panel agrees with human
-  graders on answers in that language, every non-English attempt is marked **Needs instructor review**, and its AI objective
-  grades are marked cross-lingual and uncalibrated. See [Attempts marked for instructor review](attempts-marked-for-review.md).
+- **Korean and Spanish attempts are held for a person.** Until a calibration shows the AI panel agrees with human graders on
+  answers in that language, every non-English attempt is marked **Needs instructor review**, and its AI objective grades are
+  marked cross-lingual and uncalibrated. See [Attempts marked for instructor review](attempts-marked-for-review.md).
+- **A language's calibration lifts the hold for that language only.** On **Grading > Panel calibration**, the **Calibration by
+  language** section lists each non-English language the exam offers. **Record the calibration** there uses only the
+  double-marked answers of attempts taken in that language. New attempts in that language are released from the hold only
+  while that calibration is accepted, has not expired and was built in the app (levels posted through the API and mock
+  calibrations never release). It expires when the panel's models or the grading prompts change, and the hold returns until
+  it is re-run. Attempts already held stay held, and a person still approves every grade.
 
 ## Fairness by language
 

@@ -11,7 +11,7 @@ purpose. Fill them in from a real session only.
 |---|---|
 | A native Spanish-speaking tester (ideally two people who can also mark, see step 4) | Nobody on the project can judge Spanish wording, accent or recognition errors. |
 | The owner's OK for live spend | Recognition, the examiner's voice and the grading panel only mean something with the real providers. Mock mode (`Gadfly:AiMode=mock`) proves the screens work and nothing else: mock grades never accept a panel. |
-| A switch to lift the hold (GAD-T1058) | Today the hold is unconditional in code, see "Lifting the hold". |
+| A way to lift the hold (GAD-T1058, GAD-T1061) | Built: **Grading > Panel calibration > Calibration by language** records Spanish's calibration, and only that releases Spanish attempts. See "Lifting the hold". |
 
 ## 1. Set-up (no spend)
 
@@ -81,17 +81,30 @@ students shows no figures.
 
 ## Lifting the hold
 
-Every non-English attempt is held for a person in three places, none of which reads a calibration:
+Every non-English attempt is held for a person in three places:
 
 - `SessionOrchestrator.FlagCrossLingual` marks the attempt **Needs instructor review**;
 - `AiObjectiveGrader` adds the `cross-lingual-uncalibrated` flag to each objective grade;
 - `SourceExamRunner` sets `PanelAnswerJudge.CrossLingualReview`, so every judged answer needs human review.
 
-So an accepted Spanish calibration changes what graders are told about the panel but does not release Spanish attempts.
-Lifting the hold needs a code change (GAD-T1058): release an exam's attempts in a language only while that exam has an
-accepted, unexpired calibration made from answers in that language, and keep the hold everywhere else, Korean included.
-Do not lift it by configuration, by hand, or on mock grades. A human still approves every grade before it is published;
-lifting the hold removes the automatic review flag, nothing more.
+Each place asks `PanelCalibrationService.LanguageReleasedAsync` whether the exam's attempts in that language are released.
+The answer is yes only while all of these are true for that exam and that language:
+
+- the calibration was recorded for that language (Spanish), not for the exam as a whole;
+- it was built in the app from the double-marked answers of attempts taken in that language, using **Record the Spanish
+  calibration** under **Grading > Panel calibration > Calibration by language**. Levels posted through the API never release;
+- it was accepted: every threshold in step 4 held;
+- it is unexpired: the panel's models and the grading prompts are the ones it was recorded against. A change of either
+  expires it and the hold returns until it is re-run. Age alone does not expire it (the page only prompts a re-check);
+- the panel is not the mock. A mock panel, or a calibration built from mock grades, is never accepted.
+
+English has no hold. Korean and every other language stay held unless they have a calibration of their own that meets the
+same tests. Recording one needs the permission to approve grading-policy changes. Do not lift the hold by configuration, by
+hand, or on mock grades.
+
+The release applies to attempts that start, change language or are graded while the calibration is current. An attempt
+already held stays held until someone clears it on the review screen. A human still approves every grade before it is
+published; releasing the hold removes the automatic review flag, nothing more.
 
 ## Decision record
 
