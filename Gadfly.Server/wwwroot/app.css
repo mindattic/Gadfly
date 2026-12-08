@@ -1,3 +1,14 @@
+/* Outfit (SIL Open Font License 1.1, fonts/OFL.txt), one variable file per script range, weights 400-700 (GAD-T1074). */
+@font-face {
+    font-family: 'Outfit'; font-style: normal; font-weight: 400 700; font-display: swap;
+    src: url(fonts/outfit-latin-ext.woff2) format('woff2');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+    font-family: 'Outfit'; font-style: normal; font-weight: 400 700; font-display: swap;
+    src: url(fonts/outfit-latin.woff2) format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 /* Gadfly Exams: a neutral, professional shell (GAD-T835). Near-white grounds, slate ink, one restrained blue accent and
    semantic status colours. Light is the default for every visitor, whatever their system setting; the dark variant is
    opt-in through <html data-theme="dark"> (nothing sets it today). Change a colour here, at the token, never in a page
@@ -36,8 +47,8 @@
     /* The coarse-pointer target (44 CSS px): buttons and other controls grow to it on a touch screen. */
     --target-touch: 2.75rem;
     /* Type scale: h1 xl-2xl (fluid), h2 xl, h3 lg, h4 base; body base; hints and table cells sm; badges xs. Everything is
-       set in Outfit (owner request 2026-11-28, GAD-T855), loaded from Google Fonts in App.razor's <head>; the CSP's
-       style-src and font-src allow fonts.googleapis.com / fonts.gstatic.com for it. The system stack remains the
+       set in Outfit (owner request 2026-11-28, GAD-T855), served from fonts/ by the @font-face rules at the top of this
+       sheet (GAD-T1074), so it loads under every page's policy with no request to another site. The system stack remains the
        fallback while the font loads or if it fails. --font-serif is kept as a name other sheets read and points at
        the same sans stack. */
     --font-sans: 'Outfit', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;

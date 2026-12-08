@@ -18,7 +18,7 @@ namespace Gadfly.Server.Platform;
 /// session hub) and the speech/avatar services. <c>style-src 'unsafe-inline'</c> covers the handful of literal
 /// <c>style="…"</c> attributes in the markup (Blazor has no practical way to nonce those); nothing here reaches
 /// script-src, which stays nonce-only. Nothing is loaded from a CDN (GAD-T53, GAD-T57): default-src 'self' covers it,
-/// except the Outfit Google Font (GAD-T855), allowed by name in style-src and font-src.
+/// the Outfit font included: it is served from wwwroot/fonts (GAD-T1074), no longer from Google Fonts.
 /// </remarks>
 public static class SecurityHeadersMiddleware
 {
@@ -27,9 +27,9 @@ public static class SecurityHeadersMiddleware
         // blob: in script-src: an AudioWorklet module is checked against script-src, not worker-src, and the microphone
         // capture loads its worklet from a blob: URL, so without it the exam room's microphone never opens (GAD-T493).
         "script-src 'self' 'wasm-unsafe-eval' blob: 'nonce-{0}'; " +
-        "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; " +
+        "style-src 'self' 'unsafe-inline'; " +
         "img-src 'self' data: blob:; " +
-        "font-src 'self' https://fonts.gstatic.com; " +
+        "font-src 'self'; " +
         "media-src 'self' blob:; " +
         // {1}: the examiner avatar's storage origin when Gadfly:Voice:AvatarModelUrl points off-site (GAD-T493). blob: is the
         // model read back from Cache Storage (model-cache.js, GAD-T698), which the 3D loader fetches.

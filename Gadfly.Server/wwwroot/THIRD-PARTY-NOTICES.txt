@@ -1,7 +1,7 @@
 THIRD-PARTY NOTICES FOR GADFLY EXAMS
 ====================================
 
-Last updated 22 November 2026.
+Last updated 8 December 2026.
 
 Gadfly Exams sends the files below to your browser. Some were written by other people and are used under the
 licences reproduced here. This file covers every file in the site's static folder that is not Gadfly's own code
@@ -34,6 +34,8 @@ Summary
   Avatar model "mpfb.glb" (TalkingHead         assets/avatars/mpfb.glb                          CC0 1.0
     sample made with MPFB / MakeHuman)
   Page-turn sound effects (Freesound)          sounds/page-turn-1.mp3, sounds/page-turn-2.mp3   CC0 1.0
+  Outfit typeface (The Outfit Project Authors) fonts/outfit-latin.woff2,                        OFL-1.1
+                                               fonts/outfit-latin-ext.woff2
 
 None of these files has been modified, except that the MediaPipe face model file was renamed from
 face_landmarker.task to face_landmarker.bin so the web server will serve it, and the MindAttic packages were
@@ -469,3 +471,15 @@ Page-turn sound 1: sounds/page-turn-1.mp3
 Page-turn sound 2: sounds/page-turn-2.mp3
   "Turn Page" by KikeVilaplana, https://freesound.org/people/KikeVilaplana/sounds/511402/ (CC0 1.0)
   SHA-256 87d013ea41b9dfa7b5bb355d699bda41278847685d628235affe89ab879c30cc
+
+==============================================================================================================
+10. Outfit typeface (fonts/outfit-latin.woff2, fonts/outfit-latin-ext.woff2)
+==============================================================================================================
+
+Copyright 2021 The Outfit Project Authors (https://github.com/Outfitio/Outfit-Fonts).
+
+The variable font (weights 400 to 700) as served by Google Fonts, release v15, unmodified, split by Google into
+a Latin and a Latin Extended file. Licensed under the SIL Open Font License, Version 1.1; the full licence text
+is served alongside the font files as fonts/OFL.txt.
+  outfit-latin.woff2      SHA-256 6c18d579fd87c3776be068b762cbc83fde3acb543d49eabd3ade842eb987e887
+  outfit-latin-ext.woff2  SHA-256 0f53d1c03b3918d744a843b5039001ee31695ca1e255e3914188df81beb461e9

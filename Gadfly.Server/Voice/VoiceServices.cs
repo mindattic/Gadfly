@@ -79,9 +79,9 @@ public static class VoiceServices
     }
 
     /// <summary>Paths under wwwroot that never change without a new deploy also changing other things: vendored libraries, the
-    /// avatar models, sounds, and the webcam helper, so a long, immutable cache is safe (GAD-T317). Unfingerprinted
+    /// avatar models, sounds, the webcam helper and the Outfit font files (GAD-T1074), so a long, immutable cache is safe (GAD-T317). Unfingerprinted
     /// feature CSS/JS is left to the default (short, revalidated) caching.</summary>
-    private static readonly string[] LongCachePrefixes = ["/lib/", "/assets/", "/sounds/", "/webcam/"];
+    private static readonly string[] LongCachePrefixes = ["/lib/", "/assets/", "/sounds/", "/webcam/", "/fonts/"];
 
     /// <summary>Static file options that also serve the avatar model (.glb) and ES modules (.mjs), which the default content types
     /// leave out, and cache the vendored/binary paths above for a week instead of the framework's default no-cache (GAD-T317):
