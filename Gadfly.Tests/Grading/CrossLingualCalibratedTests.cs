@@ -72,7 +72,9 @@ public class CrossLingualCalibratedTests
     {
         var (held, heldPrompt) = await Grade(ExamLanguage.Spanish, calibrated: false);
         var (released, releasedPrompt) = await Grade(ExamLanguage.Spanish, calibrated: true);
-        Assert.That(releasedPrompt, Is.EqualTo(heldPrompt));
+        // The grader lists the criteria in a different order on each call, so compare the prompts line by line, unordered.
+        static string[] Lines(string prompt) => [.. prompt.Split('\n').Select(l => l.TrimEnd('\r')).Order(StringComparer.Ordinal)];
+        Assert.That(Lines(releasedPrompt), Is.EqualTo(Lines(heldPrompt)));
         Assert.That(released.Level, Is.EqualTo(held.Level));
         Assert.That(released.Score, Is.EqualTo(held.Score));
         Assert.That(held.ReviewFlags.Except(released.ReviewFlags), Is.EqualTo(new[] { ReviewFlags.CrossLingual }));

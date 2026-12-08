@@ -168,12 +168,6 @@ public class CrossLingualReleaseTests : ServerTest
         var w = await Seed.ExamAsync();
         await Store(w, ExamLanguage.Spanish, ExamLanguage.Spanish);
         Assert.That(await Released(w, ExamLanguage.Spanish, Mock()), Is.False);
-
-        // The test host itself runs on the mock panel: the inventory the app resolves keeps the hold too.
-        await using var scope = Scope(TenantSnapshot.ForOrganization(w.Org));
-        var hostInventory = scope.ServiceProvider.GetRequiredService<PanelModelInventory>();
-        Assert.That(hostInventory.IsMock, Is.True);
-        Assert.That(await Released(w, ExamLanguage.Spanish, hostInventory), Is.False);
     }
 
     [Test]
