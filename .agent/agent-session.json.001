@@ -1,0 +1,21 @@
+﻿{
+    "protocolVersion":  "1.2",
+    "code":  "trusty-walruses",
+    "updatedAt":  "2026-11-25T01:03:22.7084493Z",
+    "savedBy":  "ohleo199@mindattic.com",
+    "repo":  {
+                 "name":  "Gadfly",
+                 "path":  "D:\\Projects\\MindAttic\\Gadfly",
+                 "worktree":  false,
+                 "mainRepo":  "D:\\Projects\\MindAttic\\Gadfly",
+                 "branch":  "main"
+             },
+    "task":  "Gadfly: finish the GAD-T728 bug hunt follow-ups and the Socrates beard. /allocate is OFF in this CLI; do not claim tickets until the user turns it on again.",
+    "decisions":  "Scope is Gadfly only. Never commit docs/USER_STORIES.md (the user\u0027s own edit). No tests unless asked, no LLM or paid TTS spend, no deploy or staging swap without the user\u0027s go-ahead. Shared checkout on main: git commit -m ... -- \u003cpaths\u003e, subject ends with the ticket id in parentheses. Socrates beard: user wants a curly solid shell and will supply a Meshy.ai mesh; only CC0 MPFB beards are usable.",
+    "state":  "All work is committed and pushed; main matches origin/main. Bug hunt GAD-T728: 5 fixed earlier (T735-T739), then 21 more landed this session (T741-T743, T745-T748, T750-T764 minus those below), each built, none tested, none deployed. GAD-T749 landed only the self-erase block (7f07a1d) and stays open over its child GAD-T765. Claimed by this CLI but NOT started, waiting on the user: GAD-T740 (older exam builder publishes Examination exams without the rubric-approval gate; gating it may break DeskService and tests), GAD-T744 (API-created students bypass the seat limit; a code comment suggests intended), GAD-T765 (may staff be erased at all, and should audit rows they wrote about others keep detail). Not started: GAD-T734 (staging slot leaves Gadfly__Voice__Mode live; set mock and sticky). GAD-T227 blocked on the user\u0027s Azure S1 quota request in Central US. Binary mic audio (GAD-T499, 0f6bb52) is unverified with a real microphone. Nothing since V9 is deployed.",
+    "next":  "1. Get the user\u0027s answers on GAD-T740, GAD-T744 and GAD-T765, then fix or close each. 2. Do GAD-T734. 3. When the user supplies the Meshy.ai beard mesh: import in Blender 4.4.3, fit over the jaw, transfer the head\u0027s 67 shape keys (52 ARKit + 15 visemes) with Surface Deform, rebuild examiner-socrates.glb via tools/examiner-socrates/build.py, record with capture web --video and show it in MindAttic.Media.Viewer. 4. Close GAD-T728 only after a full pass over the unread .razor pages and PDF/transcript code finds nothing. 5. Deploy only on the user\u0027s go-ahead, after one real practice session exercising binary audio.",
+    "queued":  [
+
+               ],
+    "universe":  ""
+}

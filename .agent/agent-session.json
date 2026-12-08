@@ -1,8 +1,8 @@
 ﻿{
-    "protocolVersion":  "1.2",
-    "code":  "trusty-walruses",
-    "updatedAt":  "2026-11-25T01:03:22.7084493Z",
-    "savedBy":  "ohleo199@mindattic.com",
+    "protocolVersion":  "1.3",
+    "code":  "fresh-yaks",
+    "updatedAt":  "2026-12-08T04:24:22.6495968Z",
+    "savedBy":  "ryand",
     "repo":  {
                  "name":  "Gadfly",
                  "path":  "D:\\Projects\\MindAttic\\Gadfly",
@@ -10,10 +10,21 @@
                  "mainRepo":  "D:\\Projects\\MindAttic\\Gadfly",
                  "branch":  "main"
              },
-    "task":  "Gadfly: finish the GAD-T728 bug hunt follow-ups and the Socrates beard. /allocate is OFF in this CLI; do not claim tickets until the user turns it on again.",
-    "decisions":  "Scope is Gadfly only. Never commit docs/USER_STORIES.md (the user\u0027s own edit). No tests unless asked, no LLM or paid TTS spend, no deploy or staging swap without the user\u0027s go-ahead. Shared checkout on main: git commit -m ... -- \u003cpaths\u003e, subject ends with the ticket id in parentheses. Socrates beard: user wants a curly solid shell and will supply a Meshy.ai mesh; only CC0 MPFB beards are usable.",
-    "state":  "All work is committed and pushed; main matches origin/main. Bug hunt GAD-T728: 5 fixed earlier (T735-T739), then 21 more landed this session (T741-T743, T745-T748, T750-T764 minus those below), each built, none tested, none deployed. GAD-T749 landed only the self-erase block (7f07a1d) and stays open over its child GAD-T765. Claimed by this CLI but NOT started, waiting on the user: GAD-T740 (older exam builder publishes Examination exams without the rubric-approval gate; gating it may break DeskService and tests), GAD-T744 (API-created students bypass the seat limit; a code comment suggests intended), GAD-T765 (may staff be erased at all, and should audit rows they wrote about others keep detail). Not started: GAD-T734 (staging slot leaves Gadfly__Voice__Mode live; set mock and sticky). GAD-T227 blocked on the user\u0027s Azure S1 quota request in Central US. Binary mic audio (GAD-T499, 0f6bb52) is unverified with a real microphone. Nothing since V9 is deployed.",
-    "next":  "1. Get the user\u0027s answers on GAD-T740, GAD-T744 and GAD-T765, then fix or close each. 2. Do GAD-T734. 3. When the user supplies the Meshy.ai beard mesh: import in Blender 4.4.3, fit over the jaw, transfer the head\u0027s 67 shape keys (52 ARKit + 15 visemes) with Surface Deform, rebuild examiner-socrates.glb via tools/examiner-socrates/build.py, record with capture web --video and show it in MindAttic.Media.Viewer. 4. Close GAD-T728 only after a full pass over the unread .razor pages and PDF/transcript code finds nothing. 5. Deploy only on the user\u0027s go-ahead, after one real practice session exercising binary audio.",
+    "tickets":  [
+                    "GAD-T1034",
+                    "GAD-T664",
+                    "GAD-T614",
+                    "GAD-T1028",
+                    "GAD-T1057",
+                    "GAD-T1058",
+                    "GAD-T1059",
+                    "GAD-T1061",
+                    "GAD-T1062"
+                ],
+    "task":  "Gadfly /allocate run (now off): resume the open pilot tickets once the owner answers the pending decisions; do not claim tickets unless /allocate is turned on again.",
+    "decisions":  "All 9 Gadfly tickets that waited for approval are approved (GAD-T664, T614, T1024, T1037, T1045, T1055, T1056, T1028, T1043). Approval is not an OK for paid LLM or speech spend: mock mode only. ElevenLabs stays the default examiner voice; Gemini 4 Live stays an opt-in preview tier (GAD-T1034). Rewriting milestone MS-7 checks is the owner\u0027s to do (an agent attempt was blocked). No production DB writes without the owner\u0027s explicit OK.",
+    "state":  "main is pushed at fcaba37. Closed: GAD-T1034 (b41c44e), GAD-T1059 (dce9ba6, docs/SPANISH_VALIDATION.md), GAD-T1062 (fcaba37, USER_STORIES log). GAD-T1058 landed as 93748ff but stays open until its child GAD-T1061 (calibration page button, docs, tests) is done. GAD-T1028: R:\\Apps\\Gadfly\\Gadfly.Server.exe is deployed, ticket open because MS-7 check #2 still targets R:\\MindAttic\\Apps\\Gadfly\\Release\\Gadfly.Server.exe. GAD-T664 and its task GAD-T1057 open and unstarted (T1057 released to the queue). GAD-T614 open: needs a native Spanish tester, a second marker and a spend OK. docs/USER_STORIES.md regenerates on every ticket change and is dirty again.",
+    "next":  "1. Owner: retarget MS-7 check #2 (tickets milestone check add MS-7 --kind exists --description \"Local pilot host deployed\" --repo Gadfly --target \"R:\\Apps\\Gadfly\\Gadfly.Server.exe\"; tickets milestone check remove MS-7 2), then close GAD-T1028. 2. Owner: decide whether live org Gadfly Classroom is the demo org and OK production write access for GAD-T1057. 3. Work GAD-T1061, then close GAD-T1058 with --ref 93748ff74fe1348d1a68e78d2c221c58c09925df. 4. Owner: add the Gemini key on the Hetzner host or the Gemini tier throws on the live site.",
     "queued":  [
 
                ],
