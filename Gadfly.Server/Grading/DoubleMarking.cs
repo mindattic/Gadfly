@@ -257,17 +257,27 @@ public sealed class DoubleMarkingService(GadflyDbContext db, ITenantContext tena
     }
 
     /// <summary>Records the double-marked set as the exam's calibration (needs ApproveGradingPolicyChange, checked by the calibration service).</summary>
-    public async Task<(GradingResult Result, CalibrationReport? Report)> RecordCalibrationAsync(Guid examId, CancellationToken ct = default)
+    /// <param name="language">An exam language (GAD-T1058): only the answers of attempts taken in it are used, and the result is
+    /// recorded as that language's calibration beside the exam's own. It is what releases that language's attempts from the
+    /// cross-lingual review hold while it stays accepted and unexpired.</param>
+    public async Task<(GradingResult Result, CalibrationReport? Report)> RecordCalibrationAsync(Guid examId, CancellationToken ct = default, string? language = null)
     {
         if (tenant.OrganizationId is not { } org) return (GradingResult.Fail("No active organization."), null);
         var sessions = await EndedSessionsAsync(org, examId, ct);
+        language = string.IsNullOrWhiteSpace(language) ? null : Gadfly.Engine.ExamLanguage.Normalize(language);
+        if (language is not null)
+        {
+            var inLanguage = (await db.ExamSessions.AsNoTracking().Where(s => s.OrganizationId == org && s.ExamId == examId && s.Language == language)
+                .Select(s => s.Id).ToListAsync(ct)).ToHashSet();
+            sessions = sessions.Where(s => inLanguage.Contains(s.Id)).ToList();
+        }
         // GAD-T480: the calibration is recorded against the models the panel runs now, so only answers those models graded count.
         // GAD-T484: and under the grading prompts it uses now, since the calibration also records the prompt-set version.
         var (items, otherModels, otherPrompts) = await ItemsAsync(org, examId, sessions, currentModelsOnly: true, ct);
         if (items.Count == 0)
-            return (GradingResult.Fail(StaleRefusal(otherModels, otherPrompts)), null);
+            return (GradingResult.Fail((language is null ? "" : $"{Gadfly.Engine.ExamLanguage.EnglishName(language)} attempts only: ") + StaleRefusal(otherModels, otherPrompts)), null);
         return await calibration.EvaluateAsync(examId, null, items.Select(i => i.ToCalibration()).ToList(), ct,
-            PanelCalibrationService.SourceDoubleMarking, fromMockGrades: items.Any(i => i.Mock));
+            PanelCalibrationService.SourceDoubleMarking, fromMockGrades: items.Any(i => i.Mock), language: language);
     }
 
     // ------------------------------------------------------------------ helpers

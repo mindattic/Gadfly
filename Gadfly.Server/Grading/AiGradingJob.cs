@@ -82,12 +82,17 @@ public sealed class AiGradingJob(GadflyDbContext db, ISocraticVotingClient panel
         var grader = new AiObjectiveGrader(Gadfly.Socrates.Mock.PanelPin.For(panel, session.AiMode));
         var lastAttempt = job.Attempts >= job.MaxAttempts;
         var i = 0;
+        bool? crossLingualCalibrated = null;
         foreach (var objective in objectives)
         {
             i++;
             if (done.Contains(objective.Id)) continue;
             await progress.ReportAsync((double)(i - 1) / objectives.Count, $"Grading {objective.Title}", ct);
             var input = await GradingInputs.BuildInputAsync(db, session, exam, objective, responses, policy.AllowAssistedEvidence, ct);
+            // GAD-T1058: a non-English attempt's grades carry the cross-lingual review flag unless the exam has an accepted, unexpired
+            // calibration built from double-marked answers in that language (read once per run, when the first objective is graded).
+            crossLingualCalibrated ??= await PanelCalibrationService.LanguageReleasedAsync(db, exam.OrganizationId, exam.Id, session.Language, models, now, ct);
+            input = input with { CrossLingualCalibrated = crossLingualCalibrated.Value };
             var result = await grader.GradeAsync(input, ct);
             if (result.PanelFailed && !lastAttempt)
                 throw new InvalidOperationException($"The AI panel returned no valid evaluation for '{objective.Title}'; retrying.");

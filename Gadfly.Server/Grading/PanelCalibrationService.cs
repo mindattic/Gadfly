@@ -1,4 +1,5 @@
 using Gadfly.Assessment;
+using Gadfly.Engine;
 using Gadfly.Server.Data;
 using Gadfly.Server.Tenancy;
 using Gadfly.Socrates;
@@ -21,6 +22,11 @@ public sealed record PanelCalibrationStatus(Guid ExamId, string Panel, bool Acce
     public int GradingPromptVersion { get; init; } = 1;
     /// <summary>"api" (levels posted from outside) or "double-marking" (built in the app from blind second marks, GAD-T428).</summary>
     public string Source { get; init; } = PanelCalibrationService.SourceApi;
+    /// <summary>
+    /// The exam language every answer of the set was given in (GAD-T1058); null for the exam's own calibration, whose set is not
+    /// limited to one language. Only a calibration with a language can release that language's attempts from the cross-lingual hold.
+    /// </summary>
+    public string? Language { get; init; }
     /// <summary>The calibration no longer describes the panel: its models changed (or were never recorded).</summary>
     public bool Expired { get; init; }
     public IReadOnlyList<string> ExpiryReasons { get; init; } = [];
@@ -81,6 +87,13 @@ public sealed class PanelCalibrationService(GadflyDbContext db, ITenantContext t
     public const string SourceApi = "api";
     public const string SourceDoubleMarking = "double-marking";
 
+    /// <summary>
+    /// The audit entity id a calibration is kept under: the exam id for the exam's own calibration, "examId:language" for the
+    /// calibration of one exam language (GAD-T1058), so recording one never replaces the other.
+    /// </summary>
+    public static string EntityIdFor(Guid examId, string? language) =>
+        string.IsNullOrWhiteSpace(language) ? examId.ToString() : $"{examId}:{ExamLanguage.Normalize(language)}";
+
     /// <summary>Days after which a calibration (and the bias probes) should be re-run: a prompt only, nothing runs by itself (GAD-T429).</summary>
     public static int RecheckDays(IConfiguration config) => Math.Clamp(config.GetValue("Gadfly:Grading:RecalibrateAfterDays", 180), 7, 3650);
 
@@ -100,10 +113,11 @@ public sealed class PanelCalibrationService(GadflyDbContext db, ITenantContext t
     /// <paramref name="currentModels"/>: it is expired when any member's model id differs, a member joined or left, or the
     /// calibration predates model recording (GAD-T429). Null <paramref name="currentModels"/> skips the check.
     /// </summary>
+    /// <param name="language">An exam language: reads that language's calibration instead of the exam's own (GAD-T1058).</param>
     public static async Task<PanelCalibrationStatus?> LatestAsync(GadflyDbContext db, Guid organizationId, Guid examId,
-        IReadOnlyDictionary<string, string>? currentModels, DateTimeOffset now, int recheckDays, CancellationToken ct)
+        IReadOnlyDictionary<string, string>? currentModels, DateTimeOffset now, int recheckDays, CancellationToken ct, string? language = null)
     {
-        var id = examId.ToString();
+        var id = EntityIdFor(examId, language);
         var row = await db.AuditEvents.AsNoTracking()
             .Where(a => a.OrganizationId == organizationId && a.Action == EvaluatedAction && a.EntityType == EntityType && a.EntityId == id)
             .OrderByDescending(a => a.At).ThenByDescending(a => a.Id).FirstOrDefaultAsync(ct);
@@ -117,9 +131,34 @@ public sealed class PanelCalibrationService(GadflyDbContext db, ITenantContext t
         return new PanelCalibrationStatus(examId, stored.Panel, stored.Report.Accepted, stored.Report, row.At, row.ActorUserId)
         {
             Models = stored.Models, GradingPromptVersion = stored.GradingPromptVersion ?? 1,
-            Source = stored.Source ?? SourceApi, Expired = reasons.Count > 0, ExpiryReasons = reasons,
+            Source = stored.Source ?? SourceApi, Language = stored.Language, Expired = reasons.Count > 0, ExpiryReasons = reasons,
             RecheckDue = now - row.At > TimeSpan.FromDays(recheckDays),
         };
+    }
+
+    /// <summary>
+    /// Whether an exam's attempts in <paramref name="language"/> are released from the cross-lingual review hold (GAD-T1058;
+    /// docs/SPANISH_VALIDATION.md, "Lifting the hold"): only while the exam has a calibration of that language that was built in
+    /// the app from double-marked answers in it, was accepted, and still covers the models and grading prompts the panel uses now.
+    /// Never for English (there is no hold), never while the panel is the mock (a mock calibration is never accepted either), and
+    /// never when the panel's models are unknown. Age alone does not expire a calibration (RecheckDue is a prompt, as for the gate).
+    /// It removes the automatic review flag, nothing more: a human still approves every grade.
+    /// </summary>
+    public static async Task<bool> LanguageReleasedAsync(GadflyDbContext db, Guid organizationId, Guid examId, string? language,
+        PanelModelInventory? models, DateTimeOffset now, CancellationToken ct)
+    {
+        if (ExamLanguage.IsEnglish(language) || models is null || models.IsMock || models.Current is not { } current) return false;
+        var tag = ExamLanguage.Normalize(language);
+        var calibration = await LatestAsync(db, organizationId, examId, current, now, recheckDays: 3650, ct, tag);
+        return calibration is { Effective: true, Source: SourceDoubleMarking } && calibration.Language == tag;
+    }
+
+    /// <summary>The calibration of one exam language, for the calibration page; null when none was recorded (GAD-T1058).</summary>
+    public async Task<PanelCalibrationStatus?> LanguageStatusAsync(Guid examId, string language, CancellationToken ct = default)
+    {
+        if (tenant.OrganizationId is not { } org || !Can(Permission.ViewTranscripts)) return null;
+        if (!await db.Exams.AsNoTracking().AnyAsync(e => e.Id == examId && e.OrganizationId == org, ct)) return null;
+        return await LatestAsync(db, org, examId, models.Current, clock.GetUtcNow(), RecheckDays(config), ct, language);
     }
 
     /// <summary>
@@ -127,10 +166,14 @@ public sealed class PanelCalibrationService(GadflyDbContext db, ITenantContext t
     /// threshold holds; a failing set is recorded too (it replaces any earlier acceptance, since the panel no longer
     /// meets the rules on the latest evidence). The model id of every panel member is recorded with it (GAD-T429); a
     /// calibration of the mock panel, or built from mock grades, is never accepted. Needs <see cref="Permission.ApproveGradingPolicyChange"/>.
+    /// With <paramref name="language"/> the set is one exam language's (every answer given in it, the caller's promise) and is kept
+    /// beside the exam's own calibration, not in its place (GAD-T1058).
     /// </summary>
     public async Task<(GradingResult Result, CalibrationReport? Report)> EvaluateAsync(Guid examId, string? panel, IReadOnlyList<CalibrationItem> items, CancellationToken ct = default,
-        string source = SourceApi, bool fromMockGrades = false)
+        string source = SourceApi, bool fromMockGrades = false, string? language = null)
     {
+        language = string.IsNullOrWhiteSpace(language) ? null : ExamLanguage.Normalize(language);
+        var scope = language is null ? "this exam" : $"this exam's {ExamLanguage.EnglishName(language)} answers";
         var now = clock.GetUtcNow();
         if (tenant.OrganizationId is not { } org) return (GradingResult.Fail("No active organization."), null);
         if (!Can(Permission.ApproveGradingPolicyChange))
@@ -156,18 +199,18 @@ public sealed class PanelCalibrationService(GadflyDbContext db, ITenantContext t
                 Failures = [.. report.Failures, "The panel levels come from the mock panel, which is not an AI evaluation: a mock calibration never accepts a panel."],
             };
 
-        GradingAudit.Add(db, org, Actor, EvaluatedAction, EntityType, examId.ToString(), null, now,
-            after: new StoredCalibration(panel, report, current, source, AiObjectiveGrader.PromptVersion),
-            reason: report.Accepted ? $"The panel meets the calibration thresholds for this exam ({PanelModelSet.Describe(current)})." : string.Join(" ", report.Failures));
+        GradingAudit.Add(db, org, Actor, EvaluatedAction, EntityType, EntityIdFor(examId, language), null, now,
+            after: new StoredCalibration(panel, report, current, source, AiObjectiveGrader.PromptVersion, language),
+            reason: report.Accepted ? $"The panel meets the calibration thresholds for {scope} ({PanelModelSet.Describe(current)})." : string.Join(" ", report.Failures));
         await db.SaveChangesAsync(ct);
         return (report.Accepted
-            ? GradingResult.Done($"Panel accepted for this exam: QWK {report.PanelHumanQwk:0.00} (human-human {report.HumanHumanQwk:0.00}), SMD {report.Smd:0.00}, {report.Items} answers. " +
+            ? GradingResult.Done($"Panel accepted for {scope}: QWK {report.PanelHumanQwk:0.00} (human-human {report.HumanHumanQwk:0.00}), SMD {report.Smd:0.00}, {report.Items} answers. " +
                                  $"Recorded against {PanelModelSet.Describe(current)} and grading prompts version {AiObjectiveGrader.PromptVersion}; it expires if any of these models or the grading prompts change.")
-            : GradingResult.Fail("Panel not accepted for this exam. " + string.Join(" ", report.Failures)), report);
+            : GradingResult.Fail($"Panel not accepted for {scope}. " + string.Join(" ", report.Failures)), report);
     }
 
     private sealed record StoredCalibration(string Panel, CalibrationReport Report, IReadOnlyDictionary<string, string>? Models = null, string? Source = null,
-        int? GradingPromptVersion = null);
+        int? GradingPromptVersion = null, string? Language = null);
 }
 
 /// <summary>

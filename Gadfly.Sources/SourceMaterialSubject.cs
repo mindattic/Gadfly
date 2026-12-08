@@ -30,12 +30,20 @@ public sealed class SourceMaterialSubject : ISubjectMatter
     /// <summary>The attempt's languages (GAD-T534). The source material, concept map and rubric stay in their own language.</summary>
     public AttemptLanguage Language { get; init; } = AttemptLanguage.Default;
 
+    /// <summary>
+    /// The exam has an accepted, unexpired, non-mock panel calibration built from double-marked answers in the attempt's exam
+    /// language (GAD-T1058): a non-English attempt's judgments are then not all sent to a human (<see cref="PanelAnswerJudge.CrossLingualReview"/>).
+    /// False (the default) keeps the hold.
+    /// </summary>
+    public bool CrossLingualCalibrated { get; init; }
+
     /// <summary>This subject for an attempt in <paramref name="language"/>: the same map, rubrics and retrieval.</summary>
-    public SourceMaterialSubject ForLanguage(AttemptLanguage language) =>
-        language == Language ? this : new SourceMaterialSubject(Title, _map, _rubrics.Values.ToList(), Retriever)
+    public SourceMaterialSubject ForLanguage(AttemptLanguage language, bool crossLingualCalibrated = false) =>
+        language == Language && crossLingualCalibrated == CrossLingualCalibrated ? this : new SourceMaterialSubject(Title, _map, _rubrics.Values.ToList(), Retriever)
         {
             GroundingPassages = GroundingPassages,
             Language = language,
+            CrossLingualCalibrated = crossLingualCalibrated,
         };
     public GroundingRetriever Retriever { get; }
     public ConceptMap Map => _map;

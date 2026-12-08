@@ -56,7 +56,8 @@ public sealed class SourceExamEngine
         _judge = new PanelAnswerJudge(panel, _prompts)
         {
             ContentView = subject.Language.IsNonNative,
-            CrossLingualReview = subject.Language.Exam != ExamLanguage.English,
+            // GAD-T1058: released only while the exam has an accepted, unexpired calibration in that language.
+            CrossLingualReview = subject.Language.Exam != ExamLanguage.English && !subject.CrossLingualCalibrated,
         };
         _claims = new ClaimAnalyzer(panel, _prompts);
         _style = new TextStyleAssessor(panel, _prompts);

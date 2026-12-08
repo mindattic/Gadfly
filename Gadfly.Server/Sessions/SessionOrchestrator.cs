@@ -251,7 +251,7 @@ public sealed partial class SessionOrchestrator(
             ClientInfo = clientInfo is { Length: > 500 } ci ? ci[..500] : clientInfo,
             AiMode = ServerAiMode,
         };
-        FlagCrossLingual(session, now);
+        FlagCrossLingual(session, now, await CrossLingualReleasedAsync(scope.ServiceProvider, db, organizationId, exam.Id, examLanguage, now, ct));
         db.ExamSessions.Add(session);
         try { await db.SaveChangesAsync(ct); }
         catch (DbUpdateException)
@@ -291,10 +291,21 @@ public sealed partial class SessionOrchestrator(
     public const string CrossLingualReviewReason =
         "Exam taken in another language than its rubric: a human approves every score until bilingual calibration shows the AI panel agrees with human graders.";
 
-    /// <summary>A non-English attempt is marked for instructor review (its results are kept; nothing is decided automatically).</summary>
-    private static void FlagCrossLingual(ExamSession session, DateTimeOffset now)
+    /// <summary>
+    /// Whether the exam's attempts in <paramref name="language"/> are released from the cross-lingual hold (GAD-T1058): only while the
+    /// exam has an accepted, unexpired, non-mock calibration built from double-marked answers in that language.
+    /// </summary>
+    private static Task<bool> CrossLingualReleasedAsync(IServiceProvider services, GadflyDbContext db, Guid organizationId, Guid examId, string? language,
+        DateTimeOffset now, CancellationToken ct) =>
+        Grading.PanelCalibrationService.LanguageReleasedAsync(db, organizationId, examId, language, services.GetService<Grading.PanelModelInventory>(), now, ct);
+
+    /// <summary>
+    /// A non-English attempt is marked for instructor review (its results are kept; nothing is decided automatically), unless
+    /// <paramref name="released"/>: the exam has a calibration in that language (GAD-T1058), so the automatic mark is not set.
+    /// </summary>
+    private static void FlagCrossLingual(ExamSession session, DateTimeOffset now, bool released)
     {
-        if (ExamLanguage.IsEnglish(session.Language))
+        if (released || ExamLanguage.IsEnglish(session.Language))
         {
             if (session.ReviewReason == CrossLingualReviewReason)
             {
@@ -326,7 +337,8 @@ public sealed partial class SessionOrchestrator(
             throw new SessionRefusedException(new StudentText("refusal.languageFixed"));
         row.Language = tag;
         row.PromptSetSha256 = ExamPromptLanguages.For(ExamPrompts.Set, new AttemptLanguage(tag, row.PrimaryLanguage)).Sha256;
-        FlagCrossLingual(row, clock.GetUtcNow());
+        var now = clock.GetUtcNow();
+        FlagCrossLingual(row, now, await CrossLingualReleasedAsync(scope.ServiceProvider, db, organizationId, exam.Id, tag, now, ct));
         await db.SaveChangesAsync(ct);
         log.LogInformation("Exam session {SessionId} will be conducted in {Language}.", sessionId, tag);
         return tag;
@@ -1092,7 +1104,9 @@ public sealed partial class SessionOrchestrator(
             }
 
             // The attempt's languages (GAD-T534): an English attempt by an English-primary student gets the English subject itself.
-            subject = subject.ForLanguage(new AttemptLanguage(row.Language, row.PrimaryLanguage));
+            // GAD-T1058: a non-English attempt's judgments all need a human unless the exam has a calibration in that language.
+            subject = subject.ForLanguage(new AttemptLanguage(row.Language, row.PrimaryLanguage),
+                await CrossLingualReleasedAsync(scope.ServiceProvider, db, organizationId, exam.Id, row.Language, clock.GetUtcNow(), ct));
             // The AI mode the session started in, whatever the server has been switched to since (GAD-T802).
             var sessionPanel = PanelPin.For(panel, row.AiMode);
             var sessionModel = PanelPin.For(liveModel, row.AiMode);

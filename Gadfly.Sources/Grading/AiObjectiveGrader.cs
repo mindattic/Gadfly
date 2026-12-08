@@ -105,10 +105,11 @@ public sealed class AiObjectiveGrader(ISocraticVotingClient panel, Random? shuff
         var prompt = BuildPrompt(objective, criteria, usable, excluded, order);
         // A non-English exam (GAD-T536): Korean answers judged directly against the English rubric, quoted in Korean with an English
         // gloss, and every grade needs a human's approval until bilingual calibration exists. An English exam's prompt is unchanged.
+        // GAD-T1058: the flag is left off only while the exam has an accepted, unexpired calibration in that language; the rule stays.
         if (!ExamLanguage.IsEnglish(input.Language))
         {
             prompt += CrossLingualRule(input.Language);
-            flags.Add(ReviewFlags.CrossLingual);
+            if (!input.CrossLingualCalibrated) flags.Add(ReviewFlags.CrossLingual);
         }
         var replies = await panel.FanOutAsync(SystemPrompt, prompt, maxTokens: 2500, temperature: 0.1, ct: ct);
         mock = IsMockPanel(panel, replies);

@@ -30,10 +30,12 @@ public enum EvidenceStanceHint { Supports, Contradicts, Misconception, Uncertain
 
 /// <summary>Everything needed to grade one objective.</summary>
 /// <param name="Language">The attempt's exam language (GAD-T536): a non-English one adds the cross-lingual rule and review flag.</param>
+/// <param name="CrossLingualCalibrated">The exam has an accepted, unexpired calibration built from double-marked answers in
+/// <paramref name="Language"/> (GAD-T1058): the cross-lingual rule stays, the review flag is not added. False keeps the hold.</param>
 /// <param name="ContentView">The student's primary language differs from the exam language (GAD-T555): the panel reads each
 /// answer's content view (<see cref="Gadfly.Engine.LanguageText.ContentView"/>). The panel is never told why.</param>
 public sealed record ObjectiveGradingInput(GradingObjective Objective, IReadOnlyList<EvidenceItem> Evidence, bool AllowAssistedEvidence = false,
-    string Language = Gadfly.Engine.ExamLanguage.English, bool ContentView = false);
+    string Language = Gadfly.Engine.ExamLanguage.English, bool ContentView = false, bool CrossLingualCalibrated = false);
 
 /// <summary>The merged evaluation of one criterion.</summary>
 public sealed record CriterionGrade(string Criterion, AssessmentDimension Dimension, MasteryLevel Level, decimal Score, decimal MaxScore,
