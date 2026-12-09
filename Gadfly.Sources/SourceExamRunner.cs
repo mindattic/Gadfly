@@ -74,6 +74,13 @@ public sealed class SourceExamEngine
     /// </summary>
     public ILiveTurnModel? LiveTurnModel { get => _generator.LiveModel; set => _generator.LiveModel = value; }
 
+    /// <summary>How the examiner's turns are written (GAD-T1090): the fixed structured turn, or a free conversation. See <see cref="QuestionGenerator.Style"/>.</summary>
+    public ExaminerTurnStyle ExaminerTurnStyle { get => _generator.Style; set => _generator.Style = value; }
+
+    /// <summary>The Conversation style's temperature and reply length (GAD-T1090).</summary>
+    public double ExaminerTemperature { get => _generator.ConversationTemperature; set => _generator.ConversationTemperature = value; }
+    public int ExaminerMaxTokens { get => _generator.ConversationMaxTokens; set => _generator.ConversationMaxTokens = value; }
+
     /// <summary>Whether answers get the panel response analysis (GAD-T91). On by default; off only for cost-limited runs.</summary>
     public bool AnalyzeResponses { get; set; } = true;
 

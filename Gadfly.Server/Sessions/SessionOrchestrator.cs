@@ -1157,6 +1157,10 @@ public sealed partial class SessionOrchestrator(
             // The next question and its leak guard come from one fast model, not the panel vote (GAD-T494): the examiner answers in
             // conversational time. The panel still judges every answer.
             engine.LiveTurnModel = sessionModel;
+            // The examiner talks with the student as a conversation unless configured Structured (GAD-T1090).
+            engine.ExaminerTurnStyle = ExaminerSettings.Style(configuration?[ExaminerSettings.StyleSetting]);
+            engine.ExaminerTemperature = ExaminerSettings.Temperature(configuration?[ExaminerSettings.TemperatureSetting]);
+            engine.ExaminerMaxTokens = ExaminerSettings.MaxTokens(configuration?[ExaminerSettings.MaxTokensSetting]);
             // A Korean or Spanish answer recited from a translation of the English notes is caught too (GAD-T600, GAD-T643): the
             // recitation check also compares it with the passages machine-translated into the exam language by the same fast model.
             engine.SourceTranslator = SourceTranslatorFor(sessionPanel, sessionModel);

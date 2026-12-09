@@ -30,10 +30,46 @@ public interface ILiveTurnModel
     /// <summary>The reply to <paramref name="userMessage"/>, as text deltas in order. Throws when the provider fails.</summary>
     IAsyncEnumerable<string> StreamAsync(string systemPrompt, string userMessage, int maxTokens = 300, double temperature = 0.4,
         CancellationToken ct = default);
+
+    /// <summary>
+    /// The reply to a conversation (GAD-T1090): the examiner's lines and the student's, in order. A provider that takes a message list
+    /// gets one (<see cref="ClaudeStreamingLiveTurnModel"/>); any other gets the conversation packed into one message
+    /// (<see cref="LiveTurnMessage.Pack"/>).
+    /// </summary>
+    IAsyncEnumerable<string> StreamAsync(string systemPrompt, IReadOnlyList<LiveTurnMessage> messages, int maxTokens, double temperature,
+        CancellationToken ct = default) => StreamAsync(systemPrompt, LiveTurnMessage.Pack(messages), maxTokens, temperature, ct);
+}
+
+/// <summary>
+/// One message of a conversation sent to the live-turn model (GAD-T1090). <paramref name="Spoken"/> is false for text nobody said
+/// aloud (the examiner's private notes for the turn, the note that the exam is starting): it travels in the student's (user) role
+/// but is never labelled as the student's words.
+/// </summary>
+public sealed record LiveTurnMessage(string Role, string Content, bool Spoken = true)
+{
+    public const string Examiner = "assistant", Student = "user";
+
+    public static LiveTurnMessage FromExaminer(string text) => new(Examiner, text);
+    public static LiveTurnMessage FromStudent(string fencedText) => new(Student, fencedText);
+    public static LiveTurnMessage Note(string text) => new(Student, text, Spoken: false);
+
+    /// <summary>The conversation as one message, for a provider that takes only a system prompt and a prompt: a labelled line per spoken message, notes as they are.</summary>
+    public static string Pack(IReadOnlyList<LiveTurnMessage> messages) =>
+        string.Join("\n", messages.Select(m => !m.Spoken ? "\n" + m.Content + "\n" : (m.Role == Examiner ? "Examiner: " : "Student: ") + m.Content)).Trim();
 }
 
 public static class LiveTurnModelExtensions
 {
+    /// <summary>The whole reply to a conversation: every delta, joined.</summary>
+    public static async Task<string> CompleteAsync(this ILiveTurnModel model, string systemPrompt, IReadOnlyList<LiveTurnMessage> messages, int maxTokens,
+        double temperature, CancellationToken ct = default)
+    {
+        var text = new StringBuilder();
+        await foreach (var delta in model.StreamAsync(systemPrompt, messages, maxTokens, temperature, ct).WithCancellation(ct))
+            text.Append(delta);
+        return text.ToString();
+    }
+
     /// <summary>The whole reply: every delta of <see cref="ILiveTurnModel.StreamAsync"/>, joined.</summary>
     public static async Task<string> CompleteAsync(this ILiveTurnModel model, string systemPrompt, string userMessage, int maxTokens = 300,
         double temperature = 0.4, CancellationToken ct = default)
@@ -110,8 +146,16 @@ public sealed class ClaudeStreamingLiveTurnModel(LegionVotingClient legion, stri
     public string ProviderId => "claude";
     public string Model { get; } = string.IsNullOrWhiteSpace(model) ? GadflyConfiguration.DefaultClaudeModel : model;
 
-    public async IAsyncEnumerable<string> StreamAsync(string systemPrompt, string userMessage, int maxTokens = 300, double temperature = 0.4,
-        [EnumeratorCancellation] CancellationToken ct = default)
+    public IAsyncEnumerable<string> StreamAsync(string systemPrompt, string userMessage, int maxTokens = 300, double temperature = 0.4,
+        CancellationToken ct = default) =>
+        StreamBodyAsync(Body(systemPrompt, userMessage, maxTokens), systemPrompt.Length + userMessage.Length, ct);
+
+    /// <summary>The conversation as a real message list (GAD-T1090): the examiner's lines as assistant turns, the student's as user turns.</summary>
+    public IAsyncEnumerable<string> StreamAsync(string systemPrompt, IReadOnlyList<LiveTurnMessage> messages, int maxTokens, double temperature,
+        CancellationToken ct = default) =>
+        StreamBodyAsync(Body(systemPrompt, messages, maxTokens), systemPrompt.Length + messages.Sum(m => m.Content.Length), ct);
+
+    private async IAsyncEnumerable<string> StreamBodyAsync(string body, int promptChars, [EnumeratorCancellation] CancellationToken ct = default)
     {
         var startedAt = DateTimeOffset.UtcNow;
         var watch = System.Diagnostics.Stopwatch.StartNew();
@@ -129,14 +173,14 @@ public sealed class ClaudeStreamingLiveTurnModel(LegionVotingClient legion, stri
                 var key = _apiKey();
                 if (string.IsNullOrWhiteSpace(key)) throw new InvalidOperationException(
                     "No usable API key for provider 'claude': none is configured, or MindAttic Vault's shared key health marks every configured key failed (a 401/403/402 from any app). Fix or re-test it on Vault's Keys tab.");
-                using var request = new HttpRequestMessage(HttpMethod.Post, Endpoint) { Content = new StringContent(Body(systemPrompt, userMessage, maxTokens), Encoding.UTF8, "application/json") };
+                using var request = new HttpRequestMessage(HttpMethod.Post, Endpoint) { Content = new StringContent(body, Encoding.UTF8, "application/json") };
                 request.Headers.Add("x-api-key", key);
                 request.Headers.Add("anthropic-version", ApiVersion);
                 response = await _http.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, timeout.Token);
                 if (!response.IsSuccessStatusCode)
                 {
-                    var body = await response.Content.ReadAsStringAsync(timeout.Token);
-                    throw new HttpRequestException($"Claude stream failed: {(int)response.StatusCode} {(body.Length > 300 ? body[..300] : body)}", null, response.StatusCode);
+                    var error = await response.Content.ReadAsStringAsync(timeout.Token);
+                    throw new HttpRequestException($"Claude stream failed: {(int)response.StatusCode} {(error.Length > 300 ? error[..300] : error)}", null, response.StatusCode);
                 }
                 reader = new StreamReader(await response.Content.ReadAsStreamAsync(timeout.Token), Encoding.UTF8);
             }
@@ -178,7 +222,7 @@ public sealed class ClaudeStreamingLiveTurnModel(LegionVotingClient legion, stri
             if (ok || reply.Length > 0)
                 PanelUsage.Record(inputTokens > 0
                     ? new PanelCall(ProviderId, Model, inputTokens, outputTokens, "live-turn", Estimated: false)
-                    : new PanelCall(ProviderId, Model, PanelUsage.Tokens(systemPrompt.Length + userMessage.Length), PanelUsage.Tokens(reply.Length), "live-turn"));
+                    : new PanelCall(ProviderId, Model, PanelUsage.Tokens(promptChars), PanelUsage.Tokens(reply.Length), "live-turn"));
         }
     }
 
@@ -194,14 +238,46 @@ public sealed class ClaudeStreamingLiveTurnModel(LegionVotingClient legion, stri
     }
 
     /// <summary>The request body: one user turn, streamed; no temperature on the Claude 5 line, thinking off where it defaults on.</summary>
-    internal string Body(string systemPrompt, string userMessage, int maxTokens)
+    internal string Body(string systemPrompt, string userMessage, int maxTokens) =>
+        Request(systemPrompt, new System.Text.Json.Nodes.JsonArray(new System.Text.Json.Nodes.JsonObject { ["role"] = "user", ["content"] = userMessage }), maxTokens);
+
+    /// <summary>
+    /// The request body for a conversation (GAD-T1090). The Messages API wants the first turn from the user and the roles to
+    /// alternate, so neighbouring messages of one role are joined, and a conversation the examiner opened starts with a note.
+    /// </summary>
+    internal string Body(string systemPrompt, IReadOnlyList<LiveTurnMessage> conversation, int maxTokens)
+    {
+        var messages = new System.Text.Json.Nodes.JsonArray();
+        string? role = null;
+        var content = new StringBuilder();
+        void Close()
+        {
+            if (role is not null) messages.Add(new System.Text.Json.Nodes.JsonObject { ["role"] = role, ["content"] = content.ToString() });
+            content.Clear();
+        }
+        foreach (var m in conversation.Where(m => !string.IsNullOrWhiteSpace(m.Content)))
+        {
+            if (role is null && m.Role != LiveTurnMessage.Student)
+            {
+                role = LiveTurnMessage.Student;
+                content.Append("(The exam is starting.)");
+            }
+            if (m.Role != role) { Close(); role = m.Role; }
+            if (content.Length > 0) content.Append("\n\n");
+            content.Append(m.Content);
+        }
+        Close();
+        return Request(systemPrompt, messages, maxTokens);
+    }
+
+    private string Request(string systemPrompt, System.Text.Json.Nodes.JsonArray messages, int maxTokens)
     {
         var body = new System.Text.Json.Nodes.JsonObject
         {
             ["model"] = Model,
             ["max_tokens"] = maxTokens,
             ["stream"] = true,
-            ["messages"] = new System.Text.Json.Nodes.JsonArray(new System.Text.Json.Nodes.JsonObject { ["role"] = "user", ["content"] = userMessage }),
+            ["messages"] = messages,
         };
         if (!string.IsNullOrWhiteSpace(systemPrompt)) body["system"] = systemPrompt;
         if (ThinkingOff(Model) is { } off) body["thinking"] = new System.Text.Json.Nodes.JsonObject { ["type"] = off };
@@ -310,4 +386,7 @@ public sealed class SelectedLiveTurnModel(IPanelInfo panel, Func<ILiveTurnModel>
 
     public IAsyncEnumerable<string> StreamAsync(string systemPrompt, string userMessage, int maxTokens = 300, double temperature = 0.4,
         CancellationToken ct = default) => Current.StreamAsync(systemPrompt, userMessage, maxTokens, temperature, ct);
+
+    public IAsyncEnumerable<string> StreamAsync(string systemPrompt, IReadOnlyList<LiveTurnMessage> messages, int maxTokens, double temperature,
+        CancellationToken ct = default) => Current.StreamAsync(systemPrompt, messages, maxTokens, temperature, ct);
 }

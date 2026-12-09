@@ -391,6 +391,15 @@ provider outage costs speed, never safety. Every call is still metered (`PanelCa
 switch on `/admin/status`, GAD-T802) uses the mock panel's own template replies, so nothing is called or billed. A session
 keeps the live-turn model of the mode it started in (`PanelPin`), even if the switch is flipped while it runs.
 
+**The Conversation style (GAD-T1090).** By default the fast model writes her turns as a conversation partner, not as the
+fixed engage-then-question turn: the `conversation` prompt (`ExamPrompts.Conversation`) shows it every turn of the dialogue,
+including the student's questions to her and her replies, and gives the planner's move as private notes it may set aside for
+a more natural step on the same objective. `Gadfly:Examiner:Style` (`Conversation`, the default, or `Structured` for the old
+turn), `Gadfly:Examiner:Temperature` (default 0.7) and `Gadfly:Examiner:MaxTokens` (default 400) configure it
+(`ExaminerSettings`); the server reads them each time it builds a session's engine, so a restart picks up a changed setting.
+What is still enforced is the same in both styles: one question, ending the turn, within 70 words; no recall-only and no
+introspective question; and the leak guard before anything is spoken. The CLI, reflection runs and tests stay Structured.
+
 **The panel judges off the turn (GAD-T508).** The multi-model panel's judgment of an answer (aporia check, judges,
 analysis, claim extraction and contradiction checks) no longer blocks the next question. What is provisional and what
 is final:

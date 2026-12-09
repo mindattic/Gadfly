@@ -152,6 +152,9 @@ public sealed partial class SessionOrchestrator
                 ClaimLedger.FromJson(speculation.BaseLedger), clock, ct);
             copy.AssessTextStyle = false;
             copy.LiveTurnModel = live.Engine.LiveTurnModel;
+            copy.ExaminerTurnStyle = live.Engine.ExaminerTurnStyle;
+            copy.ExaminerTemperature = live.Engine.ExaminerTemperature;
+            copy.ExaminerMaxTokens = live.Engine.ExaminerMaxTokens;
             copy.SourceTranslator = live.Engine.SourceTranslator;
             // Judged provisionally like the live step (GAD-T508); a copy never runs the panel on answers still pending.
             copy.DeferFullJudgment = live.Engine.DeferFullJudgment;

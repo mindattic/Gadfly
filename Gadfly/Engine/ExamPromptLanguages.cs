@@ -59,7 +59,7 @@ public static class ExamPromptLanguages
     }
 
     /// <summary>The examiner-side prompts: the question writers and the clarification writer.</summary>
-    private static bool Examiner(string key) => key is ExamPrompts.QuestionKey or ExamPrompts.LearningQuestionKey or ExamPrompts.ClarificationKey or ExamPrompts.StudentQuestionKey;
+    private static bool Examiner(string key) => key is ExamPrompts.QuestionKey or ExamPrompts.ConversationKey or ExamPrompts.LearningQuestionKey or ExamPrompts.ClarificationKey or ExamPrompts.StudentQuestionKey;
 
     private static string? ForeignRules(string key, string exam)
     {
@@ -75,7 +75,7 @@ public static class ExamPromptLanguages
         var terms = $" Translate technical terms into the established {name} term; when the field usually keeps the English term, or {name} has no settled equivalent, say the {name} term followed by the English term in parentheses once.";
         return key switch
         {
-            ExamPrompts.QuestionKey or ExamPrompts.LearningQuestionKey or ExamPrompts.StudentQuestionKey => $"""
+            ExamPrompts.QuestionKey or ExamPrompts.ConversationKey or ExamPrompts.LearningQuestionKey or ExamPrompts.StudentQuestionKey => $"""
                 {header}
                 {source} Write what you say in natural spoken {name}, as a native {name}-speaking examiner would say it aloud, quoting the student's own {name} words exactly.{register}{terms}
                 Every rule above still applies in {name}: never reveal, hint at or confirm an answer point, and never translate a rubric point into the question.

@@ -74,8 +74,24 @@ public sealed partial class QuestionGenerator(ISocraticVotingClient panel, Promp
     /// <summary>The provider whose judge synthesizes a fused question (Legion's judge; Gadfly configures claude).</summary>
     public string JudgeProviderId { get; init; } = "claude";
 
-    /// <summary>Turns of dialogue included in the prompt.</summary>
+    /// <summary>Turns of dialogue included in the prompt (the Structured style; the Conversation style includes every turn).</summary>
     public int DialogueTurns { get; init; } = 8;
+
+    /// <summary>
+    /// How the examiner's turns are written (GAD-T1090). Structured (the default here: the CLI, reflection runs, tests) is the fixed
+    /// engage-then-question turn; Conversation shows the model the whole dialogue, with the clarifying exchanges, and the planned
+    /// move as private notes. The checks on what she says (one question, no recall, no introspection, the leak guard) are the same.
+    /// </summary>
+    public ExaminerTurnStyle Style { get; set; } = ExaminerTurnStyle.Structured;
+
+    /// <summary>The Conversation style's sampling temperature and reply length (GAD-T1090); the Structured style keeps 0.4 and 300.</summary>
+    public double ConversationTemperature { get; set; } = ExaminerSettings.DefaultTemperature;
+    public int ConversationMaxTokens { get; set; } = ExaminerSettings.DefaultMaxTokens;
+
+    private bool Conversing => Style == ExaminerTurnStyle.Conversation && _prompts.Prompts.ContainsKey(ExamPrompts.ConversationKey);
+    private string LiveSystem => Conversing ? ConversationSystemPrompt : LiveSystemPrompt;
+    private int LiveMaxTokens => Conversing ? ConversationMaxTokens : 300;
+    private double LiveTemperature => Conversing ? ConversationTemperature : 0.4;
 
     /// <summary>What the last answer showed, as the last question's prompt saw it (GAD-T233, GAD-T258); null before any answer.</summary>
     public AnswerDelivery? LastDelivery { get; private set; }
@@ -116,7 +132,7 @@ public sealed partial class QuestionGenerator(ISocraticVotingClient panel, Promp
         var transfer = r.Decision.Move == MoveKind.Apply
             ? TransferLabels.Instruction(TransferLabels.Next(r.Session, r.Decision.ObjectiveKey ?? r.Decision.ConceptId ?? ""))
             : "(none)";
-        var prompt = ExamPrompts.Fill(_prompts[ExamPrompts.QuestionKey], new Dictionary<string, string?>
+        var prompt = ExamPrompts.Fill(_prompts[Conversing ? ExamPrompts.ConversationKey : ExamPrompts.QuestionKey], new Dictionary<string, string?>
         {
             ["move"] = r.Decision.Move.ToString(),
             ["objective"] = r.ObjectiveTitle ?? r.ConceptTitle,
@@ -393,6 +409,10 @@ public sealed partial class QuestionGenerator(ISocraticVotingClient panel, Promp
     public const string LiveSystemPrompt =
         "You are the examiner in a spoken Socratic exam, holding a conversation with the student. Follow the instructions in the message and reply with only what you say aloud next, on one line: no label, no commentary.";
 
+    /// <summary>The live model's system prompt in the Conversation style (GAD-T1090).</summary>
+    public const string ConversationSystemPrompt =
+        "You are the examiner in a spoken Socratic exam, in the middle of a real conversation with one student. The message gives you your rules, your private notes for this turn and the whole conversation so far. Reply with only what you say aloud next, on one line, as natural speech: no label, no commentary, no stage directions.";
+
     /// <summary>The live guard's system prompt: a one-word verdict.</summary>
     public const string LiveGuardSystemPrompt =
         "You guard a spoken exam against questions that give the answer away. Reply with exactly one word: LEAKS or SAFE.";
@@ -400,11 +420,11 @@ public sealed partial class QuestionGenerator(ISocraticVotingClient panel, Promp
     private sealed record LiveDraft(string Text, bool Failed);
 
     /// <summary>One draft from the live model; a provider failure is returned (not thrown) so the panel can draft instead.</summary>
-    private static async Task<LiveDraft> LiveDraftAsync(ILiveTurnModel live, string prompt, CancellationToken ct)
+    private async Task<LiveDraft> LiveDraftAsync(ILiveTurnModel live, string prompt, CancellationToken ct)
     {
         try
         {
-            return new LiveDraft(await live.CompleteAsync(LiveSystemPrompt, prompt, maxTokens: 300, temperature: 0.4, ct: ct), false);
+            return new LiveDraft(await live.CompleteAsync(LiveSystem, prompt, maxTokens: LiveMaxTokens, temperature: LiveTemperature, ct: ct), false);
         }
         catch (Exception ex) when (ex is not OperationCanceledException || !ct.IsCancellationRequested)
         {
@@ -507,7 +527,7 @@ public sealed partial class QuestionGenerator(ISocraticVotingClient panel, Promp
 
         try
         {
-            var e = live.StreamAsync(LiveSystemPrompt, prompt, maxTokens: 300, temperature: 0.4, ct: stop.Token).GetAsyncEnumerator(stop.Token);
+            var e = live.StreamAsync(LiveSystem, prompt, maxTokens: LiveMaxTokens, temperature: LiveTemperature, ct: stop.Token).GetAsyncEnumerator(stop.Token);
             try
             {
                 while (stopReason is null && !reply.LineEnded && !asked)
@@ -718,10 +738,26 @@ public sealed partial class QuestionGenerator(ISocraticVotingClient panel, Promp
     }
 
     /// <summary>The recent dialogue as prompt text, student answers fenced.</summary>
-    public string Dialogue(SocraticSession s) =>
-        string.Join("\n", s.Turns.TakeLast(DialogueTurns).SelectMany(t => t.Answer is null
+    public string Dialogue(SocraticSession s) => Conversing
+        ? string.Join("\n", s.Turns.SelectMany(Spoken))
+        : string.Join("\n", s.Turns.TakeLast(DialogueTurns).SelectMany(t => t.Answer is null
             ? new[] { $"Examiner: {t.Question}" }
             : new[] { $"Examiner: {t.Question}", $"Student: {ExamPrompts.Student(t.Answer.Text)}" }));
+
+    /// <summary>
+    /// Everything said in one turn, in order (GAD-T1090): the question, what the student asked instead of answering and what the
+    /// examiner replied, then the answer. Student text is fenced. A rewording asked for by button has no student words and is left out.
+    /// </summary>
+    private static IEnumerable<string> Spoken(Turn t)
+    {
+        yield return $"Examiner: {t.Question}";
+        foreach (var x in t.StudentQuestions)
+        {
+            yield return $"Student: {ExamPrompts.Student(x.Asked)}";
+            yield return $"Examiner: {x.Reply}";
+        }
+        if (t.Answer is not null) yield return $"Student: {ExamPrompts.Student(t.Answer.Text)}";
+    }
 
     /// <summary>Labels a model may put before the question ("질문:" and "시험관:" in a Korean exam, GAD-T535; "Pregunta:" in Spanish, GAD-T610).</summary>
     private static readonly string[] Labels = ["Question:", "Examiner:", "Q:", "질문:", "시험관:", "Pregunta:", "Examinador:", "Examinadora:", "P:"];
