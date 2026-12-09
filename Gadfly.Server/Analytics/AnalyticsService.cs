@@ -83,8 +83,12 @@ public sealed record AnalyticsReport(
     AgreementSummary Agreement,
     CorrectionSummary Corrections,
     ReliabilitySummary Reliability,
-    DateTimeOffset GeneratedAt)
+    DateTimeOffset GeneratedAt,
+    EndingReport? Endings = null)
 {
+    /// <summary>How the lines of inquiry of ended sessions closed (GAD-T1104).</summary>
+    public EndingReport EndingsOrEmpty => Endings ?? EndingReport.Empty;
+
     public int Assigned => Completion.Sum(c => c.Assigned);
     public int Completed => Completion.Sum(c => c.Completed);
     public double? CompletionRate => Assigned == 0 ? null : (double)Completed / Assigned;
@@ -149,7 +153,7 @@ public sealed class AnalyticsService(GadflyDbContext db, Guid organizationId, Ti
 
         var assignments = await db.ExamAssignments.AsNoTracking()
             .Where(a => a.OrganizationId == organizationId && examIds.Contains(a.ExamId))
-            .Select(a => new { a.Id, a.ExamId }).ToListAsync(ct);
+            .Select(a => new { a.Id, a.ExamId, a.AssignedAt }).ToListAsync(ct);
         var sessions = await db.ExamSessions.AsNoTracking()
             .Where(s => s.OrganizationId == organizationId && examIds.Contains(s.ExamId))
             .Select(s => new { s.Id, s.ExamId, s.AssignmentId, s.State, s.StartedAt, s.EndReason }).ToListAsync(ct);
@@ -326,8 +330,14 @@ public sealed class AnalyticsService(GadflyDbContext db, Guid organizationId, Ti
             buckets, ended.Count, ended.GroupBy(s => string.IsNullOrWhiteSpace(s.EndReason) ? "(not recorded)" : s.EndReason!)
                 .OrderByDescending(g => g.Count()).ToDictionary(g => g.Key, g => g.Count()));
 
+        // ---- how lines of inquiry ended (GAD-T1104): depth, closed on an outcome or cut off, from each ended session's transcript
+        var openSet = openIds.ToHashSet();
+        var endings = await EndingAnalytics.BuildAsync(db, organizationId,
+            ended.Where(s => openSet.Contains(s.Id)).Select(s => (s.Id, s.ExamId, s.AssignmentId)).ToList(), examTitle,
+            assignments.ToDictionary(a => a.Id, a => a.AssignedAt), ct);
+
         return new AnalyticsReport(scopeTitle, exams.Count, sessions.Count, completion, mastery, conceptRows, misconceptions, gaps,
-            agreement, corrections, reliability, (clock ?? TimeProvider.System).GetUtcNow());
+            agreement, corrections, reliability, (clock ?? TimeProvider.System).GetUtcNow(), endings);
     }
 
     public static string CorrectionLabel(CorrectionKind k) => k switch

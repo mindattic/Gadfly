@@ -143,6 +143,22 @@ public static class AnalyticsEndpoints
         Row("judge_disagreement_rate", N(rel.JudgeDisagreementRate));
         Row("sessions_ended", rel.SessionsEnded);
         foreach (var (k, v) in rel.EndReasons) Row("end_reason: " + k, v);
+
+        // GAD-T1104: how each line of inquiry ended, per examination, per objective and per assignment.
+        var en = r.EndingsOrEmpty;
+        Section("line_of_inquiry_endings");
+        Row("caveat", EndingAnalytics.Caveat);
+        Row("grouping", "assessment", "objective_or_assignment", "sessions", "lines_questioned", "mean_depth", "max_depth",
+            "closed_on_outcome", "closed_in_aporia", "cut_off", "not_reached", "share_closed_on_outcome", "share_cut_off");
+        void Endings(string grouping, IEnumerable<EndingRow> rows)
+        {
+            foreach (var e in rows)
+                Row(grouping, e.ExamTitle, e.Label, e.Sessions, e.Lines, N(e.MeanDepth, "0.##"), e.MaxDepth, e.ClosedOnOutcome, e.Aporia,
+                    e.CutOff, e.NotReached, N(e.OutcomeShare), N(e.CutOffShare));
+        }
+        Endings("examination", en.ByExam);
+        Endings("objective", en.ByObjective);
+        Endings("assignment", en.ByAssignment);
         return sb.ToString();
     }
 

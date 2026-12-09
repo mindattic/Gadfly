@@ -341,6 +341,52 @@ else
         }
     </section>
 
+    @* ------------------------------------------------------------ how lines of inquiry ended (GAD-T1104) *@
+    <section class="analytics-section" aria-labelledby="h-endings">
+        <h2 id="h-endings">How lines of inquiry ended</h2>
+        <p class="hint">@EndingAnalytics.Caveat</p>
+        @{ var en = report.EndingsOrEmpty; }
+        @if (en.ByExam.Count == 0)
+        {
+            <p class="hint">No ended examination sessions in this scope yet.</p>
+        }
+        else
+        {
+            <table class="grid">
+                <caption>Per assessment and objective</caption>
+                <thead><tr><th scope="col">Assessment</th><th scope="col">Objective</th><th scope="col">Sessions</th><th scope="col">Lines questioned</th>
+                    <th scope="col">Mean depth</th><th scope="col">Deepest</th><th scope="col">Closed on an outcome</th><th scope="col">Of which aporia</th>
+                    <th scope="col">Cut off</th><th scope="col">Not reached</th></tr></thead>
+                <tbody>
+                    @foreach (var e in en.ByExam)
+                    {
+                        <tr><td><strong>@e.ExamTitle</strong></td><td><strong>All objectives</strong></td>@EndingCells(e)</tr>
+                        @foreach (var o in en.ByObjective.Where(o => o.ExamTitle == e.ExamTitle))
+                        {
+                            <tr><td></td><td>@o.Label</td>@EndingCells(o)</tr>
+                        }
+                    }
+                </tbody>
+            </table>
+            <table class="grid">
+                <caption>Per assignment</caption>
+                <thead><tr><th scope="col">Assessment</th><th scope="col">Assignment</th><th scope="col">Sessions</th><th scope="col">Lines questioned</th>
+                    <th scope="col">Mean depth</th><th scope="col">Deepest</th><th scope="col">Closed on an outcome</th><th scope="col">Of which aporia</th>
+                    <th scope="col">Cut off</th><th scope="col">Not reached</th></tr></thead>
+                <tbody>
+                    @foreach (var e in en.ByAssignment.Take(assignmentEndingLimit))
+                    {
+                        <tr><td>@e.ExamTitle</td><td>@e.Label</td>@EndingCells(e)</tr>
+                    }
+                </tbody>
+            </table>
+            @if (en.ByAssignment.Count > assignmentEndingLimit)
+            {
+                <button class="link" @onclick="() => assignmentEndingLimit = int.MaxValue">Show all @en.ByAssignment.Count assignments</button>
+            }
+        }
+    </section>
+
     <GazeRates Scope="Scope" />
 
     @* ------------------------------------------------------------ fairness by group, Owners and Admins (GAD-T433 and after) *@
@@ -395,6 +441,15 @@ else
 
     // SVG geometry attributes, not inline styles: the CSP allows no style attributes.
     private static string P(double percent) => Math.Clamp(percent, 0, 100).ToString("0.###", System.Globalization.CultureInfo.InvariantCulture) + "%";
+
+    private int assignmentEndingLimit = 25;
+
+    // GAD-T1104: the figures of one ending-analytics row, after its assessment and label cells.
+    private static RenderFragment EndingCells(EndingRow e) => @<text>
+        <td>@e.Sessions</td><td>@e.Lines</td><td>@(e.MeanDepth?.ToString("0.0") ?? "—")</td><td>@e.MaxDepth</td>
+        <td>@e.ClosedOnOutcome (@AnalyticsService.Pct(e.OutcomeShare))</td><td>@e.Aporia</td>
+        <td><Meter Fraction="e.CutOffShare ?? 0" /> @e.CutOff (@AnalyticsService.Pct(e.CutOffShare))</td><td>@e.NotReached</td>
+    </text>;
 
     private static string Signed(double? v) => v is { } x ? (x > 0 ? "+" : "") + x.ToString("0.0") : "—";
 
