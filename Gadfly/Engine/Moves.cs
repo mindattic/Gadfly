@@ -49,13 +49,13 @@ public enum EndReason
 {
     /// <summary>Still running.</summary>
     None,
-    /// <summary>Every target concept reached the policy's mastery threshold.</summary>
+    /// <summary>Every objective closed with sufficient evidence at conceptual understanding or above: the student's positions were tested and held (GAD-T1082).</summary>
     Mastery,
-    /// <summary>The student declared, or the examiner detected, aporia: an honest "I don't know".</summary>
+    /// <summary>Every line of inquiry closed in aporia: an honest "I don't know", twice, the second after a return to the student's own last claim (GAD-T1082).</summary>
     Aporia,
     /// <summary>The session's time budget ran out.</summary>
     TimeUp,
-    /// <summary>The policy's turn limit was reached.</summary>
+    /// <summary>A safety net cut the questioning off, not its outcome (GAD-T1082): the session's question limit, or an objective closed inconclusive by its own.</summary>
     TurnLimit,
     /// <summary>The student or the host ended the session early.</summary>
     Abandoned,

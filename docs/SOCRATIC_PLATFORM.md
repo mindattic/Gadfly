@@ -159,6 +159,16 @@ A live spoken cross-examination is far harder to fake:
    (`ConceptStatus`, GAD-T823): "aporia" is kept for the student's honest "I don't know", never a settled
    level below Level 3. Stored rows written as Mastered, Aporia or Exhausted read as the new names
    (`ConceptStatusNames.Parse`).
+   - **Natural endings** (GAD-T1082). A line of inquiry closes on an elenctic outcome: the student's position
+     was tested and held (evidence sufficient, ceiling tested), or it reached aporia. After a first honest
+     "I don't know" the planner returns once to the student's last standing claim on that objective; a second
+     one closes the line once it has had `MinTurnsBeforeAporia` questions, and it reads as aporia
+     (`ObjectiveAssessment.ClosedInAporia`) when what was shown stands at or below `AporiaThreshold`. The
+     session then ends as Mastery (every objective sufficient at Level 3 or above), Aporia (every line closed
+     in aporia) or EvidenceComplete. The question limits are a safety net only: an objective they close is
+     marked `CutOff` and the session ends as TurnLimit, so a report can tell a natural ending from a cutoff.
+     Publishing gives every objective at least `QuestionPlanner.MinThreadDepth` questions, raising the
+     question limit to objectives × that depth when it is set lower (`AssessmentService.BuildSessionPolicy`).
 5. **Closing reflection** (GAD-T817, GAD-T818; ElenchusAtScale 3.4, 2.6.1). When the examiner ends the exam
    (EvidenceComplete, TurnLimit), it asks one fixed question aloud in the exam language: which claim
    the student is least sure they could defend, and why. The student answers aloud (typed only under the

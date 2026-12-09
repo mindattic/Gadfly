@@ -43,7 +43,7 @@ public class PlannerSimulationTests
     public void StrongStudent_EveryObjectiveSufficientAtLevel3OrAbove()
     {
         var r = Simulate((_, _) => 0.9);
-        Assert.That(r.End.End, Is.EqualTo(EndReason.EvidenceComplete));
+        Assert.That(r.End.End, Is.EqualTo(EndReason.Mastery));
         foreach (var a in r.Result.Values)
         {
             Assert.That(a.Status, Is.EqualTo(ObjectiveStatus.Sufficient), a.Explanation);

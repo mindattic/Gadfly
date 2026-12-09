@@ -73,7 +73,9 @@ public sealed record PlanDecision
 /// the student's level (the corroborated level, the tentative top, the plausible ceiling) and picks the
 /// questioning strategy whose answer best tells them apart, avoiding repetition and respecting difficulty and
 /// remaining time. An objective closes when its evidence is sufficient (corroborated, consistent, ceiling
-/// tested) or when its limits are hit, in which case it is reported as Level 0, Insufficient Evidence.
+/// tested), when the student reaches aporia a second time (GAD-T1082), or, as a safety net only, when its limits are
+/// hit, in which case it is reported as Level 0, Insufficient Evidence. The session's end reason tells a natural
+/// ending (Mastery, Aporia, EvidenceComplete) from a cutoff (TurnLimit).
 /// Deterministic: the same session, contradictions and time always give the same decision, so a session can
 /// be replayed for audit.
 /// </summary>
@@ -202,8 +204,17 @@ public sealed class QuestionPlanner
             };
         }
 
+        // The end reason tells a natural ending from a cutoff (GAD-T1082): any line closed by a safety net makes it TurnLimit.
         var closed = objectives.Select(o => assessments[o.Key]).ToList();
         var sufficient = closed.Count(x => x.Status == ObjectiveStatus.Sufficient);
+        var cutOff = closed.Count(x => x.CutOff);
+        if (cutOff > 0)
+            return PlanDecision.Ending(EndReason.TurnLimit,
+                $"{cutOff} of {closed.Count} line(s) of inquiry were cut off by a question limit before reaching a conclusion (Level 0, Insufficient Evidence); {sufficient} closed with sufficient evidence.");
+        if (closed.All(x => x.ClosedInAporia))
+            return PlanDecision.Ending(EndReason.Aporia, "Every line of inquiry closed in aporia: the student said honestly, twice, that they did not know.");
+        if (closed.All(x => x is { Status: ObjectiveStatus.Sufficient, Level: >= MasteryLevel.ConceptualUnderstanding }))
+            return PlanDecision.Ending(EndReason.Mastery, "Every objective closed with the student's position tested and holding at conceptual understanding or above.");
         return PlanDecision.Ending(EndReason.EvidenceComplete,
             $"Every objective closed: {sufficient} with sufficient evidence, {closed.Count - sufficient} inconclusive (Level 0, Insufficient Evidence).");
     }
@@ -266,6 +277,12 @@ public sealed class QuestionPlanner
                     $"(rung {rung.Step} of {rung.Of}{(rung.InstructorWritten ? "" : ", default ladder")}); what follows is assisted evidence.");
             }
         }
+
+        // 3a. Aporia (GAD-T1082): after the first honest "I don't know" on a line, return once to the last thing the student
+        // did say on it, in their own terms. A second "I don't know" then closes the line (ObjectiveAssessor).
+        if (lastAporia && a.Answers.Count(x => x.Aporia) == 1
+            && onObjective.Any(t => t.Index < last.Index && t.Judgment is { } earlier && !ObjectiveAssessor.IsAporia(earlier) && !ObjectiveAssessor.IsUnjudged(earlier)))
+            return Decide(MoveKind.Probe, "After an honest \"I don't know\", returning once to the student's last standing claim on this objective; a second closes the line in aporia.");
 
         // 4. An unclear answer: a neutral clarification (Scenario C), never twice running, at most twice per objective.
         var clarifications = onObjective.Count(t => t.Move == MoveKind.Clarify);

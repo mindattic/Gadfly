@@ -102,6 +102,17 @@ public sealed record ObjectiveAssessment
     /// <summary>Why the objective is (or is not yet) sufficiently evidenced, in plain words.</summary>
     public string Explanation { get; init; } = "";
     public IReadOnlyList<AnswerOutcome> Answers { get; init; } = [];
+    /// <summary>
+    /// The line of inquiry closed in aporia (GAD-T1082): the student said an honest "I don't know" twice, the second time after
+    /// the examiner returned to their own last standing claim, and what they had shown stood at or below
+    /// <see cref="SessionPolicy.AporiaThreshold"/>. A natural ending, never a cutoff.
+    /// </summary>
+    public bool ClosedInAporia { get; init; }
+    /// <summary>
+    /// Closed by a safety net rather than an outcome of the questioning (GAD-T1082): the per-objective question limit, the
+    /// examiner leaving to keep questions for other objectives, or the session ending first.
+    /// </summary>
+    public bool CutOff { get; init; }
 
     public bool IsClosed => Status is ObjectiveStatus.Sufficient or ObjectiveStatus.Inconclusive;
 }
@@ -349,16 +360,23 @@ public static class ObjectiveAssessor
             }
         }
 
+        // Aporia closes a line of inquiry (GAD-T1082): the planner returns once to the student's last standing claim after a
+        // first "I don't know", so a second one is the end of what questioning can draw out, once the line has had
+        // MinTurnsBeforeAporia questions. It reads as aporia when what was shown stands at or below AporiaThreshold;
+        // above it the line closes all the same, on the level the earlier answers settled.
+        var aporiaEnded = outcomes.Count(o => o.Aporia) >= 2 && turns.Count >= p.MinTurnsBeforeAporia;
+        var inAporia = aporiaEnded && (independent.Count == 0 || independent.Average(o => o.Score) <= p.AporiaThreshold);
+
         var lastOnObjective = turns[^1];
         var left = session.Turns.Any(t => t.Index > lastOnObjective.Index && ExamObjectives.KeyOf(t) != key);
         var atLimit = turns.Count >= p.MaxTurnsPerConcept;
         var status = sufficient ? ObjectiveStatus.Sufficient
-            : atLimit || left || session.IsEnded ? ObjectiveStatus.Inconclusive
+            : aporiaEnded || atLimit || left || session.IsEnded ? ObjectiveStatus.Inconclusive
             : ObjectiveStatus.Open;
 
         var uncertainties = turns.LastOrDefault(t => t.Analysis is not null && t.Judgment is not null)?.Analysis?.Uncertainties ?? [];
         var explanation = Explain(status, enough, independent.Count, minCorr, topCorroborated, ceilingTested, unconfronted, unjudgedConfrontations, untested.Count,
-            ladder, capReasons, outcomes.Count(o => o.Contaminated), assistedCount, atLimit, session.IsEnded, left);
+            ladder, capReasons, outcomes.Count(o => o.Contaminated), assistedCount, atLimit, session.IsEnded, left, aporiaEnded);
         if (withdrawn > 0)
             explanation += $" {withdrawn} contradiction(s) settled by the student withdrawing one of the two claims.";
 
@@ -400,6 +418,8 @@ public static class ObjectiveAssessor
             CorroboratedLevel = ladder.Level,
             Explanation = explanation,
             Answers = outcomes,
+            ClosedInAporia = inAporia,
+            CutOff = status == ObjectiveStatus.Inconclusive && !aporiaEnded,
         };
     }
 
@@ -462,7 +482,7 @@ public static class ObjectiveAssessor
     }
 
     private static string Explain(ObjectiveStatus status, bool enough, int independent, int minCorr, bool topCorroborated, bool ceilingTested,
-        int unconfronted, int unjudgedConfrontations, int untested, Ladder ladder, List<string> capReasons, int contaminated, int assisted, bool atLimit, bool ended, bool left)
+        int unconfronted, int unjudgedConfrontations, int untested, Ladder ladder, List<string> capReasons, int contaminated, int assisted, bool atLimit, bool ended, bool left, bool aporia)
     {
         var parts = new List<string>();
         if (status == ObjectiveStatus.Sufficient)
@@ -478,11 +498,13 @@ public static class ObjectiveAssessor
             if (unjudgedConfrontations > 0) parts.Add($"{unjudgedConfrontations} contradiction(s) put to the student but not yet answered or judged.");
             if (untested > 0) parts.Add($"{untested} possible misconception(s) not yet tested.");
             if (status == ObjectiveStatus.Inconclusive)
-                parts.Add(atLimit ? "The question limit for this objective was reached: Insufficient Evidence for Reliable Assessment."
+                parts.Add(aporia ? "Insufficient Evidence for Reliable Assessment."
+                    : atLimit ? "The question limit for this objective was reached: Insufficient Evidence for Reliable Assessment."
                     : ended ? "The session ended first: Insufficient Evidence for Reliable Assessment."
                     : left ? "The examiner moved on to leave time for other objectives: Insufficient Evidence for Reliable Assessment."
                     : "Insufficient Evidence for Reliable Assessment.");
         }
+        if (aporia) parts.Add("The student twice said they did not know, the second time after the examiner returned to their own last claim: the line of inquiry closed in aporia.");
         if (capReasons.Count > 0) parts.Add("Level capped at 2: " + string.Join("; ", capReasons) + ".");
         if (contaminated > 0) parts.Add($"{contaminated} answer(s) after a question that revealed the answer were excluded.");
         if (assisted > 0) parts.Add($"{assisted} answer(s) came after a hint or explanation and are reported as assisted.");

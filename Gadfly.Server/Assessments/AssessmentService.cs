@@ -752,12 +752,15 @@ public sealed class AssessmentService(GadflyDbContext db, ITenantContext tenant,
         var basis = ExamService.ReadPolicy(exam.PolicyJson);
         var concepts = objectives.OrderBy(o => o.Ordinal).Select(o => o.ConceptKey).OfType<string>()
             .Where(k => k.Length > 0).Distinct(StringComparer.Ordinal).ToList();
-        var limit = Math.Max(1, basis.MaxTurns);
+        // Every line of inquiry gets room to be cross-examined (GAD-T1082): a limit below MinThreadDepth questions per
+        // objective is raised to it, and no objective's own cap falls below that depth.
+        var lines = Math.Max(1, Math.Max(concepts.Count, objectives.Count));
+        var limit = Math.Max(Math.Max(1, basis.MaxTurns), lines * QuestionPlanner.MinThreadDepth);
         return basis with
         {
             ConceptIds = concepts,
             MaxTurns = limit,
-            MaxTurnsPerConcept = Math.Max(1, limit / Math.Max(1, concepts.Count)),
+            MaxTurnsPerConcept = Math.Max(QuestionPlanner.MinThreadDepth, limit / lines),
             Objectives = Sessions.SessionObjectives.From(objectives),
             Mode = exam.AssessmentMode,
         };

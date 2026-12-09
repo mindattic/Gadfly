@@ -282,7 +282,41 @@ public class QuestionPlannerTests
         Assert.That(a.Level, Is.EqualTo(MasteryLevel.TransferAndCriticalReasoning));
         Assert.That(a.Corroborated && a.ReasoningShown && a.TransferShown && a.CriticalReasoningShown, Is.True);
         Assert.That(QuestionPlanner.StatusOf(s, "a"), Is.EqualTo(ConceptStatus.SettledConceptualOrAbove));
-        Assert.That(Planner("a").Next(s, T0.AddMinutes(1)).End, Is.EqualTo(EndReason.EvidenceComplete));
+        Assert.That(Planner("a").Next(s, T0.AddMinutes(1)).End, Is.EqualTo(EndReason.Mastery));
+    }
+
+    private static Turn DontKnow(SocraticSession s, string concept, MoveKind move)
+    {
+        s.AskAnswer(concept, move, "I don't know");
+        return s.RecordJudgment(new AnswerJudgment { Criteria = [], OverallScore = 0 }, 0.1);
+    }
+
+    [Test]
+    public void FirstAporia_ReturnsOnceToTheStandingClaim_ASecondClosesTheLine()
+    {
+        var s = Session();
+        s.Judged("a", MoveKind.Elicit, 0.3, 0.3);
+        DontKnow(s, "a", MoveKind.Probe);
+        var back = Planner("a").Next(s, T0);
+        Assert.That(back.Move, Is.EqualTo(MoveKind.Probe));
+        Assert.That(back.Reason, Does.Contain("last standing claim"));
+        DontKnow(s, "a", MoveKind.Probe);
+        var a = ObjectiveAssessor.Assess(s, ExamObjectives.Implicit("a", "a"));
+        Assert.That(a.IsClosed, Is.True, a.Explanation);
+        Assert.That(a.ClosedInAporia, Is.True);
+        Assert.That(a.CutOff, Is.False, "aporia is a natural ending, not a cutoff");
+        Assert.That(a.Explanation, Does.Contain("aporia"));
+        Assert.That(Planner("a").Next(s, T0).End, Is.EqualTo(EndReason.Aporia));
+    }
+
+    [Test]
+    public void Aporia_WaitsForMinTurnsBeforeAporia()
+    {
+        var s = Session(new SessionPolicy { MinTurnsBeforeAporia = 4 });
+        s.Judged("a", MoveKind.Elicit, 0.3, 0.3);
+        DontKnow(s, "a", MoveKind.Probe);
+        DontKnow(s, "a", MoveKind.Probe);
+        Assert.That(ObjectiveAssessor.Assess(s, ExamObjectives.Implicit("a", "a")).ClosedInAporia, Is.False);
     }
 
     [Test]
@@ -324,7 +358,8 @@ public class QuestionPlannerTests
         Assert.That(QuestionPlanner.StatusOf(s, "a"), Is.EqualTo(ConceptStatus.Inconclusive));
         var d = Planner("a", "b").Next(s, T0);
         Assert.That((d.ConceptId, d.Move), Is.EqualTo(("b", MoveKind.Elicit)));
-        Assert.That(Planner("a").Next(s, T0).End, Is.EqualTo(EndReason.EvidenceComplete));
+        Assert.That(a.CutOff, Is.True);
+        Assert.That(Planner("a").Next(s, T0).End, Is.EqualTo(EndReason.TurnLimit), "a cutoff is recorded as one (GAD-T1082)");
     }
 
     [Test]
@@ -398,7 +433,7 @@ public class QuestionPlannerTests
         Assert.That(synth.Move, Is.EqualTo(MoveKind.Synthesize));
         Assert.That((synth.ConceptId, synth.RelatedConceptId), Is.EqualTo(("a", "b")));
         s.Judged("a", MoveKind.Synthesize, 0.9, 0.9);
-        Assert.That(p.Next(s, T0.AddMinutes(2)).End, Is.EqualTo(EndReason.EvidenceComplete), "one connection question per pair");
+        Assert.That(p.Next(s, T0.AddMinutes(2)).End, Is.EqualTo(EndReason.Mastery), "one connection question per pair");
     }
 
     [Test]
@@ -417,7 +452,7 @@ public class QuestionPlannerTests
         var s = Session();
         Excellent(s, "a");
         Excellent(s, "b");
-        Assert.That(Planner("a", "b").Next(s, T0.AddMinutes(1)).End, Is.EqualTo(EndReason.EvidenceComplete));
+        Assert.That(Planner("a", "b").Next(s, T0.AddMinutes(1)).End, Is.EqualTo(EndReason.Mastery));
     }
 
     [Test]
