@@ -30,6 +30,7 @@ public sealed class AiGradingJob(GadflyDbContext db, ISocraticVotingClient panel
         var payload = JobQueue.ReadPayload<AiGradingPayload>(job);
         var session = await db.ExamSessions.AsNoTracking().FirstOrDefaultAsync(s => s.Id == payload.SessionId, ct);
         if (session is null || session.State != SessionState.Ended) return;
+        if (session.EndReason == GradingStarter.NotAnAttempt) return;   // GAD-T1085: voided by a prompt-set change, never graded
         var exam = await db.Exams.AsNoTracking().FirstAsync(e => e.Id == session.ExamId && e.OrganizationId == session.OrganizationId, ct);
         var now = clock.GetUtcNow();
         var grade = await GradeLifecycle.EnsureAsync(db, session, GradingActor.System, now, ct);
@@ -137,7 +138,10 @@ public sealed class AiGradingJob(GadflyDbContext db, ISocraticVotingClient panel
 /// Starts AI grading for sessions that end (GAD-T94) without touching the live exam path: every poll it
 /// creates the grade record of each recently ended session that has none and queues "grading.ai"; it also
 /// re-queues sessions whose responses needing a human were resolved. Older sessions are started by hand
-/// from the grading queue. Failed jobs are not retried automatically (a reviewer retries from the queue).
+/// from the grading queue. A grade left pending by a failed job is queued again once the failure is
+/// Gadfly:Grading:RetryFailedAfterMinutes old, up to Gadfly:Grading:MaxFailedJobs failed jobs (GAD-T1085); after that, and
+/// whenever an attempt waits on a person, the exam's staff are told once (<see cref="Notifications.StaffAttention"/>).
+/// Attempts voided by a prompt-set change are never graded.
 /// </summary>
 public sealed class GradingSweeper(IServiceScopeFactory scopes, TimeProvider clock, IConfiguration config, ILogger<GradingSweeper> log) : BackgroundService
 {
@@ -163,18 +167,31 @@ public sealed class GradingSweeper(IServiceScopeFactory scopes, TimeProvider clo
         var since = now - TimeSpan.FromDays(Math.Max(0, config.GetValue("Gadfly:Grading:AutoStartWithinDays", 3)));
 
         var fresh = await db.ExamSessions.AsNoTracking()
-            .Where(s => s.State == SessionState.Ended && s.EndedAt >= since && !db.FinalGrades.Any(g => g.SessionId == s.Id))
+            .Where(s => s.State == SessionState.Ended && s.EndedAt >= since && s.EndReason != GradingStarter.NotAnAttempt
+                        && !db.FinalGrades.Any(g => g.SessionId == s.Id))
             .OrderBy(s => s.EndedAt).Take(20).ToListAsync(ct);
         foreach (var s in fresh)
             await GradingStarter.StartAsync(db, queue, s, GradingActor.System, now, ct);
 
         // Waiting on transcript verification, now resolved; or stuck without any job (e.g. created by hand).
         // Rows the loop below would skip are filtered out here, so 50 stuck grades cannot starve the eligible ones (oldest first).
+        // GAD-T1085: a grade whose job failed for good is queued again after a cool-off, a bounded number of times, so a dead
+        // provider neither strands the attempt nor loops hot.
+        var cooledBefore = now - TimeSpan.FromMinutes(Math.Max(1, config.GetValue("Gadfly:Grading:RetryFailedAfterMinutes", 30)));
+        var maxFailed = GradingStarter.MaxFailedJobs(config);
         var pending = await db.FinalGrades.AsNoTracking()
             .Where(g => g.Status == GradeStatus.TranscriptVerificationPending || g.Status == GradeStatus.ExaminationCompleted
                         || g.Status == GradeStatus.AiGradingPending)
+            .Where(g => !db.ExamSessions.Any(s => s.Id == g.SessionId && s.EndReason == GradingStarter.NotAnAttempt))
             .Where(g => !db.Jobs.Any(j => j.Kind == AiGradingJob.JobKind && j.PayloadJson.Contains(g.SessionId.ToString().ToLower())
-                        && (g.Status != GradeStatus.TranscriptVerificationPending || j.State == JobState.Queued || j.State == JobState.Running)))
+                        && (j.State == JobState.Queued || j.State == JobState.Running)))
+            .Where(g => g.Status == GradeStatus.TranscriptVerificationPending
+                        || !db.Jobs.Any(j => j.Kind == AiGradingJob.JobKind && j.PayloadJson.Contains(g.SessionId.ToString().ToLower()))
+                        || db.Jobs.Any(j => j.Kind == AiGradingJob.JobKind && j.PayloadJson.Contains(g.SessionId.ToString().ToLower()) && j.State == JobState.Failed)
+                           && !db.Jobs.Any(j => j.Kind == AiGradingJob.JobKind && j.PayloadJson.Contains(g.SessionId.ToString().ToLower())
+                                                && j.State == JobState.Failed && j.CompletedAt > cooledBefore)
+                           && db.Jobs.Count(j => j.Kind == AiGradingJob.JobKind && j.PayloadJson.Contains(g.SessionId.ToString().ToLower())
+                                                 && j.State == JobState.Failed) < maxFailed)
             .Where(g => g.Status != GradeStatus.TranscriptVerificationPending
                         || !db.StudentResponses.Any(r => r.SessionId == g.SessionId
                             && (r.VerificationState == VerificationState.Unresolved || r.VerificationState == VerificationState.FlaggedForHumanReview)))
@@ -182,19 +199,27 @@ public sealed class GradingSweeper(IServiceScopeFactory scopes, TimeProvider clo
             .Select(g => new { g.SessionId, g.OrganizationId, g.Status }).Take(50).ToListAsync(ct);
         foreach (var g in pending)
         {
-            if (await GradingStarter.HasJobAsync(db, g.SessionId, activeOnly: g.Status == GradeStatus.TranscriptVerificationPending, ct)) continue;
+            if (await GradingStarter.HasJobAsync(db, g.SessionId, activeOnly: true, ct)) continue;
             if (g.Status == GradeStatus.TranscriptVerificationPending
                 && await db.StudentResponses.AnyAsync(r => r.SessionId == g.SessionId
                     && (r.VerificationState == VerificationState.Unresolved || r.VerificationState == VerificationState.FlaggedForHumanReview), ct))
                 continue;
             await queue.EnqueueAsync(AiGradingJob.JobKind, new AiGradingPayload(g.SessionId), g.OrganizationId, maxAttempts: 4, ct: ct);
         }
+
+        await Notifications.StaffAttention.NotifyAsync(db, since, maxFailed, now, ct);
     }
 }
 
 /// <summary>Creating a session's grade record and queueing its AI grading.</summary>
 internal static class GradingStarter
 {
+    /// <summary>The end reason of an attempt voided by a prompt-set change: not a used attempt, so it is never graded (GAD-T1085).</summary>
+    public static readonly string NotAnAttempt = nameof(Gadfly.Engine.EndReason.PromptSetChanged);
+
+    /// <summary>How many failed grading jobs a session may have before the sweeper stops queueing another and staff are told (GAD-T1085).</summary>
+    public static int MaxFailedJobs(IConfiguration config) => Math.Max(1, config.GetValue("Gadfly:Grading:MaxFailedJobs", 3));
+
     public static async Task StartAsync(GadflyDbContext db, JobQueue queue, ExamSession session, GradingActor actor, DateTimeOffset now, CancellationToken ct)
     {
         try

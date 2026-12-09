@@ -16,7 +16,8 @@ public sealed record EmailData(
     string? AppealOutcome = null,
     string? AppealResolution = null,
     string? ActionUrl = null,
-    string? ActionLabel = null);
+    string? ActionLabel = null,
+    string? Reason = null);
 
 /// <summary>One rendered email: a plain-English subject, an HTML body in Gadfly's own colors, and a plain-text fallback.</summary>
 public sealed record RenderedEmail(string Subject, string Html, string Text);
@@ -105,6 +106,14 @@ public static class EmailTemplates
                     $"Your attempts for <strong>{Esc(Req(d.ExamTitle))}</strong> were reset by your organization. Your previous answers, scores and grades for it no longer count.",
                     "You can take it again from the start."),
                 ("Open my exams", d.ActionUrl)),
+
+            EmailKinds.GradingNeedsAttention => (
+                $"An attempt at {Req(d.ExamTitle)} needs you",
+                "A finished exam attempt is waiting on a person.",
+                Paragraphs(
+                    $"An attempt at <strong>{Esc(Req(d.ExamTitle))}</strong> has no result yet and will not get one on its own.",
+                    d.Reason is { Length: > 0 } why ? Esc(why) : null),
+                ("Open the attempt", d.ActionUrl)),
 
             EmailKinds.LmsLink => (
                 "Connect your LMS sign-in to your Gadfly account",

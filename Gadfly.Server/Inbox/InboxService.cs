@@ -10,6 +10,8 @@ public static class InboxKinds
     public const string GradePreliminary = "grade.preliminary";
     /// <summary>The human-approved grade, once published (GAD-T702).</summary>
     public const string GradeFinal = "grade.final";
+    /// <summary>To the exam's staff: a finished attempt waits on a person, or its grading failed for good (GAD-T1085).</summary>
+    public const string GradeNeedsStaff = "grade.needs-staff";
 }
 
 /// <summary>

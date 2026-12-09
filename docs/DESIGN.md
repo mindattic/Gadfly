@@ -387,6 +387,13 @@ storing a Level 0 row (a row flagged `ai-panel-failed` is graded again by the ne
 voter survives (`single-voter`, mock panel excepted) the attempt is marked for instructor review, so it is finalized but a
 person publishes it.
 
+A finished attempt is not left without a result in silence (GAD-T1085). `GradingSweeper` queues a grade's failed
+`grading.ai` job again once the failure is `Gadfly:Grading:RetryFailedAfterMinutes` old (default 30), up to
+`Gadfly:Grading:MaxFailedJobs` failed jobs (default 3). An attempt ended with `PromptSetChanged` (not a used attempt) is
+never graded. When an attempt waits on a person (transcript verification, a human grade, an instructor-review hold on a
+finalized grade) or its grading has failed for good, `StaffAttention` tells the exam's creator once per attempt: an inbox
+message (`grade.needs-staff`) and a `grading-needs-attention` email through the usual outbox.
+
 ---
 
 ## 8 Grading and approval workflow
