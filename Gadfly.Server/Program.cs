@@ -57,6 +57,8 @@ Gadfly.Server.Help.HelpEndpoints.AddHelpCenter(builder.Services);
 
 // The Gadfly Exams web app (GAD-T48): Blazor Server.
 builder.Services.AddRazorComponents().AddInteractiveServerComponents();
+// The Bridge (GAD-T1049): the Electron host's /bridge socket and discovery file, beside the Blazor UI (Gadfly:Bridge:Enabled).
+Gadfly.Server.Bridge.GadflyBridge.AddGadflyBridge(builder);
 // Brotli (preferred) then gzip for every compressible response, including over HTTPS: admin pages, the public
 // site and the per-feature stylesheets are all plain text that shrinks well, and none of it is per-request secret
 // content reflected back to an attacker, so the BREACH-style risk response compression otherwise carries does not
@@ -153,13 +155,15 @@ if (!app.Environment.IsDevelopment())
     app.UseExceptionHandler("/error", createScopeForErrors: true);
     app.UseHsts();
 }
-app.UseHttpsRedirection();
+// The Bridge socket is reached on loopback over ws:// (GAD-T1049), so it is the one path not redirected to HTTPS.
+app.UseWhen(context => !Gadfly.Server.Bridge.GadflyBridge.IsBridgeRequest(context), branch => branch.UseHttpsRedirection());
 app.UseResponseCompression();   // brotli/gzip every compressible response (GAD-T317); must run before static files
 app.UseStaticFiles(VoiceServices.StaticFiles());   // adds .glb (the examiner avatar) and .mjs (GAD-T53)
 // Fingerprinted, precompressed, long-cached URLs for assets referenced via @Assets[...] (GAD-T317). These are endpoints, so
 // the default-deny fallback policy would send every stylesheet and image to the login page without AllowAnonymous (GAD-T492).
 app.MapStaticAssets().AllowAnonymous();
 Gadfly.Server.Localization.LocalizationSetup.UseGadflyLocalization(app);   // the request's UI language from the language cookie (GAD-T543)
+Gadfly.Server.Bridge.GadflyBridge.UseGadflyBridgeAccess(app);   // the socket signs in by launch token, not cookie (GAD-T1049)
 app.UseMindAtticAuthentication();   // authn + authz + forced steps (change password, enroll MFA) + CSP
 app.UseGadflySecurityHeaders();   // CSP and the rest of the security headers for every other page (GAD-T385)
 app.UseRateLimiter();
@@ -167,6 +171,7 @@ app.UseAntiforgery();
 app.UseStaleSignInFormRedirect();   // a stale sign-in form returns to sign-in, not a bare 400 page (GAD-T1044)
 
 GadflyEndpoints.Map(app);
+Gadfly.Server.Bridge.GadflyBridge.MapGadflyBridge(app);   // /bridge beside the Blazor routes, which stay as they are (GAD-T1049)
 Gadfly.Server.Localization.LocalizationSetup.MapUiStrings(app);   // UI strings for scripts (GAD-T543)
 Gadfly.Server.Localization.LocalizationSetup.MapLanguageChoice(app);   // the public site's English / 한국어 links (GAD-T592)
 app.MapVoiceExam();
