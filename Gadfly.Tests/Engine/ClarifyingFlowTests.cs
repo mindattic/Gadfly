@@ -71,7 +71,9 @@ public class ClarifyingFlowTests
         Assert.That(understood, Is.Not.Null);
         Assert.That(understood!.Kind, Is.EqualTo(StudentExchangeKind.Understood));
         Assert.That(understood.Reply, Is.EqualTo(QuestionGenerator.InviteAnswer(open.Question, ExamLanguage.English)));
-        Assert.That(understood.Reply, Does.Contain(open.Question).And.Not.Contain("own words"));
+        Assert.That(understood.Reply, Does.Contain(open.Question));
+        // No restatement is asked for (GAD-T1081); the question itself may say "in your own words".
+        Assert.That(understood.Reply.Replace(open.Question, ""), Does.Not.Contain("own words"));
         Assert.That(await engine.AnswerStudentQuestionAsync("The plant turns light into glucose"), Is.Null, "no compulsory restatement: this is the answer");
     }
 

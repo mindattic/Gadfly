@@ -107,8 +107,11 @@ public class AiObjectiveGraderTests
             Assert.That(r.Score, Is.EqualTo(80m));
             Assert.That(r.Level, Is.EqualTo(MasteryLevel.Application));
             Assert.That(r.Voters.Select(v => v.Score), Is.EquivalentTo(new[] { 80m, 60m, 100m }));
-            Assert.That(r.Criteria.All(c => c.Level == MasteryLevel.Application), Is.True);
-            Assert.That(r.Criteria.All(c => c.Score == 20m && c.MaxScore == 25m), Is.True);
+            // The four criteria the voters graded; "Response to challenge" (GAD-T1079) is Level 0 when nothing was challenged.
+            var voted = r.Criteria.Where(c => c.Criterion != "Response to challenge").ToList();
+            Assert.That(voted, Has.Count.EqualTo(4));
+            Assert.That(voted.All(c => c.Level == MasteryLevel.Application), Is.True);
+            Assert.That(voted.All(c => Math.Abs(c.Score - c.MaxScore * 0.8m) < 0.01m), Is.True);
             Assert.That(r.EvidenceRefs, Is.EquivalentTo(new[] { R1, R2 }));
             Assert.That(r.Confidence, Is.EqualTo(GradingConfidence.Corroborated));
             Assert.That(r.IsMock, Is.False);
@@ -215,11 +218,11 @@ public class AiObjectiveGraderTests
             .GradeAsync(new ObjectiveGradingInput(Objective(), Evidence()));
         Assert.Multiple(() =>
         {
-            Assert.That(r.Criteria.All(c => c.Dissent), Is.True);
+            Assert.That(r.Criteria.Where(c => c.Criterion != "Response to challenge").All(c => c.Dissent), Is.True);
             Assert.That(r.ReviewFlags, Does.Contain(ReviewFlags.PanelDissent));
             Assert.That(r.Confidence, Is.EqualTo(GradingConfidence.Limited));
             // Lower median of {2,5} per criterion: conservative.
-            Assert.That(r.Criteria.All(c => c.Level == MasteryLevel.BasicExplanation), Is.True);
+            Assert.That(r.Criteria.Where(c => c.Criterion != "Response to challenge").All(c => c.Level == MasteryLevel.BasicExplanation), Is.True);
             Assert.That(r.Score, Is.EqualTo(70m));   // median of the voters' 100 and 40
         });
     }

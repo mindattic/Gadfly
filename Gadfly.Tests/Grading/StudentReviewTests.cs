@@ -1,4 +1,5 @@
 using Gadfly.Assessment;
+using Gadfly.Engine;
 using Gadfly.Server.Grading;
 using Gadfly.Sources.Grading;
 using Microsoft.Extensions.Configuration;
@@ -25,7 +26,7 @@ public class StudentReviewTests
     {
         var prompt = StudentReview.BuildPrompt("Photosynthesis", "ko", Graded);
         Assert.That(prompt, Does.Contain("addressed to the student").And.Contain("Korean"));
-        Assert.That(prompt, Does.Contain("<student_text>I would revise that</student_text>").And.Contain("Thinks the cycle needs light directly"));
+        Assert.That(prompt, Does.Contain(ExamPrompts.Student("I would revise that")).And.Contain("Thinks the cycle needs light directly"));
         Assert.That(prompt, Does.Not.Contain("NOT-JUDGED"), "a criterion with insufficient evidence is not described");
         Assert.That(prompt, Does.Contain("no correct answers").IgnoreCase.And.Contain("no scores").IgnoreCase);
     }
