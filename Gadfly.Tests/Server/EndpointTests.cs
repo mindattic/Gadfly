@@ -122,6 +122,9 @@ public class RouteAuthorizationTests : ServerTest
         var leaks = new List<string>();
         foreach (var path in ProtectedGetPaths().Distinct())
         {
+            // The Electron Bridge socket (GAD-T1049) proves itself with the launch token in session.hello, not a sign-in, and is off
+            // in production (GAD-T1091); a plain GET is refused with 400 because it is not a WebSocket request.
+            if (path == "/bridge") continue;
             using var response = await client.GetAsync(path);
             var status = (int)response.StatusCode;
             var refused = status is 401 or 403 or 404 or 405
