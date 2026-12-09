@@ -117,9 +117,11 @@ public sealed partial class QuestionGenerator
         if (words >= 3 && words <= 80 && !draft.Contains("the student", StringComparison.OrdinalIgnoreCase))
         {
             // A drafted reply explained or reworded and asked whether that makes sense (GAD-T1047): the turn waits for the student.
-            if (string.IsNullOrWhiteSpace(rubric)) return new StudentExchange(asked, draft, LeakGuardResult.Skipped, StudentExchangeKind.Explained);
+            // One that only said the question again asked nothing (GAD-T1081): what follows is an answer or another question.
+            var kind = RepeatsQuestion(draft, question) ? StudentExchangeKind.HandedBack : StudentExchangeKind.Explained;
+            if (string.IsNullOrWhiteSpace(rubric)) return new StudentExchange(asked, draft, LeakGuardResult.Skipped, kind);
             var verdict = viaLive ? await CheckLeakLiveAsync(draft, rubric, dialogue, ct) : await CheckLeakAsync(draft, rubric, dialogue, ct);
-            if (verdict == false) return new StudentExchange(asked, draft, LeakGuardResult.Safe, StudentExchangeKind.Explained);
+            if (verdict == false) return new StudentExchange(asked, draft, LeakGuardResult.Safe, kind);
             return new StudentExchange(asked, HandBack(question, Language.Exam), verdict == true ? LeakGuardResult.LeakedReplaced : LeakGuardResult.UndecidedReplaced);
         }
         return new StudentExchange(asked, HandBack(question, Language.Exam), LeakGuardResult.Skipped);
@@ -134,52 +136,71 @@ public sealed partial class QuestionGenerator
             : "\n" + string.Join("\n", open.StudentQuestions.SelectMany(e => new[] { $"Student: {ExamPrompts.Student(e.Asked)}", $"Examiner: {e.Reply}" }));
 
     /// <summary>
-    /// After the student says they understand (GAD-T1047): the examiner asks them to put the question in their own words before
-    /// answering it. Fixed text, so it adds nothing a model could leak.
+    /// After the student says they understand (GAD-T1047): the examiner hands the question back, unchanged. Fixed text, neutral
+    /// (the examiner never praises, GAD-T1081), so it adds nothing a model could leak.
     /// </summary>
-    public static string AskToRestate(string? language) =>
-        ExamLanguage.IsKorean(language) ? "좋아요. 답하시기 전에, 이 질문이 무엇을 묻고 있는지 자신의 말로 한번 말씀해 주시겠어요?"
-        : ExamLanguage.IsSpanish(language) ? "Muy bien. Antes de responder, ¿podría decirme con sus propias palabras qué le pide la pregunta?"
-        : "Good. Before you answer, could you tell me in your own words what the question is asking?";
-
-    /// <summary>After the student restated the question (GAD-T1047): the examiner thanks them and hands the question back, unchanged.</summary>
     public static string InviteAnswer(string question, string? language) =>
-        ExamLanguage.IsKorean(language) ? $"고마워요. 그럼 천천히 답해 주세요. {question}"
-        : ExamLanguage.IsSpanish(language) ? $"Gracias. Ahora, con calma, respóndame: {question}"
-        : $"Thank you. Now, in your own time: {question}";
+        ExamLanguage.IsKorean(language) ? $"그럼 질문을 다시 드릴게요. 천천히 답해 주세요. {question}"
+        : ExamLanguage.IsSpanish(language) ? $"Le repito la pregunta; responda con calma: {question}"
+        : $"Here is the question again, in your own time: {question}";
 
     /// <summary>
-    /// True when <paramref name="said"/> is a short "yes, I understand" after the examiner explained (GAD-T1047): "yes", "got it",
-    /// "that makes sense", "sí, entiendo", "네, 이해했어요". A longer reply, or one that starts answering, is not taken for it.
+    /// What the examiner says when a turn has already taken its questions to the examiner and the student asks again (GAD-T1081):
+    /// said aloud, where the utterance used to be judged silently as the answer.
+    /// </summary>
+    public static string AnswerAsBestYouCan(string? language) =>
+        ExamLanguage.IsKorean(language) ? "아는 만큼 답해 주시거나, 모르겠으면 모르겠다고 말씀해 주세요."
+        : ExamLanguage.IsSpanish(language) ? "Responda lo mejor que pueda, o diga que no lo sabe."
+        : "Please answer as best you can, or say you don't know.";
+
+    /// <summary>
+    /// True when <paramref name="said"/> is nothing but "yes, I understand" after the examiner explained (GAD-T1047): "yes", "okay,
+    /// got it", "that makes sense", "sí, entiendo", "네, 이해했어요". A reply that says anything more ("yes, it makes glucose") is
+    /// an answer and is judged as one (GAD-T1081).
     /// </summary>
     public static bool SaysUnderstood(string? said)
     {
         if (string.IsNullOrWhiteSpace(said) || LanguageText.WordCount(said) > 8 || StillConfused(said)) return false;
-        return UnderstoodCue().IsMatch(said);
+        return UnderstoodCue().IsMatch(said) && !UnderstoodCue().Replace(said, " ").Any(char.IsLetterOrDigit);
     }
 
     /// <summary>
     /// True when <paramref name="said"/> is a short "I still don't understand" after the examiner explained (GAD-T1047), which is a
-    /// question to the examiner however it is phrased: it is explained again another way.
+    /// question to the examiner however it is phrased: it is explained again another way. A bare "no" or "not sure" counts only
+    /// when it is the whole reply (GAD-T1081): "no, it's the chloroplast" is an answer.
     /// </summary>
     public static bool StillConfused(string? said) =>
         !string.IsNullOrWhiteSpace(said) && LanguageText.WordCount(said) <= 12 && ConfusedCue().IsMatch(said);
 
     /// <summary>The fixed reply when no drafted one can be said: it adds nothing and asks the question again.</summary>
     internal static string HandBack(string question, string? language) =>
-        ExamLanguage.IsKorean(language) ? $"좋은 질문이에요. 그 부분은 바로 제가 학생의 생각을 듣고 싶은 부분이에요. 다시 여쭤볼게요. {question}"
-        : ExamLanguage.IsSpanish(language) ? $"Es una pregunta justa. Eso es justamente lo que quiero escuchar de su propio razonamiento. Se lo pregunto otra vez: {question}"
-        : $"That's a fair thing to ask. It's exactly the part I'd like to hear your own thinking on. Here's the question again: {question}";
+        ExamLanguage.IsKorean(language) ? $"그 부분은 제가 학생의 생각을 직접 듣고 싶은 부분이에요. 다시 여쭤볼게요. {question}"
+        : ExamLanguage.IsSpanish(language) ? $"Eso es lo que quiero escuchar de su propio razonamiento. Se lo pregunto otra vez: {question}"
+        : $"That is the part I'd like to hear your own thinking on. Here is the question again: {question}";
+
+    /// <summary>
+    /// True when a drafted reply only says the open question again (a repeat, or a hand-back), so it asked the student nothing new
+    /// and the next "yes" or "no" is their answer (GAD-T1081).
+    /// </summary>
+    private static bool RepeatsQuestion(string reply, string question)
+    {
+        var q = Letters(question);
+        return q.Length > 0 && Letters(reply).Contains(q, StringComparison.Ordinal);
+
+        static string Letters(string s) => new(s.Where(char.IsLetterOrDigit).Select(char.ToLowerInvariant).ToArray());
+    }
 
     [GeneratedRegex(
-        @"^\s*(yes|yeah|yep|yup|ok|okay|sure|right|alright|all\s+right|i\s+see|got\s+it|i\s+get\s+it|i\s+understand|understood|(that|it)\s+makes\s+sense|makes\s+sense|that'?s\s+clear|clear|s[íi]|vale|de\s+acuerdo|entiendo|ya\s+entiendo|entendido|claro|tiene\s+sentido|네|예|응|알겠|이해했|이해가\s*(돼|됐|되))(?:\b|(?<=[가-힣]))",
+        @"\b(yes|yeah|yep|yup|ok|okay|sure|right|alright|all\s+right|i\s+see|got\s+it|i\s+get\s+it|i\s+understand|i\s+think\s+(so|i\s+(do|understand|get\s+it))|i\s+do|it\s+does|understood|(that|it)\s+makes\s+sense|makes\s+sense|that'?s\s+clear|clear|now|thanks|thank\s+you|s[íi]|vale|de\s+acuerdo|ya\s+entiendo|entiendo|entendido|claro|tiene\s+sentido|ya|gracias)\b"
+        + @"|알겠(어요|습니다)|이해했(어요|습니다)|이해가?\s*(돼요|됐어요|됩니다)|감사합니다|고마워요|네|예|응",
         RegexOptions.IgnoreCase)]
     private static partial Regex UnderstoodCue();
 
     [GeneratedRegex(
-        @"\b(no|not\s+really|nope|still\s+(don'?t|do\s+not)|(don'?t|do\s+not)\s+(understand|get\s+it)|i'?m\s+(still\s+)?(confused|lost)|doesn'?t\s+make\s+sense|not\s+sure)\b"
-        + @"|\b(no\s+entiendo|todav[íi]a\s+no|sigo\s+sin|no\s+tiene\s+sentido)\b"
-        + @"|(모르겠|이해가\s*안|이해\s*못|아니요|아직)",
+        @"^\W*(no|nope|not\s+really|not\s+quite|not\s+sure|not\s+yet|todav[íi]a\s+no|a[úu]n\s+no|아니요|아니오|아뇨|아직요?)(\W+(sorry|not\s+really|lo\s+siento|죄송해요|죄송합니다))*\W*$"
+        + @"|\b(don'?t|do\s+not|didn'?t|did\s+not)\s+(really\s+|quite\s+)?(understand|get\s+it|follow)\b|\bi'?m\s+(still\s+)?(confused|lost)\b|\b(doesn'?t|does\s+not)\s+make\s+sense\b"
+        + @"|\b(no\s+(lo\s+)?entiendo|no\s+(lo\s+)?comprendo|sigo\s+sin\s+entender|no\s+tiene\s+sentido)\b"
+        + @"|이해가?\s*(잘\s*)?(안|못)|이해\s*못|무슨\s*(말|뜻)인지\s*(잘\s*)?모르",
         RegexOptions.IgnoreCase)]
     private static partial Regex ConfusedCue();
 

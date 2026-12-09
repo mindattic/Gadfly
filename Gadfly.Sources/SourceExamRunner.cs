@@ -190,33 +190,38 @@ public sealed class SourceExamEngine
     }
 
     /// <summary>
-    /// "Say it another way" (GAD-T555): the open question reworded through the leak guard and recorded on the turn. When no rewording
+    /// "Say it another way" (GAD-T555): the open question itself reworded through the leak guard and recorded on the turn. When no rewording
     /// passes the guard the question itself is returned, to be said again word for word. Null when no question is open.
     /// </summary>
     public async Task<string?> RephraseAsync(CancellationToken ct = default)
     {
         if (Session.OpenTurn is not { } open) return null;
         var rubric = _subject.Rubric(open.ConceptId).Describe();
-        var latest = open.Rephrasings.Count > 0 ? open.Rephrasings[^1] : open.Question;
-        var text = await _generator.RephraseAsync(latest, rubric, Session, ct) ?? open.Question;
+        // Always from the question as first asked (GAD-T1081): rewording the last rewording let the meaning drift.
+        var text = await _generator.RephraseAsync(open.Question, rubric, Session, ct) ?? open.Question;
         Session.RecordRephrasing(text);
         return text;
     }
 
-    /// <summary>The most questions to the examiner one turn takes before what the student says is judged as the answer (GAD-T961).</summary>
+    /// <summary>
+    /// The most questions to the examiner one turn takes (GAD-T961). A further one is not answered: the examiner says
+    /// <see cref="QuestionGenerator.AnswerAsBestYouCan"/> and the question stays open (GAD-T1081).
+    /// </summary>
     public const int MaxStudentQuestionsPerTurn = 3;
 
     /// <summary>
     /// When <paramref name="said"/> asks the examiner something instead of answering the open question (GAD-T961): the examiner's
-    /// reply, recorded on the turn, which stays open and unjudged. Null when it is an answer (judge it as usual), when no question is
-    /// open, or when this turn already took <see cref="MaxStudentQuestionsPerTurn"/> questions.
+    /// reply, recorded on the turn, which stays open and unjudged. Null when it is an answer (judge it as usual) or when no question
+    /// is open.
     /// </summary>
     /// <remarks>
-    /// A clarifying conversation (GAD-T1047): after the examiner explains or rewords it asks whether that makes sense and waits; a
-    /// short "yes, I understand" gets "put the question in your own words", a short "I still don't" another explanation, and the
-    /// restatement that follows is thanked and the question handed back. None of it is judged. A student who simply starts
-    /// answering is never held up: anything else is judged as the answer, as before. A bare "give me a moment" (GAD-T1080) gets
-    /// "take your time" and leaves the conversation where it was.
+    /// A clarifying conversation (GAD-T1047): after the examiner explains or rewords it asks whether that makes sense and waits. A
+    /// bare "yes, I understand" gets the question handed back, a bare "no" or "I still don't" another explanation; none of it is
+    /// judged. Anything with substance goes down the usual path, so a student who simply answers ("yes, it makes glucose") is
+    /// judged on that answer and never has to restate the question or answer twice (GAD-T1081). Once the turn has taken
+    /// <see cref="MaxStudentQuestionsPerTurn"/> questions, another one gets a fixed "answer as best you can, or say you don't
+    /// know" in the exam language instead of being judged silently. A bare "give me a moment" (GAD-T1080) gets "take your time"
+    /// and leaves the conversation where it was.
     /// </remarks>
     public async Task<StudentExchange?> AnswerStudentQuestionAsync(string said, CancellationToken ct = default)
     {
@@ -227,21 +232,17 @@ public sealed class SourceExamEngine
         if (LanguageText.AsksForTime(said))
             return Record(open, new StudentExchange(said, QuestionGenerator.TakeYourTime(language), LeakGuardResult.Skipped, last?.Kind ?? StudentExchangeKind.HandedBack),
                 "asked for time to think");
-        switch (last?.Kind)
-        {
-            case StudentExchangeKind.Understood:
-                return Record(open, new StudentExchange(said, QuestionGenerator.InviteAnswer(open.Question, language), LeakGuardResult.Skipped, StudentExchangeKind.Restated),
-                    "restated the question in their own words");
-            case StudentExchangeKind.Explained when QuestionGenerator.SaysUnderstood(said):
-                return Record(open, new StudentExchange(said, QuestionGenerator.AskToRestate(language), LeakGuardResult.Skipped, StudentExchangeKind.Understood),
-                    "said they understand");
-        }
+        var explained = last?.Kind == StudentExchangeKind.Explained;
+        if (explained && QuestionGenerator.SaysUnderstood(said))
+            return Record(open, new StudentExchange(said, QuestionGenerator.InviteAnswer(open.Question, language), LeakGuardResult.Skipped, StudentExchangeKind.Understood),
+                "said they understand");
 
+        if (!(explained && QuestionGenerator.StillConfused(said)) && !await _generator.AsksExaminerAsync(open.Question, said, ct)) return null;
         var questions = open.StudentQuestions.Count(e => e.Kind is StudentExchangeKind.HandedBack or StudentExchangeKind.Explained
-            && e.Reply != QuestionGenerator.TakeYourTime(language));
-        if (questions >= MaxStudentQuestionsPerTurn) return null;
-        var stillConfused = open.StudentQuestions.LastOrDefault()?.Kind == StudentExchangeKind.Explained && QuestionGenerator.StillConfused(said);
-        if (!stillConfused && !await _generator.AsksExaminerAsync(open.Question, said, ct)) return null;
+            && e.Reply != QuestionGenerator.TakeYourTime(language) && e.Reply != QuestionGenerator.AnswerAsBestYouCan(language));
+        if (questions >= MaxStudentQuestionsPerTurn)
+            return Record(open, new StudentExchange(said, QuestionGenerator.AnswerAsBestYouCan(language), LeakGuardResult.Skipped),
+                $"asked the examiner again after {MaxStudentQuestionsPerTurn} questions on this turn");
         var exchange = await _generator.AnswerStudentAsync(open.Question, said, _subject.Rubric(open.ConceptId).Describe(), Session, ct);
         Session.RecordStudentQuestion(exchange);
         Diagnostics?.Report($"[Turn {open.Index + 1}: the student asked the examiner \"{Clip(said, 200)}\"; replied ({exchange.Guard}): \"{Clip(exchange.Reply, 200)}\". The question stays open; nothing is judged.]");

@@ -168,8 +168,9 @@ GAD-T784 (closed).
   and get an answer that gives nothing away; asking is never graded and the question stays open.
 - **S12.6.3 A clarifying conversation** — built (GAD-T1047). As a student, when I ask what a question or a word means,
   the examiner explains or rewords it (never giving the answer away), asks whether that makes sense and waits; when I
-  say it does, it asks me to put the question in my own words, and only then hands the question back to be answered.
-  If I still don't understand, it explains another way. Starting to answer is never held up. Evidence: prompt set v15,
+  only say it does, it hands the question back to be answered. If I still don't understand, it explains another way.
+  When I simply answer, that answer is judged, once: nothing I say with substance is taken for "yes" or "no", and I am
+  never made to restate the question first (GAD-T1081). Evidence: prompt set v15,
   `StudentExchangeKind`, `SourceExamRunner.AnswerStudentQuestionAsync`.
 - Tasks: GAD-T957 live AI-mode and fallback audit (closed), GAD-T962 docs for the conversational exam.
 #### F12.5 Polish and release 1.1 — GAD-T934 — MS-158
