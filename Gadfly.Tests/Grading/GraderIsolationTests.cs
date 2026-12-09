@@ -51,8 +51,9 @@ public class GraderIsolationTests
     }
 
     [Test]
-    public async Task EvidenceIsShuffled_ButEachLabelStaysWithItsResponse()
+    public async Task EvidenceStaysInDialogueOrder_WhateverTheShuffle()
     {
+        // GAD-T1079: the criteria and levels are shuffled, the cross-examination never is.
         var orders = new HashSet<string>();
         for (var seed = 0; seed < 40; seed++)
         {
@@ -64,7 +65,27 @@ public class GraderIsolationTests
             var positions = Enumerable.Range(1, 4).OrderBy(n => prompt.IndexOf($"[{n}] Question", StringComparison.Ordinal));
             orders.Add(string.Join(",", positions));
         }
-        Assert.That(orders, Has.Count.GreaterThan(1), "the evidence was always listed in exam order");
+        Assert.That(orders, Is.EquivalentTo(new[] { "1,2,3,4" }), "the evidence left dialogue order");
+    }
+
+    [Test]
+    public void EvidenceIsNumberedByResponseNumber_WithTheExaminersMove()
+    {
+        // GAD-T1079: the number is the response's number in the attempt (the one the report shows), not its place in the list.
+        List<EvidenceItem> evidence =
+        [
+            new(R1, 4, "What is the stroma for?", "It is where carbon is fixed.", VerificationState.Confirmed, Move: "Elicit"),
+            new(Guid.NewGuid(), 7, "Then why does it stop in the dark?", "Because it needs ATP from the light reactions, so I would revise that.", VerificationState.Confirmed, Move: "Counterexample"),
+        ];
+        var prompt = AiObjectiveGrader.BuildPrompt(Objective(), AiObjectiveGrader.DefaultCriteria(), evidence, []);
+        Assert.That(prompt, Does.Contain("[4] Question: What is the stroma for?").And.Contain("[7] Question: Then why"));
+        Assert.That(prompt, Does.Contain("Examiner's move: counterexample"));
+        Assert.That(prompt.IndexOf("[4] Question", StringComparison.Ordinal), Is.LessThan(prompt.IndexOf("[7] Question", StringComparison.Ordinal)));
+
+        var reply = new PanelReply("a", """{"criteria":[{"criterion":"Response to challenge","evidence":[7,1],"quote":"I would revise that","rationale":"r","level":4}],"explanation":"e"}""");
+        var vote = AiObjectiveGrader.ParseVote(reply, AiObjectiveGrader.DefaultCriteria(), evidence)!;
+        Assert.That(vote.Criteria["Response to challenge"].Refs, Is.EqualTo(new[] { evidence[1].ResponseId }));
+        Assert.That(vote.Criteria["Response to challenge"].Quote, Is.EqualTo("I would revise that"));
     }
 
     [Test]

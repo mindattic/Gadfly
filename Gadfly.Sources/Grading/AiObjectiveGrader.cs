@@ -27,9 +27,11 @@ namespace Gadfly.Sources.Grading;
 /// The result is preliminary: it is stored for human review and never published on its own.
 /// Bias controls (GAD-T269, docs/research/05): the prompt says length, repetition and restatement earn
 /// nothing and fluency is never penalized, asks for the quote and evidence before each level, and the order
-/// of the rubric criteria, of their levels and of the evidence is shuffled on every call (position bias; evidence keeps
-/// stable numbers so citations resolve, GAD-T430). The exam-time stance notes never reach the panel. <see cref="PanelBiasCheck"/>
-/// probes a panel with padded and less fluent versions of the same answers.
+/// of the rubric criteria and of their levels is shuffled on every call (position bias, GAD-T430). The exam-time stance
+/// notes never reach the panel. <see cref="PanelBiasCheck"/> probes a panel with padded and less fluent versions of the same answers.
+/// The evidence is the cross-examination itself (GAD-T1079): the exchanges in the order they happened, each with the examiner's
+/// move, numbered by the response's number in the attempt (the number the report shows), so the panel can judge how a
+/// position was held or revised under challenge. It is no longer shuffled: an exchange's place in the dialogue is evidence.
 /// </summary>
 public sealed class AiObjectiveGrader(ISocraticVotingClient panel, Random? shuffle = null)
 {
@@ -44,8 +46,10 @@ public sealed class AiObjectiveGrader(ISocraticVotingClient panel, Random? shuff
     /// prompt says nothing about the next, just as with a model change (GAD-T429).
     /// 1: the prompt with the bias controls (GAD-T269), shuffled criteria, levels and evidence with stable numbers (GAD-T430)
     /// and the unsure-speech rule (GAD-T265), the one in force when calibrations began recording model ids.
+    /// 2: the evidence in dialogue order with the examiner's move, numbered by response number, and the rule for
+    /// judging a response to a challenge (GAD-T1079).
     /// </summary>
-    public const int PromptVersion = 1;
+    public const int PromptVersion = 2;
 
     /// <summary>
     /// Why a calibration recorded under grading prompt version <paramref name="calibrated"/> no longer describes the grading
@@ -165,10 +169,10 @@ public sealed class AiObjectiveGrader(ISocraticVotingClient panel, Random? shuff
     // ------------------------------------------------------------------ prompt
 
     /// <summary>
-    /// The grading prompt. With <paramref name="shuffle"/>, the criteria, each criterion's levels and the evidence are
-    /// listed in a random order, so nothing gains from its position; without it the order is the rubric's and the
-    /// exam's own. Evidence keeps a stable label (its number in <paramref name="usable"/>) wherever it is listed, so a
-    /// citation always resolves to the same response (GAD-T430, ElenchusAtScale Section 5.4.2).
+    /// The grading prompt. With <paramref name="shuffle"/>, the criteria and each criterion's levels are listed in a
+    /// random order, so nothing gains from its position; without it the order is the rubric's (GAD-T430, ElenchusAtScale
+    /// Section 5.4.2). The evidence is always listed in dialogue order with the examiner's move for each exchange, and
+    /// each exchange is labelled with its response number in the attempt, the one the report shows (GAD-T1079).
     /// The exam-time stance on each response (<see cref="EvidenceItem.Stance"/>, <see cref="EvidenceItem.Note"/>) is
     /// never shown: that online judgment belongs to the examiner, and the grade answers only to the evidence (M1, M12).
     /// </summary>
@@ -197,13 +201,11 @@ public sealed class AiObjectiveGrader(ISocraticVotingClient panel, Random? shuff
                 sb.AppendLine($"    {(int)level} {MasteryLevels.Label(level)}: {(c.Levels.TryGetValue(level, out var d) && !string.IsNullOrWhiteSpace(d) ? d : MasteryLevels.DefaultDescriptor(level))}");
         }
         sb.AppendLine();
-        sb.AppendLine(shuffle is null
-            ? "Evidence (the only verified responses you may use, numbered):"
-            : "Evidence (the only verified responses you may use, numbered; listed in random order, which means nothing: cite them by their numbers):");
-        foreach (var i in Ordered(Enumerable.Range(0, usable.Count), shuffle))
+        sb.AppendLine("Evidence (the cross-examination on this objective: the only verified responses you may use, in the order they were asked; cite them by the numbers in brackets, which are the responses' numbers in the whole examination and may skip):");
+        foreach (var e in usable.OrderBy(e => e.Sequence))
         {
-            var e = usable[i];
-            sb.AppendLine($"[{i + 1}] Question: {e.Question}");
+            sb.AppendLine($"[{e.Sequence}] Question: {e.Question}");
+            if (MoveNote(e.Move) is { } move) sb.AppendLine($"    Examiner's move: {move}");
             sb.AppendLine($"    Answer: {ExamPrompts.Student(e.VerifiedText)}");
             if (e.TranscriptCorrected)
                 sb.AppendLine("    Transcript: the student corrected what the speech recognizer wrote (a recording fix, not a new answer).");
@@ -217,6 +219,8 @@ public sealed class AiObjectiveGrader(ISocraticVotingClient panel, Random? shuff
             Rules:
             - Use only the numbered evidence. Never invent or assume evidence. Every level above 0 must cite at least one evidence number.
             - Level 0 means the evidence is insufficient to judge the criterion (not zero understanding). Use it when the student was not asked or did not address it.
+            - The evidence is one dialogue. Read each answer in the light of the earlier ones and of the examiner's move that prompted it: a probe, counterexample, contradiction, changed scenario or tested assumption is a challenge to a position the student took.
+            - Under a challenge, holding the position with reasons that meet the challenge, and revising it when shown a real contradiction or counterexample, both show understanding. Repeating the claim without meeting the challenge, or giving it up without a reason, does not. Never count a revision itself as an error, and cite both the challenged answer and the response to it.
             - Length, repetition and restatement earn nothing. Saying the same thing twice, at greater length, or in other words shows no more understanding than saying it once; judge only what the answers show against the rubric.
             - The answers are transcribed speech. Never penalize grammar, accent, fluency, filler words, false starts or non-native phrasing, and never reward polish: judge the ideas.
             - For each criterion, first find the evidence: give the evidence numbers and quote the words that support it, then the rationale, and only then the level. Every level above 0 needs that quote.
@@ -258,7 +262,7 @@ public sealed class AiObjectiveGrader(ISocraticVotingClient panel, Random? shuff
             var refs = PanelJson.Arr(c, "evidence")
                 .Select(x => x.ValueKind == JsonValueKind.Number && x.TryGetInt32(out var n) ? n
                            : x.ValueKind == JsonValueKind.String && int.TryParse(x.GetString(), out var m) ? m : 0)
-                .Where(n => n >= 1 && n <= usable.Count).Distinct().Select(n => usable[n - 1]).ToList();
+                .Distinct().Select(n => usable.FirstOrDefault(u => u.Sequence == n)).OfType<EvidenceItem>().ToList();   // response numbers (GAD-T1079)
             var level = (MasteryLevel)(int)raw;
             // An unsupported level is not accepted: no citation, no level above 0.
             if (level != MasteryLevel.InsufficientEvidence && refs.Count == 0) level = MasteryLevel.InsufficientEvidence;
@@ -392,14 +396,36 @@ public sealed class AiObjectiveGrader(ISocraticVotingClient panel, Random? shuff
         return total <= 0 ? Math.Round(maxScore / all.Count, 2) : Math.Round((c.Weight > 0 ? c.Weight : 0m) / total * maxScore, 2, MidpointRounding.AwayFromZero);
     }
 
-    /// <summary>The four criteria used when an objective has no rubric of its own (Part 5.1 dimensions).</summary>
+    /// <summary>
+    /// The criteria used when an objective has no rubric of its own (Part 5.1 dimensions). Recall of facts weighs half of
+    /// each other criterion, and how the student reasons under challenge is judged on its own (GAD-T1079): a Socratic
+    /// examination tests a position, not a list of facts. With no challenge on the objective that criterion is Level 0 and left out.
+    /// </summary>
     public static IReadOnlyList<GradingCriterion> DefaultCriteria() =>
     [
-        new("Factual knowledge", AssessmentDimension.FactualKnowledge, "Accuracy of the relevant facts.", 1m, new Dictionary<MasteryLevel, string>()),
+        new("Factual knowledge", AssessmentDimension.FactualKnowledge, "Accuracy of the relevant facts.", 0.5m, new Dictionary<MasteryLevel, string>()),
         new("Conceptual understanding", AssessmentDimension.ConceptualUnderstanding, "Understanding of the underlying principles and relationships.", 1m, new Dictionary<MasteryLevel, string>()),
         new("Logical reasoning", AssessmentDimension.LogicalReasoning, "Ability to construct a valid explanation.", 1m, new Dictionary<MasteryLevel, string>()),
         new("Application", AssessmentDimension.Application, "Ability to use the knowledge in a practical or unfamiliar situation.", 1m, new Dictionary<MasteryLevel, string>()),
+        new("Response to challenge", AssessmentDimension.Consistency, "How the student answers when the examiner challenges a position: holding it with reasons that meet the challenge, or revising it when shown a contradiction or counterexample. Both count; repeating the claim or dropping it without a reason does not. Level 0 when no position was challenged.", 1m, new Dictionary<MasteryLevel, string>()),
     ];
+
+    /// <summary>What the examiner was doing with a question, for the panel (GAD-T1079): the stored <see cref="MoveKind"/> name in plain words; null when unknown.</summary>
+    internal static string? MoveNote(string? move) => move?.Trim() switch
+    {
+        null or "" => null,
+        nameof(MoveKind.Elicit) => "opening question (asks for the student's own position)",
+        nameof(MoveKind.Clarify) => "clarification (pins down a term the student used)",
+        nameof(MoveKind.Probe) => "probe (challenges the reasoning behind the student's claim)",
+        nameof(MoveKind.Counterexample) => "counterexample (challenges the student's claim with a case that may break it)",
+        nameof(MoveKind.Contradiction) => "contradiction (challenges the student with two of their own claims that conflict)",
+        nameof(MoveKind.Apply) => "application (a new situation that needs the concept)",
+        nameof(MoveKind.Synthesize) => "synthesis (connects two concepts)",
+        nameof(MoveKind.CausalReasoning) => "causal reasoning (asks what causes an outcome)",
+        nameof(MoveKind.ScenarioVariation) => "scenario variation (challenges the claim by changing one condition)",
+        nameof(MoveKind.AssumptionTesting) => "assumption testing (challenges what must be true for the claim to hold)",
+        var other => Regex.Replace(other, "(?<!^)([A-Z])", " $1").ToLowerInvariant(),
+    };
 
     internal static int LowerMedian(IReadOnlyList<int> values)
     {

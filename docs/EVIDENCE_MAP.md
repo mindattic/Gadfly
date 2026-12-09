@@ -477,7 +477,12 @@ grading panel is kept apart from the examiner's exam-time judgments. The stance 
 (supports, contradicts, misconception, uncertain) and its note no longer reach the grading prompt; they only raise the
 "contradicting evidence" flag for the human reviewer. The answers are listed to the panel in a fresh random order on
 every call, as the rubric criteria and levels already were, but each keeps a stable number, so a citation always
-resolves to the same answer.
+resolves to the same answer. GAD-T1079 changed the last point: the panel now reads the cross-examination itself, the
+exchanges in dialogue order with the examiner's move for each (probe, counterexample, contradiction and so on),
+numbered by the response's number in the attempt (the number the report shows). The criteria and levels are still
+shuffled; the answers are not, because where an answer falls in the dialogue is evidence of how a position was held
+or revised. The default rubric gained a "Response to challenge" criterion and halves the weight of factual recall
+(objectives already derived keep their four criteria); grading prompt version 2.
 
 **Done.** GAD-T433 (found by GAD-T421, ElenchusAtScale Sections 5.4.1, 5.4.3 and 3.9): score gaps by group. Analytics,
 "Fairness by group" (Owners and Admins only, since they never grade blind), compares the panel's latest level with the

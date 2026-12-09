@@ -64,8 +64,8 @@ public class PanelBiasCheckTests
         for (var i = 0; i < 12; i++)
         {
             var r = await grader.GradeAsync(new ObjectiveGradingInput(Objective(), Evidence()));
-            Assert.That(r.Criteria, Has.Count.EqualTo(4));
-            Assert.That(r.Criteria.Select(c => (int)c.Level), Is.All.EqualTo(3));
+            Assert.That(r.Criteria, Has.Count.EqualTo(5));
+            Assert.That(r.Criteria.Where(c => c.Criterion != "Response to challenge").Select(c => (int)c.Level), Is.All.EqualTo(3));
         }
         string FirstCriterion(string p) => p.Split('\n').First(l => l.TrimStart().StartsWith("- \"", StringComparison.Ordinal)).Trim();
         string FirstLevel(string p) => p.Split('\n').SkipWhile(l => !l.TrimStart().StartsWith("- \"", StringComparison.Ordinal)).Skip(1).First().Trim()[..1];

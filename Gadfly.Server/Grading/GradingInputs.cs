@@ -128,7 +128,7 @@ internal static class GradingInputs
         IReadOnlyList<StudentResponse> responses, bool allowAssisted, CancellationToken ct)
     {
         var turns = await db.SessionTurns.AsNoTracking().Where(t => t.SessionId == session.Id && t.OrganizationId == session.OrganizationId)
-            .Select(t => new { t.Id, t.ConceptKey, t.Question }).ToDictionaryAsync(t => t.Id, ct);
+            .Select(t => new { t.Id, t.ConceptKey, t.Question, t.Move }).ToDictionaryAsync(t => t.Id, ct);   // the move: GAD-T1079
         var evidenceRows = await db.AssessmentEvidence.AsNoTracking()
             .Where(e => e.SessionId == session.Id && e.ObjectiveId == objective.Id && e.OrganizationId == session.OrganizationId).ToListAsync(ct);
         var byId = responses.ToDictionary(r => r.Id);
@@ -149,7 +149,7 @@ internal static class GradingInputs
                 return new EvidenceItem(r.Id, r.Sequence, turns.TryGetValue(r.TurnId, out var t) ? t.Question : "", r.VerifiedText, r.VerificationState,
                     Assisted: r.Assisted || g.Any(e => e.Assisted), Contaminated: g.Any(e => e.Contaminated),
                     Note: string.Join("; ", g.Select(e => e.Note).Where(n => !string.IsNullOrWhiteSpace(n))),
-                    Stance: (EvidenceStanceHint)(int)first.Stance, UncertainWords: Unsure(r.Id), TranscriptCorrected: Fixed(r.Id));
+                    Stance: (EvidenceStanceHint)(int)first.Stance, UncertainWords: Unsure(r.Id), TranscriptCorrected: Fixed(r.Id), Move: t?.Move);
             }).ToList();
         }
         else
@@ -158,7 +158,7 @@ internal static class GradingInputs
             items = objective.ConceptKey is not { Length: > 0 } key ? []
                 : responses.Where(r => turns.TryGetValue(r.TurnId, out var t) && t.ConceptKey == key)
                     .Select(r => new EvidenceItem(r.Id, r.Sequence, turns[r.TurnId].Question, r.VerifiedText, r.VerificationState, Assisted: r.Assisted,
-                        UncertainWords: Unsure(r.Id), TranscriptCorrected: Fixed(r.Id)))
+                        UncertainWords: Unsure(r.Id), TranscriptCorrected: Fixed(r.Id), Move: turns[r.TurnId].Move))
                     .ToList();
         }
 

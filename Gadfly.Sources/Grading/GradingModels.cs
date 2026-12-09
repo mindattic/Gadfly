@@ -20,7 +20,7 @@ public sealed record GradingObjective(string Key, string Title, string? Descript
 /// </summary>
 public sealed record EvidenceItem(Guid ResponseId, int Sequence, string Question, string VerifiedText, VerificationState State,
     bool Assisted = false, bool Contaminated = false, string? Note = null, EvidenceStanceHint? Stance = null,
-    IReadOnlyList<string>? UncertainWords = null, bool TranscriptCorrected = false);
+    IReadOnlyList<string>? UncertainWords = null, bool TranscriptCorrected = false, string? Move = null);
 
 /// <summary>
 /// A stance recorded on a piece of evidence (AssessmentEvidence) during the exam. It is part of the examiner, not the
