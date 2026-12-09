@@ -59,7 +59,7 @@ public class ClosingReflectionTests : ServerTest
     public void ItIsOffered_OnlyWhenTheExaminerEndsTheExam()
     {
         Assert.That(Enum.GetValues<EndReason>().Where(ClosingReflection.IsOfferedAfter),
-            Is.EquivalentTo(new[] { EndReason.EvidenceComplete, EndReason.TurnLimit, EndReason.TimeUp }));
+            Is.EquivalentTo(new[] { EndReason.EvidenceComplete, EndReason.Mastery, EndReason.Aporia, EndReason.TurnLimit, EndReason.TimeUp }));
     }
 
     [Test]

@@ -35,7 +35,7 @@ public static class ClosingReflection
 
     /// <summary>
     /// Whether an exam that ended for <paramref name="reason"/> offers the reflection: only when the examiner ended it (every objective
-    /// had its evidence, the turn limit, or time ran out), never when the student finished early or staff stopped it.
+    /// had its evidence, every line held or ended in aporia (GAD-T1082), the turn limit, or time ran out), never when the student finished early or staff stopped it.
     /// </summary>
-    public static bool IsOfferedAfter(EndReason reason) => reason is EndReason.EvidenceComplete or EndReason.TurnLimit or EndReason.TimeUp;
+    public static bool IsOfferedAfter(EndReason reason) => reason is EndReason.EvidenceComplete or EndReason.Mastery or EndReason.Aporia or EndReason.TurnLimit or EndReason.TimeUp;
 }
