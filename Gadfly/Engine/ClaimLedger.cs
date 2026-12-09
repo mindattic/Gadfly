@@ -153,6 +153,13 @@ public sealed class ClaimLedger
     }
 
     /// <summary>
+    /// The claims the student still stands by on <paramref name="conceptIds"/> (GAD-T1083), oldest first, the latest
+    /// <paramref name="max"/>: what the next question tests. A withdrawn claim is no longer a premise and is left out.
+    /// </summary>
+    public IReadOnlyList<StudentClaim> Standing(IReadOnlyCollection<string> conceptIds, int max = 12) =>
+        _claims.Where(c => conceptIds.Contains(c.ConceptId) && !IsWithdrawn(c.Id)).TakeLast(max).ToList();
+
+    /// <summary>
     /// Earlier claims as a prompt-ready list ("[turn 3] ..."). A withdrawn claim stays on the list for the record, marked as
     /// withdrawn, so the judges see the correction (which the judge prompt counts as a strength) rather than a live premise.
     /// </summary>

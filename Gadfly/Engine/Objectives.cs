@@ -182,6 +182,12 @@ public static class MoveProfiles
         MoveKind.AssumptionTesting,
     ];
 
+    /// <summary>
+    /// The moves that cross-examine a claim the student just made (GAD-T1083): the planner prefers them while the last answer
+    /// added a claim not yet tested. Premise is also elenctic; the planner asks it once per objective on its own rule.
+    /// </summary>
+    public static readonly IReadOnlyList<MoveKind> Elenctic = [MoveKind.Probe, MoveKind.Counterexample, MoveKind.AssumptionTesting];
+
     /// <summary>Plain description of what a move tests, for reasons shown to reviewers.</summary>
     public static string Tests(MoveKind move) => move switch
     {
@@ -198,7 +204,7 @@ public static class MoveProfiles
         MoveKind.Synthesize => "how two objectives connect",
         MoveKind.Hint => "a retry after a hint (assisted)",
         MoveKind.GuidedExplanation => "understanding after a guided explanation (assisted)",
-        MoveKind.Premise => "whether the student holds a principle their own claims rely on (the elenchus's agreed premise)",
+        MoveKind.Premise => "why a principle the student's own claims rely on holds (the elenchus's agreed premise)",
         _ => move.ToString(),
     };
 }

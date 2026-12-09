@@ -91,6 +91,8 @@ public sealed class QuestionPlanner
     /// every objective this depth, fewer objectives are examined and the rest are reported without evidence.
     /// </summary>
     public const int MinThreadDepth = 3;
+    /// <summary>How much an untested claim in the last answer favours a move that cross-examines it (GAD-T1083).</summary>
+    public const double UntestedClaimBonus = 0.4;
     /// <summary>Assumed seconds per turn before any turn has been timed.</summary>
     public static readonly TimeSpan DefaultTurnDuration = TimeSpan.FromSeconds(90);
 
@@ -364,6 +366,9 @@ public sealed class QuestionPlanner
             foreach (var d in MoveProfiles.Dimensions(t.Move)) evidenced.Add(d);
         var gaps = o.Dimensions.Where(d => !evidenced.Contains(d)).ToHashSet();
         var misconception = a.UntestedMisconceptions.FirstOrDefault();
+        // The last answer added a claim nothing has tested yet (GAD-T1083): cross-examining it comes before a new
+        // comprehension item. A preference, not a rule: the repeat penalties below still rotate in Apply and the rest.
+        var untestedClaim = last.Answer is not null && last.Analysis is { Claims.Count: > 0 } && !MoveProfiles.IsAssistance(last.Move);
 
         var scored = new List<(MoveKind Move, double Value)>();
         foreach (var m in candidates)
@@ -375,6 +380,7 @@ public sealed class QuestionPlanner
             if (m == last.Move) v -= 0.5;
             if (misconception is not null && m is MoveKind.Counterexample or MoveKind.AssumptionTesting) v += 0.6;
             if (MoveProfiles.Dimensions(m).Any(gaps.Contains)) v += 0.15;
+            if (untestedClaim && MoveProfiles.Elenctic.Contains(m)) v += UntestedClaimBonus;
             v += (p.Difficulty - 3) * 0.05 * (level - 3);
             scored.Add((m, Math.Round(v, 4)));
         }

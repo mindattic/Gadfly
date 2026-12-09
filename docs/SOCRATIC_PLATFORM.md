@@ -112,7 +112,11 @@ A live spoken cross-examination is far harder to fake:
    (the claim ledger) → **judge** (Legion panel: accuracy against the source, depth of reasoning,
    completeness; each criterion cites chunks; voters can dissent) → **mastery update** for the concept → the
    **question generator** (Legion drafts, a judge fuses the sharpest question), grounded in the concept's
-   chunks, the conversation and the ledger, and never revealing the answer.
+   chunks, the conversation and the ledger, and never revealing the answer. The prompt lists the claims the
+   student still stands by on the objective (`ClaimLedger.Standing`, fenced as student text) and the writer
+   tests those; while the last answer added an untested claim the planner favours Probe, Counterexample and
+   AssumptionTesting over a new comprehension item (`QuestionPlanner.UntestedClaimBonus`); a Counterexample
+   is a hypothetical case the writer invents, never one from the source (GAD-T1083, prompt set v16).
    - **Consistency only when confronted** (GAD-T816, prompt set v11; ElenchusAtScale 3.4, M7). The judge
      scores consistency on a Contradiction move alone, as the quality of the student's resolution of the two
      claims put to them. On every other move `PanelAnswerJudge.WeightsFor` weighs accuracy, reasoning and

@@ -106,6 +106,12 @@ public sealed partial class QuestionGenerator(ISocraticVotingClient panel, Promp
         }
         var targets = string.Join("\n", r.Decision.TargetClaimIds.Select(id => r.Ledger.Find(id))
             .Where(c => c is not null).Select(c => $"- (turn {c!.TurnIndex + 1}) {ExamPrompts.Student(c.Quote)}"));
+        // The claims the student still stands by on this objective (GAD-T1083), in their own words and fenced as student
+        // data: the cross-examination tests these, so it reaches back past the last few turns of dialogue.
+        var objectiveKey = r.Decision.ObjectiveKey ?? r.Decision.ConceptId ?? "";
+        var conceptIds = r.Session.Policy.Objectives.FirstOrDefault(o => o.Key == objectiveKey)?.ConceptKeys is { Count: > 0 } keys
+            ? keys.ToHashSet(StringComparer.Ordinal) : [r.Decision.ConceptId ?? objectiveKey];
+        var standing = string.Join("\n", r.Ledger.Standing(conceptIds).Select(c => $"- (turn {c.TurnIndex + 1}) {c.Quote}"));
         // An Apply question is labelled by how its situation differs from the source (GAD-T268, Barnett and Ceci 2002).
         var transfer = r.Decision.Move == MoveKind.Apply
             ? TransferLabels.Instruction(TransferLabels.Next(r.Session, r.Decision.ObjectiveKey ?? r.Decision.ConceptId ?? ""))
@@ -119,6 +125,7 @@ public sealed partial class QuestionGenerator(ISocraticVotingClient panel, Promp
             ["transfer"] = transfer,
             ["difficulty"] = r.Session.Policy.Difficulty.ToString(),
             ["target_claims"] = targets.Length == 0 ? "(none)" : targets,
+            ["standing_claims"] = standing.Length == 0 ? "(none yet)" : ExamPrompts.Student(standing),
             ["delivery"] = AnswerDelivery.Describe(r.Session, recent),
             ["probing"] = AnswerDelivery.Guidance(LastDelivery),
             ["grounding"] = r.Grounding.Text,

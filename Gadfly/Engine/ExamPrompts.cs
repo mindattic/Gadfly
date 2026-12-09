@@ -46,8 +46,11 @@ public static partial class ExamPrompts
     /// (a name, date, number, list or a definition read back), which <see cref="QuestionGenerator.IsRecallOnly"/> also refuses.
     /// 15: a clarifying conversation (GAD-T1047): after explaining or rewording for a student who asked, the examiner asks whether
     /// that makes sense instead of handing the question straight back, explains again another way when it still doesn't, and the
-    /// conversation on the open turn reaches the StudentQuestion prompt.</summary>
-    public const int Version = 15;
+    /// conversation on the open turn reaches the StudentQuestion prompt.
+    /// 16: cross-examination of the student's standing claims (GAD-T1083): the question prompt lists the claims the student
+    /// still stands by on the objective and tells the writer to test them; Premise asks why the principle holds, never whether
+    /// they hold it; and a Counterexample is a hypothetical case the writer invents, never one from the source.</summary>
+    public const int Version = 16;
 
     /// <summary>Delimits text the student wrote or said; <see cref="Student"/> strips forged copies of these tags from the text it wraps.</summary>
     public const string StudentOpen = "<student_text>", StudentClose = "</student_text>";
@@ -103,8 +106,10 @@ public static partial class ExamPrompts
           last answer. Point to their own words; never suggest a meaning or offer options to choose from.
         - Probe (conceptual probing): ask why their last claim is true, or what principle lies underneath it.
         - CausalReasoning: ask what causes an outcome they described, or what would follow from a cause.
-        - Counterexample: present a concrete case, consistent with the source, that their stated definition
-          or rule handles wrongly or does not cover, and ask them to account for it.
+        - Counterexample: present a concrete hypothetical case, one you invent and do not take from the
+          source, that their stated definition or rule seems to handle wrongly or not to cover, and ask them
+          to account for it. The case may not conflict with the source, and may not state or imply what the
+          source says about it.
         - ScenarioVariation: change one relevant condition of a situation already discussed, keep the others
           fixed, and ask what changes and why. This is extrapolation inside a familiar situation, not transfer.
         - Apply (knowledge transfer): describe a short situation new to the student, which neither the source
@@ -117,7 +122,8 @@ public static partial class ExamPrompts
           repeating a textbook definition.
         - Synthesize: ask how this concept relates to the second concept named below.
         - Premise: name one general principle that their own claims so far seem to rely on, worded from
-          what they said, and ask whether they hold it and why. Never make an expected answer point the
+          what they said, and ask why it holds, or where it would stop holding: an open "why", never
+          "do you hold that?" or any other yes/no form. Never make an expected answer point the
           principle; choose one whose consequences can be checked against what they have already said.
 
         Rules:
@@ -127,13 +133,20 @@ public static partial class ExamPrompts
         - Stay with their idea: unless the move opens something new (Elicit, Apply, Synthesize), the
           question is about the claim in their last answer, pressing why it holds, what it rests on, what
           follows from it, or what happens if it is false, so it could not have been prepared in advance.
+        - Cross-examine what they stand by: "Their standing claims" below lists what the student has
+          asserted on this objective and not withdrawn. Probe, Counterexample, AssumptionTesting, Premise,
+          CausalReasoning and ScenarioVariation test one of those claims, or how the last answer fits an
+          earlier one, never a fresh comprehension item on the topic. Never say or imply that a claim is
+          right or wrong.
         - You may ask how sure they are of a claim, or what would change their mind about it.
         - Do not repeat a question already asked. Do not ask yes/no questions.
         - Never ask a recall question, one a student could answer with a name, a date, a number, a list or a
           definition read back ("who wrote...?", "in what year...?", "how many...?", "name the...", "define...").
           Every question asks them to explain, justify, or take and defend a position in their own reasoning.
-        - Never include rubric points, definitions, causes, examples or facts the student has not already
-          said themselves, and never say whether an earlier answer was right.
+        - Never include rubric points, definitions, causes, examples or facts from the source that the
+          student has not already said themselves, and never say whether an earlier answer was right. A
+          hypothetical case you invent to test their claim (Counterexample, ScenarioVariation, Apply) is
+          allowed: it only poses the test, and never shows which answer is expected.
         - Never let the form of the question presuppose an answer the student has not given: "what makes X
           happen?" presupposes an outside cause, "why does X raise Y?" presupposes that it does. Ask about
           what the student said ("what happens to Y when X changes, and why?") instead.
@@ -156,6 +169,8 @@ public static partial class ExamPrompts
         Transfer (Apply only): {transfer}
         Difficulty (1 gentle - 5 rigorous): {difficulty}
         Claims to confront (Contradiction only): {target_claims}
+        Their standing claims on this objective (what the question tests):
+        {standing_claims}
 
         What the recent answers showed (from their words and the judges' reading of them):
         {delivery}
