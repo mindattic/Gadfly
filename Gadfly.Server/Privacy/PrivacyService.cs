@@ -129,6 +129,8 @@ public sealed class PrivacyService(GadflyDbContext db, ITenantContext tenant, Ti
             .SetProperty(r => r.VerifiedText, Redacted)
             .SetProperty(r => r.SpeechRecognitionText, (string?)null), ct);
         await db.AuditEvents.Where(a => a.SessionId != null && sessionIds.Contains(a.SessionId.Value) && (allAuditJson || a.Action.StartsWith("response.") || a.Action.StartsWith("clarification.")
+                        // Repair-recognition labels name what the system made of each utterance (GAD-T1106).
+                        || a.Action.StartsWith("utterance.")
                         // Clear scores' archived copy holds the AI grades and reports, which quote the answers (GAD-T262).
                         || a.Action == "desk.scores-archived"))
             .ExecuteUpdateAsync(u => u.SetProperty(a => a.BeforeJson, (string?)null).SetProperty(a => a.AfterJson, (string?)null), ct);

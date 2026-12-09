@@ -345,7 +345,7 @@ public sealed class AuditQueryService(GadflyDbContext db, TenantSnapshot caller,
         if (sessionId is not { } sid || hasJson || !CarriesStudentDetail(action)) return AuditRedaction.None;
         if (!sessions.TryGetValue(sid, out var redactedAt)) return AuditRedaction.StudentErased;
         if (redactedAt is not null && (action.StartsWith("response.", StringComparison.Ordinal) || action.StartsWith("clarification.", StringComparison.Ordinal)
-                                       || action == "desk.scores-archived"))
+                                       || action.StartsWith("utterance.", StringComparison.Ordinal) || action == "desk.scores-archived"))
             return AuditRedaction.RetentionPeriod;
         return AuditRedaction.None;
     }
@@ -353,7 +353,7 @@ public sealed class AuditQueryService(GadflyDbContext db, TenantSnapshot caller,
     /// <summary>Event families that are always written with before/after detail about a student's attempt: an empty one was redacted.</summary>
     private static bool CarriesStudentDetail(string action) =>
         action.StartsWith("response.", StringComparison.Ordinal) || action.StartsWith("clarification.", StringComparison.Ordinal)
-        || action.StartsWith("grade.", StringComparison.Ordinal) || action == "desk.scores-archived";
+        || action.StartsWith("utterance.", StringComparison.Ordinal) || action.StartsWith("grade.", StringComparison.Ordinal) || action == "desk.scores-archived";
 
     private static string? PrettyJson(string? json)
     {
