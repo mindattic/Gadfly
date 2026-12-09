@@ -12,7 +12,9 @@ namespace Gadfly.Server.Inbox;
 /// The student's inbox messages about their grade (GAD-T702), written from <see cref="GradingEvents"/> so the web process and the
 /// grading worker (system scope, no HttpContext) behave the same. Rows are added to the caller's context and saved with the grading
 /// change that caused them; an existing message of the same kind for the session is left as it is. The text is built from what
-/// grading already stored (no model call), in the student's primary language (the one their emails use), English otherwise.
+/// grading already stored (no model call here), in the student's primary language (the one their emails use), English otherwise.
+/// The published grade's message carries the review written for the student (GAD-T1078, <see cref="StudentReview"/>) when one
+/// exists, in place of the panel's notes to the examiner; a review written after the message was sent replaces those notes in it.
 /// </summary>
 internal static class GradeInbox
 {
@@ -46,6 +48,24 @@ internal static class GradeInbox
     {
         var c = await ContextAsync(db, grade, InboxKinds.GradeFinal, ct);
         if (c is null) return;
+        var review = (await StudentReview.LatestAsync(db, grade.OrganizationId, grade.SessionId, ct))?.Text;
+        Add(db, grade, c, InboxKinds.GradeFinal, c.T("inbox.final.title", c.ExamTitle), await FinalBodyAsync(db, grade, c, review, ct), $"/my-results/{grade.SessionId:D}", at);
+    }
+
+    /// <summary>
+    /// Puts a review written after the published grade's message was sent into that message (GAD-T1078); nothing when no such
+    /// message exists yet (it will carry the review when it is written). The caller saves.
+    /// </summary>
+    public static async Task ApplyReviewAsync(GadflyDbContext db, FinalGrade grade, string review, CancellationToken ct)
+    {
+        var message = await db.InboxMessages.FirstOrDefaultAsync(m => m.OrganizationId == grade.OrganizationId && m.Kind == InboxKinds.GradeFinal
+            && m.SessionId == grade.SessionId, ct);
+        if (message is null || await ContextAsync(db, grade, InboxKinds.GradeFinal, ct, existing: true) is not { } c) return;
+        message.Body = (await FinalBodyAsync(db, grade, c, review, ct)).ToString().TrimEnd();
+    }
+
+    private static async Task<StringBuilder> FinalBodyAsync(GadflyDbContext db, FinalGrade grade, Context c, string? review, CancellationToken ct)
+    {
         var aiOnly = (GradingJson.Read<PolicySnapshot>(grade.PolicyJson)?.Rules.Mode ?? GradingMode.Combined) == GradingMode.AiOnly;
         var human = aiOnly ? [] : (await db.HumanObjectiveGrades.AsNoTracking()
                 .Where(h => h.SessionId == grade.SessionId && h.OrganizationId == grade.OrganizationId).ToListAsync(ct))
@@ -57,6 +77,8 @@ internal static class GradeInbox
         var final = grade.LetterOrLabel is { } label && grade.FinalPercent is { } p ? $"{c.Number(p)}% ({label})"
             : grade.LetterOrLabel ?? (grade.FinalPercent is { } q ? $"{c.Number(q)}%" : null);
         if (final is not null) body.AppendLine(c.T("inbox.final.grade", final));
+        // GAD-T1078: the review written for the student stands in place of the panel's notes and the templated summary.
+        if (!string.IsNullOrWhiteSpace(review)) body.AppendLine().AppendLine(review.Trim());
 
         var levels = new List<(string Title, MasteryLevel Level)>();
         body.AppendLine().AppendLine(c.T("inbox.final.objectives"));
@@ -75,11 +97,11 @@ internal static class GradeInbox
             {
                 if (!string.IsNullOrWhiteSpace(h.Comment)) body.AppendLine(c.T("inbox.final.comments", h.Comment.Trim()));
             }
-            else AppendImpressions(body, c, ai!);
+            else if (string.IsNullOrWhiteSpace(review)) AppendImpressions(body, c, ai!);
         }
 
         var conclusive = levels.Where(l => MasteryLevels.IsConclusive(l.Level)).ToList();
-        if (conclusive.Count > 1)
+        if (conclusive.Count > 1 && string.IsNullOrWhiteSpace(review))
         {
             var best = conclusive.MaxBy(l => l.Level);
             var worst = conclusive.MinBy(l => l.Level);
@@ -88,7 +110,7 @@ internal static class GradeInbox
                 : c.T("inbox.final.overall", best.Title, worst.Title));
         }
         body.AppendLine().AppendLine(c.T("inbox.final.more"));
-        Add(db, grade, c, InboxKinds.GradeFinal, c.T("inbox.final.title", c.ExamTitle), body, $"/my-results/{grade.SessionId:D}", at);
+        return body;
     }
 
     /// <summary>"Impressions of your understanding", from the AI grade's stored explanation, misconceptions and evidence.</summary>
@@ -108,16 +130,16 @@ internal static class GradeInbox
             Body = body.ToString().TrimEnd(), LinkUrl = link, SessionId = grade.SessionId, CreatedAt = at,
         });
 
-    private static async Task<Context?> ContextAsync(GadflyDbContext db, FinalGrade grade, string kind, CancellationToken ct)
+    private static async Task<Context?> ContextAsync(GadflyDbContext db, FinalGrade grade, string kind, CancellationToken ct, bool existing = false)
     {
         var info = await (from s in db.ExamSessions.AsNoTracking()
                           join e in db.Exams.AsNoTracking() on s.ExamId equals e.Id
                           where s.Id == grade.SessionId && s.OrganizationId == grade.OrganizationId
                           select new { s.StudentUserId, s.ExamId, e.Title }).FirstOrDefaultAsync(ct);
         if (info is null) return null;
-        if (await db.InboxMessages.AnyAsync(m => m.OrganizationId == grade.OrganizationId && m.RecipientUserId == info.StudentUserId
+        if (!existing && (await db.InboxMessages.AnyAsync(m => m.OrganizationId == grade.OrganizationId && m.RecipientUserId == info.StudentUserId
                 && m.Kind == kind && m.SessionId == grade.SessionId, ct)
-            || db.InboxMessages.Local.Any(m => m.Kind == kind && m.SessionId == grade.SessionId && m.RecipientUserId == info.StudentUserId)) return null;
+            || db.InboxMessages.Local.Any(m => m.Kind == kind && m.SessionId == grade.SessionId && m.RecipientUserId == info.StudentUserId))) return null;
         var language = await db.StudentLanguageProfiles.AsNoTracking()
             .Where(p => p.OrganizationId == grade.OrganizationId && p.UserId == info.StudentUserId)
             .Select(p => p.PrimaryLanguage).FirstOrDefaultAsync(ct);

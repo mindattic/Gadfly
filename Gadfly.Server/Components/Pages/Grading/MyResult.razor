@@ -34,6 +34,17 @@ else
         <a href="@($"certificates/{SessionId:D}/pdf")" download data-enhance-nav="false">@T["result.certificate"]</a>@T["result.certificateCode"] · <a href="transcripts/verify" target="_blank" rel="noopener" data-enhance-nav="false">@T["result.checkCopy"]</a>
     </p>
     <p class="hint no-print"><Gadfly.Server.Transcripts.TranscriptLinks SessionId="SessionId" Label="@T["result.transcript"]" ShowVerify="true" /></p>
+    @* GAD-T1078: the review written for the student from the stored grades, when one exists (Grading/StudentReview.cs). *@
+    @if (review is not null)
+    {
+        <section class="page-section" aria-labelledby="review-heading">
+            <h2 class="gr-section" id="review-heading">@T["review.title"]</h2>
+            @foreach (var paragraph in review.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+            {
+                <p>@paragraph</p>
+            }
+        </section>
+    }
     <AssessmentReportView Report="report" />
 
     @* GAD-T450: the integrity notes recorded on this attempt, with the same plain explanations a reviewer reads. Shown only once
@@ -111,7 +122,7 @@ else
     private AssessmentReport? report;
     private bool loading = true, busy, ok;
     private string reason = "", integrityResponse = "";
-    private string? message;
+    private string? message, review;
     private Gadfly.Server.Integrity.StudentIntegrityView? integrity;
 
     protected override async Task OnParametersSetAsync()
@@ -128,6 +139,13 @@ else
         // GAD-T630: the exam and objective titles in the attempt's language (approved texts only), else the English.
         if (report is not null && Tenant.OrganizationId is { } org)
             report = await Gadfly.Server.Student.StudentExamTexts.LocalizeAsync(Scopes, org, w!.Session.ExamId, w.Session.Language, report);
+        review = null;
+        if (w is not null)
+        {
+            // The workspace loaded, so this is the student's own published result (StudentWorkspaceAsync checks both).
+            await using var scope = Scopes.CreateAsyncScopeFor(TenantSnapshot.Of(Tenant));
+            review = (await StudentReview.LatestAsync(scope.ServiceProvider.GetRequiredService<Gadfly.Server.Data.GadflyDbContext>(), w.Session.OrganizationId, SessionId))?.Text;
+        }
         // Read only when the student's own published result loaded; the loader re-checks ownership and publication itself.
         integrity = w is null ? null : await Gadfly.Server.Integrity.StudentIntegrityRecord.LoadForCallerAsync(Scopes, Tenant, SessionId, text: T);
     }
