@@ -140,7 +140,8 @@ public sealed partial class MockVotingClient : ISocraticVotingClient, IPanelInfo
     private static bool AsksExaminer(string prompt)
     {
         var said = StudentAfter(prompt, "What the student said:").TrimEnd();
-        return said.EndsWith('?') || said.EndsWith('？') || Gadfly.Engine.LanguageText.AsksToRephrase(said);
+        return said.EndsWith('?') || said.EndsWith('？') || Gadfly.Engine.LanguageText.AsksToRephrase(said)
+            || Gadfly.Engine.LanguageText.HasRepairCue(said);   // GAD-T1080: "I don't understand." carries no question mark
     }
 
     /// <summary>

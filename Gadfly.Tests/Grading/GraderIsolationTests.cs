@@ -1,5 +1,6 @@
 using Gadfly.Assessment;
 using Gadfly.Sources.Grading;
+using Gadfly.Socrates;
 using NUnit.Framework;
 
 namespace Gadfly.Tests.Grading;

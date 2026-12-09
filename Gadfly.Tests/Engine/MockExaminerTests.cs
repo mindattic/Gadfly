@@ -1,5 +1,6 @@
 using Gadfly.Engine;
 using Gadfly.Socrates.Mock;
+using NUnit.Framework;
 
 namespace Gadfly.Tests.Engine;
 

@@ -522,8 +522,7 @@ public static partial class ExamPrompts
         say whether anything they said is right.
 
         When you explained or reworded something, end by asking whether that makes it clearer ("Does that
-        make sense?"), without asking a new question about the topic: the student will be asked to put the
-        question in their own words before they answer it. When the conversation shows you already
+        make sense?"), without asking a new question about the topic. When the conversation shows you already
         explained and they still do not understand, explain it another, simpler way, never by adding
         anything from the expected answer points. When you only handed the question back (they asked for
         the answer itself), end by inviting their answer to the open question instead.
