@@ -320,7 +320,10 @@ public sealed class AiObjectiveGrader(ISocraticVotingClient panel, Random? shuff
 
         // Scores, deterministically: merged criteria for display, each voter's own score, the median for the objective.
         var mergedScores = Scores(criteria, merged.Select(m => m.Level).ToList(), objective.MaxScore);
-        merged = merged.Select((m, i) => m with { Score = mergedScores.Criteria[i] }).ToList();
+        // The maximum follows the same rescaling as the score (GAD-T1112): a criterion left out at Level 0 (no challenge on the
+        // objective, say) gives its share to the judged ones, so a judged criterion never shows above its own maximum.
+        var mergedMaxes = Maxes(criteria, merged.Select(m => m.Level).ToList(), objective.MaxScore);
+        merged = merged.Select((m, i) => m with { Score = mergedScores.Criteria[i], MaxScore = mergedMaxes[i] ?? m.MaxScore }).ToList();
         var voterScores = votes.Select(v =>
         {
             var levels = criteria.Select(c => v.Criteria.TryGetValue(c.Name, out var cv) ? cv.Level : MasteryLevel.InsufficientEvidence).ToList();
@@ -390,6 +393,17 @@ public sealed class AiObjectiveGrader(ISocraticVotingClient panel, Random? shuff
     }
 
     /// <summary>A criterion's share of the objective's maximum when every criterion is conclusive.</summary>
+    /// <summary>Each judged criterion's share of the maximum over the judged criteria, as <see cref="Scores"/> scales them;
+    /// null for a criterion left out (it keeps its nominal maximum), or for all when none is judged.</summary>
+    public static IReadOnlyList<decimal?> Maxes(IReadOnlyList<GradingCriterion> criteria, IReadOnlyList<MasteryLevel> levels, decimal maxScore)
+    {
+        var weights = criteria.Select(c => c.Weight > 0 ? c.Weight : 0m).ToList();
+        if (weights.Sum() <= 0) weights = criteria.Select(_ => 1m).ToList();
+        var conclusiveWeight = Enumerable.Range(0, criteria.Count).Where(i => levels[i] != MasteryLevel.InsufficientEvidence && weights[i] > 0).Sum(i => weights[i]);
+        return Enumerable.Range(0, criteria.Count).Select(i => conclusiveWeight > 0 && levels[i] != MasteryLevel.InsufficientEvidence && weights[i] > 0
+            ? Math.Round(weights[i] / conclusiveWeight * maxScore, 2, MidpointRounding.AwayFromZero) : (decimal?)null).ToList();
+    }
+
     private static decimal CriterionMax(GradingCriterion c, IReadOnlyList<GradingCriterion> all, decimal maxScore)
     {
         var total = all.Sum(x => x.Weight > 0 ? x.Weight : 0m);
