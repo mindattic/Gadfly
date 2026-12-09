@@ -6,6 +6,7 @@
 @inject IServiceScopeFactory Scopes
 @inject ITenantContext Tenant
 @inject NavigationManager Nav
+@inject Gadfly.Server.Voice.VoiceSettings VoiceConfig
 @inject ILogger<ExamsManager> Log
 
 @* The exams manager (GAD-T297): every exam with its counts; duplicate, archive and restore, windows, settings, objective coverage,
@@ -257,12 +258,12 @@ else
         <label>Examiner voice quality
             <select @bind="sv.Form.VoiceTier">
                 <option value="">The organization's default</option>
-                @foreach (var tier in Gadfly.Server.Voice.VoiceTier.All)
+                @foreach (var tier in Gadfly.Server.Voice.VoiceTier.Offered(VoiceConfig))
                 {
                     <option value="@tier.Id">@tier.Label</option>
                 }
             </select>
-            <span class="hint">@string.Join(" ", Gadfly.Server.Voice.VoiceTier.All.Select(t => $"{t.Label}: {t.Hint}")) Applies to attempts that start from now on.</span>
+            <span class="hint">@string.Join(" ", Gadfly.Server.Voice.VoiceTier.Offered(VoiceConfig).Select(t => $"{t.Label}: {t.Hint}")) Applies to attempts that start from now on.</span>
         </label>
         @if (sv.StartedAttempts > 0)
         {

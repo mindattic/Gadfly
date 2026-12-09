@@ -53,7 +53,8 @@ public sealed class ExaminerTts(IServiceProvider services, VoiceSettings setting
     /// <summary>
     /// The profile for <paramref name="speech"/> given the library's model and speed, or null when they already fit. The model is, in
     /// order (GAD-T415, GAD-T616): the attempt's voice tier (<see cref="SessionSpeech.VoiceTier"/>, the exam's else the organization's)
-    /// when its model speaks the exam language; else the deployment's model for that language (<see cref="VoiceSettings.TtsModelFor"/>);
+    /// when the deployment offers it (<see cref="VoiceTier.IsOffered"/>, GAD-T1086: a Gemini tier that is turned off or has no key is
+    /// skipped, never an error) and its model speaks the exam language; else the deployment's model for that language (<see cref="VoiceSettings.TtsModelFor"/>);
     /// else the library's. With no tier, an unchanged (<see cref="SessionSpeech.IsDefault"/>) session is null without looking further,
     /// exactly as before; an explicit tier whose model is the library's (the fast tier on a default deployment) is null too.
     /// </summary>
@@ -61,12 +62,29 @@ public sealed class ExaminerTts(IServiceProvider services, VoiceSettings setting
     {
         if (speech is null || string.IsNullOrWhiteSpace(baseModel)) return null;
         var tier = VoiceTier.Find(speech.VoiceTier);
+        if (tier is not null && !VoiceTier.IsOffered(tier, settings)) tier = null;   // GAD-T1086: a tier this deployment can't speak is skipped
         if (tier is null && speech.IsDefault && speech.Speed(settings) is null) return null;
         var tierModel = tier is not null && VoiceTier.Speaks(tier.ModelId, speech.Language) ? tier.ModelId : null;
         var model = tierModel ?? settings.TtsModelFor(speech.Language) ?? baseModel;
         var speed = speech.Speed(settings) ?? baseSpeed;
         return model == baseModel && speed == baseSpeed ? null : new Profile(model, speed);
     }
+
+    /// <summary>
+    /// The examiner's voice providers for <c>/healthz/providers</c> (GAD-T1086): ElevenLabs (whether a voice is configured, and its
+    /// model) and the Gemini tier with its breaker. Names and states only.
+    /// </summary>
+    public object Health() => new object[]
+    {
+        new
+        {
+            provider = Platform.UsageMeter.ElevenLabs,
+            model = Base?.ModelId,
+            configured = Base is { ApiKey.Length: > 0, VoiceId.Length: > 0 },
+            state = settings.Mode switch { VoiceMode.Live => "up", VoiceMode.Mock => "mock", _ => "off" },
+        },
+        services.GetRequiredService<GeminiLiveTts>().Health(),
+    };
 
     /// <summary>The client that speaks with <paramref name="profile"/>, made once per profile.</summary>
     public ElevenLabsTtsClient Client(Profile profile) => _clients.GetOrAdd(profile, p =>
@@ -93,15 +111,48 @@ public sealed class ExaminerTts(IServiceProvider services, VoiceSettings setting
     public async IAsyncEnumerable<SpeechChunk> StreamAsync(Profile profile, string text, string? voiceId, bool cacheable,
         [EnumeratorCancellation] CancellationToken ct = default)
     {
-        // The Gemini 4 Live tier (GAD-T1034, prototype) speaks through its own client, at the library's PCM rate.
+        // The Gemini 4 Live tier (GAD-T1034) speaks through its own client, at the library's PCM rate. A line it fails before any
+        // audio, or any line while its breaker is open, is spoken with the library's ElevenLabs model instead (GAD-T1086); with no
+        // ElevenLabs voice to fall back to, the failure reaches the browser, which reads the line itself.
         if (GeminiLiveTts.IsGeminiModel(profile.ModelId))
         {
+            var gemini = services.GetRequiredService<GeminiLiveTts>();
+            var fallback = Base is { ApiKey.Length: > 0, ModelId.Length: > 0 } o && !GeminiLiveTts.IsGeminiModel(o.ModelId)
+                ? new Profile(o.ModelId, profile.Speed) : null;
             var rate = Base?.OutputFormat is { } format && format.StartsWith("pcm_", StringComparison.Ordinal)
-                && int.TryParse(format.AsSpan(4), out var r) ? r
-                : throw new InvalidOperationException($"The Gemini voice needs a pcm_* examiner output format, not {Base?.OutputFormat}.");
-            await foreach (var chunk in services.GetRequiredService<GeminiLiveTts>().StreamAsync(text, rate, profile.Speed, cacheable, ct))
-                yield return chunk;
-            yield break;
+                && int.TryParse(format.AsSpan(4), out var r) ? r : (int?)null;
+            if (rate is null && fallback is null)
+                throw new InvalidOperationException($"The Gemini voice needs a pcm_* examiner output format, not {Base?.OutputFormat}.");
+            if (rate is not null && !gemini.IsDown)
+            {
+                var spoke = false;
+                var failed = false;
+                await using var lines = gemini.StreamAsync(text, rate.Value, profile.Speed, cacheable, ct).GetAsyncEnumerator(ct);
+                while (true)
+                {
+                    SpeechChunk chunk;
+                    try
+                    {
+                        if (!await lines.MoveNextAsync()) break;
+                        chunk = lines.Current;
+                    }
+                    catch (Exception ex) when (!ct.IsCancellationRequested)
+                    {
+                        gemini.ReportFailure(ex);
+                        if (spoke || fallback is null) throw;   // half a line cannot be said again in another voice
+                        failed = true;
+                        break;
+                    }
+                    spoke = true;
+                    yield return chunk;
+                }
+                if (!failed)
+                {
+                    gemini.ReportSuccess();
+                    yield break;
+                }
+            }
+            profile = fallback ?? throw new InvalidOperationException("The Gemini voice is down and no ElevenLabs voice is configured to speak for it.");
         }
         var client = Client(profile);
         if (cacheable)

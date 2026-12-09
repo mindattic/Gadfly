@@ -34,7 +34,8 @@ public static class VoiceServices
         services.AddSingleton<ExaminerSpeechWarmup>();   // a no-op while voice is off
         services.AddSingleton<QuestionVoiceStreams>();   // questions spoken as they are written (GAD-T495); unused while voice is off
         services.AddSingleton<ExaminerTts>();            // a session's own voice model and speed (GAD-T530, GAD-T555); unused while voice is off
-        services.AddSingleton<GeminiLiveTts>();          // the Gemini 4 Live voice tier (GAD-T1034, prototype); only for that tier
+        services.AddSingleton<SpeechUsage>();            // the examiner's voice as usage rows (GAD-T1086); records only in live mode
+        services.AddSingleton<GeminiLiveTts>();          // the Gemini 4 Live voice tier (GAD-T1034, GAD-T1086); only for that tier
         if (!settings.Available) return settings;
 
         var mock = settings.Mode == VoiceMode.Mock;
@@ -68,6 +69,12 @@ public static class VoiceServices
         if (mock) services.AddHttpClient("ElevenLabsTtsClient").ConfigurePrimaryHttpMessageHandler(() => new MockTextToSpeech());
         // How long the examiner's voice takes, to first byte and to the end of the audio (GAD-T413).
         services.AddHttpClient("ElevenLabsTtsClient").AddHttpMessageHandler<Diagnostics.ElevenLabsTimingHandler>();
+        // What the examiner's voice costs (GAD-T1086): each accepted request's characters become a usage row. Never in mock.
+        if (!mock)
+        {
+            services.AddTransient<ElevenLabsUsageHandler>();
+            services.AddHttpClient("ElevenLabsTtsClient").AddHttpMessageHandler<ElevenLabsUsageHandler>();
+        }
 
         // MessagePack beside JSON (GAD-T499): the exam room's speech connection picks it so microphone audio arrives as raw
         // bytes (SendAudioBinary) instead of base64 text. A connection that does not ask for it still speaks JSON.

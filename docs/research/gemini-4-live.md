@@ -91,8 +91,9 @@ In order; each is its own piece of work and none is filed yet.
 These need the owner and are not done:
 
 - Listen to a sample of the tier next to the Fast and Quality tiers. This spends a little on both providers.
-- Add the Gemini key on the Hetzner host (`MindAttic__Vault__LLM__gemini__apiKey` in `/etc/gadfly/env`) and redeploy.
-  Until then, picking the tier on the live site fails when the examiner first speaks.
+- Add the Gemini key on the Hetzner host (`MindAttic__Vault__LLM__gemini__apiKey` in `/etc/gadfly/env`), set
+  `Gadfly__Voice__Gemini__Enabled=true` and restart (`docs/DEPLOY.md`). Since GAD-T1086 the tier is not offered until
+  both are set, its spend is metered, and a failed line is spoken through ElevenLabs instead.
 - Sit one real session on the tier and compare first-audio time (`voice.question.firstAudio@gemini-4-live` in
   `/healthz/call-timings`) and caption drift with a session on Fast.
 

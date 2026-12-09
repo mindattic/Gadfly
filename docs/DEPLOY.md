@@ -73,6 +73,27 @@ Confirmed 2026-12-01 (GAD-T868): both units active, the worker runs every job ki
 off, `session.stale-sweep` and `notify.reminder-sweep` jobs ran on schedule, the AI panel/voice/SMTP lines all
 report live providers, and there were no warnings or errors in the prior 24h.
 
+### Turning on the Gemini examiner voice (GAD-T1086)
+
+The Gemini 4 Live voice tier is off unless the operator opts in. On the host, in `/etc/gadfly/env` (names only; the
+value of the key never goes in a file under source control or in a ticket):
+
+1. `MindAttic__Vault__LLM__gemini__apiKey` is set (the panel's Gemini key; the voice uses the same one).
+2. `Gadfly__Voice__Gemini__Enabled=true`.
+3. Optional prices if Google's or ElevenLabs' rates change: `Gadfly__Prices__gemini-voice__PerMinute`,
+   `Gadfly__Prices__elevenlabs__PerThousandCharacters`.
+4. `systemctl restart gadfly-server`.
+
+Verify, signed in as the platform admin:
+
+- `/healthz/providers` has a `speech` list; its `gemini-voice` entry says `enabled: true`, `configured: true`,
+  `state: "up"`. `"off"` means step 1 or 2 is missing; `"down"` means three lines in a row failed and the examiner is
+  speaking through ElevenLabs for five minutes (the server log has one Error naming the cause).
+- The organization settings page and a student's get-ready page list **Gemini 4 Live (preview)**.
+- After one attempt on the tier, the organization's usage page shows text-to-speech rows for provider `gemini-voice`.
+
+To turn it off again remove step 2's line and restart: attempts already on the tier are spoken with the default voice.
+
 ## Running it locally
 
 `run.ps1` at the repo root (or a double-click on `run.bat`) is the MindAttic standard run menu: `1` Redeploy builds

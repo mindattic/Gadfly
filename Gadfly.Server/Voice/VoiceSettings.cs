@@ -80,6 +80,18 @@ public sealed record VoiceSettings(VoiceMode Mode, string? AvatarModelUrl, doubl
     public string TtsModel { get; init; } = "eleven_flash_v2_5";
 
     /// <summary>
+    /// Whether the Gemini voice tier (<see cref="VoiceTier.Gemini"/>) may be offered and spoken (GAD-T1086): the deployment opted in
+    /// (<c>Gadfly:Voice:Gemini:Enabled</c>, default false) and, outside mock mode, its key is in Vault (<see cref="GeminiConfigured"/>).
+    /// </summary>
+    public bool GeminiAvailable => GeminiEnabled && (Mode == VoiceMode.Mock || GeminiConfigured);
+
+    /// <summary><c>Gadfly:Voice:Gemini:Enabled</c>: the deployment's opt-in to the Gemini voice tier (GAD-T1086).</summary>
+    public bool GeminiEnabled { get; init; }
+
+    /// <summary>Whether <c>MindAttic:Vault:LLM:gemini:apiKey</c> is set (GAD-T1086); the value itself is read only by <see cref="GeminiLiveTts"/>.</summary>
+    public bool GeminiConfigured { get; init; }
+
+    /// <summary>
     /// The ElevenLabs model per exam language (GAD-T530), <c>Gadfly:Voice:TtsModels:&lt;language&gt;</c> (e.g. <c>TtsModels:ko</c>). A
     /// language without one uses the examiner's model (<see cref="TtsModel"/>, or <c>MindAttic:Avatar:ElevenLabs:ModelId</c>), which by
     /// default is <c>eleven_flash_v2_5</c>: it speaks Korean and Spanish (as do <c>eleven_turbo_v2_5</c>, <c>eleven_multilingual_v2</c>
@@ -243,6 +255,8 @@ public sealed record VoiceSettings(VoiceMode Mode, string? AvatarModelUrl, doubl
             BackchannelMs = backchannel,
             WarmPhrases = !bool.TryParse(section["WarmPhrases"], out var warm) || warm,
             TtsModel = section["TtsModel"] is { Length: > 0 } tts ? tts.Trim() : "eleven_flash_v2_5",
+            GeminiEnabled = bool.TryParse(section["Gemini:Enabled"], out var gemini) && gemini,
+            GeminiConfigured = !string.IsNullOrWhiteSpace(config[GeminiLiveTts.ApiKeySetting]),
             TtsModels = PerLanguage(section.GetSection("TtsModels")),
             VoiceIds = PerLanguage(section.GetSection("VoiceIds")),
             EslEndOfAnswerSeconds = Number(section["Esl:EndOfAnswerSeconds"], 2, 20, 6),

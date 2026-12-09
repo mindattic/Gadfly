@@ -695,8 +695,8 @@ measurements yet"; `/healthz/call-timings` lists the rows too.
 
 ## The student picks the examiner voice (GAD-T1035)
 
-The get-ready page shows an **Examiner voice** choice beside the camera and microphone pickers: Fast, Natural (the Quality tier) and
-Gemini (preview). It is preselected with the exam's tier, else the organization's, else the deployment's model. When the student
+The get-ready page shows an **Examiner voice** choice beside the camera and microphone pickers: Fast, Natural (the Quality tier) and,
+only where the deployment turned the tier on and its key is set (GAD-T1086, below), Gemini (preview). It is preselected with the exam's tier, else the organization's, else the deployment's model. When the student
 presses Begin, the pick is stored on the attempt (`ExamSession.VoiceTier`, migration `StudentVoiceTier`) and `SessionSpeech` reads it
 ahead of the exam's and the organization's tiers. A tier that cannot speak the exam's language still falls back as before. Only the
 examiner's voice changes; questions, scoring and the student's speech-to-text are the same on every tier.
@@ -724,7 +724,26 @@ take are in [research/gemini-4-live.md](research/gemini-4-live.md).
 - **Keys and settings.** `MindAttic:Vault:LLM:gemini:apiKey` (Vault; on the Hetzner host,
   `MindAttic__Vault__LLM__gemini__apiKey` in `/etc/gadfly/env`, not yet set there). Optional: `Gadfly:Voice:Gemini:Model`,
   `Gadfly:Voice:Gemini:Voice` (preset voice, default `Kore`), `Gadfly:Voice:Gemini:Endpoint`. Mock voice mode never
-  calls Gemini.
+  calls Gemini. The key is sent as the `x-goog-api-key` header, not in the address.
+- **Opt-in (GAD-T1086).** The tier is offered to admins and students only when `Gadfly:Voice:Gemini:Enabled` is `true`
+  (default `false`) and, in live mode, the key is set. Otherwise the pickers list only Fast and Quality, and an exam,
+  organization or attempt that already stores `gemini` is spoken with the deployment's own model: no error.
+- **What it costs (GAD-T1086).** Every line a provider synthesizes is one text-to-speech usage row for the attempt's
+  organization and session, on the organization's usage page and counted toward its monthly quota like panel calls.
+  Gemini lines are provider `gemini-voice`, priced on the seconds of audio Gemini sent
+  (`Gadfly:Prices:gemini-voice:PerMinute`, default 0.018, the audio-out rate in the research note); ElevenLabs lines
+  are provider `elevenlabs`, priced per character (`Gadfly:Prices:elevenlabs:PerThousandCharacters`, default 0.04; a
+  model's own price as `Gadfly:Prices:elevenlabs:<model>:PerThousandCharacters`). A line replayed from a phrase cache
+  reaches no provider and is not charged. Lines warmed before a session is known are not attributed (not metered).
+- **When Gemini fails (GAD-T1086).** A line that errors, hangs for `Gadfly:Voice:Gemini:TimeoutSeconds` (default 4) or
+  comes back with no audio is spoken on the server by the deployment's ElevenLabs model instead, so the student hears
+  the examiner without the browser's fallback voice. After `Gadfly:Voice:Gemini:BreakerFailures` (default 3) failed
+  lines in a row the tier is down for `Gadfly:Voice:Gemini:BreakerMinutes` (default 5): its lines go straight to
+  ElevenLabs, one Error is logged, and one Information when a later line succeeds. A line that fails after its audio
+  began, or with no ElevenLabs voice configured, still reaches the browser's own fallback. `/healthz/providers` shows
+  the state under `speech` (the panel's providers are under `panel`).
+- **Fixed lines.** Cached whole per model, voice and text (not speed, which does not change the audio), at most
+  `Gadfly:Voice:Gemini:CacheMaxEntries` (default 500); two first requests for one line share one synthesis.
 
 ## Configuration
 

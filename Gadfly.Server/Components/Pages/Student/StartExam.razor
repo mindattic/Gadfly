@@ -165,14 +165,14 @@ else
                             </select>
                         </label>
                     }
-                    @* The examiner's voice (GAD-T1035): the student picks it here, preselected with the exam's or organization's choice; it is
+                    @* The examiner's voice (GAD-T1035): the student picks it here, from the tiers this deployment offers (GAD-T1086), preselected with the exam's or organization's choice; it is
                        stored on the attempt when the exam begins. Only her voice changes, never the questions or the scoring. *@
                     @if (VoiceConfig.Available)
                     {
                         <label>
                             @T["getReady.devices.voice"]
                             <select @bind="voiceTier">
-                                @foreach (var tier in Gadfly.Server.Voice.VoiceTier.All)
+                                @foreach (var tier in Gadfly.Server.Voice.VoiceTier.Offered(VoiceConfig))
                                 {
                                     <option value="@tier.Id">@T[$"getReady.voice.{tier.Id}"]</option>
                                 }
@@ -637,6 +637,9 @@ else
                 // The voice preselected (GAD-T1035): the exam's or organization's tier, else the deployment's model, else Fast.
                 voiceTier = await ExaminerCatalog.VoiceTierForAssignmentAsync(Scopes, org, user, AssignmentId)
                     ?? Gadfly.Server.Voice.VoiceTier.ForModel(VoiceConfig.TtsModel)?.Id ?? Gadfly.Server.Voice.VoiceTier.FastId;
+                // GAD-T1086: a tier this deployment does not offer (Gemini turned off or without its key) is never the preselection.
+                if (Gadfly.Server.Voice.VoiceTier.Find(voiceTier) is not { } preselected || !Gadfly.Server.Voice.VoiceTier.IsOffered(preselected, VoiceConfig))
+                    voiceTier = Gadfly.Server.Voice.VoiceTier.FastId;
                 (orgName, retentionDays) = await StudentExams.OrganizationAsync(Scopes, org);
                 await LoadLanguagesAsync(org, user);
                 BuildNotice();

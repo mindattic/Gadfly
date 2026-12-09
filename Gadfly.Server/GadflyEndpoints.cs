@@ -64,7 +64,9 @@ public static class GadflyEndpoints
         // version is already in every page header; no data.
         app.MapGet("/healthz/version", () => Results.Text((AppVersion.Label + " " + AppVersion.Commit).TrimEnd()))
             .AllowAnonymous();
-        app.MapGet("/healthz/providers", (Gadfly.Socrates.LegionVotingClient panel) => Results.Json(panel.Health.Snapshot()))
+        // GAD-T1086: the panel's providers under "panel", the examiner's voice providers (the Gemini tier's breaker) under "speech".
+        app.MapGet("/healthz/providers", (Gadfly.Socrates.LegionVotingClient panel, Voice.ExaminerTts voice) =>
+                Results.Json(new { panel = panel.Health.Snapshot(), speech = voice.Health() }))
             .RequireAuthorization(GadflyPolicies.SuperAdmin);
         // Outside-call durations on live exams (GAD-T413): /healthz/call-timings?session=<id>&limit=200, staff-only.
         Diagnostics.ApiCallTimingServices.MapCallTimings(app).RequireAuthorization(GadflyPolicies.SuperAdmin);

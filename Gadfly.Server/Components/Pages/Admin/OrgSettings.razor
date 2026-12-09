@@ -7,6 +7,7 @@
 @inject IServiceScopeFactory Scopes
 @inject ITenantContext Tenant
 @inject TimeProvider Clock
+@inject Gadfly.Server.Voice.VoiceSettings VoiceConfig
 
 @* Organization settings (GAD-T55): retention (GAD-T61, decision D7), cost quota, voice/avatar defaults, EU voice measurements (GAD-T259), single grader (GAD-T285), separate reconciler and approver (GAD-T444). *@
 
@@ -53,14 +54,14 @@ else
         <label>Examiner voice quality
             <InputSelect @bind-Value="form.VoiceTier">
                 <option value="">Platform default (Fast)</option>
-                @foreach (var tier in Gadfly.Server.Voice.VoiceTier.All)
+                @foreach (var tier in Gadfly.Server.Voice.VoiceTier.Offered(VoiceConfig))
                 {
                     <option value="@tier.Id">@tier.Label</option>
                 }
             </InputSelect>
         </label>
         <ul class="hint">
-            @foreach (var tier in Gadfly.Server.Voice.VoiceTier.All)
+            @foreach (var tier in Gadfly.Server.Voice.VoiceTier.Offered(VoiceConfig))
             {
                 var measured = latency?.FirstOrDefault(m => m.Tier == tier);
                 <li>
