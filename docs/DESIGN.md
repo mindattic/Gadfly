@@ -432,6 +432,15 @@ linking to `/my-results/{session}`, and the "result released" email is staged fr
 emails the student exactly as a human one does. The text is in the student's primary language (en, ko, es;
 `Strings/inbox.*.json`), as their emails are.
 
+**Written review (GAD-T1078).** After the AI grades are saved, `Grading/StudentReview.cs` sends one more panel request (the
+first usable reply is kept) for a short review addressed to the student, in the attempt's language, built only from the
+stored grades and their verified quotes: what they argued well, where a position was challenged and how they responded,
+what to think about next; no scores and no model answers. It is stored as a `grade.student-review` audit event (no schema
+change), shown on `/my-results/{session}` and in the `grade.final` message in place of the panel's notes to the examiner
+(the older text stays when no review exists; a review written after the message was sent is put into it). A mock panel
+stores a labelled mock review and sends nothing. `Gadfly:Grading:StudentReview` (default true) turns the request off. It
+runs after the grade is saved and published, and a failure is logged and changes nothing.
+
 The `Combined` flow:
 
 ```mermaid

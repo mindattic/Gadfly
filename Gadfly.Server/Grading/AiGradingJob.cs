@@ -131,6 +131,7 @@ public sealed class AiGradingJob(GadflyDbContext db, ISocraticVotingClient panel
                 ? "AI grades recorded for comparison; under human-only grading the human examiner's grade is the grade."
                 : "AI preliminary grades recorded; a human examiner grades next.");
         await db.SaveChangesAsync(ct);
+        await StudentReview.WriteAsync(db, panel, config, grade, finished, log, ct);   // GAD-T1078: after the grade is saved; never throws
     }
 }
 
