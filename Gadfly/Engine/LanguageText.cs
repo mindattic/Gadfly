@@ -264,6 +264,48 @@ public static partial class LanguageText
     [GeneratedRegex(@"다시\s*(한\s*번\s*)?(말씀|말해|설명|물어|질문)|다른\s*말로|쉽게\s*(말씀|말해|설명)|무슨\s*(뜻|말|의미)|질문(이|을)?\s*(이해|잘)|이해가?\s*(안|잘\s*안)\s*(돼|되|가)|못\s*알아\s*듣|\b(puede|podr[íi]a)\s+(repetir|reformular|decir(lo|la)?\s+(de\s+)?otra)|\brep[íi]ta(lo|la|me)?\b|\b(de|en)\s+otras?\s+(manera|forma|palabras)\b|\bno\s+entend[íi]\s+la\s+pregunta\b|\bno\s+entiendo\s+(la\s+pregunta|lo\s+que\s+(me\s+)?pregunta)|\bqu[ée]\s+quiere\s+decir\b|\ba\s+qu[ée]\s+se\s+refiere\b|\bm[áa]s\s+despacio\b|\b(say|put|ask)\s+(it|that|the\s+question)\s+(another|a\s+different|differently|in\s+other)\b|\b(rephrase|reword)\s+(the|that|your)\s+question\b|\bwhat\s+do\s+you\s+mean\s+by\s+(the|that|your)\s+question\b|\b(repeat|say)\s+(the|that)\s+question(\s+again)?\b|\bi\s+don'?t\s+understand\s+(the|your)\s+question\b", RegexOptions.IgnoreCase)]
     private static partial Regex Rephrase();
 
+    // ------------------------------------------------------------------ repair and hold phrases (GAD-T1080)
+
+    /// <summary>
+    /// The student signalled they did not understand or hear the question, or asked for it again, slower or another way, however
+    /// briefly (GAD-T1080): "I don't understand", "say that again", "one more time", "pardon", "slower please", "no entiendo",
+    /// "otra vez", "más despacio", "이해가 안 돼요", "한 번 더", "천천히". Wider than <see cref="AsksToRephrase"/>, so it only marks
+    /// a short utterance for the QUESTION/ANSWER check; it never decides by itself.
+    /// </summary>
+    public static bool HasRepairCue(string? text) => !string.IsNullOrWhiteSpace(text) && (Rephrase().IsMatch(text) || RepairCue().IsMatch(text));
+
+    [GeneratedRegex(
+        @"\b(don'?t|do\s+not|didn'?t|did\s+not|can'?t|cannot|couldn'?t)\s+(quite\s+|really\s+)?(understand|follow|get\s+(it|that|the\s+question)|catch|hear)\b|\bnot\s+sure\s+what\s+you('re|\s+are)?\s+(mean|asking)|\bi'?m\s+(confused|lost)\b|\bwhat\s+do\s+you\s+mean\b"
+        + @"|\b(say|repeat|ask|explain)\s+(that|it|this)(\s+again)?\b|\b(please\s+)?repeat\b|\b(one|once)\s+more(\s+time)?\b|\bcome\s+again\b|\bagain\s*,?\s*please\b|\b(more\s+)?slow(er|ly)\b|\bslow\s+down\b|\b(another|a\s+different|a\s+simpler)\s+way\b|\bin\s+other\s+words\b|\b(simpler|easier)\s+(words|terms|way)\b"
+        + @"|^\W*(sorry|pardon(\s+me)?|excuse\s+me|what|huh|i\s+beg\s+your\s+pardon)\W*$"
+        + @"|\bno\s+(lo\s+|le\s+|te\s+)?(entiendo|entend[íi]|comprendo|comprend[íi]|escuch[ée]|o[íi])(?!\p{L})|\botra\s+vez\b|\buna\s+vez\s+m[áa]s\b|\bde\s+nuevo\b|\bm[áa]s\s+(despacio|lento|sencillo|simple)\b|\bc[óo]mo\s+dice\b|^\W*(perd[óo]n|disculpe|c[óo]mo|qu[ée]|mande)\W*$"
+        + @"|이해(가|를)?\s*(잘\s*)?(안|못)|못\s*(알아\s*)?들|안\s*들|한\s*번\s*(만\s*)?더|다시\s*한\s*번|다시\s*요|뭐라고|천천히|쉽게|무슨\s*말",
+        RegexOptions.IgnoreCase)]
+    private static partial Regex RepairCue();
+
+    /// <summary>The most words an utterance may have and still be nothing but a request for time to think.</summary>
+    public const int MaxHoldWords = 8;
+
+    /// <summary>
+    /// The student only asked for time to think (GAD-T1080): "give me a moment", "let me think", "hold on", "un momento",
+    /// "déjeme pensar", "잠깐만요", "생각 좀 해볼게요". Nothing else may be said with it: "let me think, it's the chloroplast" is an answer.
+    /// </summary>
+    public static bool AsksForTime(string? text)
+    {
+        if (string.IsNullOrWhiteSpace(text) || WordCount(text) > MaxHoldWords || !HoldPhrase().IsMatch(text)) return false;
+        return !HoldFiller().Replace(HoldPhrase().Replace(text, " "), " ").Any(char.IsLetterOrDigit);
+    }
+
+    [GeneratedRegex(
+        @"\bgive\s+me\s+(just\s+)?(a|one)\s+(moment|minute|second|sec|bit)\b|\blet\s+me\s+(just\s+)?think(\s+about\s+(it|that|this))?(\s+for\s+a\s+(moment|minute|second|sec|bit))?\b|\b(a|one)\s+(moment|minute|second|sec)\b|\bhold\s+on\b|\bhang\s+on\b|\bbear\s+with\s+me\b|\bi\s+need\s+(a\s+(moment|minute|second|sec)|some\s+time|time)(\s+to\s+think)?\b|\bi\s+need\s+to\s+think\b|\bwait(\s+a\s+(moment|minute|second|sec))?\b"
+        + @"|\b((d[ée]me|dame|espere|espera)\s+)?un\s+(momento|momentito|segundo|minuto)\b|\bd[ée]je(me|nme)\s+pensar(lo)?\b|\bd[ée]jame\s+pensar(lo)?\b|\bnecesito\s+(un\s+momento|pensar(lo)?|tiempo)\b|\besper[ea]\b"
+        + @"|잠깐만요?|잠시만요?|잠깐|잠시|생각\s*(좀\s*)?(해\s*볼게요|할게요|해\s*보겠습니다)|생각할\s*시간(을|이)?\s*(좀\s*)?(주세요|필요해요)|기다려\s*주세요",
+        RegexOptions.IgnoreCase)]
+    private static partial Regex HoldPhrase();
+
+    [GeneratedRegex(@"\b((can|could)\s+(you|i\s+have)|please|sorry|um+|uh+|okay|ok|so|just|well|hm+|por\s+favor|perd[óo]n|a\s+ver)\b|죄송한데요?|죄송합니다|좀|음|어", RegexOptions.IgnoreCase)]
+    private static partial Regex HoldFiller();
+
     // ------------------------------------------------------------------ the judges' content view
 
     /// <summary>

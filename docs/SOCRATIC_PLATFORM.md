@@ -136,6 +136,11 @@ A live spoken cross-examination is far harder to fake:
      a question to the examiner is answered by the StudentQuestion prompt (restate, reword, explain a word of the question,
      say what kind of answer is wanted; never an answer point) through the fail-closed leak guard, recorded on the turn
      (`Turn.StudentQuestions`), and the same question stays open and unjudged, up to three times per turn.
+     The gate (GAD-T1080) also sends a one-word "Pardon?", any request to repeat or rephrase (`LanguageText.AsksToRephrase`)
+     and, in an utterance of at most 12 words, any sign of not understanding or not hearing ("I don't understand", "one more
+     time", "más despacio", "천천히") to that check; an utterance with none of these never costs a model call. A bare request
+     for time ("give me a moment", "잠깐만요", "un momento": `LanguageText.AsksForTime`) gets a fixed "Take your time." in the
+     exam language, is never scored and does not count toward the three.
    - **A clarifying conversation** (GAD-T1047, prompt set v15). An explaining reply ends "Does that make sense?"
      (`StudentExchangeKind.Explained`). A short "yes, I understand" then gets a fixed "put the question in your own words"
      (`Understood`); the restatement is thanked and the question handed back unchanged (`Restated`); a short "I still

@@ -20,7 +20,8 @@ public sealed partial class QuestionGenerator
     public const string StudentQuestionCheck = """
         In a spoken oral exam the examiner asked a question and the student replied. Reply with exactly one word:
         QUESTION if the student is asking the examiner something instead of answering: what the question means, what a word in
-        it means, what the situation is, whether they understood it, for a repeat, an example or a hint.
+        it means, what the situation is, whether they understood it, for a repeat, an example or a hint. Also QUESTION when they
+        say they did not understand or did not hear the question, or ask for it again, more slowly or another way.
         ANSWER if they are answering in any way: a partial, hesitant or wrong attempt, "I don't know", thinking aloud, or a
         rhetorical question inside their own explanation.
 
@@ -33,15 +34,33 @@ public sealed partial class QuestionGenerator
 
     /// <summary>
     /// True when <paramref name="text"/> may be a question to the examiner: short, and phrased as a question (a question mark, which
-    /// speech recognition often drops, or a typical opening in English, Spanish or Korean). Cheap; <see cref="AsksExaminerAsync"/> decides.
+    /// speech recognition often drops, or a typical opening in English, Spanish or Korean), a request to have the question said
+    /// again or another way (<see cref="LanguageText.AsksToRephrase"/>), or, in an utterance of at most
+    /// <see cref="MaxRepairCueWords"/> words, any sign of not understanding or not hearing it (<see cref="LanguageText.HasRepairCue"/>,
+    /// GAD-T1080). Cheap; <see cref="AsksExaminerAsync"/> decides. An utterance with none of these is never sent to a model.
     /// </summary>
     public static bool MayAskExaminer(string? text)
     {
         if (string.IsNullOrWhiteSpace(text)) return false;
         var words = LanguageText.WordCount(text);
-        if (words < 2 || words > MaxStudentQuestionWords) return false;
-        return text.Contains('?') || text.Contains('？') || text.Contains('¿') || AsksExaminerCue().IsMatch(text);
+        if (words > MaxStudentQuestionWords) return false;
+        // One word with a question mark ("Pardon?", "¿Cómo?", "네?") is a question too (GAD-T1080).
+        if (text.Contains('?') || text.Contains('？') || text.Contains('¿') || LanguageText.AsksToRephrase(text)) return true;
+        if (words <= MaxRepairCueWords && LanguageText.HasRepairCue(text)) return true;
+        return words >= 2 && AsksExaminerCue().IsMatch(text);
     }
+
+    /// <summary>The most words an utterance may have for a loose repair cue ("I don't understand", "one more time") to send it to the check.</summary>
+    public const int MaxRepairCueWords = 12;
+
+    /// <summary>
+    /// What the examiner says when the student only asked for time to think (GAD-T1080). Fixed text; the question stays open and
+    /// nothing is judged.
+    /// </summary>
+    public static string TakeYourTime(string? language) =>
+        ExamLanguage.IsKorean(language) ? "천천히 생각하세요."
+        : ExamLanguage.IsSpanish(language) ? "Tómese su tiempo."
+        : "Take your time.";
 
     /// <summary>
     /// True when the student asked the examiner something instead of answering <paramref name="question"/>. Only an utterance that

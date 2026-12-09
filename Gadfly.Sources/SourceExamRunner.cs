@@ -215,13 +215,19 @@ public sealed class SourceExamEngine
     /// A clarifying conversation (GAD-T1047): after the examiner explains or rewords it asks whether that makes sense and waits; a
     /// short "yes, I understand" gets "put the question in your own words", a short "I still don't" another explanation, and the
     /// restatement that follows is thanked and the question handed back. None of it is judged. A student who simply starts
-    /// answering is never held up: anything else is judged as the answer, as before.
+    /// answering is never held up: anything else is judged as the answer, as before. A bare "give me a moment" (GAD-T1080) gets
+    /// "take your time" and leaves the conversation where it was.
     /// </remarks>
     public async Task<StudentExchange?> AnswerStudentQuestionAsync(string said, CancellationToken ct = default)
     {
         if (Session.OpenTurn is not { } open) return null;
         var language = _subject.Language.Exam;
-        switch (open.StudentQuestions.LastOrDefault()?.Kind)
+        var last = open.StudentQuestions.LastOrDefault();
+        // Only a request for time to think (GAD-T1080): the turn stays open where it was, and nothing is scored.
+        if (LanguageText.AsksForTime(said))
+            return Record(open, new StudentExchange(said, QuestionGenerator.TakeYourTime(language), LeakGuardResult.Skipped, last?.Kind ?? StudentExchangeKind.HandedBack),
+                "asked for time to think");
+        switch (last?.Kind)
         {
             case StudentExchangeKind.Understood:
                 return Record(open, new StudentExchange(said, QuestionGenerator.InviteAnswer(open.Question, language), LeakGuardResult.Skipped, StudentExchangeKind.Restated),
@@ -231,7 +237,8 @@ public sealed class SourceExamEngine
                     "said they understand");
         }
 
-        var questions = open.StudentQuestions.Count(e => e.Kind is StudentExchangeKind.HandedBack or StudentExchangeKind.Explained);
+        var questions = open.StudentQuestions.Count(e => e.Kind is StudentExchangeKind.HandedBack or StudentExchangeKind.Explained
+            && e.Reply != QuestionGenerator.TakeYourTime(language));
         if (questions >= MaxStudentQuestionsPerTurn) return null;
         var stillConfused = open.StudentQuestions.LastOrDefault()?.Kind == StudentExchangeKind.Explained && QuestionGenerator.StillConfused(said);
         if (!stillConfused && !await _generator.AsksExaminerAsync(open.Question, said, ct)) return null;
