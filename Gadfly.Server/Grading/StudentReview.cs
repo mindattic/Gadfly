@@ -18,7 +18,7 @@ namespace Gadfly.Server.Grading;
 /// review and no request is sent. Turned off with Gadfly:Grading:StudentReview = false. It runs after the grade is saved and
 /// never throws: a failure leaves the grade as it is and the older text in its place.
 /// </summary>
-internal static class StudentReview
+public static class StudentReview
 {
     public const string Action = "grade.student-review";
     public const string MockMarker = "[MOCK]";
@@ -95,7 +95,7 @@ internal static class StudentReview
     }
 
     /// <summary>The review prompt: the stored grades and verified quotes only, never the source, the rubric's answers or a score to repeat.</summary>
-    internal static string BuildPrompt(string examTitle, string language, IReadOnlyList<Graded> graded)
+    public static string BuildPrompt(string examTitle, string language, IReadOnlyList<Graded> graded)
     {
         var sb = new StringBuilder();
         sb.AppendLine($"Write a short review addressed to the student (\"you\") of their Socratic oral examination \"{examTitle}\". Write it in {ExamLanguage.EnglishName(language)}.");
@@ -125,7 +125,7 @@ internal static class StudentReview
     }
 
     /// <summary>The reply as plain review text; null when it is too short to be one.</summary>
-    internal static string? Clean(string? reply)
+    public static string? Clean(string? reply)
     {
         var text = (reply ?? "").Replace("```", "").Trim().Trim('"').Trim();
         if (text.Length < 40) return null;
