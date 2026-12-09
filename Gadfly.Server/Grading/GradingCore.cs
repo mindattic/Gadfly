@@ -194,11 +194,37 @@ internal static class AiOnlyGrading
     /// <summary>Stands in for a person on the approval records the system writes (ApprovalRecord.ActorUserId is required).</summary>
     public static readonly Guid SystemActorId = Guid.Empty;
 
+    /// <summary>Why an attempt graded by a single AI voter is held (GAD-T1077), in plain words for the instructor.</summary>
+    public const string SingleVoterReviewReason = "Only one AI voter returned a valid evaluation for at least one objective; a person should check the grade before it is published.";
+
+    /// <summary>
+    /// GAD-T1077: marks the attempt for instructor review when any objective's current grade came from a single surviving voter, so
+    /// <see cref="FinalizeAsync"/> finalizes it but leaves publishing to a person. Mock grades are not held (the mock panel is one voter).
+    /// A mark already set for another reason stays as it is.
+    /// </summary>
+    public static async Task HoldThinPanelAsync(GadflyDbContext db, ExamSession session, IReadOnlyList<LearningObjective> objectives, DateTimeOffset at, CancellationToken ct)
+    {
+        var ai = await CurrentAsync(db, session, ct);
+        if (!objectives.Any(o => ai.GetValueOrDefault(o.Id) is { IsMock: false } a && a.ReviewFlagsJson.Contains(ReviewFlags.SingleVoter))) return;
+        var marked = await db.ExamSessions.Where(s => s.Id == session.Id && s.OrganizationId == session.OrganizationId && !s.NeedsInstructorReview)
+            .ExecuteUpdateAsync(u => u.SetProperty(s => s.NeedsInstructorReview, true).SetProperty(s => s.ReviewReason, SingleVoterReviewReason)
+                .SetProperty(s => s.ReviewFlaggedAt, at), ct);
+        if (marked > 0)
+            GradingAudit.Add(db, session.OrganizationId, GradingActor.System, "attempt.review.flagged", "ExamSession", session.Id.ToString(), session.Id, at,
+                after: new { NeedsInstructorReview = true }, reason: SingleVoterReviewReason);
+    }
+
+    private static async Task<Dictionary<Guid, AiObjectiveGrade>> CurrentAsync(GadflyDbContext db, ExamSession session, CancellationToken ct) =>
+        (await db.AiObjectiveGrades.AsNoTracking().Where(a => a.SessionId == session.Id && a.OrganizationId == session.OrganizationId).ToListAsync(ct))
+            .GroupBy(a => a.ObjectiveId).ToDictionary(g => g.Key, g => g.OrderByDescending(a => a.CreatedAt).First());
+
     public static async Task FinalizeAsync(GadflyDbContext db, ExamSession session, FinalGrade grade, PolicySnapshot policy,
         IReadOnlyList<LearningObjective> objectives, DateTimeOffset at, CancellationToken ct)
     {
-        var ai = (await db.AiObjectiveGrades.AsNoTracking().Where(a => a.SessionId == session.Id && a.OrganizationId == session.OrganizationId).ToListAsync(ct))
-            .GroupBy(a => a.ObjectiveId).ToDictionary(g => g.Key, g => g.OrderByDescending(a => a.CreatedAt).First());
+        var ai = await CurrentAsync(db, session, ct);
+        // GAD-T1077: a failed panel is an outage, never a score of 0.
+        if (ai.Values.Any(a => a.ReviewFlagsJson.Contains(ReviewFlags.PanelFailed)))
+            throw new InvalidOperationException("The AI panel returned no valid evaluation for at least one objective; the attempt is not graded.");
         var (result, excluded) = GradingService.TryCompute(policy,
             objectives.Select(o => (o, ai.GetValueOrDefault(o.Id), (HumanObjectiveGrade?)null, (GradeReconciliation?)null)).ToList());
         if (result?.FinalPercent is null)

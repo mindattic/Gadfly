@@ -467,7 +467,9 @@ public sealed class GradingService(GadflyDbContext db, ITenantContext tenant, Ti
             if (ai is null)
             {
                 // Under AI-only grading there is no human score to fall back on: the AI's own Level 0 grade stands (GAD-T703).
-                if (s.Ai is null || s.Ai.Level == MasteryLevel.InsufficientEvidence && policy.Rules.Mode != GradingMode.AiOnly) { excluded.Add(s.Objective.Key); ai = human; }
+                // A failed panel is an outage, never the AI's grade, in any mode (GAD-T1077).
+                if (s.Ai is null || s.Ai.ReviewFlagsJson.Contains(Gadfly.Sources.Grading.ReviewFlags.PanelFailed)
+                    || s.Ai.Level == MasteryLevel.InsufficientEvidence && policy.Rules.Mode != GradingMode.AiOnly) { excluded.Add(s.Objective.Key); ai = human; }
                 else ai = s.Ai.Score;
             }
             scores.Add(new ObjectiveScores(s.Objective.Key, s.Objective.MaxScore, s.Objective.Weight, ai, human));

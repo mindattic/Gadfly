@@ -77,7 +77,10 @@ public sealed class AiGradingJob(GadflyDbContext db, ISocraticVotingClient panel
         // Stage 5: grade each objective not graded yet.
         var objectives = await GradingInputs.EnsureObjectivesAsync(db, exam, now, ct);
         if (objectives.Count == 0) throw new InvalidOperationException("The exam has no learning objectives and no concepts to derive them from.");
-        var done = (await db.AiObjectiveGrades.AsNoTracking().Where(g => g.SessionId == session.Id).Select(g => g.ObjectiveId).ToListAsync(ct)).ToHashSet();
+        // GAD-T1077: a row recording a failed panel is not a grade, so a later run grades that objective again (the newest row stands).
+        var done = (await db.AiObjectiveGrades.AsNoTracking()
+            .Where(g => g.SessionId == session.Id && !g.ReviewFlagsJson.Contains(ReviewFlags.PanelFailed))
+            .Select(g => g.ObjectiveId).ToListAsync(ct)).ToHashSet();
         // Graded in the AI mode the session ran in (GAD-T802), whatever the server has been switched to since.
         var grader = new AiObjectiveGrader(Gadfly.Socrates.Mock.PanelPin.For(panel, session.AiMode));
         var lastAttempt = job.Attempts >= job.MaxAttempts;
@@ -94,8 +97,10 @@ public sealed class AiGradingJob(GadflyDbContext db, ISocraticVotingClient panel
             crossLingualCalibrated ??= await PanelCalibrationService.LanguageReleasedAsync(db, exam.OrganizationId, exam.Id, session.Language, models, now, ct);
             input = input with { CrossLingualCalibrated = crossLingualCalibrated.Value };
             var result = await grader.GradeAsync(input, ct);
-            if (result.PanelFailed && !lastAttempt)
-                throw new InvalidOperationException($"The AI panel returned no valid evaluation for '{objective.Title}'; retrying.");
+            // GAD-T1077: under AI-only grading no human score stands in for a failed panel, so the outage is never stored as a
+            // Level 0 grade: the job fails and the attempt stays ungraded until a later run or a person grades it.
+            if (result.PanelFailed && (!lastAttempt || policy.Rules.Mode == GradingMode.AiOnly))
+                throw new InvalidOperationException($"The AI panel returned no valid evaluation for '{objective.Title}'; {(lastAttempt ? "the attempt is not graded" : "retrying")}.");
             var row = new AiObjectiveGrade
             {
                 OrganizationId = session.OrganizationId, SessionId = session.Id, ObjectiveId = objective.Id, Level = result.Level, Score = result.Score,
@@ -115,6 +120,8 @@ public sealed class AiGradingJob(GadflyDbContext db, ISocraticVotingClient panel
         }
 
         var finished = clock.GetUtcNow();
+        if (policy.Rules.Mode == GradingMode.AiOnly)
+            await AiOnlyGrading.HoldThinPanelAsync(db, session, objectives, finished, ct);
         await GradingEvents.AiGradingFinishedAsync(db, grade, policy, finished, ct);
         if (policy.Rules.Mode == GradingMode.AiOnly)
             await AiOnlyGrading.FinalizeAsync(db, session, grade, policy, objectives, finished, ct);

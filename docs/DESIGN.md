@@ -382,6 +382,10 @@ Publication requires Finalized, which requires an approval. The one edge from an
 Finalized, exists only for an exam whose grading mode is `AiOnly` (`GradeStatusMachine.CanMove(from, to, mode)`): the system
 finalizes and publishes the AI's grade, writing the Finalize and Publish approval records itself. This is an owner decision
 (2026-11-23, GAD-T703) that overrides the dissertation's Part 8.1 rule that a human examiner takes part in every grade.
+A panel outage is never such a grade (GAD-T1077): when no voter returns a valid evaluation the `AiOnly` job fails without
+storing a Level 0 row (a row flagged `ai-panel-failed` is graded again by the next run and never scored), and when only one
+voter survives (`single-voter`, mock panel excepted) the attempt is marked for instructor review, so it is finalized but a
+person publishes it.
 
 ---
 
