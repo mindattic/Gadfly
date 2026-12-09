@@ -183,6 +183,13 @@ public sealed class QuestionPlanner
                 ? FollowUp(session, objectives.First(o => o.Key == current), assessments[current!], contradictions)
                 : PlanDecision.Ending(EndReason.TurnLimit, "The question limit is reached at the end of a topic.");
 
+        // A first honest "I don't know" always gets its one return to the student's last standing claim (GAD-T1082), even when a
+        // weak answer before it already counts as sufficient evidence of a low level: aporia is reached by being asked again, not
+        // by the first admission. Only within the minimum depth, so it can never extend a line past MinThreadDepth.
+        if (current is not null && capacity > 0 && session.Turns[^1].Judgment is { } lastJudgment && ObjectiveAssessor.IsAporia(lastJudgment)
+            && assessments[current].Answers.Count(x => x.Aporia) == 1 && ObjectiveAssessor.TurnsOn(session, current).Count < depth)
+            return FollowUp(session, objectives.First(o => o.Key == current), assessments[current], contradictions);
+
         // Stay on the objective in progress until its evidence is sufficient or its limits are hit, and for at least
         // MinThreadDepth questions (GAD-T959); past that, leave every unstarted objective room for a corroborated conclusion.
         // MinThreadDepth never costs an unstarted objective its own room (GAD-T971): when capacity cannot reach the depth
