@@ -3,6 +3,8 @@ using System.Text.Json;
 using System.Text.RegularExpressions;
 using MindAttic.Legion;
 using static Gadfly.Socrates.Mock.MockPromptReader;
+using MoveKind = Gadfly.Engine.MoveKind;
+using QuestionGenerator = Gadfly.Engine.QuestionGenerator;
 
 namespace Gadfly.Socrates.Mock;
 
@@ -11,7 +13,7 @@ namespace Gadfly.Socrates.Mock;
 /// Legion panel so the whole application workflow can run without any provider key. It recognizes each exam
 /// prompt (question, leak guard, judge, claims, contradiction, aporia, concept map, rubric, text style,
 /// verification, clarification, objective grading) and answers it with simple, content-aware rules: questions
-/// are templates built from the concept title and the student's own words, scores come from keyword overlap
+/// are the engine's own fixed wording for the move after the student's own words (GAD-T1084), scores come from keyword overlap
 /// between the answer and the rubric, so a good answer scores higher than a poor one.
 /// <para>
 /// Nothing here is an AI evaluation. Every reply comes from provider <see cref="ProviderId"/> ("mock"), every
@@ -107,32 +109,87 @@ public sealed partial class MockVotingClient : ISocraticVotingClient, IPanelInfo
         {
             // "Say it another way" (GAD-T555): the same question behind a plain lead-in; it adds nothing, so it cannot leak.
             var question = Section(prompt, "The question to reword:", "Reply with only").Trim();
-            return (prompt.Contains("Write it in Korean", StringComparison.Ordinal) ? $"다시 말씀드리면, {question}"
-                : prompt.Contains("Write it in Spanish", StringComparison.Ordinal) ? $"Dicho de otra manera: {question}" : $"Put another way: {question}",
-                "the question behind a plain lead-in");
+            var into = prompt.Contains("Write it in Korean", StringComparison.Ordinal) ? Gadfly.Engine.ExamLanguage.Korean
+                : prompt.Contains("Write it in Spanish", StringComparison.Ordinal) ? Gadfly.Engine.ExamLanguage.Spanish : Gadfly.Engine.ExamLanguage.English;
+            return (AnotherWay(question, into), "the question behind a plain lead-in");
         }
-        // A student's question to the examiner (GAD-T961): a question mark makes it one; the reply only hands the question back.
+        // A student's question to the examiner (GAD-T961): a question mark or a request to reword makes it one.
         if (prompt.Contains("QUESTION if the student is asking the examiner", StringComparison.Ordinal))
-            return (AsksExaminer(prompt) ? "QUESTION" : "ANSWER", "a question mark in what the student said");
+            return (AsksExaminer(prompt) ? "QUESTION" : "ANSWER", "a question mark or a request to reword in what the student said");
         if (prompt.Contains("Reply the way a fair human examiner would", StringComparison.Ordinal))
-            return ("That's a fair thing to ask. It's the part I'd like to hear your own thinking on, so answer it the way you understand it.",
-                "a reply that hands the question back and adds nothing");
+        {
+            // In the exam's language (GAD-T1084): a request to reword gets the open question behind the "another way" lead-in, anything
+            // else the engine's own fixed hand-back. Both only repeat the open question, so neither can leak.
+            var open = Section(prompt, "Your open question:", "What the student asked:").Trim();
+            var language = ExamLanguage(prompt);
+            return Gadfly.Engine.LanguageText.AsksToRephrase(StudentAfter(prompt, "What the student asked:"))
+                ? ($"{AnotherWay(open, language)} {MakesSense(language)}", "the open question behind a plain lead-in")
+                : (QuestionGenerator.HandBack(open, language), "the engine's fixed hand-back, which adds nothing");
+        }
         return ($"{Marker} The mock panel has no reply for this request.", "unrecognized prompt");
     }
 
-    private static bool AsksExaminer(string prompt) => StudentAfter(prompt, "What the student said:").TrimEnd().EndsWith('?');
+    private static string AnotherWay(string question, string language) =>
+        language == Gadfly.Engine.ExamLanguage.Korean ? $"다시 말씀드리면, {question}"
+        : language == Gadfly.Engine.ExamLanguage.Spanish ? $"Dicho de otra manera: {question}" : $"Put another way: {question}";
+
+    private static string MakesSense(string language) =>
+        language == Gadfly.Engine.ExamLanguage.Korean ? "이제 이해가 되시나요?"
+        : language == Gadfly.Engine.ExamLanguage.Spanish ? "¿Tiene sentido así?" : "Does that make sense?";
+
+    private static bool AsksExaminer(string prompt)
+    {
+        var said = StudentAfter(prompt, "What the student said:").TrimEnd();
+        return said.EndsWith('?') || said.EndsWith('？') || Gadfly.Engine.LanguageText.AsksToRephrase(said);
+    }
+
+    /// <summary>
+    /// The mock leak guard (GAD-T1084): a candidate question leaks when words the student has not said themselves cover most of one
+    /// expected answer point (at least three of its key words and 60% of them). Keyword overlap, not an AI reading.
+    /// </summary>
+    private static bool Leaks(string prompt)
+    {
+        var novel = Keywords(Section(prompt, "Candidate question:"));
+        novel.ExceptWith(Keywords(string.Join(' ', StudentTexts(Section(prompt, "Conversation so far:", "Candidate question:")))));
+        return Section(prompt, "Expected answer points:", "Conversation so far:").Split('\n').Select(l => l.Trim())
+            .Where(l => l.StartsWith("- ", StringComparison.Ordinal))
+            .Select(l => Keywords(Regex.Replace(l[2..], @"^\(weight [^)]*\)\s*", "")))
+            .Any(point => point.Count(novel.Contains) is var hit && hit >= 3 && hit >= 0.6 * point.Count);
+    }
+
+    /// <summary>
+    /// Two claims plainly opposed (GAD-T1084): exactly one is negated, and the negated clause shares its key words with the other
+    /// claim (at least two, and three quarters of the shorter side), so "plants need light" meets "plants don't need light at all"
+    /// while a negation in a side clause ("because they cannot eat") or about something else ("don't need soil") does not.
+    /// </summary>
+    internal static bool PlainlyOpposed(string first, string second)
+    {
+        var firstNegated = Negated().IsMatch(first);
+        if (firstNegated == Negated().IsMatch(second)) return false;
+        var (denial, claim) = firstNegated ? (first, second) : (second, first);
+        var clause = ClauseBreak().Split(denial).FirstOrDefault(c => Negated().IsMatch(c)) ?? denial;
+        var denied = Keywords(Negated().Replace(clause, " "));
+        var claimed = Keywords(claim);
+        var shared = denied.Count(claimed.Contains);
+        return shared >= 2 && shared >= 0.75 * Math.Min(denied.Count, claimed.Count);
+    }
+
+    [GeneratedRegex(@"\b(not|never|no|nor|neither|cannot|\p{L}+n['’]t|nunca|jamás|tampoco)\b|않|아니", RegexOptions.IgnoreCase)]
+    private static partial Regex Negated();
+
+    [GeneratedRegex(@"[,;]|\b(?:because|but|since|although|though|while|whereas|so|porque|pero|aunque)\b", RegexOptions.IgnoreCase)]
+    private static partial Regex ClauseBreak();
 
     internal static (string Choice, string Why) Decide(string prompt, IReadOnlyList<string> options)
     {
         string Pick(string wanted) => options.FirstOrDefault(o => o.Equals(wanted, StringComparison.OrdinalIgnoreCase)) ?? options.FirstOrDefault() ?? "";
 
         if (prompt.Contains("LEAKS or SAFE", StringComparison.Ordinal))
-            return (Pick("SAFE"), "mock questions are templates that state no rubric point");
+            return Leaks(prompt) ? (Pick("LEAKS"), "the question's own words cover an expected answer point")
+                : (Pick("SAFE"), "the question's own words cover no expected answer point");
         if (prompt.Contains("CONTRADICT if both", StringComparison.Ordinal))
         {
-            var first = StudentAfter(prompt, "Earlier claim");
-            var second = StudentAfter(prompt, "Later claim");
-            var contradict = HasNegation(first) != HasNegation(second) && Jaccard(WithoutNegation(first), WithoutNegation(second)) >= 0.5;
+            var contradict = PlainlyOpposed(StudentAfter(prompt, "Earlier claim"), StudentAfter(prompt, "Later claim"));
             return (Pick(contradict ? "CONTRADICT" : "CONSISTENT"), contradict ? "same statement, one side negated" : "no negated restatement");
         }
         if (prompt.Contains("APORIA if the student's answer", StringComparison.Ordinal))
@@ -147,11 +204,11 @@ public sealed partial class MockVotingClient : ISocraticVotingClient, IPanelInfo
     }
 
     /// <summary>
-    /// A single model's reply to <paramref name="prompt"/> (the live-turn model in mock mode, GAD-T494): the leak guard answers SAFE
-    /// (mock questions are templates that state no rubric point), anything else gets the panel's own mock reply.
+    /// A single model's reply to <paramref name="prompt"/> (the live-turn model in mock mode, GAD-T494): the leak guard answers by
+    /// keyword overlap with the expected answer points (<see cref="Leaks"/>), anything else gets the panel's own mock reply.
     /// </summary>
     public static string Complete(string prompt) =>
-        prompt.Contains("LEAKS or SAFE", StringComparison.Ordinal) ? "SAFE"
+        prompt.Contains("LEAKS or SAFE", StringComparison.Ordinal) ? (Leaks(prompt) ? "LEAKS" : "SAFE")
         // The live turn's provisional judgment (GAD-T508) sends the judge prompt to the one fast model: the same simulated verdict.
         : prompt.Contains("You are one judge on a panel grading", StringComparison.Ordinal) ? Judge(prompt)
         : Ask(prompt).Text;
@@ -172,235 +229,57 @@ public sealed partial class MockVotingClient : ISocraticVotingClient, IPanelInfo
 
     // ------------------------------------------------------------------ questions
 
+    /// <summary>
+    /// The mock's question for the planned move (GAD-T1084): the engine's own fixed wording for that move
+    /// (<see cref="QuestionGenerator.Fallback(MoveKind, string, string?, string?, ValueTuple{string, string}?)"/>) in the exam's
+    /// language, after the student's own last words on a follow-up, so mock and live read alike. A move no fixed text can ask
+    /// honestly (a counterexample's case, an Apply situation, a premise, a contradiction without both claims; see
+    /// <see cref="QuestionGenerator.FallbackMove"/>) gets no draft: the engine then asks, and records, the move it falls back to.
+    /// </summary>
     private static string Question(string prompt)
     {
-        if (IsKorean(prompt)) return KoreanQuestion(prompt);
-        if (IsSpanish(prompt)) return SpanishQuestion(prompt);
-        var move = Line(prompt, "Write the next turn for this move:");
+        var language = ExamLanguage(prompt);
+        if (!Enum.TryParse<MoveKind>(Line(prompt, "Write the next turn for this move:"), out var move)) move = MoveKind.Elicit;
         var concept = Line(prompt, "Concept:");
-        if (concept.Length == 0) concept = "this idea";
+        if (concept.Length == 0)
+            concept = language == Gadfly.Engine.ExamLanguage.Korean ? "이 개념" : language == Gadfly.Engine.ExamLanguage.Spanish ? "esta idea" : "this idea";
         var related = Line(prompt, "Second concept (Synthesize only):");
         var dialogue = Section(prompt, "Conversation so far:");
         var asked = Regex.Matches(dialogue, @"(?m)^\s*Examiner:\s*(.+)$").Select(m => m.Groups[1].Value.Trim()).ToHashSet(StringComparer.Ordinal);
-        var lastAnswer = StudentTexts(dialogue).LastOrDefault() ?? "";
-        var phrase = KeyPhrase(lastAnswer);
-        var targets = StudentTexts(Section(prompt, "Claims to confront (Contradiction only):", "Source material:"));
+        var targets = StudentTexts(Section(prompt, "Claims to confront (Contradiction only):", "What the recent answers showed", "Source material:"));
+        (string First, string Second)? quotes = move == MoveKind.Contradiction && targets.Count >= 2 ? (targets[0], targets[1]) : null;
+        if (QuestionGenerator.FallbackMove(move, quotes is not null) != move) return "";
 
-        string[] candidates = move switch
+        var question = QuestionGenerator.Fallback(move, concept, related is { Length: > 0 } and not "(none)" ? related : null, language, quotes);
+        var candidates = new List<string>();
+        // A follow-up first quotes the student's last answer, as a drafted turn and the engine's own fallback do (GAD-T960).
+        if (Gadfly.Engine.MoveProfiles.IsFollowUp(move) && move is not (MoveKind.Contradiction or MoveKind.Synthesize))
         {
-            "Clarify" when phrase.Length > 0 =>
-            [
-                $"You said \"{phrase}\". What exactly do you mean by that?",
-                $"When you say \"{phrase}\", what are you referring to, in your own words?",
-            ],
-            "Clarify" => [$"When you talk about {concept}, what exactly do you mean?"],
-            "Probe" =>
-            [
-                phrase.Length > 0 ? $"You said \"{phrase}\". Why does that hold, and what shows that it is so?" : $"What reason do you have for what you said about {concept}?",
-                $"What follows from what you just said about {concept}, and how do you know?",
-                $"What would you say to a classmate who doubted your explanation of {concept}?",
-            ],
-            "Counterexample" =>
-            [
-                $"Suppose someone pointed to a case where {concept} turned out differently from how you described it. What would your explanation say about that case?",
-                $"Where, if anywhere, would your explanation of {concept} stop holding, and what would happen there?",
-            ],
-            "Contradiction" when targets.Count >= 2 =>
-            [
-                $"Earlier you said \"{Clip(targets[0], 80)}\", and later \"{Clip(targets[1], 80)}\". How do those two fit together, or which one would you change?",
-            ],
-            "Contradiction" => [$"Think back to what you said earlier about {concept}. How does it fit with what you just said?"],
-            "Apply" =>
-            [
-                $"Imagine a new situation, one we have not discussed, where {concept} matters. What would you expect to happen, and why?",
-                $"Suppose you had to use {concept} to solve an everyday problem. Which problem would you pick, and what would {concept} tell you about it?",
-            ],
-            "Synthesize" => [$"What connection, if any, is there between {concept} and {(related is { Length: > 0 } r && r != "(none)" ? r : "the other ideas we have discussed")}?"],
-            "CausalReasoning" =>
-            [
-                "In the outcome you just described, what depends on what, and what would follow if that changed?",
-                $"Thinking about {concept}, why does that happen rather than something else?",
-            ],
-            "ScenarioVariation" =>
-            [
-                $"Keep everything in your example the same except one thing you choose to change. What happens then, and why?",
-                $"Suppose one condition in the situation we discussed were different. How would {concept} play out then?",
-            ],
-            "AssumptionTesting" =>
-            [
-                $"What must be true for your explanation of {concept} to hold?",
-                "What are you assuming in that answer, and what would happen if the assumption were false?",
-            ],
-            "Premise" =>
-            [
-                $"Everything you've said about {concept} seems to rest on one idea: that a cause always comes before its effect. Do you hold that, and why?",
-            ],
-            "IndependentExplanation" =>
-            [
-                $"Without using a textbook definition, how would you rebuild the idea of {concept} from your own reasoning?",
-            ],
-            _ =>
-            [
-                $"What do you think about {concept}, and why? Explain it with an example of your own.",
-                $"Let's turn to {concept}. How would you describe it in your own words?",
-                $"What is your own view of {concept}, and what makes you hold it?",
-            ],
-        };
-        // Never repeat a question already asked in this session; rotate through the variants by turn count.
-        var start = asked.Count % candidates.Length;
-        for (var i = 0; i < candidates.Length; i++)
-        {
-            var q = candidates[(start + i) % candidates.Length];
-            if (!asked.Contains(q)) return q;
+            var lastAnswer = StudentTexts(dialogue).LastOrDefault() ?? "";
+            foreach (var said in new[] { OpeningWords(lastAnswer), KeyPhrase(lastAnswer) }.Where(s => s.Length > 0).Distinct(StringComparer.Ordinal))
+                candidates.Add($"{Engage(said, language)} {question}");
         }
-        return $"{candidates[0].TrimEnd('?')}, thinking about it a different way this time (question {asked.Count + 1})?";
+        candidates.Add(question);
+        // Never repeat a question already asked in this session; with every wording used, the engine's fallback stands in.
+        return candidates.FirstOrDefault(q => !asked.Contains(q)) ?? "";
     }
 
-    /// <summary>
-    /// The template questions of a Korean exam (GAD-T535), in the polite 해요체 register, built like the English ones from the concept
-    /// title and the student's own words, and never repeating a question already asked.
-    /// </summary>
-    private static string KoreanQuestion(string prompt)
+    /// <summary>The start of the student's last answer, as the engine's fallback quotes it: its first sentence, at most twelve words.</summary>
+    private static string OpeningWords(string answer)
     {
-        var move = Line(prompt, "Write the next turn for this move:");
-        var concept = Line(prompt, "Concept:");
-        if (concept.Length == 0) concept = "이 개념";
-        var related = Line(prompt, "Second concept (Synthesize only):");
-        var dialogue = Section(prompt, "Conversation so far:");
-        var asked = Regex.Matches(dialogue, @"(?m)^\s*Examiner:\s*(.+)$").Select(m => m.Groups[1].Value.Trim()).ToHashSet(StringComparer.Ordinal);
-        var lastAnswer = StudentTexts(dialogue).LastOrDefault() ?? "";
-        var phrase = KeyPhrase(lastAnswer);
-        string[] candidates = move switch
-        {
-            "Clarify" when phrase.Length > 0 =>
-            [
-                $"“{phrase}”라고 하셨는데, 정확히 어떤 뜻인가요?",
-                $"“{phrase}”라고 말씀하실 때, 자신의 말로 하면 무엇을 가리키나요?",
-            ],
-            "Clarify" => [$"{concept}에 대해 말씀하실 때, 정확히 어떤 뜻인가요?"],
-            "Probe" =>
-            [
-                phrase.Length > 0 ? $"“{phrase}”라고 하셨는데, 그것은 왜 성립하고 무엇이 그렇다는 것을 보여 주나요?" : $"{concept}에 대해 하신 말씀에는 어떤 근거가 있나요?",
-                $"방금 {concept}에 대해 하신 말씀에서 무엇이 따라 나오고, 그것을 어떻게 아세요?",
-                $"{concept}에 대한 설명을 의심하는 친구에게 무엇이라고 말하시겠어요?",
-            ],
-            "Counterexample" =>
-            [
-                $"누군가 {concept}이(가) 말씀하신 것과 다르게 된 경우를 든다고 해 볼게요. 그 경우를 설명으로 어떻게 다루시겠어요?",
-                $"{concept}에 대한 설명이 성립하지 않는 곳이 있다면 어디이고, 거기서는 어떻게 될까요?",
-            ],
-            "Contradiction" => [$"앞에서 {concept}에 대해 하신 말씀을 떠올려 보세요. 그것은 방금 하신 말씀과 어떻게 맞아떨어지나요?"],
-            "Apply" =>
-            [
-                $"아직 이야기하지 않은 새로운 상황에서 {concept}이(가) 중요하다고 상상해 보세요. 어떤 일이 일어날 것 같고, 왜 그럴까요?",
-                $"일상의 문제를 {concept}(으)로 풀어야 한다고 해 볼게요. 어떤 문제를 고르고, {concept}이(가) 그 문제에 대해 무엇을 알려 줄까요?",
-            ],
-            "Synthesize" => [$"{concept}과(와) {(related is { Length: > 0 } r && r != "(none)" ? r : "지금까지 이야기한 다른 개념들")} 사이에 관계가 있다면 그것은 무엇인가요?"],
-            "CausalReasoning" =>
-            [
-                "방금 말씀하신 결과에서 무엇이 무엇에 달려 있고, 그것이 바뀌면 무엇이 달라질까요?",
-                $"{concept}을(를) 생각해 볼 때, 왜 다른 일이 아니라 그 일이 일어날까요?",
-            ],
-            "ScenarioVariation" =>
-            [
-                "예로 드신 상황에서 한 가지만 바꾸고 나머지는 그대로 둔다고 해 볼게요. 그러면 어떻게 되고, 왜 그럴까요?",
-                $"이야기한 상황의 조건 하나가 달랐다면 {concept}은(는) 어떻게 작동할까요?",
-            ],
-            "AssumptionTesting" =>
-            [
-                $"{concept}에 대한 설명이 맞으려면 무엇이 사실이어야 하나요?",
-                "그 답변에서 무엇을 가정하고 계시고, 그 가정이 틀리면 어떻게 될까요?",
-            ],
-            "Premise" => [$"{concept}에 대해 하신 말씀은 모두 원인이 결과보다 먼저 온다는 생각에 기대고 있는 것 같아요. 그 생각에 동의하시나요, 그리고 왜 그런가요?"],
-            "IndependentExplanation" => [$"교과서 정의를 쓰지 않고, {concept}에 대해 자신의 생각으로 어떻게 설명하시겠어요?"],
-            _ =>
-            [
-                $"자신의 말로 하면 {concept}은(는) 무엇이고, 어떤 예로 설명하시겠어요?",
-                $"이제 {concept}에 대해 이야기해 볼게요. 자신의 말로 어떻게 설명하시겠어요?",
-                $"{concept}에 대해 가장 중요하게 이해해야 할 점은 무엇이고, 왜 그런가요?",
-            ],
-        };
-        var start = asked.Count % candidates.Length;
-        for (var i = 0; i < candidates.Length; i++)
-        {
-            var q = candidates[(start + i) % candidates.Length];
-            if (!asked.Contains(q)) return q;
-        }
-        return $"{candidates[0].TrimEnd('?')}, 이번에는 다른 방식으로 생각해 볼까요 (질문 {asked.Count + 1})?";
+        if (string.IsNullOrWhiteSpace(answer) || SaysDontKnow(answer)) return "";
+        var sentence = answer.Trim().Split(['.', '?', '!', '。', '？'], 2, StringSplitOptions.RemoveEmptyEntries).FirstOrDefault()?.Trim() ?? "";
+        var words = sentence.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        if (words.Length < 3) return "";
+        return string.Join(' ', words.Take(QuestionGenerator.EngagementQuoteWords)).Trim('"', '“', '”', ',', ';')
+            + (words.Length > QuestionGenerator.EngagementQuoteWords ? "…" : "");
     }
 
-    /// <summary>
-    /// The template questions of a Spanish exam (GAD-T610), neutral Latin American Spanish with usted, built like the English ones from
-    /// the concept title and the student's own words, and never repeating a question already asked.
-    /// </summary>
-    private static string SpanishQuestion(string prompt)
-    {
-        var move = Line(prompt, "Write the next turn for this move:");
-        var concept = Line(prompt, "Concept:");
-        if (concept.Length == 0) concept = "esta idea";
-        var related = Line(prompt, "Second concept (Synthesize only):");
-        var dialogue = Section(prompt, "Conversation so far:");
-        var asked = Regex.Matches(dialogue, @"(?m)^\s*Examiner:\s*(.+)$").Select(m => m.Groups[1].Value.Trim()).ToHashSet(StringComparer.Ordinal);
-        var lastAnswer = StudentTexts(dialogue).LastOrDefault() ?? "";
-        var phrase = KeyPhrase(lastAnswer);
-        string[] candidates = move switch
-        {
-            "Clarify" when phrase.Length > 0 =>
-            [
-                $"Usted dijo «{phrase}». ¿Qué quiere decir exactamente con eso?",
-                $"Cuando dice «{phrase}», ¿a qué se refiere, con sus propias palabras?",
-            ],
-            "Clarify" => [$"Cuando habla de {concept}, ¿qué quiere decir exactamente?"],
-            "Probe" =>
-            [
-                phrase.Length > 0 ? $"Usted dijo «{phrase}». ¿Por qué se sostiene eso, y qué muestra que es así?" : $"¿Qué razón tiene para lo que dijo sobre {concept}?",
-                $"¿Qué se deduce de lo que acaba de decir sobre {concept}, y cómo lo sabe?",
-                $"¿Qué le diría a un compañero de clase que dudara de su explicación de {concept}?",
-            ],
-            "Counterexample" =>
-            [
-                $"Suponga que alguien señala un caso en el que {concept} resultó distinto de como lo describió. ¿Qué diría su explicación sobre ese caso?",
-                $"¿Dónde, si en algún lugar, dejaría de sostenerse su explicación de {concept}, y qué pasaría allí?",
-            ],
-            "Contradiction" => [$"Piense en lo que dijo antes sobre {concept}. ¿Cómo encaja con lo que acaba de decir?"],
-            "Apply" =>
-            [
-                $"Imagine una situación nueva, que no hayamos comentado, en la que {concept} sea importante. ¿Qué esperaría que pasara y por qué?",
-                $"Suponga que tiene que usar {concept} para resolver un problema cotidiano. ¿Qué problema elegiría y qué le diría {concept} sobre él?",
-            ],
-            "Synthesize" => [$"¿Qué relación hay, si la hay, entre {concept} y {(related is { Length: > 0 } r && r != "(none)" ? r : "las otras ideas que hemos comentado")}?"],
-            "CausalReasoning" =>
-            [
-                "En el resultado que acaba de describir, ¿qué depende de qué, y qué pasaría si eso cambiara?",
-                $"Pensando en {concept}, ¿por qué ocurre eso y no otra cosa?",
-            ],
-            "ScenarioVariation" =>
-            [
-                "Deje todo igual en su ejemplo menos una cosa que usted elija cambiar. ¿Qué pasa entonces y por qué?",
-                $"Suponga que una condición de la situación que comentamos fuera distinta. ¿Cómo funcionaría {concept} entonces?",
-            ],
-            "AssumptionTesting" =>
-            [
-                $"¿Qué tiene que ser cierto para que su explicación de {concept} funcione?",
-                "¿Qué está suponiendo en esa respuesta, y qué pasaría si ese supuesto fuera falso?",
-            ],
-            "Premise" => [$"Todo lo que ha dicho sobre {concept} parece apoyarse en una idea: que una causa siempre va antes que su efecto. ¿Sostiene esa idea, y por qué?"],
-            "IndependentExplanation" => [$"Sin usar una definición de libro, ¿cómo reconstruiría la idea de {concept} a partir de su propio razonamiento?"],
-            _ =>
-            [
-                $"¿Qué piensa usted sobre {concept}, y por qué? Explíquelo con un ejemplo propio.",
-                $"Pasemos a {concept}. ¿Cómo lo describiría con sus propias palabras?",
-                $"¿Cuál es su propia opinión sobre {concept}, y qué le hace sostenerla?",
-            ],
-        };
-        var start = asked.Count % candidates.Length;
-        for (var i = 0; i < candidates.Length; i++)
-        {
-            var q = candidates[(start + i) % candidates.Length];
-            if (!asked.Contains(q)) return q;
-        }
-        return $"{candidates[0].TrimEnd('?')}, pensándolo de otra manera esta vez (pregunta {asked.Count + 1})?";
-    }
+    /// <summary>The lead-in that quotes the student, worded like the engine's own (QuestionGenerator.Engage, which is private).</summary>
+    private static string Engage(string said, string language) =>
+        language == Gadfly.Engine.ExamLanguage.Korean ? $"“{said}”라고 하셨어요."
+        : language == Gadfly.Engine.ExamLanguage.Spanish ? $"Usted dijo: «{said}»."
+        : $"You said, “{said}.”";
 
     /// <summary>A short run of the student's own words worth asking about: the content-richest clause, at most six words.</summary>
     private static string KeyPhrase(string answer)
