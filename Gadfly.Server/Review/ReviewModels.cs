@@ -150,6 +150,12 @@ public sealed record TurnView(
     public RecitationView? Recitation { get; init; }
 
     /// <summary>
+    /// Clarification exchanges on this question (GAD-T1087): rewordings and the student's questions to the examiner with the
+    /// replies. Never answers and never graded; shown to every reviewer so they see the whole conversation.
+    /// </summary>
+    public IReadOnlyList<Gadfly.Server.Transcripts.TranscriptRepair> Repairs { get; init; } = [];
+
+    /// <summary>
     /// The end-of-answer silence closed this spoken answer and the student went on speaking at once (GAD-T462): a neutral note that
     /// the answer may be incomplete, shown to every reviewer (it is not an integrity signal and never part of a grade).
     /// </summary>

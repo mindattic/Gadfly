@@ -152,6 +152,9 @@ A live spoken cross-examination is far harder to fake:
      the answer, once: there is no compulsory restatement (GAD-T1081). A question past the turn's three gets a spoken
      "answer as best you can, or say you don't know" instead of being judged silently; "say it another way" always rewords
      the question as first asked; the fixed lines are neutral in English, Korean and Spanish (the examiner never praises).
+     Every such exchange (rewordings, questions to the examiner, holds) is in the downloadable transcript and on the
+     reviewer's session page under its question, marked "clarification exchange, not an answer, not graded" (GAD-T1087,
+     `RepairExchanges`, read from the saved conversation); a transcript without any keeps its content hash.
    - **One question per turn** (GAD-T815; ElenchusAtScale 3.1, 3.2, 4.3.4). A draft is cut after its first
      question (the first `?`, the full-width `？` in Korean, the closing mark of a Spanish `¿…?` pair; a
      question mark inside a quotation belongs to the quoted words), and a first question longer than

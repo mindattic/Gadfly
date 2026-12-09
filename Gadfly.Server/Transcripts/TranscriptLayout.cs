@@ -76,6 +76,19 @@ public static class TranscriptLayout
             b.Add(new(BlockKind.Speaker, [new Run("Examiner", Bold: true), new Run($" · {Time(t.AskedAt)} ({Offset(t.OffsetSeconds)}) · {t.Move}")]));
             b.Add(new(BlockKind.Quote, t.Question, 1));
             if (t.ExaminerReason is { } why) b.Add(new(BlockKind.Small, "Why the examiner asked this: " + why, 1));
+            // Clarification exchanges (GAD-T1087): said before the answer, marked so no reader takes one for the answer.
+            foreach (var x in t.Repairs ?? [])
+            {
+                if (x.StudentSaid is { } asked)
+                {
+                    b.Add(new(BlockKind.Speaker, [new Run("Student", Bold: true), new Run($" · asked the examiner ({RepairExchanges.Label})")], 1));
+                    b.Add(new(BlockKind.Quote, asked, 2));
+                    b.Add(new(BlockKind.Speaker, [new Run("Examiner", Bold: true), new Run($" · replied ({RepairExchanges.Label})")], 1));
+                }
+                else
+                    b.Add(new(BlockKind.Speaker, [new Run("Examiner", Bold: true), new Run($" · said the question another way at the student's request ({RepairExchanges.Label})")], 1));
+                b.Add(new(BlockKind.Quote, x.ExaminerSaid, 2));
+            }
 
             if (t.Responses.Count == 0) b.Add(new(BlockKind.Small, "No answer recorded.", 1));
             foreach (var r in t.Responses) AddResponse(b, r);

@@ -55,6 +55,7 @@ public static class TranscriptComposer
             }
         }
 
+        var repairs = RepairExchanges.ByTurn(s);
         var docTurns = new List<TranscriptTurn>();
         foreach (var t in turns)
         {
@@ -79,6 +80,7 @@ public static class TranscriptComposer
                 AskedAt = t.AskedAt,
                 OffsetSeconds = Off(t.AskedAt),
                 Question = t.Question,
+                Repairs = repairs.GetValueOrDefault(t.Index),
                 Responses = items,
                 ExaminerReason = full && !string.IsNullOrWhiteSpace(t.PlannerReason) ? t.PlannerReason : null,
                 Ai = ai,

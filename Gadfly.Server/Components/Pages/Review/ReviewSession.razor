@@ -142,6 +142,21 @@ else
                     {
                         <p class="hint">Why this question: @t.PlannerReason</p>
                     }
+                    @* GAD-T1087: rewordings and the student's questions to the examiner, marked so none is read as the answer. *@
+                    @foreach (var x in t.Repairs)
+                    {
+                        <p class="notice">
+                            Clarification exchange (not an answer, not graded):
+                            @if (x.StudentSaid is { } asked)
+                            {
+                                <text>the student asked “<span lang="@Lang">@asked</span>”; the examiner replied “<span lang="@Lang">@x.ExaminerSaid</span>”.</text>
+                            }
+                            else
+                            {
+                                <text>at the student's request the examiner said the question another way: “<span lang="@Lang">@x.ExaminerSaid</span>”.</text>
+                            }
+                        </p>
+                    }
                     @if (t.AnswerText is { } answer)
                     {
                         <blockquote class="answer" lang="@Lang">@answer</blockquote>

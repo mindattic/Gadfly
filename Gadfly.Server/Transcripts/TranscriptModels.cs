@@ -115,6 +115,12 @@ public sealed record TranscriptTurn
     /// <summary>Seconds from the start of the session.</summary>
     public double OffsetSeconds { get; init; }
     public string Question { get; init; } = "";
+    /// <summary>
+    /// Clarification exchanges on this question (GAD-T1087): rewordings the student asked for and what the student asked the
+    /// examiner instead of answering, with the reply. Never answers, never graded. Null when there were none, so a transcript
+    /// without any keeps the content hash it always had.
+    /// </summary>
+    public IReadOnlyList<TranscriptRepair>? Repairs { get; init; }
     public IReadOnlyList<TranscriptResponse> Responses { get; init; } = [];
 
     // ---- reviewer copy only

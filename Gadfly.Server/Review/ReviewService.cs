@@ -132,6 +132,7 @@ public sealed class ReviewService(GadflyDbContext db, Guid organizationId, TimeP
             .Select(g => (TurnId: g.Key, View: RecitationView.Parse(g.First().DataJson)))
             .Where(r => r.View is not null).ToDictionary(r => r.TurnId, r => r.View!);
 
+        var repairs = Gadfly.Server.Transcripts.RepairExchanges.ByTurn(session);
         var turnViews = turns.Select(t =>
         {
             JudgmentView? jv = null;
@@ -167,6 +168,7 @@ public sealed class ReviewService(GadflyDbContext db, Guid organizationId, TimeP
                 // Voice strain (GAD-T232) is kept from a blinded grader like the planner's reasoning: it must not prime the grade.
                 Strain = blinded || t.AnswerMode != "voice" ? null : Gadfly.Server.Voice.VoiceStrain.Describe(metrics),
                 Recitation = recitations.GetValueOrDefault(t.Id),
+                Repairs = repairs.GetValueOrDefault(t.Index) ?? [],
                 Retractions = retractions,
                 // GAD-T462: a neutral completeness note, not a voice measurement of the person, so a blind grader sees it too.
                 MayHaveBeenCutOff = t.AnswerMode == "voice" && Gadfly.Engine.AnswerCutOff.Read(metrics) == true,
