@@ -1,0 +1,148 @@
+@using Gadfly.Server.Analytics
+@using Gadfly.Server.Components.Pages.Admin
+@using Gadfly.Sources.Verification
+@inject IServiceScopeFactory Scopes
+@inject ITenantContext Tenant
+
+@* Repair recognition by exam language and speaker group (GAD-T1107; ElenchusAtScale Section 5.3.1, Section 7.3, hypothesis H5;
+   docs/EVIDENCE_MAP.md mechanic 7): over utterances a person labelled on the repair-labels page, how often a repair was taken
+   for an answer (and graded) and how often an answer was taken for a repair (and never graded), by exam language and by a
+   speaker grouping (fillers and repetitions in what the student said, the student's stated primary language, or a grouping
+   pasted in for the comparison, used in memory and never stored). No student is named; small groups are withheld. *@
+
+<section class="analytics-section" aria-labelledby="h-repair-recognition">
+    <h2 id="h-repair-recognition">Repair recognition by language and speaker group</h2>
+    <p class="hint">@RepairRecognitionAudit.Caveat</p>
+    @if (report is null)
+    {
+        <p class="hint" role="status">Loading…</p>
+    }
+    else if (report.Labelled == 0)
+    {
+        <p class="hint">No student utterances in this scope are labelled yet.</p>
+    }
+    else
+    {
+        @Table("By exam language", report.ByLanguage)
+        @Table(grouped == ByLanguage ? "By the student's stated primary language" : grouped is not null ? "By the grouping you supplied"
+            : "By fillers and repetitions in what the student said (a proxy, not a diagnosis)", report.BySpeaker)
+        @foreach (var w in report.Warnings)
+        {
+            <p class="notice warn" role="status">@w</p>
+        }
+        @if (report.Unplaced > 0 || unmatched > 0)
+        {
+            <p class="hint">@report.Unplaced student(s) with labelled utterances had no speaker group@(unmatched > 0 ? $"; {unmatched} line(s) matched no member of this organization" : "").</p>
+        }
+    }
+    @if (GroupFairness.ViewerAllowed(Tenant.Role))
+    {
+        <p><a href="@LabelsHref">Label repairs</a> <span class="hint">A person reads a sampled utterance and the question it followed
+            and says whether it was an answer or a repair, without seeing what Gadfly decided until the label is saved.</span></p>
+    }
+    <details>
+        <summary>Compare other groups</summary>
+        <p class="hint">Paste one line per student: their email or user name, a comma, and a group label (for example an accent, dialect
+            or speech group from a voluntary survey your institution runs). It is used only for this comparison and is never stored.</p>
+        <label>Grouping <textarea rows="6" @bind="groupingText" placeholder="student@example.edu, Group A"></textarea></label>
+        <button type="button" disabled="@busy" @onclick="CompareAsync">Compare</button>
+        <button type="button" disabled="@busy" @onclick="ByLanguageAsync">Compare by primary language</button>
+        @if (grouped is not null)
+        {
+            <button type="button" class="link" disabled="@busy" @onclick="ClearAsync">Back to the fillers-and-repetitions groups</button>
+        }
+    </details>
+</section>
+
+@code {
+    [Parameter, EditorRequired] public AnalyticsScope Scope { get; set; } = AnalyticsScope.All;
+
+    private AnalyticsScope? loaded;
+    private RepairAuditReport? report;
+    private string? groupingText, grouped;
+    private bool busy;
+    private int unmatched;
+
+    /// <summary>Stands for "group by primary language" (never a pasted grouping: it has no comma).</summary>
+    private const string ByLanguage = "\u0001primary-language";
+
+    private string LabelsHref => Scope.ExamId is { } e ? $"analytics/repair-labels?exam={e}"
+        : Scope.CourseId is { } c ? $"analytics/repair-labels?course={c}" : "analytics/repair-labels";
+
+    private RenderFragment Table(string caption, IReadOnlyList<RepairGroupStats> groups) => __builder =>
+    {
+        <table class="grid">
+            <caption>@caption · @GroupFairness.Total(report!.Labelled, report.TotalWithheld, "labelled utterance(s)")</caption>
+            <thead><tr><th scope="col">Group</th><th scope="col">Students</th><th scope="col">Labelled</th><th scope="col">Unclear</th><th scope="col">Missed repairs (graded as answers)</th><th scope="col">Answers taken for repairs (never graded)</th></tr></thead>
+            <tbody>
+                @foreach (var g in groups)
+                {
+                    <tr>
+                        <td>@g.Group</td>
+                        <td>@g.Students</td>
+                        @if (!g.Reportable)
+                        {
+                            <td colspan="4" class="hint">Withheld: fewer than @SpeechAccuracy.MinStudentsPerGroup students.</td>
+                        }
+                        else
+                        {
+                            <td>@g.Labelled</td>
+                            <td>@g.Unclear</td>
+                            <td>@AnalyticsService.Pct(g.MissedRepairRate)@(g.HumanRepairs > 0 ? $" ({g.MissedRepairs} of {g.HumanRepairs} repairs)" : "")</td>
+                            <td>@AnalyticsService.Pct(g.AnswerMistakenRate)@(g.HumanAnswers > 0 ? $" ({g.AnswersTakenForRepairs} of {g.HumanAnswers} answers)" : "")</td>
+                        }
+                    </tr>
+                }
+            </tbody>
+        </table>
+    };
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (loaded == Scope) return;
+        loaded = Scope;
+        await LoadAsync(grouped is ByLanguage ? ByLanguage : grouped is not null ? groupingText : null);
+    }
+
+    private async Task CompareAsync()
+    {
+        if (string.IsNullOrWhiteSpace(groupingText)) return;
+        await LoadAsync(groupingText);
+    }
+
+    private async Task ClearAsync()
+    {
+        groupingText = null;
+        await LoadAsync(null);
+    }
+
+    private async Task ByLanguageAsync()
+    {
+        groupingText = null;
+        await LoadAsync(ByLanguage);
+    }
+
+    private async Task LoadAsync(string? grouping)
+    {
+        if (busy || Tenant.OrganizationId is not { } org) return;
+        busy = true;
+        try
+        {
+            var scope = Scope;
+            (report, unmatched) = await AdminDb.RunAsync(Scopes, Tenant, async (sp, db) =>
+            {
+                var exams = await GroupFairness.ExamIdsAsync(db, org, scope);
+                var audit = new RepairRecognitionAudit(db, org);
+                if (grouping is null) return (await audit.BuildAsync(exams), 0);
+                if (grouping == ByLanguage)
+                    return (await audit.BuildAsync(exams, await new SpeechRecognitionAudit(db, org).PrimaryLanguageGroupsAsync(exams)), 0);
+                var members = (await sp.GetRequiredService<IOrganizationDirectory>().MembersAsync(org))
+                    .Select(m => (m.Member.UserId, m.UserName, m.Email));
+                var (map, miss) = SpeechRecognitionAudit.ParseGrouping(grouping, members);
+                return (await audit.BuildAsync(exams, id => map.GetValueOrDefault(id)), miss);
+            });
+            grouped = grouping;
+        }
+        finally { busy = false; }
+    }
+}

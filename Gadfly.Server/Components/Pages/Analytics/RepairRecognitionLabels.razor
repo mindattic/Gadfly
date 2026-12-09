@@ -1,0 +1,244 @@
+@page "/analytics/repair-labels"
+@attribute [Authorize(Policy = GadflyPolicies.Member)]
+@using Gadfly.Server.Analytics
+@using Gadfly.Server.Components.Pages.Admin
+@using Gadfly.Server.Data
+@inject IServiceScopeFactory Scopes
+@inject ITenantContext Tenant
+@inject TimeProvider Clock
+
+@* Repair-recognition labels (GAD-T1107; ElenchusAtScale Section 5.3.1, Section 7.3, hypothesis H5; docs/EVIDENCE_MAP.md
+   mechanic 7). Owners and Admins draw a sample of student utterances and label each one blind: repair (a request to repeat,
+   reword or wait, or a question to the examiner), answer, or unclear. The system's call is shown only once a label is saved,
+   so it can't sway the label. Each label is an audit event (RepairRecognitionAudit): never read by grading, cleared with the
+   session's words by retention and erasure. *@
+
+<PageTitle>Repair labels · Gadfly Exams</PageTitle>
+<HeadContent><link rel="stylesheet" href="analytics.css" /></HeadContent>
+<h1>Repair labels <span>for the repair recognition check</span></h1>
+
+@if (denied)
+{
+    <p class="notice error" role="alert">Repair labels are kept by Owners and Admins only. The attempt was recorded.</p>
+}
+else if (counts is null)
+{
+    <p class="hint" role="status">Loading…</p>
+}
+else
+{
+    <p><a href="@BackHref">Back to Analytics</a></p>
+    <section class="analytics-section" aria-labelledby="h-how">
+        <h2 id="h-how">How this works</h2>
+        <p>When a student speaks, Gadfly decides whether it is an <strong>answer</strong>, which is graded, or a <strong>repair</strong>:
+            a request to hear the question again or put another way, a request for time, or a question to the examiner, which is never
+            graded. A repair taken for an answer is graded as wrong content; an answer taken for a repair is never graded at all. Here a
+            person reads what the examiner asked and what the student said, and says which it was.</p>
+        <ul>
+            <li>Label from the words alone. What Gadfly decided is hidden until you save, so it can't sway your call.</li>
+            <li>Choose <strong>unclear</strong> when you can't tell. Unclear labels are counted but enter neither rate.</li>
+            <li>A label is never used for grading and never changes the attempt. It is recorded in the audit log with your name and
+                removed with the session's words when the retention period ends or the student's data is erased.</li>
+        </ul>
+        <p class="hint">@counts.Value.Labelled of @counts.Value.Utterances student utterance(s) in this scope are labelled.</p>
+    </section>
+
+    <section class="analytics-section" aria-labelledby="h-sample">
+        <h2 id="h-sample">Sample</h2>
+        <div class="analytics-filters">
+            <label>Utterances to draw
+                <select @bind="size">
+                    <option value="10">10</option>
+                    <option value="20">20</option>
+                    <option value="50">50</option>
+                </select>
+            </label>
+            <button type="button" disabled="@busy" @onclick="DrawAsync">@(sample is null ? "Draw a sample" : "Draw another sample")</button>
+        </div>
+        <p class="hint">The draw spreads across what Gadfly decided, the exam language and the student, so the rarer repairs and
+            languages are not crowded out. Utterances that already have a label are never drawn again.</p>
+        @if (sample is not null && sample.Count == 0)
+        {
+            <p class="notice">Every student utterance in this scope already has a label, or there are none yet.</p>
+        }
+        @foreach (var item in sample ?? [])
+        {
+            @Item(item)
+        }
+    </section>
+
+    @if (done.Count > 0)
+    {
+        <section class="analytics-section" aria-labelledby="h-done">
+            <details>
+                <summary><span id="h-done">Labelled utterances (@done.Count)</span></summary>
+                @foreach (var item in done)
+                {
+                    @Item(item)
+                }
+            </details>
+        </section>
+    }
+}
+
+@code {
+    [SupplyParameterFromQuery(Name = "exam")] public Guid? ExamQuery { get; set; }
+    [SupplyParameterFromQuery(Name = "course")] public Guid? CourseQuery { get; set; }
+
+    private sealed class LabelState
+    {
+        public string? Label { get; set; }
+        public string? SavedLabel { get; set; }
+        public string? Message { get; set; }
+        public bool IsError { get; set; }
+    }
+
+    private static readonly (string Key, string Text)[] Choices =
+    [
+        (RepairRecognitionAudit.Repair, "Repair: asks to repeat, reword or wait, or asks the examiner something"),
+        (RepairRecognitionAudit.Answer, "Answer: an attempt to answer the question"),
+        (RepairRecognitionAudit.Unclear, "Unclear: I can't tell"),
+    ];
+
+    private bool denied, busy;
+    private (int Utterances, int Labelled)? counts;
+    private IReadOnlyList<RepairUtterance>? sample;
+    private IReadOnlyList<RepairUtterance> done = [];
+    private string size = "10";
+    private readonly Dictionary<string, LabelState> states = new(StringComparer.OrdinalIgnoreCase);
+
+    private AnalyticsScope Scope => ExamQuery is { } e ? new AnalyticsScope(ExamId: e) : CourseQuery is { } c ? new AnalyticsScope(CourseId: c) : AnalyticsScope.All;
+
+    private string BackHref => ExamQuery is { } e ? $"analytics?exam={e}" : CourseQuery is { } c ? $"analytics?course={c}" : "analytics";
+
+    private static string CallText(string? call) => call switch
+    {
+        RepairRecognitionAudit.Answer => "an answer (graded)",
+        RepairRecognitionAudit.Repair => "a repair (not graded)",
+        _ => "not recorded",
+    };
+
+    private static string Id(RepairUtterance u) => "rep-" + u.Key.Replace('/', '-');
+
+    private LabelState StateOf(RepairUtterance item)
+    {
+        if (!states.TryGetValue(item.Key, out var s))
+            states[item.Key] = s = new LabelState { Label = item.Existing?.Label, SavedLabel = item.Existing?.Label };
+        return s;
+    }
+
+    private RenderFragment Item(RepairUtterance item) => __builder =>
+    {
+        var s = StateOf(item);
+        <article class="analytics-section reference-item" aria-labelledby="@Id(item)">
+            <h3 id="@Id(item)">Question @(item.TurnIndex >= 0 ? item.TurnIndex + 1 : "?") · exam language @Gadfly.Engine.ExamLanguage.EnglishName(item.Language)</h3>
+            <p><strong>The examiner asked:</strong> @(string.IsNullOrWhiteSpace(item.Question) ? "(question not recorded)" : item.Question)</p>
+            <p><strong>The student said:</strong> @item.Said</p>
+            <fieldset>
+                <legend>What was it?</legend>
+                @foreach (var (key, text) in Choices)
+                {
+                    <label class="check"><input type="radio" name="@Id(item)-label" checked="@(s.Label == key)" disabled="@busy" @onchange="() => s.Label = key" /> @text</label>
+                }
+            </fieldset>
+            <div>
+                <button type="button" disabled="@(busy || s.Label is null)" @onclick="() => SaveAsync(item, s, s.Label)">@(s.SavedLabel is null ? "Save label" : "Save changes")</button>
+                @if (s.SavedLabel is not null)
+                {
+                    <button type="button" class="link" disabled="@busy" @onclick="() => SaveAsync(item, s, null)">Withdraw</button>
+                }
+                @if (s.Message is { } m)
+                {
+                    <span class="@(s.IsError ? "notice" : "hint")" role="status">@m</span>
+                }
+            </div>
+            @if (s.SavedLabel is not null)
+            {
+                <p class="hint">Gadfly took this as @CallText(item.SystemCall).@(item.Existing is { } x && x.At != default ? $" Labelled {x.At.UtcDateTime:yyyy-MM-dd HH:mm} UTC." : "")
+                    @if (MissedRepair(s.SavedLabel, item.SystemCall)) { <strong>A missed repair: it was graded as an answer.</strong> }
+                    else if (AnswerTakenForRepair(s.SavedLabel, item.SystemCall)) { <strong>An answer taken for a repair: it was never graded.</strong> }
+                </p>
+            }
+        </article>
+    };
+
+    private static bool MissedRepair(string? label, string call) => label == RepairRecognitionAudit.Repair && call == RepairRecognitionAudit.Answer;
+    private static bool AnswerTakenForRepair(string? label, string call) => label == RepairRecognitionAudit.Answer && call == RepairRecognitionAudit.Repair;
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (!RendererInfo.IsInteractive) return;
+        if (Tenant.OrganizationId is not { } org) { denied = true; return; }
+        if (!GroupFairness.ViewerAllowed(Tenant.Role))
+        {
+            denied = true;
+            await AdminDb.RunAsync(Scopes, Tenant, async (_, db) =>
+            {
+                db.AuditEvents.Add(new AuditEvent
+                {
+                    OrganizationId = org, ActorUserId = Tenant.UserId, ActorRole = Tenant.Role is { Length: > 40 } r ? r[..40] : Tenant.Role,
+                    Action = "access.denied", EntityType = "Analytics",
+                    Reason = $"Repair labels are for Owners and Admins; role {Tenant.Role ?? "(none)"} is not one.", At = Clock.GetUtcNow(),
+                });
+                await db.SaveChangesAsync();
+                return 0;
+            });
+            return;
+        }
+        await RefreshAsync();
+    }
+
+    private async Task RefreshAsync()
+    {
+        var org = Tenant.OrganizationId!.Value;
+        var scope = Scope;
+        (counts, done) = await AdminDb.RunAsync(Scopes, Tenant, async (_, db) =>
+        {
+            var audit = new RepairRecognitionAudit(db, org);
+            var exams = await GroupFairness.ExamIdsAsync(db, org, scope);
+            return (await audit.CountsAsync(exams), await audit.DoneAsync(exams));
+        });
+        foreach (var item in done)
+            if (states.TryGetValue(item.Key, out var s)) s.SavedLabel = item.Existing?.Label;
+    }
+
+    private async Task DrawAsync()
+    {
+        if (busy || Tenant.OrganizationId is not { } org) return;
+        busy = true;
+        try
+        {
+            var scope = Scope;
+            var n = int.TryParse(size, out var v) ? v : 10;
+            var seed = Random.Shared.Next();
+            sample = await AdminDb.RunAsync(Scopes, Tenant, async (_, db) =>
+            {
+                var exams = await GroupFairness.ExamIdsAsync(db, org, scope);
+                return await new RepairRecognitionAudit(db, org).DrawAsync(exams, n, seed);
+            });
+            foreach (var item in sample) states.Remove(item.Key);
+        }
+        finally { busy = false; }
+    }
+
+    private async Task SaveAsync(RepairUtterance item, LabelState s, string? label)
+    {
+        if (busy || Tenant.OrganizationId is not { } org || Tenant.UserId is not { } user) return;
+        busy = true;
+        try
+        {
+            var error = await AdminDb.RunAsync(Scopes, Tenant, (_, db) =>
+                new RepairRecognitionAudit(db, org).SaveAsync(item.Key, label, user, Tenant.Role, Clock.GetUtcNow()));
+            s.IsError = error is not null;
+            if (error is null)
+            {
+                s.SavedLabel = label;
+                if (label is null) s.Label = null;
+                s.Message = label is null ? "Label withdrawn." : "Saved.";
+                await RefreshAsync();
+            }
+            else s.Message = error;
+        }
+        finally { busy = false; }
+    }
+}

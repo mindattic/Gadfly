@@ -511,6 +511,17 @@ have 5 or more students. The caveat is always shown: the typed group chose itsel
 is not the effect of typing. Agreement 15 points apart and note rates more than a quarter apart are warned. Decision (a) is
 unchanged.
 
+**Done.** GAD-T1106 and GAD-T1107 (ElenchusAtScale Section 5.3.1, Section 7.3, hypothesis H5): repair recognition by
+language and speaker group. When a student speaks, Gadfly takes it as an answer (graded) or a repair (a request to repeat,
+reword or wait, or a question to the examiner; never graded). From Analytics, Owners and Admins open "Repair labels"
+(`/analytics/repair-labels`), draw a seeded sample spread across Gadfly's call, the exam language and the student, and label
+each utterance repair, answer or unclear from the examiner's question and the student's words alone: Gadfly's call is shown
+only once the label is saved. Each label is an audit event (`utterance.repair-labelled`), never read by grading and cleared
+with the session's words by retention and erasure. Analytics, "Repair recognition by language and speaker group", gives the
+missed-repair rate (repairs graded as answers) and the share of answers taken for repairs, by exam language and by speaker
+group (fillers and repetitions in what the student said, the stated primary language, or a pasted grouping used in memory
+only); groups under 5 students are withheld and rates more than the speech-recognition disparity ratio apart are warned.
+
 ## 8. Learning Mode hints
 
 **What Gadfly does.** In Learning Mode only, Hint and GuidedExplanation moves teach, and everything after them is tagged

@@ -1,3 +1,4 @@
+using Gadfly.Server.Analytics;
 using Gadfly.Server.Privacy;
 
 namespace Gadfly.Server.Admin;
@@ -14,6 +15,7 @@ public static class AuditActionLabels
         [PrivacyService.ErasedAction] = "Student data erased",
         ["audit.exported"] = "Audit log exported",
         ["audit.viewed.platform"] = "Audit log opened by MindAttic platform staff",
+        [RepairRecognitionAudit.Action] = "Student utterance labelled for the repair-recognition audit",
     };
 
     /// <summary>The plain name of <paramref name="action"/>, or null when it has none.</summary>
