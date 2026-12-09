@@ -79,6 +79,16 @@ public sealed record SessionPolicy
     /// </summary>
     public int MinSummativeObjectives { get; init; } = ExamObjectives.DefaultMinSummativeObjectives;
 
+    /// <summary>
+    /// The fewest questions an open objective gets before the planner may leave it for an unstarted one (GAD-T959, GAD-T1105).
+    /// Defaults to <see cref="QuestionPlanner.MinThreadDepth"/>; a depth-versus-width study arm (ElenchusAtScale 7.2, H3) may set
+    /// it higher or lower for its students at the exam's own time budget. Stored in the policy JSON, so no schema change.
+    /// </summary>
+    public int MinThreadDepth { get; init; } = QuestionPlanner.MinThreadDepth;
+
+    /// <summary>Most a study arm may set <see cref="MinThreadDepth"/> to (GAD-T1105).</summary>
+    public const int MaxMinThreadDepth = 12;
+
     /// <summary>The budget the session actually runs under: <see cref="TimeBudget"/> times <see cref="TimeMultiplier"/>.</summary>
     [System.Text.Json.Serialization.JsonIgnore]
     public TimeSpan EffectiveTimeBudget => TimeSpan.FromTicks((long)(TimeBudget.Ticks * Math.Max(1.0, TimeMultiplier)));
@@ -122,6 +132,7 @@ public sealed record SessionPolicy
         if (MinCorroboratingAnswers is < 2 or > 5) throw new ArgumentException("MinCorroboratingAnswers must be 2 to 5.");
         if (MaxAssistsPerObjective is < 0 or > 5) throw new ArgumentException("MaxAssistsPerObjective must be 0 to 5.");
         if (MinSummativeObjectives is < 1 or > 50) throw new ArgumentException("MinSummativeObjectives must be 1 to 50.");
+        if (MinThreadDepth < 1 || MinThreadDepth > MaxMinThreadDepth) throw new ArgumentException($"MinThreadDepth must be 1 to {MaxMinThreadDepth}.");
         foreach (var (key, text) in OpeningQuestions ?? new Dictionary<string, string>())
         {
             if (string.IsNullOrWhiteSpace(key) || string.IsNullOrWhiteSpace(text))

@@ -168,6 +168,8 @@ public sealed class QuestionPlanner
         var current = session.Turns.Count > 0 ? ExamObjectives.KeyOf(session.Turns[^1]) : null;
         var currentOpen = current is not null && assessments.TryGetValue(current, out var a) && a.Status == ObjectiveStatus.Open;
         var turnsOnCurrent = currentOpen ? ObjectiveAssessor.TurnsOn(session, current!).Count : 0;
+        // The minimum depth is the policy's own (GAD-T1105): a depth-versus-width study arm may change it; otherwise MinThreadDepth.
+        var depth = Math.Max(1, p.MinThreadDepth);
 
         // The question limit is a backstop, reached only at a topic's end, never mid-line of questioning (GAD-T975): the
         // objective in progress gets to its own natural stopping point, MinThreadDepth questions (GAD-T959), before the
@@ -177,7 +179,7 @@ public sealed class QuestionPlanner
         // later objective has taken its own turn at the podium, the limit it already used up does not come back for the
         // next one, so the backstop ends outright rather than pushing the session past MaxTurns a second time.
         if (session.Turns.Count >= p.MaxTurns)
-            return currentOpen && turnsOnCurrent < MinThreadDepth && turnsOnCurrent == session.Turns.Count
+            return currentOpen && turnsOnCurrent < depth && turnsOnCurrent == session.Turns.Count
                 ? FollowUp(session, objectives.First(o => o.Key == current), assessments[current!], contradictions)
                 : PlanDecision.Ending(EndReason.TurnLimit, "The question limit is reached at the end of a topic.");
 
@@ -186,8 +188,8 @@ public sealed class QuestionPlanner
         // MinThreadDepth never costs an unstarted objective its own room (GAD-T971): when capacity cannot reach the depth
         // AND still leave every unstarted objective its MinCorroboratingAnswers, leaving now wins. With none to protect,
         // that check never applies (GAD-T1020): the backstop at MaxTurns ends it, not this one.
-        if (currentOpen && (turnsOnCurrent < MinThreadDepth
-                ? notStarted == 0 || capacity - (MinThreadDepth - turnsOnCurrent) >= notStarted * p.MinCorroboratingAnswers
+        if (currentOpen && (turnsOnCurrent < depth
+                ? notStarted == 0 || capacity - (depth - turnsOnCurrent) >= notStarted * p.MinCorroboratingAnswers
                 : notStarted == 0 || capacity > notStarted * p.MinCorroboratingAnswers))
             return FollowUp(session, objectives.First(o => o.Key == current), assessments[current!], contradictions);
 

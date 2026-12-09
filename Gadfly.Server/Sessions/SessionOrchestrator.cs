@@ -229,6 +229,9 @@ public sealed partial class SessionOrchestrator(
             .FirstAsync(c => c.Id == exam.CollectionId && c.OrganizationId == organizationId, ct);
         // The session records the policy it runs under: objectives, mode and this student's extra time (GAD-T120).
         var policy = await SessionObjectives.ForSessionAsync(db, ReadPolicy(exam.PolicyJson), exam, assignment.TimeMultiplier, ct);
+        // A depth-versus-width study arm (GAD-T1105) sets how many objectives and how deep, at the exam's own time budget; the
+        // session records it, so a resumed attempt keeps the condition it started under.
+        policy = await Research.ResearchService.WithArmAsync(db, policy, organizationId, assignmentId, ct);
         // A summative exam's approved concept map or rubric changed since approval: no new attempt until it is approved again (GAD-T437).
         if (Assessments.RubricApprovalService.AttemptRefusal(exam.AssessmentMode, policy, collection.ConceptMapVersion) is { } unapproved)
             throw new SessionRefusedException(unapproved);

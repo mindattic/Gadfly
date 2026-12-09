@@ -49,7 +49,8 @@ public sealed record ExportDisagreement(
 public sealed record ExportIntegrityEvent(
     Guid SessionId, string Source, string Type, string Severity, double Confidence, DateTimeOffset StartedAt, DateTimeOffset? EndedAt, Guid? TurnId);
 
-public sealed record ExportArm(Guid ArmId, Guid ExamId, string Name);
+/// <summary>One study arm; <paramref name="ObjectiveCount"/> and <paramref name="MinimumDepth"/> are its depth-versus-width settings (GAD-T1105), null when the exam's own apply.</summary>
+public sealed record ExportArm(Guid ArmId, Guid ExamId, string Name, int? ObjectiveCount = null, int? MinimumDepth = null);
 
 public sealed record ResearchExportInput
 {
@@ -306,7 +307,8 @@ public static class ResearchExport
         // ---- arms.csv
         var armRows = input.Arms.Where(a => includedExams.Contains(a.ExamId))
             .Select(a => (IReadOnlyList<string>)[P("A", a.ArmId), P("E", a.ExamId), a.Name,
-                Num(sessions.Where(s => s.ArmId == a.ArmId).Select(s => s.StudentUserId).Distinct().Count())])
+                Num(sessions.Where(s => s.ArmId == a.ArmId).Select(s => s.StudentUserId).Distinct().Count()),
+                a.ObjectiveCount is { } oc ? Num(oc) : "", a.MinimumDepth is { } md ? Num(md) : ""])
             .ToList();
 
         if (notConsenting > 0)
@@ -340,7 +342,7 @@ public static class ResearchExport
                 "resolved_panel_score", "resolved_human_score",
             ], reconciliationRows),
             new(IntegrityFile, ["session", "source", "type", "severity", "confidence", "started_at_s", "duration_s", "turn"], integrityRows),
-            new(ArmsFile, ["arm", "exam", "name", "students"], armRows),
+            new(ArmsFile, ["arm", "exam", "name", "students", "objective_count", "minimum_depth"], armRows),
         };
         return new ResearchDataset(tables, sessions.Select(s => s.StudentUserId).Distinct().Count(), sessions.Count,
             includedExams.Count, smallExams.Count, suppressedColumns, notConsenting, notes);

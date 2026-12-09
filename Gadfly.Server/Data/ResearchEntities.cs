@@ -38,6 +38,16 @@ public sealed class StudyArm : ITenantOwned
     public string Name { get; set; } = "";
     /// <summary>What the arm's participants are told or do differently, for the study team's records.</summary>
     public string? Description { get; set; }
+    /// <summary>
+    /// Depth-versus-width arm (GAD-T1105, ElenchusAtScale 7.2, H3): this arm's students are examined on only the exam's first
+    /// this-many objectives, in the instructor's order. Null: every objective, as the exam sets. The time budget is never changed.
+    /// </summary>
+    public int? ObjectiveCount { get; set; }
+    /// <summary>
+    /// Depth-versus-width arm (GAD-T1105): the fewest questions each objective gets before the examiner may move on, for this
+    /// arm's students. Null: the exam's own minimum depth.
+    /// </summary>
+    public int? MinimumDepth { get; set; }
     public Guid CreatedByUserId { get; set; }
     public DateTimeOffset CreatedAt { get; set; }
     /// <summary>No new students go into an archived arm; those already in it keep it.</summary>

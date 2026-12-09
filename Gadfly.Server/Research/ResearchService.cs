@@ -11,7 +11,7 @@ public sealed record ResearchStatus(bool Enabled, ResearchConsentDecision? Curre
 /// <summary>What the admin research page shows about consent: counts only, never who chose what.</summary>
 public sealed record ResearchConsentSummary(int Agreed, int Declined, int Withdrawn);
 
-public sealed record StudyArmView(Guid Id, string Name, string? Description, bool Archived, int Members);
+public sealed record StudyArmView(Guid Id, string Name, string? Description, bool Archived, int Members, int? ObjectiveCount = null, int? MinimumDepth = null);
 
 public sealed record ArmAssignmentRow(Guid AssignmentId, string Student, Guid? ArmId, bool Locked);
 
@@ -165,22 +165,88 @@ public sealed class ResearchService(GadflyDbContext db, TimeProvider clock)
         var ids = arms.Select(a => a.Id).ToList();
         var counts = await db.StudyArmMembers.AsNoTracking().Where(m => m.OrganizationId == org && ids.Contains(m.ArmId))
             .GroupBy(m => m.ArmId).Select(g => new { g.Key, N = g.Count() }).ToDictionaryAsync(x => x.Key, x => x.N, ct);
-        return arms.Select(a => new StudyArmView(a.Id, a.Name, a.Description, a.ArchivedAt is not null, counts.GetValueOrDefault(a.Id))).ToList();
+        return arms.Select(a => new StudyArmView(a.Id, a.Name, a.Description, a.ArchivedAt is not null, counts.GetValueOrDefault(a.Id),
+            a.ObjectiveCount, a.MinimumDepth)).ToList();
     }
 
-    public async Task<ResearchResult> AddArmAsync(TenantSnapshot actor, Guid examId, string? name, string? description, CancellationToken ct = default)
+    /// <summary>
+    /// Adds a study arm. <paramref name="objectiveCount"/> and <paramref name="minimumDepth"/> make it a depth-versus-width arm
+    /// (GAD-T1105, ElenchusAtScale 7.2, H3): its students are examined on only the exam's first that-many objectives, each for
+    /// at least that many questions, at the exam's own time budget (never changed by an arm). Null keeps the exam's setting.
+    /// Both are fixed once the arm exists, so every student in it ran under the same condition.
+    /// </summary>
+    public async Task<ResearchResult> AddArmAsync(TenantSnapshot actor, Guid examId, string? name, string? description,
+        int? objectiveCount = null, int? minimumDepth = null, CancellationToken ct = default)
     {
         if (actor.OrganizationId is not { } org || actor.UserId is not { } me) return ResearchResult.Fail("No organization is selected.");
         var clean = Clean(name, 80);
         if (clean is null) return ResearchResult.Fail("Give the arm a name, for example \"control\" or \"relay\".");
-        if (!await db.Exams.AsNoTracking().AnyAsync(e => e.Id == examId && e.OrganizationId == org, ct)) return ResearchResult.Fail("That exam was not found.");
+        var exam = await db.Exams.AsNoTracking().FirstOrDefaultAsync(e => e.Id == examId && e.OrganizationId == org, ct);
+        if (exam is null) return ResearchResult.Fail("That exam was not found.");
         if (await db.StudyArms.AnyAsync(a => a.OrganizationId == org && a.ExamId == examId && a.Name == clean && a.ArchivedAt == null, ct))
             return ResearchResult.Fail("This exam already has an arm with that name.");
-        var arm = new StudyArm { OrganizationId = org, ExamId = examId, Name = clean, Description = Clean(description, 1000), CreatedByUserId = me, CreatedAt = clock.GetUtcNow() };
+        if (objectiveCount is { } oc)
+        {
+            var objectives = await db.LearningObjectives.AsNoTracking().CountAsync(o => o.ExamId == examId && o.OrganizationId == org, ct);
+            if (objectives == 0) objectives = Exams.ExamService.ReadPolicy(exam.PolicyJson).ConceptIds.Count;
+            if (oc < 1 || (objectives > 0 && oc > objectives))
+                return ResearchResult.Fail($"The number of objectives must be 1 to {Math.Max(1, objectives)}, the exam's own count.");
+        }
+        if (minimumDepth is { } md && (md < 1 || md > Gadfly.Engine.SessionPolicy.MaxMinThreadDepth))
+            return ResearchResult.Fail($"The minimum depth must be 1 to {Gadfly.Engine.SessionPolicy.MaxMinThreadDepth} questions per objective.");
+        var arm = new StudyArm
+        {
+            OrganizationId = org, ExamId = examId, Name = clean, Description = Clean(description, 1000), ObjectiveCount = objectiveCount,
+            MinimumDepth = minimumDepth, CreatedByUserId = me, CreatedAt = clock.GetUtcNow(),
+        };
         db.StudyArms.Add(arm);
-        Audit(actor, "research.arm.created", "StudyArm", arm.Id.ToString(), null, new { arm.ExamId, arm.Name, arm.Description }, "GAD-T452: a study condition for this exam.");
+        Audit(actor, "research.arm.created", "StudyArm", arm.Id.ToString(), null, new { arm.ExamId, arm.Name, arm.Description, arm.ObjectiveCount, arm.MinimumDepth },
+            objectiveCount is null && minimumDepth is null ? "GAD-T452: a study condition for this exam."
+                : "GAD-T1105: a depth-versus-width study condition for this exam, at its own time budget.");
         await db.SaveChangesAsync(ct);
         return ResearchResult.Done($"Added the arm \"{clean}\".");
+    }
+
+    /// <summary>
+    /// The policy one attempt runs under once its assignment's study arm is applied (GAD-T1105): an arm with an objective count
+    /// keeps only the exam's first that-many objectives (or concepts, for a concept-only exam), in the instructor's order; an arm
+    /// with a minimum depth sets <see cref="Gadfly.Engine.SessionPolicy.MinThreadDepth"/> and raises the per-objective cap to
+    /// reach it. The time budget and question limit stay the exam's, so the arms differ only in how the time is spent.
+    /// </summary>
+    public static Gadfly.Engine.SessionPolicy ApplyArm(Gadfly.Engine.SessionPolicy policy, int? objectiveCount, int? minimumDepth)
+    {
+        if (objectiveCount is { } n && n >= 1)
+        {
+            if (policy.Objectives.Count > n)
+            {
+                var kept = policy.Objectives.Take(n).ToList();
+                var concepts = kept.SelectMany(o => o.ConceptKeys).ToHashSet(StringComparer.Ordinal);
+                policy = policy with
+                {
+                    Objectives = kept,
+                    ConceptIds = policy.ConceptIds.Count == 0 ? policy.ConceptIds : policy.ConceptIds.Where(concepts.Contains).ToList(),
+                };
+            }
+            else if (policy.Objectives.Count == 0 && policy.ConceptIds.Count > n)
+                policy = policy with { ConceptIds = policy.ConceptIds.Take(n).ToList() };
+        }
+        if (minimumDepth is { } d && d >= 1)
+        {
+            var depth = Math.Min(d, Gadfly.Engine.SessionPolicy.MaxMinThreadDepth);
+            policy = policy with { MinThreadDepth = depth, MaxTurnsPerConcept = Math.Max(policy.MaxTurnsPerConcept, depth) };
+        }
+        return policy;
+    }
+
+    /// <summary>The policy with the assignment's study arm applied (GAD-T1105); unchanged when the assignment is in no arm.</summary>
+    public static async Task<Gadfly.Engine.SessionPolicy> WithArmAsync(GadflyDbContext db, Gadfly.Engine.SessionPolicy policy, Guid organizationId,
+        Guid assignmentId, CancellationToken ct)
+    {
+        var arm = await (from m in db.StudyArmMembers.AsNoTracking()
+                         join a in db.StudyArms.AsNoTracking() on m.ArmId equals a.Id
+                         where m.AssignmentId == assignmentId && m.OrganizationId == organizationId && a.OrganizationId == organizationId
+                         select new { a.ObjectiveCount, a.MinimumDepth }).FirstOrDefaultAsync(ct);
+        return arm is null ? policy : ApplyArm(policy, arm.ObjectiveCount, arm.MinimumDepth);
     }
 
     public async Task<ResearchResult> ArchiveArmAsync(TenantSnapshot actor, Guid armId, CancellationToken ct = default)
@@ -351,7 +417,7 @@ public sealed class ResearchService(GadflyDbContext db, TimeProvider clock)
             .Select(e => new ExportIntegrityEvent(e.SessionId, e.Source, e.Type, e.Severity.ToString(), e.Confidence, e.StartedAt, e.EndedAt, e.TurnId))
             .ToListAsync(ct);
         var arms = await db.StudyArms.AsNoTracking().Where(a => a.OrganizationId == org && exams.Contains(a.ExamId))
-            .Select(a => new ExportArm(a.Id, a.ExamId, a.Name)).ToListAsync(ct);
+            .Select(a => new ExportArm(a.Id, a.ExamId, a.Name, a.ObjectiveCount, a.MinimumDepth)).ToListAsync(ct);
         var wordErrors = await WordErrorsAsync(org, ids, ct);
 
         return new ResearchExportInput

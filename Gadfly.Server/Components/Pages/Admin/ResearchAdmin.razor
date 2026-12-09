@@ -96,7 +96,13 @@ else
                             {
                                 <tr>
                                     <td>@a.Name @(a.Archived ? "(closed)" : "")</td>
-                                    <td>@a.Description</td>
+                                    <td>
+                                        @a.Description
+                                        @if (a.ObjectiveCount is not null || a.MinimumDepth is not null)
+                                        {
+                                            <span class="hint">@DepthWidth(a)</span>
+                                        }
+                                    </td>
                                     <td>@a.Members</td>
                                     <td>
                                         @if (!a.Archived)
@@ -113,6 +119,12 @@ else
             <div>
                 <label>New arm name <input type="text" @bind="newArmName" maxlength="80" /></label>
                 <label>What differs (for the study team) <input type="text" @bind="newArmDescription" maxlength="1000" /></label>
+                <fieldset>
+                    <legend>Depth versus width (optional)</legend>
+                    <p class="hint">At the exam's own time budget, examine this arm's students on fewer objectives in more depth, or more objectives in less. Leave blank to keep the exam's settings. Fixed once the arm is added.</p>
+                    <label>Objectives examined (the exam's first, in order) <input type="number" min="1" @bind="newArmObjectives" /></label>
+                    <label>Fewest questions per objective <input type="number" min="1" max="@Gadfly.Engine.SessionPolicy.MaxMinThreadDepth" @bind="newArmDepth" /></label>
+                </fieldset>
                 <button type="button" @onclick="AddArmAsync" disabled="@busy">Add arm</button>
             </div>
 
@@ -201,6 +213,7 @@ else
     private bool loaded, busy, ok, enabled;
     private string? message, studyTitle, contact, ethics, newArmName, newArmDescription;
     private int minimumGroup = 5;
+    private int? newArmObjectives, newArmDepth;
     private ResearchSettings? settings;
     private ResearchConsentSummary? summary;
     private List<ExamOption> exams = [];
@@ -282,9 +295,20 @@ else
     private async Task AddArmAsync()
     {
         if (selectedExam is null) return;
-        await RunAsync(s => s.AddArmAsync(Actor, selectedExam.Id, newArmName, newArmDescription));
-        if (ok) newArmName = newArmDescription = null;
+        await RunAsync(s => s.AddArmAsync(Actor, selectedExam.Id, newArmName, newArmDescription, newArmObjectives, newArmDepth));
+        if (ok)
+        {
+            newArmName = newArmDescription = null;
+            newArmObjectives = newArmDepth = null;
+        }
     }
+
+    private static string DepthWidth(StudyArmView a) =>
+        "(" + string.Join(", ", new[]
+        {
+            a.ObjectiveCount is { } n ? $"first {n} objective(s)" : null,
+            a.MinimumDepth is { } d ? $"at least {d} question(s) each" : null,
+        }.Where(s => s is not null)) + ", same time budget)";
 
     private Task SetArmAsync(Guid assignmentId, string? value) =>
         RunAsync(s => s.SetArmAsync(Actor, assignmentId, Guid.TryParse(value, out var a) ? a : null));
