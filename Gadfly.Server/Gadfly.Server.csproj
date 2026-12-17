@@ -4,6 +4,7 @@
        will carry the SQL data layer, the SessionHub, the platform API and (from GAD-T48) the
        Blazor Server exam app. EF Core on SQL Server: LocalDB in development, Azure SQL later. -->
   <PropertyGroup>
+    <ApplicationIcon>..\assets\icon.ico</ApplicationIcon>
     <TargetFramework>net10.0</TargetFramework>
     <RootNamespace>Gadfly.Server</RootNamespace>
     <AssemblyName>Gadfly.Server</AssemblyName>
