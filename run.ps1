@@ -53,6 +53,7 @@ $Override = @{
     ReleaseArgs = @('--environment', 'Development', '--urls', 'https://+:7311;http://+:5311',
         '--Gadfly:AiMode=live', '--Gadfly:Voice:Mode=live',
         '--MindAttic:Avatar:ElevenLabs:VoiceId=21m00Tcm4TlvDq8ikWAM')
+    OpenUrl     = 'https://localhost:7311'               # the Release launcher (start.bat) opens this once the port answers (MAT-T705)
     Plan        = @{ Kind = 'dotnet'; Projects = @(
             "$PSScriptRoot\Gadfly.Server\Gadfly.Server.csproj",
             "$PSScriptRoot\Gadfly.Worker\Gadfly.Worker.csproj",
