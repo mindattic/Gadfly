@@ -51,7 +51,7 @@ $Override = @{
     # Release binds every interface, not just localhost, so Erin's machine can reach it (GAD-T831); Run Debug stays
     # on localhost only.
     ReleaseArgs = @('--environment', 'Development', '--urls', 'https://+:7311;http://+:5311',
-        '--Gadfly:AiMode=live', '--Gadfly:Voice:Mode=live',
+        '--Gadfly:AiMode=live', '--Gadfly:Voice:Mode=live', '--Gadfly:Voice:Gemini:Enabled=false',  # ElevenLabs voice only (GAD-T1119)
         '--MindAttic:Avatar:ElevenLabs:VoiceId=21m00Tcm4TlvDq8ikWAM')
     OpenUrl     = 'https://localhost:7311'               # the Release launcher (start.bat) opens this once the port answers (MAT-T705)
     Plan        = @{ Kind = 'dotnet'; Projects = @(
