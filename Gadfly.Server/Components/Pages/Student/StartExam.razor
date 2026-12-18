@@ -609,9 +609,25 @@ else
     /// <summary>A sentence about the examiner, its pronouns following the one chosen (GAD-T606: "her", or "him" for the male examiner).</summary>
     private string Ex(string key) => new ExamRoomText(T, examiner is { IsMale: true })[key];
 
-    protected override async Task OnInitializedAsync()
+    /// <summary>The route the page last loaded for. GAD-T1117: start-by-exam redirects to the assignment's route, and Blazor keeps
+    /// this same component for it, so OnInitializedAsync does not run again; loading follows the parameters instead.</summary>
+    private (Guid AssignmentId, Guid? ExamId)? loadedFor;
+
+    /// <summary>Set once the checks have been started for the loaded assignment.</summary>
+    private bool checksStarted;
+
+    protected override void OnInitialized()
     {
         T.Changed += OnLanguageChanged;
+    }
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (loadedFor == (AssignmentId, ExamId)) return;
+        loadedFor = (AssignmentId, ExamId);
+        loading = true;
+        assignment = null;
+        checksStarted = false;
         profileLanguage = T.Language;
         var examiners = ExaminerCatalog.For(VoiceConfig, Env.WebRootPath);
         examiner = ExaminerCatalog.Pick(examiners, null);
@@ -666,8 +682,9 @@ else
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
-        if (firstRender && assignment is { CanStart: true, CanResumeDirectly: false })
+        if (!checksStarted && !loading && assignment is { CanStart: true, CanResumeDirectly: false })
         {
+            checksStarted = true;
             await RunChecksAsync();
             StateHasChanged();
             return;
