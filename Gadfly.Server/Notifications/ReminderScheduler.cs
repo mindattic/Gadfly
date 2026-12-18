@@ -63,6 +63,7 @@ public sealed class ReminderSweepJob(GadflyDbContext db, TimeProvider clock) : I
                                 && db.OrganizationMembers.Any(m => m.OrganizationId == a.OrganizationId && m.UserId == a.StudentUserId && m.IsActive)
                                 && !db.ExamSessions.IgnoreQueryFilters().Any(s => s.AssignmentId == a.Id && s.State == SessionState.Ended)
                                 && !db.Set<EmailLog>().Any(l => l.Kind == EmailKinds.Reminder && l.RelatedId == a.Id)
+                          orderby a.ClosesAt, a.Id
                           select new { a.Id, a.OrganizationId, a.StudentUserId, a.ClosesAt, ExamTitle = e.Title })
             .Take(2000).ToListAsync(ct);
 

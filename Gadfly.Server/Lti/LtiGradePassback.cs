@@ -253,7 +253,7 @@ public sealed class LtiPassbackSweeper(IServiceScopeFactory scopes, TimeProvider
                   && (link.PassbackPendingPercent == null || link.PassbackPendingPercent != g.FinalPercent
                       || (link.PassbackFailedAt == null && (link.PassbackRetryAt == null || link.PassbackRetryAt <= now)))
             select new { link.AssignmentId, link.OrganizationId }
-        ).Distinct().Take(200).ToListAsync(ct);
+        ).Distinct().OrderBy(c => c.OrganizationId).ThenBy(c => c.AssignmentId).Take(200).ToListAsync(ct);
 
         foreach (var c in candidates)
         {

@@ -51,7 +51,7 @@ public sealed class LtiAccountLinks(GadflyDbContext db, TimeProvider clock, ILog
         var found = await (from u in db.AuthUsers.AsNoTracking()
                            join m in db.OrganizationMembers.AsNoTracking() on u.Id equals m.UserId
                            where u.NormalizedEmail == normalized && u.IsActive && m.OrganizationId == reg.OrganizationId && m.IsActive
-                           select new { u.Id, u.EmailVerified }).Distinct().Take(2).ToListAsync(ct);
+                           select new { u.Id, u.EmailVerified }).Distinct().OrderBy(x => x.Id).Take(2).ToListAsync(ct);
         if (found.Count != 1) return null;
         if (await db.LtiUserMappings.AsNoTracking().AnyAsync(m => m.RegistrationId == reg.Id && m.GadflyUserId == found[0].Id && m.OrganizationId == reg.OrganizationId, ct))
             return null;
