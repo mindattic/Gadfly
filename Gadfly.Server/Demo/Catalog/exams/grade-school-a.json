@@ -1,0 +1,334 @@
+// Grade-school exams, set A (GAD-T1123): early American history most people learned by fifth grade. Format: see the CatalogExam records in Demo/CatalogSeeder.cs (GAD-T659).
+// Each objective is a gentle judgment a child could hold a view on and give a reason for; each exam carries Korean and Spanish texts (title, description, objective titles).
+[
+  {
+    "title": "Christopher Columbus and the Voyage of 1492",
+    "description": "Columbus sailed west from Spain in 1492 hoping to reach Asia. You'll judge whether he deserves credit for 'discovering' America, how brave the voyage was, and how we should remember him today.",
+    "category": "grade-school",
+    "subject": "History",
+    "topic": "Age of Exploration",
+    "passage": [
+      "Christopher Columbus was a sailor from Genoa, in what is now Italy. He believed he could reach Asia, with its spices and silk, by sailing west across the Atlantic Ocean. King Ferdinand and Queen Isabella of Spain agreed to pay for his trip.",
+      "In August 1492 Columbus left Spain with three ships: the Niña, the Pinta and the Santa María. After about ten weeks at sea, on October 12, 1492, his crew sighted an island in the Bahamas. Columbus thought he had reached the Indies, near Asia, so he called the people living there 'Indians'.",
+      "A popular story says that people in Columbus's time thought the Earth was flat. That is a myth. Educated Europeans already knew the Earth was round. The real argument was about its size: Columbus thought Asia was much closer than it is, and he was wrong. He was lucky that the Americas were in the way.",
+      "Columbus made four voyages and never accepted that he had found lands unknown to Europeans. Millions of people, such as the Taíno, already lived there, and Norse sailors led by Leif Erikson had reached North America about 500 years earlier. Columbus also treated the Taíno cruelly, forcing many to work and enslaving some. Today people still argue about how he should be remembered."
+    ],
+    "objectives": [
+      { "key": "discovery-credit", "title": "Judge whether Columbus deserves credit for 'discovering' America", "description": "Takes a position on whether 'discover' is the right word, given who already lived there.",
+        "concept": "meaning-of-discovery", "definition": "Whether a place can be 'discovered' when people already live there, and what Columbus really did first.",
+        "facts": ["Millions of people already lived in the Americas in 1492.", "Norse sailors led by Leif Erikson reached North America about 500 years earlier.", "Columbus's voyages started lasting contact between Europe and the Americas.", "A strong answer explains what 'discover' means and gives a reason for its view."],
+        "misconceptions": ["Nobody lived in America before Columbus arrived.", "Columbus was the first person from Europe ever to reach America."] },
+      { "key": "brave-or-lucky", "title": "Judge whether the voyage was brave, lucky or both", "description": "Weighs Columbus's courage against the fact that his idea of the Earth's size was wrong.",
+        "concept": "courage-and-luck", "definition": "How much of the voyage's success came from courage and skill, and how much from luck.",
+        "facts": ["Columbus sailed into an ocean Europeans had not crossed before.", "He thought Asia was much closer than it really is.", "The Americas happened to lie between Europe and Asia.", "The trip across took about ten weeks."],
+        "misconceptions": ["Columbus proved the Earth was round.", "People in 1492 thought ships would fall off the edge of a flat Earth."] },
+      { "key": "how-to-remember", "title": "Judge how Columbus should be remembered today", "description": "Weighs his voyage against how he treated the Taíno people.",
+        "concept": "remembering-historical-figures", "definition": "How to remember a person who did something important but also did serious harm.",
+        "facts": ["Columbus forced many Taíno to work and enslaved some.", "Disease and harsh treatment after contact led to the deaths of many native people.", "Some places celebrate Columbus Day; others celebrate Indigenous Peoples' Day.", "A strong answer considers both what he achieved and what he did wrong."],
+        "misconceptions": ["A person must be remembered as all good or all bad.", "What happened to the Taíno has nothing to do with Columbus."] }
+    ],
+    "translations": {
+      "ko": { "title": "크리스토퍼 콜럼버스와 1492년의 항해", "description": "콜럼버스는 아시아에 가려고 1492년 스페인에서 서쪽으로 항해했습니다. 그가 아메리카를 '발견'했다고 인정받을 자격이 있는지, 항해가 얼마나 용감했는지, 오늘날 그를 어떻게 기억해야 하는지 판단합니다.",
+        "objectives": { "discovery-credit": "콜럼버스가 아메리카를 '발견'했다고 인정받을 자격이 있는지 판단하기", "brave-or-lucky": "항해가 용감했는지, 운이 좋았는지, 둘 다인지 판단하기", "how-to-remember": "오늘날 콜럼버스를 어떻게 기억해야 하는지 판단하기" } },
+      "es": { "title": "Cristóbal Colón y el viaje de 1492", "description": "Colón navegó hacia el oeste desde España en 1492 con la esperanza de llegar a Asia. Usted juzgará si merece el mérito de haber 'descubierto' América, qué tan valiente fue el viaje y cómo deberíamos recordarlo hoy.",
+        "objectives": { "discovery-credit": "Juzgar si Colón merece el mérito de haber 'descubierto' América", "brave-or-lucky": "Juzgar si el viaje fue valiente, afortunado o ambas cosas", "how-to-remember": "Juzgar cómo se debería recordar hoy a Colón" } }
+    }
+  },
+  {
+    "title": "The Pilgrims, the Mayflower and the First Thanksgiving",
+    "description": "In 1620 the Pilgrims sailed to America on the Mayflower and in 1621 shared a harvest feast with the Wampanoag. You'll judge why they came, how much they owed the Wampanoag, and what the first Thanksgiving really was.",
+    "category": "grade-school",
+    "subject": "History",
+    "topic": "Colonial America",
+    "passage": [
+      "The Pilgrims were a group of English people who wanted to worship God in their own way, separate from the Church of England. In 1620 about 100 passengers, Pilgrims and others, sailed across the Atlantic on a small ship called the Mayflower. The trip took about two months.",
+      "Before leaving the ship, the men signed the Mayflower Compact, an agreement to make fair laws and follow them together. They built Plymouth Colony in what is now Massachusetts. Their first winter was terrible: about half of them died from cold, hunger and sickness.",
+      "In the spring they met the Wampanoag people. A Wampanoag man named Tisquantum, called Squanto, spoke English because he had once been kidnapped and taken to Europe. He showed the Pilgrims how to plant corn and where to fish. The Wampanoag leader Massasoit made a peace agreement with them.",
+      "In the fall of 1621 the Pilgrims held a harvest celebration that lasted about three days, and around 90 Wampanoag men joined them. They probably ate deer and wild birds; we are not sure they had turkey, and there was no pumpkin pie. The Pilgrims did not call it 'Thanksgiving', and the peace between the two peoples did not last forever."
+    ],
+    "objectives": [
+      { "key": "why-they-came", "title": "Judge the Pilgrims' main reason for coming", "description": "Decides whether religious freedom, a fresh start or something else mattered most, with a reason.",
+        "concept": "reasons-for-colonizing", "definition": "The mix of reasons that led the Pilgrims to leave Europe for America.",
+        "facts": ["The Pilgrims wanted to worship separately from the Church of England.", "Not everyone on the Mayflower was a Pilgrim; some came for work or land.", "The voyage took about two months.", "A strong answer picks a main reason and explains why."],
+        "misconceptions": ["Everyone on the Mayflower came for the same reason.", "The Pilgrims wanted religious freedom for everyone, not just themselves."] },
+      { "key": "wampanoag-help", "title": "Judge how much the Pilgrims owed the Wampanoag", "description": "Weighs whether Plymouth could have survived without Squanto and Massasoit.",
+        "concept": "help-and-survival", "definition": "How important the Wampanoag's help was to the Pilgrims' survival.",
+        "facts": ["About half the Pilgrims died during the first winter.", "Squanto taught them to plant corn and showed them where to fish.", "Massasoit made a peace agreement with the colony.", "Squanto spoke English because he had been kidnapped and taken to Europe."],
+        "misconceptions": ["The Pilgrims survived mostly on their own.", "Squanto learned English from the Pilgrims."] },
+      { "key": "first-thanksgiving", "title": "Judge how much the first Thanksgiving was like ours", "description": "Compares the 1621 harvest feast with the holiday as we celebrate it now.",
+        "concept": "myth-and-history", "definition": "The difference between what happened in 1621 and the story people tell about it today.",
+        "facts": ["The 1621 feast lasted about three days.", "About 90 Wampanoag men attended.", "They probably ate deer and wild birds; there was no pumpkin pie.", "The Pilgrims did not call it 'Thanksgiving'."],
+        "misconceptions": ["The first Thanksgiving was just like a modern Thanksgiving dinner.", "The Pilgrims and the Wampanoag stayed friends forever afterward."] }
+    ],
+    "translations": {
+      "ko": { "title": "필그림, 메이플라워호, 그리고 첫 추수감사절", "description": "1620년 필그림들은 메이플라워호를 타고 아메리카로 건너왔고, 1621년 왐파노아그족과 함께 추수 잔치를 열었습니다. 그들이 온 이유, 왐파노아그족에게 얼마나 큰 도움을 받았는지, 첫 추수감사절이 실제로 어떤 모습이었는지 판단합니다.",
+        "objectives": { "why-they-came": "필그림들이 온 주된 이유 판단하기", "wampanoag-help": "필그림들이 왐파노아그족에게 얼마나 큰 도움을 받았는지 판단하기", "first-thanksgiving": "첫 추수감사절이 오늘날과 얼마나 비슷했는지 판단하기" } },
+      "es": { "title": "Los peregrinos, el Mayflower y el primer Día de Acción de Gracias", "description": "En 1620 los peregrinos viajaron a América en el Mayflower y en 1621 compartieron un banquete de cosecha con los wampanoag. Usted juzgará por qué vinieron, cuánto les debían a los wampanoag y qué fue realmente el primer Día de Acción de Gracias.",
+        "objectives": { "why-they-came": "Juzgar la razón principal por la que vinieron los peregrinos", "wampanoag-help": "Juzgar cuánto les debían los peregrinos a los wampanoag", "first-thanksgiving": "Juzgar cuánto se parecía el primer Día de Acción de Gracias al nuestro" } }
+    }
+  },
+  {
+    "title": "The Boston Tea Party",
+    "description": "In 1773 colonists dumped British tea into Boston Harbor to protest a tax. You'll judge whether the protest was right, whether destroying property was fair, and how much it pushed the colonies toward revolution.",
+    "category": "grade-school",
+    "subject": "History",
+    "topic": "Road to the American Revolution",
+    "passage": [
+      "In the 1760s and 1770s Great Britain ruled thirteen colonies in America. Britain had spent a lot of money on wars and wanted the colonists to help pay, so Parliament passed taxes on things like paper and tea. Many colonists were angry because they had no representatives in Parliament. Their slogan was 'No taxation without representation.'",
+      "In 1773 Parliament passed the Tea Act. It actually made British tea cheaper, but it kept a small tax on it and helped one company, the East India Company, sell tea in the colonies. Many colonists felt it was a trick to get them to accept Britain's right to tax them.",
+      "On the night of December 16, 1773, a group of colonists, some loosely dressed as Mohawk Indians, boarded three ships in Boston Harbor. They dumped 342 chests of tea into the water. They were careful not to steal anything or damage the ships, except for one broken lock that they later replaced.",
+      "Britain was furious. In 1774 Parliament closed Boston Harbor until the tea was paid for and took away much of Massachusetts's self-government. Colonists called these the Intolerable Acts. Instead of scaring the colonies, they brought them closer together, and less than two years later the Revolutionary War began."
+    ],
+    "objectives": [
+      { "key": "protest-justified", "title": "Judge whether the colonists were right to protest the tea tax", "description": "Decides whether 'no taxation without representation' was a fair complaint, given that the tea had become cheaper.",
+        "concept": "taxation-without-representation", "definition": "The idea that people should not be taxed by a government in which they have no say.",
+        "facts": ["The colonists had no representatives in Parliament.", "The Tea Act actually made British tea cheaper.", "Many colonists saw the tax as a matter of principle, not price.", "Britain wanted the colonies to help pay for past wars."],
+        "misconceptions": ["The Tea Act made tea much more expensive.", "The colonists simply did not want to pay any money at all."] },
+      { "key": "property-destruction", "title": "Judge whether destroying the tea was a fair way to protest", "description": "Weighs the protest's goal against the fact that it destroyed someone else's property.",
+        "concept": "forms-of-protest", "definition": "Whether breaking the law or destroying property can be a fair way to protest an unfair rule.",
+        "facts": ["The colonists dumped 342 chests of tea.", "They avoided stealing and damaging the ships.", "The tea belonged to the East India Company.", "Some colonists, including Benjamin Franklin, thought the tea should be paid for."],
+        "misconceptions": ["Every colonist agreed with the Boston Tea Party.", "The protesters stole the tea for themselves."] },
+      { "key": "road-to-war", "title": "Judge how much the Tea Party led to the Revolution", "description": "Decides whether the Tea Party or Britain's reaction did more to start the war.",
+        "concept": "cause-and-effect", "definition": "How one event can lead to a reaction that causes something bigger.",
+        "facts": ["Britain closed Boston Harbor in 1774.", "Colonists called the new laws the Intolerable Acts.", "The colonies began working together against Britain.", "The Revolutionary War began in April 1775."],
+        "misconceptions": ["The war started the day after the Tea Party.", "The Tea Party was the only cause of the Revolution."] }
+    ],
+    "translations": {
+      "ko": { "title": "보스턴 차 사건", "description": "1773년 식민지 주민들은 세금에 항의하며 영국의 차를 보스턴 항구에 버렸습니다. 그 항의가 옳았는지, 재산을 파괴한 것이 공정했는지, 그것이 식민지를 혁명으로 얼마나 이끌었는지 판단합니다.",
+        "objectives": { "protest-justified": "식민지 주민들이 차 세금에 항의한 것이 옳았는지 판단하기", "property-destruction": "차를 버린 것이 공정한 항의 방법이었는지 판단하기", "road-to-war": "차 사건이 혁명으로 얼마나 이어졌는지 판단하기" } },
+      "es": { "title": "El Motín del Té de Boston", "description": "En 1773 unos colonos arrojaron té británico al puerto de Boston para protestar por un impuesto. Usted juzgará si la protesta fue correcta, si destruir la propiedad fue justo y cuánto empujó a las colonias hacia la revolución.",
+        "objectives": { "protest-justified": "Juzgar si los colonos tenían razón al protestar contra el impuesto al té", "property-destruction": "Juzgar si destruir el té fue una forma justa de protestar", "road-to-war": "Juzgar cuánto llevó el Motín del Té a la Revolución" } }
+    }
+  },
+  {
+    "title": "George Washington and the American Revolution",
+    "description": "George Washington led the Continental Army to victory and became the first president. You'll judge what made him a good leader, why a weaker army won the war, and why giving up power mattered so much.",
+    "category": "grade-school",
+    "subject": "History",
+    "topic": "American Revolution",
+    "passage": [
+      "George Washington was a farmer and soldier from Virginia. When the Revolutionary War began in 1775, the Continental Congress chose him to lead the Continental Army against Great Britain, which had one of the strongest armies and navies in the world.",
+      "Washington lost many battles. In the winter of 1777 to 1778 his army camped at Valley Forge, Pennsylvania, where soldiers were cold and hungry and many died of disease. But Washington kept the army together. He also won surprise victories, such as crossing the icy Delaware River on Christmas night 1776 to attack enemy soldiers at Trenton.",
+      "France joined the war on the American side in 1778, sending soldiers, money and ships. In 1781 American and French forces trapped a British army at Yorktown, Virginia, and it surrendered. The war officially ended in 1783, and Britain recognized the United States as independent.",
+      "Washington then did something surprising: he gave up command of the army and went home, instead of trying to rule. In 1789 he was elected the first president, and after two terms he stepped down again. A famous story says young George chopped down a cherry tree and said 'I cannot tell a lie', but it was made up by a writer after his death. He also did not have wooden teeth, although he did wear false teeth."
+    ],
+    "objectives": [
+      { "key": "good-leader", "title": "Judge what made Washington a good leader", "description": "Picks the quality that mattered most, such as courage, patience or keeping the army together, and explains why.",
+        "concept": "leadership", "definition": "The qualities that help a person lead others through hard times.",
+        "facts": ["Washington lost many battles but kept the army together.", "His soldiers suffered through the winter at Valley Forge.", "He crossed the Delaware River on Christmas night 1776 to win at Trenton.", "A strong answer connects a quality to something he actually did."],
+        "misconceptions": ["A good general wins every battle.", "Washington won the war all by himself."] },
+      { "key": "why-america-won", "title": "Judge why the Americans won the war", "description": "Weighs Washington's leadership, French help and other reasons the weaker side won.",
+        "concept": "causes-of-victory", "definition": "The different reasons a smaller, weaker army was able to win a war.",
+        "facts": ["Britain had one of the strongest armies and navies in the world.", "France joined the American side in 1778.", "French ships and soldiers helped trap the British at Yorktown in 1781.", "Britain had to send soldiers and supplies across an ocean."],
+        "misconceptions": ["The Americans won without any help from other countries.", "The war ended right after the Declaration of Independence."] },
+      { "key": "giving-up-power", "title": "Judge why Washington's giving up power mattered", "description": "Explains why stepping down, from the army and later the presidency, was important for the new country.",
+        "concept": "peaceful-transfer-of-power", "definition": "Handing over power peacefully instead of keeping it, so a country is ruled by its people and laws rather than one person.",
+        "facts": ["Washington gave up command of the army after the war and went home.", "He was elected the first president in 1789.", "He stepped down after two terms.", "The cherry tree story was made up after his death."],
+        "misconceptions": ["Washington wanted to become king.", "The cherry tree story really happened."] }
+    ],
+    "translations": {
+      "ko": { "title": "조지 워싱턴과 미국 독립 혁명", "description": "조지 워싱턴은 대륙군을 승리로 이끌고 초대 대통령이 되었습니다. 무엇이 그를 좋은 지도자로 만들었는지, 더 약한 군대가 왜 전쟁에서 이겼는지, 권력을 내려놓은 것이 왜 그렇게 중요했는지 판단합니다.",
+        "objectives": { "good-leader": "무엇이 워싱턴을 좋은 지도자로 만들었는지 판단하기", "why-america-won": "미국이 전쟁에서 이긴 이유 판단하기", "giving-up-power": "워싱턴이 권력을 내려놓은 것이 왜 중요했는지 판단하기" } },
+      "es": { "title": "George Washington y la Revolución estadounidense", "description": "George Washington llevó al Ejército Continental a la victoria y se convirtió en el primer presidente. Usted juzgará qué lo hizo un buen líder, por qué ganó un ejército más débil y por qué fue tan importante que renunciara al poder.",
+        "objectives": { "good-leader": "Juzgar qué hizo de Washington un buen líder", "why-america-won": "Juzgar por qué los estadounidenses ganaron la guerra", "giving-up-power": "Juzgar por qué importó que Washington renunciara al poder" } }
+    }
+  },
+  {
+    "title": "The Declaration of Independence",
+    "description": "On July 4, 1776, the colonies declared they were free from Britain. You'll judge what 'all men are created equal' meant then and now, whether the colonists had good reasons to break away, and why signing it was brave.",
+    "category": "grade-school",
+    "subject": "History",
+    "topic": "American Revolution",
+    "passage": [
+      "By 1776 the American colonies had been fighting British soldiers for more than a year. Many colonists decided it was time to break away from Great Britain completely. The Continental Congress asked a committee to write a statement explaining why, and Thomas Jefferson of Virginia wrote most of it.",
+      "The Declaration says that 'all men are created equal' and that people have rights that cannot be taken away, including 'Life, Liberty and the pursuit of Happiness.' It says governments get their power from the people, and that when a government abuses those rights, the people may change it or replace it. It then lists many complaints against King George III.",
+      "Congress voted for independence on July 2, 1776, and approved the final Declaration on July 4, the day we now celebrate. Most delegates signed it later, on August 2. John Hancock, the president of Congress, signed first and very large. Signing was dangerous: to Britain, the signers were traitors who could be hanged.",
+      "When it was written, 'all men are created equal' did not apply to everyone. Women could not vote, and about one in five people in the colonies was enslaved, while Jefferson himself enslaved many people. Later, people such as Frederick Douglass and Martin Luther King Jr. pointed to the Declaration's own words to demand equal rights for all."
+    ],
+    "objectives": [
+      { "key": "created-equal", "title": "Judge what 'all men are created equal' meant then and now", "description": "Explains the gap between the words and how people were treated in 1776, and how later Americans used the words.",
+        "concept": "equality", "definition": "The idea that every person has the same basic worth and rights.",
+        "facts": ["In 1776 women could not vote.", "About one in five people in the colonies was enslaved.", "Thomas Jefferson enslaved many people.", "Frederick Douglass and Martin Luther King Jr. used the Declaration's words to demand equal rights."],
+        "misconceptions": ["In 1776 everyone in America was treated equally.", "Because the signers did not live up to the words, the words do not matter."] },
+      { "key": "good-reasons", "title": "Judge whether the colonists had good reasons to break away", "description": "Weighs the Declaration's complaints and its idea that people may replace an unfair government.",
+        "concept": "consent-of-the-governed", "definition": "The idea that a government gets its power from the people it governs.",
+        "facts": ["The Declaration lists many complaints against King George III.", "It says people may change or replace a government that abuses their rights.", "Colonists had been fighting British soldiers for more than a year.", "Not every colonist wanted independence; some stayed loyal to Britain."],
+        "misconceptions": ["All colonists wanted to break away from Britain.", "The Declaration ended the war."] },
+      { "key": "brave-signers", "title": "Judge how brave the signers were", "description": "Decides how much risk the signers took and whether it was worth it.",
+        "concept": "risk-for-principle", "definition": "Taking a personal risk to stand up for what you believe.",
+        "facts": ["To Britain, the signers were traitors who could be hanged.", "Congress approved the Declaration on July 4, 1776.", "Most delegates signed it on August 2, 1776.", "John Hancock signed first and very large."],
+        "misconceptions": ["Everyone signed the Declaration on July 4.", "Signing it was safe because America had already won."] }
+    ],
+    "translations": {
+      "ko": { "title": "독립 선언서", "description": "1776년 7월 4일, 식민지들은 영국으로부터 자유롭다고 선언했습니다. '모든 사람은 평등하게 창조되었다'는 말이 그때와 지금 무엇을 뜻하는지, 식민지 주민들에게 독립할 좋은 이유가 있었는지, 서명이 왜 용감한 일이었는지 판단합니다.",
+        "objectives": { "created-equal": "'모든 사람은 평등하게 창조되었다'는 말이 그때와 지금 무엇을 뜻하는지 판단하기", "good-reasons": "식민지 주민들에게 독립할 좋은 이유가 있었는지 판단하기", "brave-signers": "서명자들이 얼마나 용감했는지 판단하기" } },
+      "es": { "title": "La Declaración de Independencia", "description": "El 4 de julio de 1776 las colonias declararon que eran libres de Gran Bretaña. Usted juzgará qué significaba 'todos los hombres son creados iguales' entonces y ahora, si los colonos tenían buenas razones para separarse y por qué firmarla fue valiente.",
+        "objectives": { "created-equal": "Juzgar qué significaba 'todos los hombres son creados iguales' entonces y ahora", "good-reasons": "Juzgar si los colonos tenían buenas razones para separarse", "brave-signers": "Juzgar qué tan valientes fueron los firmantes" } }
+    }
+  },
+  {
+    "title": "Benjamin Franklin: Kites, Lightning and Inventions",
+    "description": "Benjamin Franklin flew a kite in a storm, invented useful things and helped found the United States. You'll judge whether the kite experiment was smart or reckless, which invention mattered most, and why he gave his inventions away.",
+    "category": "grade-school",
+    "subject": "History",
+    "topic": "Colonial America",
+    "passage": [
+      "Benjamin Franklin was born in Boston in 1706, one of seventeen children. He left school at ten and became a printer in Philadelphia. He loved to read and taught himself many subjects. His Poor Richard's Almanack was full of sayings like 'Early to bed and early to rise makes a man healthy, wealthy, and wise.'",
+      "Franklin was curious about electricity. In 1752, according to his own account, he flew a kite during a thunderstorm with a metal key tied to the string. When he moved his knuckle near the key, he felt a spark, showing that lightning is a form of electricity. The kite was not struck by lightning; if it had been, he could have been killed. Others who tried similar experiments later were killed.",
+      "Franklin used what he learned to invent the lightning rod, a metal rod that carries lightning safely into the ground and protects buildings. He also invented bifocal glasses, a stove that heated rooms better, and a musical instrument made of glass bowls. He never patented his inventions, because he believed ideas that help people should be shared freely.",
+      "Franklin also helped start a public library and a fire company in Philadelphia. He helped write the Declaration of Independence, convinced France to help the Americans in the Revolution, and helped write the Constitution. He was never president, but he is one of the most famous founders of the United States."
+    ],
+    "objectives": [
+      { "key": "kite-experiment", "title": "Judge whether the kite experiment was smart or reckless", "description": "Weighs what Franklin learned against the danger he took on.",
+        "concept": "scientific-risk", "definition": "Whether a discovery is worth the danger of the experiment used to make it.",
+        "facts": ["Franklin's kite was not struck by lightning; he felt a small spark from the key.", "The experiment showed lightning is a form of electricity.", "Others who tried similar experiments were killed.", "A strong answer weighs the knowledge gained against the danger."],
+        "misconceptions": ["Lightning struck Franklin's kite directly.", "Franklin discovered or invented electricity."] },
+      { "key": "best-invention", "title": "Judge which of Franklin's ideas helped people most", "description": "Picks one invention or project, such as the lightning rod, bifocals or the library, and explains why.",
+        "concept": "usefulness-of-inventions", "definition": "How to decide which invention or idea did the most good for people.",
+        "facts": ["The lightning rod protects buildings from fires caused by lightning.", "Bifocals let people see both near and far with one pair of glasses.", "Franklin helped start a public library and a fire company.", "A strong answer explains who was helped and how."],
+        "misconceptions": ["Franklin invented the light bulb.", "Only inventions you can hold count as helping people."] },
+      { "key": "sharing-ideas", "title": "Judge whether Franklin was right to give his inventions away", "description": "Decides whether sharing inventions freely is better than patenting them, and why.",
+        "concept": "sharing-knowledge", "definition": "Whether inventors should share their ideas freely or keep the right to profit from them.",
+        "facts": ["Franklin never patented his inventions.", "He believed ideas that help people should be shared.", "A patent lets an inventor control who makes an invention for a time.", "Franklin earned money from his printing business."],
+        "misconceptions": ["Franklin was poor because he gave his inventions away.", "Sharing an idea always means the inventor gets nothing."] }
+    ],
+    "translations": {
+      "ko": { "title": "벤저민 프랭클린: 연, 번개, 그리고 발명품", "description": "벤저민 프랭클린은 폭풍 속에서 연을 날리고, 유용한 물건들을 발명했으며, 미국 건국을 도왔습니다. 연 실험이 현명했는지 무모했는지, 어떤 발명이 가장 중요했는지, 그가 왜 발명품을 무료로 나누었는지 판단합니다.",
+        "objectives": { "kite-experiment": "연 실험이 현명했는지 무모했는지 판단하기", "best-invention": "프랭클린의 어떤 아이디어가 사람들에게 가장 도움이 되었는지 판단하기", "sharing-ideas": "프랭클린이 발명품을 나눈 것이 옳았는지 판단하기" } },
+      "es": { "title": "Benjamin Franklin: cometas, rayos e inventos", "description": "Benjamin Franklin hizo volar una cometa en una tormenta, inventó cosas útiles y ayudó a fundar los Estados Unidos. Usted juzgará si el experimento de la cometa fue inteligente o imprudente, qué invento importó más y por qué regaló sus inventos.",
+        "objectives": { "kite-experiment": "Juzgar si el experimento de la cometa fue inteligente o imprudente", "best-invention": "Juzgar cuál de las ideas de Franklin ayudó más a la gente", "sharing-ideas": "Juzgar si Franklin hizo bien en regalar sus inventos" } }
+    }
+  },
+  {
+    "title": "Lewis and Clark and Sacagawea",
+    "description": "From 1804 to 1806 Lewis and Clark crossed the West with the help of Sacagawea and many others. You'll judge how important Sacagawea was, what made the journey succeed, and how the trip looked to the Native nations they met.",
+    "category": "grade-school",
+    "subject": "History",
+    "topic": "Westward Expansion",
+    "passage": [
+      "In 1803 President Thomas Jefferson bought a huge piece of land from France called the Louisiana Purchase. It doubled the size of the United States. Jefferson asked Meriwether Lewis and William Clark to lead a group, the Corps of Discovery, to explore it, map it, study its plants and animals, and look for a water route to the Pacific Ocean.",
+      "The group left near St. Louis in May 1804 and traveled up the Missouri River by boat. That winter they met Sacagawea, a young Shoshone woman, and her French Canadian husband, Toussaint Charbonneau, who joined as interpreters. Sacagawea carried her baby son, Jean Baptiste, on the whole journey.",
+      "Sacagawea helped in many ways. When the group reached the Shoshone, the chief turned out to be her brother, Cameahwait, and he traded them the horses they needed to cross the Rocky Mountains. Her presence also showed other tribes that the group was not a war party. Still, she was not really their guide for most of the trip; that is a common myth. Many Native nations, such as the Nez Perce, gave them food and directions.",
+      "The Corps reached the Pacific Ocean in November 1805 and returned to St. Louis in September 1806. Only one member died, probably from a burst appendix. York, an enslaved man owned by Clark, did the same hard work as everyone else and even voted with the group on where to camp, but Clark did not free him until years later. The trip opened the way for Americans to move west, which would bring great changes for Native peoples."
+    ],
+    "objectives": [
+      { "key": "sacagawea-role", "title": "Judge how important Sacagawea was to the expedition", "description": "Weighs what Sacagawea actually did against the popular idea that she guided the whole trip.",
+        "concept": "sacagawea-contribution", "definition": "The real ways Sacagawea helped the expedition, as opposed to the legend about her.",
+        "facts": ["Sacagawea's brother, a Shoshone chief, traded the group the horses they needed.", "A woman with a baby showed other tribes the group was not a war party.", "She was not the main guide for most of the journey.", "She made the whole journey carrying her baby son."],
+        "misconceptions": ["Sacagawea guided the expedition the whole way.", "Sacagawea's help did not really matter."] },
+      { "key": "why-it-succeeded", "title": "Judge what made the expedition succeed", "description": "Picks the most important reason, such as good leaders, teamwork or help from Native nations, and explains why.",
+        "concept": "teamwork-and-help", "definition": "How many people's work and help together made a hard journey possible.",
+        "facts": ["The journey took more than two years.", "Only one member of the group died, probably from a burst appendix.", "Many Native nations, such as the Nez Perce, gave food and directions.", "York, an enslaved man, did the same hard work as the others."],
+        "misconceptions": ["Lewis and Clark made the trip alone.", "The land they crossed was empty."] },
+      { "key": "native-view", "title": "Judge how the journey looked to the Native nations", "description": "Considers whether the expedition was good news or bad news for the people who already lived in the West.",
+        "concept": "different-points-of-view", "definition": "How the same event can look very different to different groups of people.",
+        "facts": ["The Louisiana Purchase was bought from France, not from the people living there.", "Many Native nations helped the group.", "The trip opened the way for Americans to move west.", "Settlers moving west later took much Native land."],
+        "misconceptions": ["Everyone saw the expedition the same way.", "The United States bought the land from the Native peoples who lived on it."] }
+    ],
+    "translations": {
+      "ko": { "title": "루이스와 클라크, 그리고 사카가위아", "description": "1804년부터 1806년까지 루이스와 클라크는 사카가위아와 많은 사람들의 도움으로 서부를 횡단했습니다. 사카가위아가 얼마나 중요했는지, 무엇이 여정을 성공시켰는지, 그들이 만난 원주민 부족에게 이 여정이 어떻게 보였는지 판단합니다.",
+        "objectives": { "sacagawea-role": "사카가위아가 탐험에 얼마나 중요했는지 판단하기", "why-it-succeeded": "무엇이 탐험을 성공시켰는지 판단하기", "native-view": "원주민 부족에게 이 여정이 어떻게 보였는지 판단하기" } },
+      "es": { "title": "Lewis y Clark y Sacagawea", "description": "De 1804 a 1806 Lewis y Clark cruzaron el Oeste con la ayuda de Sacagawea y de muchos otros. Usted juzgará qué tan importante fue Sacagawea, qué hizo que el viaje tuviera éxito y cómo vieron el viaje las naciones nativas que encontraron.",
+        "objectives": { "sacagawea-role": "Juzgar qué tan importante fue Sacagawea para la expedición", "why-it-succeeded": "Juzgar qué hizo que la expedición tuviera éxito", "native-view": "Juzgar cómo vieron el viaje las naciones nativas" } }
+    }
+  },
+  {
+    "title": "Abraham Lincoln",
+    "description": "Abraham Lincoln grew up poor, became president and led the country through the Civil War. You'll judge what made him a great president, why the Emancipation Proclamation mattered, and what the Gettysburg Address asked Americans to do.",
+    "category": "grade-school",
+    "subject": "History",
+    "topic": "The Civil War",
+    "passage": [
+      "Abraham Lincoln was born in a log cabin in Kentucky in 1809 and grew up on the frontier in Indiana. He went to school for less than a year in total, but he borrowed books and taught himself. He became a lawyer in Illinois, where people called him 'Honest Abe'.",
+      "Lincoln was elected president in 1860. He opposed letting slavery spread into new western territories. Soon after his election, eleven Southern states left the Union and formed the Confederacy. In April 1861 the Civil War began between the North, called the Union, and the South, called the Confederacy.",
+      "On January 1, 1863, Lincoln issued the Emancipation Proclamation, declaring enslaved people in the Confederate states free. It did not free everyone right away, since the Confederacy ignored it and it did not cover states that stayed loyal to the Union, but it made ending slavery a goal of the war and let Black men join the Union army. In November 1863 Lincoln gave the short Gettysburg Address, honoring soldiers who died there and calling for 'a new birth of freedom'.",
+      "The Union won the war in April 1865. Just days later, Lincoln was shot by John Wilkes Booth at Ford's Theatre in Washington and died the next morning. Later that year the Thirteenth Amendment to the Constitution ended slavery everywhere in the United States."
+    ],
+    "objectives": [
+      { "key": "great-president", "title": "Judge what made Lincoln a great president", "description": "Picks the quality or decision that mattered most and explains why.",
+        "concept": "greatness-in-leadership", "definition": "What makes a leader great: character, hard decisions, keeping a country together, or something else.",
+        "facts": ["Lincoln led the country through the Civil War.", "He issued the Emancipation Proclamation.", "He taught himself by reading borrowed books.", "A strong answer connects a quality to something he actually did."],
+        "misconceptions": ["Lincoln was famous only because he was president during a war.", "Lincoln ended slavery all by himself with one signature."] },
+      { "key": "emancipation", "title": "Judge why the Emancipation Proclamation mattered", "description": "Weighs what the Proclamation did and did not do right away against how it changed the war.",
+        "concept": "emancipation-proclamation", "definition": "Lincoln's 1863 order declaring enslaved people in the Confederate states free.",
+        "facts": ["It took effect on January 1, 1863.", "It covered only the Confederate states, which ignored it.", "It made ending slavery a goal of the war and let Black men join the Union army.", "The Thirteenth Amendment ended slavery everywhere in 1865."],
+        "misconceptions": ["The Emancipation Proclamation freed every enslaved person immediately.", "Because it did not free everyone at once, it did not matter."] },
+      { "key": "gettysburg-address", "title": "Judge what the Gettysburg Address asked Americans to do", "description": "Explains what Lincoln meant by 'a new birth of freedom' and why a short speech is still remembered.",
+        "concept": "purpose-of-a-speech", "definition": "How a speech can give people a reason to keep going and a goal to work toward.",
+        "facts": ["Lincoln gave the Gettysburg Address in November 1863.", "It was only about two minutes long.", "It honored soldiers who died at the Battle of Gettysburg.", "It called for 'a new birth of freedom'."],
+        "misconceptions": ["The Gettysburg Address was a long speech.", "The speech was only about the battle and not about the country's future."] }
+    ],
+    "translations": {
+      "ko": { "title": "에이브러햄 링컨", "description": "에이브러햄 링컨은 가난하게 자랐지만 대통령이 되어 남북 전쟁 동안 나라를 이끌었습니다. 무엇이 그를 위대한 대통령으로 만들었는지, 노예 해방 선언이 왜 중요했는지, 게티즈버그 연설이 미국인들에게 무엇을 요구했는지 판단합니다.",
+        "objectives": { "great-president": "무엇이 링컨을 위대한 대통령으로 만들었는지 판단하기", "emancipation": "노예 해방 선언이 왜 중요했는지 판단하기", "gettysburg-address": "게티즈버그 연설이 미국인들에게 무엇을 요구했는지 판단하기" } },
+      "es": { "title": "Abraham Lincoln", "description": "Abraham Lincoln creció pobre, llegó a presidente y guió al país durante la Guerra Civil. Usted juzgará qué lo hizo un gran presidente, por qué importó la Proclamación de Emancipación y qué les pidió el Discurso de Gettysburg a los estadounidenses.",
+        "objectives": { "great-president": "Juzgar qué hizo de Lincoln un gran presidente", "emancipation": "Juzgar por qué importó la Proclamación de Emancipación", "gettysburg-address": "Juzgar qué les pidió el Discurso de Gettysburg a los estadounidenses" } }
+    }
+  },
+  {
+    "title": "Harriet Tubman and the Underground Railroad",
+    "description": "Harriet Tubman escaped slavery and went back again and again to lead others to freedom. You'll judge why she kept returning, whether helping people escape was right even though it broke the law, and how the Underground Railroad really worked.",
+    "category": "grade-school",
+    "subject": "History",
+    "topic": "Slavery and Freedom",
+    "passage": [
+      "Harriet Tubman was born into slavery in Maryland around 1822. Her name at birth was Araminta Ross. As a girl she was hit in the head by a heavy weight thrown by an overseer, and for the rest of her life she had headaches and sudden sleeping spells.",
+      "In 1849 Tubman escaped and walked about 90 miles to Pennsylvania, where slavery was against the law. She said, 'I had crossed the line. I was free; but there was no one to welcome me to the land of freedom.' Instead of staying safe, she went back to Maryland about 13 times and led roughly 70 people, including family members, to freedom.",
+      "Tubman worked with the Underground Railroad. It was not underground and not a railroad. It was a secret network of people, Black and white, free and formerly enslaved, who hid people escaping slavery and helped them travel north. Helpers' homes were called 'stations' and guides like Tubman were called 'conductors'. After 1850 a new law, the Fugitive Slave Act, made it a crime anywhere in the country to help someone escape, so many people fled all the way to Canada.",
+      "Tubman said she 'never lost a passenger.' During the Civil War she worked for the Union army as a nurse, scout and spy, and helped lead a raid that freed more than 700 enslaved people. She later lived in Auburn, New York, where she cared for older people in need, and she died in 1913."
+    ],
+    "objectives": [
+      { "key": "why-return", "title": "Judge why Tubman kept going back", "description": "Explains what might have made her risk her freedom again and again, with a reason.",
+        "concept": "courage-and-loyalty", "definition": "Choosing to face danger for the sake of other people.",
+        "facts": ["Tubman went back about 13 times.", "She led roughly 70 people, including family members, to freedom.", "If caught, she could have been enslaved again or killed.", "She said she felt alone when she first reached freedom."],
+        "misconceptions": ["Once she was free, Tubman was safe from capture.", "Tubman rescued thousands of people on her own trips."] },
+      { "key": "breaking-the-law", "title": "Judge whether helping people escape was right even though it broke the law", "description": "Weighs obeying the law against doing what is right when a law is unjust.",
+        "concept": "unjust-laws", "definition": "Whether it can be right to break a law that is deeply unfair.",
+        "facts": ["The Fugitive Slave Act of 1850 made it a crime to help someone escape.", "Many helpers risked fines and jail.", "Many people fled all the way to Canada to be safe.", "A strong answer explains when, if ever, breaking a law can be right."],
+        "misconceptions": ["Anything that is legal must also be right.", "Helping people escape was legal in the Northern states after 1850."] },
+      { "key": "how-it-worked", "title": "Judge what made the Underground Railroad work", "description": "Decides whether its secrecy, its many helpers or brave conductors mattered most.",
+        "concept": "underground-railroad", "definition": "The secret network of people who helped enslaved people escape to freedom.",
+        "facts": ["It was not a real railroad and was not underground.", "Helpers were Black and white, free and formerly enslaved.", "Homes that hid people were called 'stations' and guides were 'conductors'.", "Tubman said she 'never lost a passenger.'"],
+        "misconceptions": ["The Underground Railroad was a real train in tunnels.", "Mostly white people ran the Underground Railroad."] }
+    ],
+    "translations": {
+      "ko": { "title": "해리엇 터브먼과 지하 철도", "description": "해리엇 터브먼은 노예 상태에서 탈출한 뒤 다른 사람들을 자유로 이끌기 위해 몇 번이고 돌아갔습니다. 그녀가 왜 계속 돌아갔는지, 법을 어기면서도 탈출을 돕는 것이 옳았는지, 지하 철도가 실제로 어떻게 운영되었는지 판단합니다.",
+        "objectives": { "why-return": "터브먼이 왜 계속 돌아갔는지 판단하기", "breaking-the-law": "법을 어기면서도 탈출을 돕는 것이 옳았는지 판단하기", "how-it-worked": "무엇이 지하 철도를 성공하게 했는지 판단하기" } },
+      "es": { "title": "Harriet Tubman y el Ferrocarril Subterráneo", "description": "Harriet Tubman escapó de la esclavitud y volvió una y otra vez para llevar a otros a la libertad. Usted juzgará por qué siguió regresando, si ayudar a la gente a escapar era correcto aunque violara la ley y cómo funcionaba realmente el Ferrocarril Subterráneo.",
+        "objectives": { "why-return": "Juzgar por qué Tubman siguió regresando", "breaking-the-law": "Juzgar si ayudar a la gente a escapar era correcto aunque violara la ley", "how-it-worked": "Juzgar qué hizo funcionar al Ferrocarril Subterráneo" } }
+    }
+  },
+  {
+    "title": "The California Gold Rush",
+    "description": "Gold was found in California in 1848, and hundreds of thousands of people rushed west to get rich. You'll judge whether going was a smart choice, who really got rich, and whether the Gold Rush was good or bad for California.",
+    "category": "grade-school",
+    "subject": "History",
+    "topic": "Westward Expansion",
+    "passage": [
+      "In January 1848 a carpenter named James Marshall found shiny flakes of gold in a river at Sutter's Mill in California. Word spread, and in 1849 people from all over the United States and the world rushed to California. They were called 'forty-niners', after the year 1849.",
+      "Getting there was hard. Some traveled for months by covered wagon across the plains and mountains. Others sailed all the way around South America, or crossed the jungles of Panama. Gold seekers came from places such as China, Mexico, Chile and Europe, and California's non-Native population grew from about 14,000 to about 250,000 in just a few years.",
+      "Most miners did not get rich. Gold was hard to find, and food and tools cost a lot in the mining camps. Many of the people who made the most money sold things to miners instead. A merchant named Levi Strauss later started making sturdy work pants from denim with metal rivets, the first blue jeans.",
+      "The Gold Rush helped California become a state in 1850 and helped San Francisco grow into a big city. But it was terrible for California's Native peoples, who were pushed off their land, and many thousands were killed or died from disease and hunger. Miners from China and Mexico were also treated unfairly and forced to pay special taxes."
+    ],
+    "objectives": [
+      { "key": "worth-going", "title": "Judge whether rushing to California was a smart choice", "description": "Weighs the hard journey and small chance of striking it rich against the hope of a better life.",
+        "concept": "risk-and-reward", "definition": "Deciding whether a big chance is worth a big risk.",
+        "facts": ["Some traveled for months by wagon or sailed around South America.", "Most miners did not get rich.", "Food and tools cost a lot in the mining camps.", "A strong answer weighs both the risks and the hopes."],
+        "misconceptions": ["Most forty-niners became rich.", "Getting to California was quick and easy."] },
+      { "key": "who-got-rich", "title": "Judge who really got rich from the Gold Rush", "description": "Decides whether miners or the people who sold things to miners came out ahead, and why.",
+        "concept": "supply-and-demand", "definition": "When many people want something that is scarce, its price goes up.",
+        "facts": ["Many of those who made the most money sold goods to miners.", "Levi Strauss later began making denim work pants with rivets.", "Prices for food and tools in mining towns were very high.", "Gold became harder to find as more miners arrived."],
+        "misconceptions": ["The only way to make money in the Gold Rush was to find gold.", "There was enough gold for everyone."] },
+      { "key": "good-or-bad", "title": "Judge whether the Gold Rush was good or bad for California", "description": "Weighs statehood and growth against the harm done to Native peoples and immigrant miners.",
+        "concept": "costs-and-benefits", "definition": "Comparing the good and bad results of an event for different groups of people.",
+        "facts": ["California became a state in 1850.", "San Francisco grew into a big city.", "California's Native peoples lost their land, and many thousands died.", "Miners from China and Mexico were forced to pay special taxes."],
+        "misconceptions": ["The Gold Rush was good for everyone in California.", "Only Americans from the East took part in the Gold Rush."] }
+    ],
+    "translations": {
+      "ko": { "title": "캘리포니아 골드러시", "description": "1848년 캘리포니아에서 금이 발견되자 수십만 명이 부자가 되려고 서부로 몰려갔습니다. 그곳에 간 것이 현명한 선택이었는지, 누가 실제로 부자가 되었는지, 골드러시가 캘리포니아에 좋았는지 나빴는지 판단합니다.",
+        "objectives": { "worth-going": "캘리포니아로 몰려간 것이 현명한 선택이었는지 판단하기", "who-got-rich": "골드러시로 누가 실제로 부자가 되었는지 판단하기", "good-or-bad": "골드러시가 캘리포니아에 좋았는지 나빴는지 판단하기" } },
+      "es": { "title": "La fiebre del oro de California", "description": "En 1848 se encontró oro en California, y cientos de miles de personas corrieron al oeste para hacerse ricas. Usted juzgará si ir fue una decisión inteligente, quién se hizo rico de verdad y si la fiebre del oro fue buena o mala para California.",
+        "objectives": { "worth-going": "Juzgar si correr a California fue una decisión inteligente", "who-got-rich": "Juzgar quién se hizo rico de verdad con la fiebre del oro", "good-or-bad": "Juzgar si la fiebre del oro fue buena o mala para California" } }
+    }
+  }
+]

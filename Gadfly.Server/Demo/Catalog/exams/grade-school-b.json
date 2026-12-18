@@ -1,0 +1,334 @@
+// Grade-school exams, set B (GAD-T1123): science and history nearly everyone learned by fifth grade. Format: see the CatalogExam records in Demo/CatalogSeeder.cs (GAD-T659).
+// Easy enough for almost anyone to pass, but every objective is still a gentle judgment the student must give a reason for.
+[
+  {
+    "title": "The Water Cycle: Where the Rain Comes From",
+    "description": "How the same water moves from oceans to clouds to rain and back again. You'll decide which step matters most, explain what a cloud really is, and judge why saving water still matters if water is never used up.",
+    "category": "grade-school",
+    "subject": "Science",
+    "topic": "The water cycle",
+    "passage": [
+      "The water on Earth is always moving. The Sun warms oceans, lakes and puddles, and some of the water turns into an invisible gas called water vapor. This is called evaporation. Plants also give off water vapor through their leaves, which is called transpiration.",
+      "High in the sky the air is cold. The water vapor cools and turns back into tiny drops of liquid water or bits of ice. This is called condensation. Billions of these tiny drops together make a cloud. A cloud is not made of water vapor, which you cannot see; it is made of tiny drops you can see.",
+      "When the drops in a cloud bump together and grow too heavy, they fall as rain, snow, sleet or hail. This is called precipitation. The water then collects in oceans, lakes and rivers, soaks into the ground, or runs downhill back to the sea, and the cycle starts again.",
+      "The water cycle means Earth keeps using the same water over and over. The water in your glass may once have been rain over a jungle or part of a glacier. But most of Earth's water is salty ocean water, and only a small part is fresh water that people can drink, so clean fresh water is still precious."
+    ],
+    "objectives": [
+      { "key": "most-important-step", "title": "Decide which step of the water cycle matters most", "description": "Picks evaporation, condensation, precipitation or collection and gives a reason it matters most.",
+        "concept": "water-cycle-steps", "definition": "The four main steps by which water moves around Earth: evaporation, condensation, precipitation and collection.",
+        "facts": ["Evaporation is when liquid water turns into water vapor, a gas.", "Condensation is when water vapor cools and turns back into tiny drops.", "Precipitation is water falling from clouds as rain, snow, sleet or hail.", "The Sun's heat is what keeps the water cycle moving."],
+        "misconceptions": ["Water only evaporates when it boils.", "The water cycle has a beginning and an end."] },
+      { "key": "what-is-a-cloud", "title": "Explain what a cloud is really made of", "description": "Decides whether clouds are vapor, smoke or water drops and gives a reason from everyday life.",
+        "concept": "condensation", "definition": "The change from water vapor, an invisible gas, into liquid drops when it cools.",
+        "facts": ["Water vapor is invisible.", "Clouds are made of tiny drops of water or bits of ice.", "Drops on the outside of a cold glass of lemonade come from condensation.", "Clouds form where the air is cool enough for vapor to condense."],
+        "misconceptions": ["Clouds are made of water vapor.", "The drops on a cold glass leaked through the glass."] },
+      { "key": "save-water", "title": "Judge whether we still need to save water", "description": "Weighs the fact that water is recycled by nature against how little fresh water people can use.",
+        "concept": "fresh-water", "definition": "Water that is not salty and can be used for drinking, farming and washing.",
+        "facts": ["Most of Earth's water is salty ocean water.", "Only a small part of Earth's water is fresh water people can easily use.", "The water cycle reuses the same water again and again.", "Some places get very little rain and often run short of water."],
+        "misconceptions": ["Because water is recycled, we can never run short of it.", "Ocean water is fine to drink."] }
+    ],
+    "translations": {
+      "ko": { "title": "물의 순환: 비는 어디에서 올까", "description": "같은 물이 바다에서 구름으로, 비로, 다시 바다로 움직이는 과정을 다룹니다. 어떤 단계가 가장 중요한지 정하고, 구름이 실제로 무엇으로 이루어졌는지 설명하고, 물이 없어지지 않는데도 물을 아껴야 하는 이유를 판단합니다.",
+        "objectives": { "most-important-step": "물의 순환에서 가장 중요한 단계 정하기", "what-is-a-cloud": "구름이 실제로 무엇으로 이루어졌는지 설명하기", "save-water": "그래도 물을 아껴야 하는지 판단하기" } },
+      "es": { "title": "El ciclo del agua: de dónde viene la lluvia", "description": "Cómo la misma agua pasa de los océanos a las nubes, a la lluvia y de vuelta. Usted decidirá qué paso importa más, explicará de qué está hecha realmente una nube y juzgará por qué ahorrar agua sigue importando si el agua nunca se acaba.",
+        "objectives": { "most-important-step": "Decidir qué paso del ciclo del agua importa más", "what-is-a-cloud": "Explicar de qué está hecha realmente una nube", "save-water": "Juzgar si todavía necesitamos ahorrar agua" } }
+    }
+  },
+  {
+    "title": "Food Chains and Food Webs: Who Eats Whom",
+    "description": "How energy from the Sun passes from plants to animals to decomposers. You'll decide which living thing a food web could least do without and judge what happens when one animal disappears.",
+    "category": "grade-school",
+    "subject": "Science",
+    "topic": "Food chains and food webs",
+    "passage": [
+      "Every living thing needs energy, and almost all of that energy starts with the Sun. Plants are called producers because they make their own food from sunlight. Animals cannot do this, so they are called consumers: they get energy by eating plants or other animals.",
+      "A food chain shows who eats whom. For example: grass is eaten by a grasshopper, the grasshopper is eaten by a frog, and the frog is eaten by a snake. The arrows in a food chain point from the thing being eaten to the thing that eats it, showing which way the energy moves.",
+      "In real life, most animals eat more than one thing, and most are eaten by more than one thing. When many food chains connect, they make a food web. Decomposers such as worms, fungi and bacteria break down dead plants and animals and return nutrients to the soil so new plants can grow.",
+      "Changing one part of a food web can change everything else. When wolves were brought back to Yellowstone National Park in 1995, they hunted elk. With fewer elk eating young trees along rivers, some of those trees grew back, which helped birds and beavers. Scientists still study how big these changes were."
+    ],
+    "objectives": [
+      { "key": "most-needed", "title": "Decide which part of a food web we could least do without", "description": "Chooses producers, consumers or decomposers as most necessary and explains why.",
+        "concept": "producers-consumers-decomposers", "definition": "The three roles in a food web: makers of food from sunlight, eaters of other living things, and breakers-down of dead things.",
+        "facts": ["Producers, mostly plants, make their own food using sunlight.", "Consumers get energy by eating plants or other animals.", "Decomposers break down dead things and return nutrients to the soil.", "Without producers, there would be no food energy for anyone else."],
+        "misconceptions": ["Decomposers are not important because they only eat dead things.", "Animals at the top of the chain matter most."] },
+      { "key": "arrow-direction", "title": "Explain which way the arrows in a food chain should point", "description": "Judges why the arrow points to the eater and what that tells us about energy.",
+        "concept": "energy-flow", "definition": "The movement of energy from the Sun to producers and then to each consumer that eats them.",
+        "facts": ["Arrows in a food chain point from the food to the eater.", "The arrow shows the direction energy travels.", "Most energy is used up at each step, so there are fewer animals at the top than at the bottom.", "The energy in a food chain started as sunlight."],
+        "misconceptions": ["The arrow points from the hunter to what it hunts.", "Energy is made by animals when they eat."] },
+      { "key": "one-goes-missing", "title": "Judge what would happen if one animal disappeared", "description": "Predicts how removing or returning one animal, such as wolves, would ripple through a food web.",
+        "concept": "food-web-balance", "definition": "The way every living thing in a food web depends on others, so a change to one affects many.",
+        "facts": ["Wolves were brought back to Yellowstone in 1995.", "Wolves hunted elk, and some trees near rivers grew back.", "If a predator disappears, the animals it ate may grow too many.", "A food web shows many connections, not just one line."],
+        "misconceptions": ["Losing one animal only affects the animal that ate it.", "Predators are always bad for a habitat."] }
+    ],
+    "translations": {
+      "ko": { "title": "먹이 사슬과 먹이 그물: 누가 누구를 먹을까", "description": "태양의 에너지가 식물에서 동물로, 다시 분해자로 전해지는 과정을 다룹니다. 먹이 그물에서 가장 없어서는 안 될 생물을 정하고, 한 동물이 사라지면 어떤 일이 일어나는지 판단합니다.",
+        "objectives": { "most-needed": "먹이 그물에서 가장 없어서는 안 될 부분 정하기", "arrow-direction": "먹이 사슬의 화살표 방향 설명하기", "one-goes-missing": "한 동물이 사라지면 어떻게 될지 판단하기" } },
+      "es": { "title": "Cadenas y redes alimentarias: quién come a quién", "description": "Cómo la energía del Sol pasa de las plantas a los animales y a los descomponedores. Usted decidirá de qué ser vivo podría prescindir menos una red alimentaria y juzgará qué pasa cuando desaparece un animal.",
+        "objectives": { "most-needed": "Decidir de qué parte de una red alimentaria podríamos prescindir menos", "arrow-direction": "Explicar hacia dónde deben apuntar las flechas de una cadena alimentaria", "one-goes-missing": "Juzgar qué pasaría si desapareciera un animal" } }
+    }
+  },
+  {
+    "title": "The Four Seasons and Why They Happen",
+    "description": "Why Earth has summer, fall, winter and spring. You'll explain whether distance from the Sun or Earth's tilt causes the seasons and judge which season matters most to farmers and why.",
+    "category": "grade-school",
+    "subject": "Science",
+    "topic": "The four seasons",
+    "passage": [
+      "Earth travels around the Sun once a year. Earth is also tilted: its axis, the imaginary line it spins around, leans over by about 23.5 degrees. As Earth goes around the Sun, the tilt stays pointed the same way in space.",
+      "When the northern half of Earth leans toward the Sun, it gets more direct sunlight and longer days, so it has summer. At the same time the southern half leans away and has winter. Six months later it is the other way around. That is why it is summer in Australia when it is winter in Canada.",
+      "Many people think summer happens because Earth is closer to the Sun. This is a myth. Earth is actually closest to the Sun in early January, during winter in the north. The real reason is the tilt, which changes how directly sunlight hits the ground and how many hours of daylight there are.",
+      "Seasons shape how people live. Farmers plant in spring, let crops grow in summer and harvest in fall. Places near the equator have almost the same temperature all year, and some have a rainy season and a dry season instead of four seasons."
+    ],
+    "objectives": [
+      { "key": "tilt-or-distance", "title": "Explain whether tilt or distance causes the seasons", "description": "Decides between the distance idea and the tilt idea and gives evidence for the choice.",
+        "concept": "axial-tilt", "definition": "The lean of Earth's axis, about 23.5 degrees, which makes each half of Earth face the Sun more directly at different times of year.",
+        "facts": ["Earth's axis is tilted about 23.5 degrees.", "Earth is closest to the Sun in early January.", "The half of Earth tilted toward the Sun has summer.", "Direct sunlight and longer days make a place warmer."],
+        "misconceptions": ["Summer happens because Earth is closer to the Sun.", "The whole Earth has the same season at the same time."] },
+      { "key": "opposite-seasons", "title": "Explain why Australia has summer during our winter", "description": "Uses the tilt to explain why the two halves of Earth have opposite seasons.",
+        "concept": "hemispheres", "definition": "The northern and southern halves of Earth, divided by the equator.",
+        "facts": ["The equator divides Earth into northern and southern hemispheres.", "When one hemisphere leans toward the Sun, the other leans away.", "Christmas comes in summer in Australia.", "Places near the equator have only small changes in temperature during the year."],
+        "misconceptions": ["Australia has winter in December, just like the north.", "Every place on Earth has four clear seasons."] },
+      { "key": "farmers-season", "title": "Judge which season matters most to farmers and why", "description": "Picks a season and defends why it matters most for growing food.",
+        "concept": "growing-season", "definition": "The warm part of the year when crops can grow before frost comes.",
+        "facts": ["Many farmers plant seeds in spring.", "Crops grow most in the long, warm days of summer.", "Many crops are harvested in fall.", "Some places near the equator plan farming around rainy and dry seasons instead."],
+        "misconceptions": ["Winter does not matter to farmers at all.", "Plants grow the same amount in every season."] }
+    ],
+    "translations": {
+      "ko": { "title": "사계절과 계절이 생기는 이유", "description": "지구에 여름, 가을, 겨울, 봄이 있는 이유를 다룹니다. 태양과의 거리와 지구의 기울기 중 무엇이 계절을 만드는지 설명하고, 농부에게 가장 중요한 계절이 무엇이며 왜 그런지 판단합니다.",
+        "objectives": { "tilt-or-distance": "기울기와 거리 중 무엇이 계절을 만드는지 설명하기", "opposite-seasons": "우리가 겨울일 때 호주가 여름인 이유 설명하기", "farmers-season": "농부에게 가장 중요한 계절과 그 이유 판단하기" } },
+      "es": { "title": "Las cuatro estaciones y por qué ocurren", "description": "Por qué la Tierra tiene verano, otoño, invierno y primavera. Usted explicará si la distancia al Sol o la inclinación de la Tierra causa las estaciones y juzgará qué estación importa más a los agricultores y por qué.",
+        "objectives": { "tilt-or-distance": "Explicar si la inclinación o la distancia causa las estaciones", "opposite-seasons": "Explicar por qué en Australia es verano durante nuestro invierno", "farmers-season": "Juzgar qué estación importa más a los agricultores y por qué" } }
+    }
+  },
+  {
+    "title": "Our Solar System and the Pluto Question",
+    "description": "The Sun, the eight planets and the small worlds beyond them. You'll decide whether Pluto should still be called a planet, judge whether rocky or giant planets are more interesting, and say which world we should explore next.",
+    "category": "grade-school",
+    "subject": "Science",
+    "topic": "The solar system",
+    "passage": [
+      "Our solar system is the Sun and everything that travels around it. The Sun is a star, and it holds the planets in their paths with its gravity. The four planets closest to the Sun, Mercury, Venus, Earth and Mars, are small and rocky. The next four, Jupiter, Saturn, Uranus and Neptune, are giants made mostly of gas and ice.",
+      "Pluto was discovered in 1930 by Clyde Tombaugh, and for 76 years it was called the ninth planet. But astronomers kept finding other icy worlds far out past Neptune. In 2005 they found Eris, which is about the same size as Pluto. Should Eris be a planet too? What about all the others?",
+      "In 2006 the International Astronomical Union decided that a planet must go around the Sun, be big enough to be pulled into a round shape, and be big enough to clear other objects out of its path. Pluto passes the first two tests but not the third, because it shares its path with many other icy objects. So Pluto was called a dwarf planet.",
+      "Not everyone agreed. Some scientists say the rule is unfair and that Pluto, which has mountains, glaciers and five moons, deserves to be a planet. In 2015 the New Horizons spacecraft flew past Pluto and showed a big heart-shaped plain of ice. Pluto did not change; only the name we use for it did."
+    ],
+    "objectives": [
+      { "key": "pluto-planet", "title": "Decide whether Pluto should still be called a planet", "description": "Takes a side on Pluto's status and defends it using the 2006 rules.",
+        "concept": "definition-of-a-planet", "definition": "The 2006 rule: a planet goes around the Sun, is round, and has cleared other objects out of its path.",
+        "facts": ["Pluto was discovered in 1930.", "In 2006 Pluto was renamed a dwarf planet.", "Pluto shares its path with many other icy objects.", "Eris, found in 2005, is about the same size as Pluto."],
+        "misconceptions": ["Pluto was moved out of the solar system.", "Pluto was renamed because it got smaller."] },
+      { "key": "rocky-or-giant", "title": "Judge whether rocky planets or giant planets are more interesting", "description": "Compares the inner rocky planets with the outer giants and picks one group to defend.",
+        "concept": "inner-and-outer-planets", "definition": "The split between the four small rocky planets near the Sun and the four large gas and ice giants farther out.",
+        "facts": ["Mercury, Venus, Earth and Mars are rocky.", "Jupiter, Saturn, Uranus and Neptune are giant planets made mostly of gas and ice.", "Jupiter is the largest planet.", "All four giant planets have rings, though Saturn's are the easiest to see."],
+        "misconceptions": ["Saturn is the only planet with rings.", "You could stand on the surface of Jupiter."] },
+      { "key": "explore-next", "title": "Choose which world people should explore next and why", "description": "Picks a planet, moon or dwarf planet to explore next and gives a reason.",
+        "concept": "space-exploration", "definition": "Sending spacecraft, robots or people to study other worlds up close.",
+        "facts": ["Robot rovers have explored the surface of Mars.", "New Horizons flew past Pluto in 2015.", "Mars is the planet most like Earth in some ways, with days about as long as ours.", "Venus is the hottest planet because its thick air traps heat."],
+        "misconceptions": ["Mercury is the hottest planet because it is closest to the Sun.", "People have already walked on Mars."] }
+    ],
+    "translations": {
+      "ko": { "title": "우리 태양계와 명왕성 문제", "description": "태양, 여덟 개의 행성, 그리고 그 너머의 작은 천체들을 다룹니다. 명왕성을 여전히 행성이라고 불러야 하는지 정하고, 암석 행성과 거대 행성 중 어느 쪽이 더 흥미로운지 판단하고, 다음에 탐사할 천체를 고릅니다.",
+        "objectives": { "pluto-planet": "명왕성을 여전히 행성이라고 불러야 하는지 정하기", "rocky-or-giant": "암석 행성과 거대 행성 중 어느 쪽이 더 흥미로운지 판단하기", "explore-next": "다음에 탐사할 천체와 그 이유 고르기" } },
+      "es": { "title": "Nuestro sistema solar y la cuestión de Plutón", "description": "El Sol, los ocho planetas y los mundos pequeños más allá. Usted decidirá si Plutón todavía debe llamarse planeta, juzgará si son más interesantes los planetas rocosos o los gigantes y dirá qué mundo deberíamos explorar después.",
+        "objectives": { "pluto-planet": "Decidir si Plutón todavía debe llamarse planeta", "rocky-or-giant": "Juzgar si son más interesantes los planetas rocosos o los gigantes", "explore-next": "Elegir qué mundo deberíamos explorar después y por qué" } }
+    }
+  },
+  {
+    "title": "Why the Dinosaurs Died Out",
+    "description": "What happened 66 million years ago, when most dinosaurs vanished. You'll judge whether the asteroid or the volcanoes did more harm, explain why some animals survived, and decide whether dinosaurs are truly gone.",
+    "category": "grade-school",
+    "subject": "Science",
+    "topic": "The extinction of the dinosaurs",
+    "passage": [
+      "Dinosaurs lived on Earth for more than 150 million years. Then, about 66 million years ago, almost all of them died out, along with about three out of every four kinds of plants and animals. Dying out completely is called extinction.",
+      "Most scientists think a giant asteroid, a space rock about 6 miles (10 kilometers) wide, crashed into Earth near what is now Mexico. It left a huge buried crater called Chicxulub. The crash threw dust, soot and gas into the sky that blocked sunlight for a long time. Without sunlight, many plants died, then the animals that ate plants, then the animals that ate them.",
+      "At about the same time, giant volcanoes in what is now India were pouring out lava and gas for thousands of years. Some scientists think these eruptions also changed the climate and made life harder. Many think the asteroid was the main cause and the volcanoes made things worse.",
+      "Not everything died. Small mammals, turtles, crocodiles, frogs and some birds survived. In fact, birds are living dinosaurs: they come from a group of small, feathered dinosaurs. And no, people never lived alongside the big dinosaurs; humans came along more than 60 million years later."
+    ],
+    "objectives": [
+      { "key": "main-cause", "title": "Judge whether the asteroid or the volcanoes did more harm", "description": "Weighs the two causes and defends which one mattered most.",
+        "concept": "mass-extinction", "definition": "A time when a very large share of Earth's living things die out in a short period.",
+        "facts": ["About 66 million years ago, about three quarters of all kinds of living things died out.", "An asteroid about 6 miles wide hit near what is now Mexico.", "Giant volcanoes in what is now India erupted around the same time.", "Most scientists think the asteroid was the main cause."],
+        "misconceptions": ["The asteroid killed every dinosaur instantly with the blast.", "Scientists have no evidence about what happened."] },
+      { "key": "who-survived", "title": "Explain why some animals survived when the dinosaurs did not", "description": "Gives a reason small animals and some birds made it through.",
+        "concept": "survival-after-extinction", "definition": "How some living things lived through the extinction while others died.",
+        "facts": ["Small mammals, turtles, crocodiles and some birds survived.", "Small animals need less food than big ones.", "Some survivors could hide underground or in water, or eat seeds and dead things.", "After the dinosaurs were gone, mammals spread out and grew larger over millions of years."],
+        "misconceptions": ["Only the biggest and strongest animals survived.", "All life on Earth started over after the asteroid."] },
+      { "key": "birds-dinosaurs", "title": "Decide whether dinosaurs are truly gone", "description": "Judges whether birds being living dinosaurs means dinosaurs are not really extinct.",
+        "concept": "birds-as-dinosaurs", "definition": "The scientific finding that birds came from small, feathered dinosaurs and are part of the dinosaur family.",
+        "facts": ["Birds came from a group of small, feathered dinosaurs.", "Many dinosaurs had feathers.", "Scientists call birds living dinosaurs.", "Humans appeared more than 60 million years after the big dinosaurs died out."],
+        "misconceptions": ["Cavemen lived alongside dinosaurs.", "All dinosaurs were huge and scaly."] }
+    ],
+    "translations": {
+      "ko": { "title": "공룡은 왜 멸종했을까", "description": "대부분의 공룡이 사라진 6600만 년 전에 무슨 일이 있었는지 다룹니다. 소행성과 화산 중 무엇이 더 큰 피해를 주었는지 판단하고, 어떤 동물들이 살아남은 이유를 설명하고, 공룡이 정말 사라졌는지 정합니다.",
+        "objectives": { "main-cause": "소행성과 화산 중 무엇이 더 큰 피해를 주었는지 판단하기", "who-survived": "공룡이 사라질 때 일부 동물이 살아남은 이유 설명하기", "birds-dinosaurs": "공룡이 정말 사라졌는지 정하기" } },
+      "es": { "title": "Por qué se extinguieron los dinosaurios", "description": "Qué pasó hace 66 millones de años, cuando desaparecieron casi todos los dinosaurios. Usted juzgará si el asteroide o los volcanes hicieron más daño, explicará por qué sobrevivieron algunos animales y decidirá si los dinosaurios de verdad desaparecieron.",
+        "objectives": { "main-cause": "Juzgar si el asteroide o los volcanes hicieron más daño", "who-survived": "Explicar por qué algunos animales sobrevivieron y los dinosaurios no", "birds-dinosaurs": "Decidir si los dinosaurios de verdad desaparecieron" } }
+    }
+  },
+  {
+    "title": "Recycling and Reducing Waste",
+    "description": "What happens to the things we throw away, and the three Rs: reduce, reuse, recycle. You'll judge which R helps most, whether everything in the recycling bin really gets recycled, and what one family can do.",
+    "category": "grade-school",
+    "subject": "Science",
+    "topic": "Recycling and reducing waste",
+    "passage": [
+      "Most trash ends up in a landfill, a big hole in the ground where garbage is buried. Some things, like food scraps and paper, break down over time. Others, like plastic bottles and bags, can last for hundreds of years. Some trash also ends up in rivers and oceans, where it can hurt animals.",
+      "People often talk about the three Rs. Reduce means using less in the first place, like buying things with less packaging. Reuse means using something again, like a water bottle you refill. Recycle means turning old things into new things, like melting old aluminum cans to make new ones.",
+      "Recycling saves energy and materials. Making a can from recycled aluminum uses much less energy than making one from new metal, and aluminum can be recycled over and over. Paper, cardboard and glass can be recycled too.",
+      "But recycling is not magic. Many kinds of plastic are hard to recycle, and much of the plastic people put in recycling bins never becomes something new. Dirty or wrong items can spoil a whole load. That is why many experts say reduce and reuse should come before recycle."
+    ],
+    "objectives": [
+      { "key": "best-r", "title": "Judge which of the three Rs helps the most", "description": "Ranks reduce, reuse and recycle and gives a reason for the top pick.",
+        "concept": "three-rs", "definition": "Reduce, reuse and recycle: three ways to make less waste, usually listed in order of how much they help.",
+        "facts": ["Reduce means using less in the first place.", "Reuse means using something again instead of throwing it away.", "Recycle means turning old materials into new things.", "Many experts say reduce and reuse help more than recycle."],
+        "misconceptions": ["Recycling is the only way to help.", "The three Rs all help exactly the same amount."] },
+      { "key": "bin-truth", "title": "Decide whether everything in the recycling bin really gets recycled", "description": "Weighs what recycles well against what often does not and explains why.",
+        "concept": "limits-of-recycling", "definition": "The fact that some materials recycle easily while others are hard to recycle or are sent to landfills anyway.",
+        "facts": ["Aluminum cans can be recycled over and over.", "Many kinds of plastic are hard to recycle.", "Much of the plastic put in recycling bins is never made into something new.", "Dirty or wrong items can spoil a load of recycling."],
+        "misconceptions": ["Anything put in the recycling bin gets recycled.", "Plastic breaks down quickly in a landfill."] },
+      { "key": "family-plan", "title": "Choose the best way one family could make less trash", "description": "Proposes one change at home and defends why it would make a real difference.",
+        "concept": "reducing-waste-at-home", "definition": "Everyday choices at home that cut down how much is thrown away.",
+        "facts": ["Refilling a water bottle replaces many plastic bottles.", "Food scraps can be composted into soil.", "Cloth bags can replace many plastic bags.", "Buying things with less packaging means less to throw away."],
+        "misconceptions": ["One family's choices cannot make any difference.", "Composting just makes garbage."] }
+    ],
+    "translations": {
+      "ko": { "title": "재활용과 쓰레기 줄이기", "description": "우리가 버리는 물건이 어떻게 되는지와 줄이기, 다시 쓰기, 재활용하기의 세 가지 R을 다룹니다. 어떤 R이 가장 도움이 되는지, 재활용 통에 넣은 것이 정말 모두 재활용되는지, 한 가족이 무엇을 할 수 있는지 판단합니다.",
+        "objectives": { "best-r": "세 가지 R 중 가장 도움이 되는 것 판단하기", "bin-truth": "재활용 통에 넣은 것이 정말 모두 재활용되는지 정하기", "family-plan": "한 가족이 쓰레기를 줄이는 가장 좋은 방법 고르기" } },
+      "es": { "title": "El reciclaje y la reducción de residuos", "description": "Qué pasa con lo que tiramos y las tres erres: reducir, reutilizar y reciclar. Usted juzgará qué erre ayuda más, si todo lo que va al contenedor de reciclaje se recicla de verdad y qué puede hacer una familia.",
+        "objectives": { "best-r": "Juzgar cuál de las tres erres ayuda más", "bin-truth": "Decidir si todo lo del contenedor de reciclaje se recicla de verdad", "family-plan": "Elegir la mejor manera en que una familia podría producir menos basura" } }
+    }
+  },
+  {
+    "title": "How Plants Grow: Sunlight, Water and Air",
+    "description": "How plants make their own food from sunlight, water and air. You'll decide where most of a tree's weight comes from, judge which thing a plant needs most, and explain why animals depend on plants.",
+    "category": "grade-school",
+    "subject": "Science",
+    "topic": "How plants grow (photosynthesis)",
+    "passage": [
+      "Plants do something animals cannot: they make their own food. Their leaves take in sunlight, a gas from the air called carbon dioxide, and water that the roots pull up from the soil. Using the Sun's energy, the plant turns these into sugar, which is its food. This is called photosynthesis.",
+      "Leaves are green because of chlorophyll, a green substance that catches sunlight. When a plant makes its food, it gives off oxygen into the air. The oxygen we breathe comes from plants and from tiny plant-like living things in the ocean.",
+      "Many people think plants get their food from the soil. That is a myth. About 400 years ago a scientist named Jan van Helmont grew a small willow tree in a pot of soil for five years. The tree gained about 164 pounds, but the soil lost only about 2 ounces. Today we know most of a plant's weight is built from carbon dioxide taken from the air.",
+      "Soil still matters. Roots hold the plant in place and take in water and small amounts of minerals that help the plant stay healthy, a bit like vitamins. A plant needs sunlight, water, air and the right temperature to grow well."
+    ],
+    "objectives": [
+      { "key": "tree-weight", "title": "Decide where most of a tree's weight comes from", "description": "Chooses between soil, water and air and uses van Helmont's willow to support the answer.",
+        "concept": "photosynthesis", "definition": "The way plants use sunlight to turn carbon dioxide and water into sugar, giving off oxygen.",
+        "facts": ["Plants make sugar from carbon dioxide and water using sunlight.", "Van Helmont's willow gained about 164 pounds while the soil lost about 2 ounces.", "Most of a plant's weight is built from carbon dioxide from the air.", "Plants give off oxygen when they make food."],
+        "misconceptions": ["Plants eat soil.", "Plant food is something you buy in a bag."] },
+      { "key": "most-needed", "title": "Judge which thing a plant needs most", "description": "Picks sunlight, water, air or soil as the most important and explains the choice.",
+        "concept": "plant-needs", "definition": "The things a plant must have to live and grow: sunlight, water, air, a good temperature and some minerals.",
+        "facts": ["Without sunlight, a plant cannot make food.", "Roots take up water and minerals from the soil.", "Leaves take in carbon dioxide from the air.", "Some plants can grow in water without soil if they get minerals another way."],
+        "misconceptions": ["Plants do not need air.", "More water is always better for a plant."] },
+      { "key": "animals-need-plants", "title": "Explain why animals could not live without plants", "description": "Connects plants to the food and oxygen animals depend on.",
+        "concept": "plants-and-animals", "definition": "The way animals depend on plants for food energy and oxygen.",
+        "facts": ["Plants make the food that starts almost every food chain.", "Plants give off the oxygen animals breathe.", "Even meat-eating animals depend on plants, because their prey ate plants.", "Chlorophyll is what makes leaves green and catches sunlight."],
+        "misconceptions": ["Meat-eating animals do not need plants at all.", "All of our oxygen comes from forests."] }
+    ],
+    "translations": {
+      "ko": { "title": "식물은 어떻게 자랄까: 햇빛, 물, 공기", "description": "식물이 햇빛, 물, 공기로 스스로 양분을 만드는 과정을 다룹니다. 나무의 무게가 대부분 어디에서 오는지 정하고, 식물에게 가장 필요한 것이 무엇인지 판단하고, 동물이 식물에 의존하는 이유를 설명합니다.",
+        "objectives": { "tree-weight": "나무의 무게가 대부분 어디에서 오는지 정하기", "most-needed": "식물에게 가장 필요한 것 판단하기", "animals-need-plants": "동물이 식물 없이 살 수 없는 이유 설명하기" } },
+      "es": { "title": "Cómo crecen las plantas: luz solar, agua y aire", "description": "Cómo las plantas fabrican su propio alimento con luz solar, agua y aire. Usted decidirá de dónde viene la mayor parte del peso de un árbol, juzgará qué necesita más una planta y explicará por qué los animales dependen de las plantas.",
+        "objectives": { "tree-weight": "Decidir de dónde viene la mayor parte del peso de un árbol", "most-needed": "Juzgar qué necesita más una planta", "animals-need-plants": "Explicar por qué los animales no podrían vivir sin plantas" } }
+    }
+  },
+  {
+    "title": "The Wright Brothers' First Flight",
+    "description": "How two bicycle makers from Ohio flew the first airplane in 1903. You'll judge what made them succeed where others failed, decide whether their first 12-second flight counts as a big deal, and weigh how flight changed the world.",
+    "category": "grade-school",
+    "subject": "History",
+    "topic": "The Wright brothers",
+    "passage": [
+      "Wilbur and Orville Wright ran a bicycle shop in Dayton, Ohio. They had no college degrees, but they were curious and careful. They watched birds, read about earlier experiments, built their own gliders, and even built a small wind tunnel to test more than a hundred wing shapes.",
+      "Other people had flown before them in hot-air balloons and gliders, so the Wrights did not invent flying. Their big idea was control. They learned to twist, or warp, the wings to tip the plane left or right, the way a bird does. They also built their own light engine and carefully designed propellers.",
+      "On December 17, 1903, near Kitty Hawk, North Carolina, Orville flew their Flyer for 12 seconds and about 120 feet. It was the first time a powered airplane carrying a person took off, flew under control and landed. They made four flights that day; the longest, by Wilbur, went 852 feet in 59 seconds.",
+      "At first, few people believed them, and newspapers paid little attention. But the Wrights kept improving their airplanes and showed them off in public in 1908. Within one lifetime, airplanes went from 12 seconds over a sandy beach to carrying people across oceans, and in 1969 a piece of the first Flyer went to the Moon with Apollo 11."
+    ],
+    "objectives": [
+      { "key": "why-they-succeeded", "title": "Judge what made the Wright brothers succeed where others failed", "description": "Picks the most important reason for their success, such as control, testing or teamwork, and defends it.",
+        "concept": "controlled-flight", "definition": "Flight in which the pilot can steer the airplane up, down, left and right, not just get it into the air.",
+        "facts": ["The Wrights built a wind tunnel and tested more than a hundred wing shapes.", "They learned to warp the wings to steer, like a bird.", "They built their own light engine and propellers.", "They tested gliders for several years before adding an engine."],
+        "misconceptions": ["The Wrights were the first people ever to fly in any way.", "They got lucky on their first try."] },
+      { "key": "twelve-seconds", "title": "Decide whether a 12-second flight was a big deal", "description": "Weighs how short the first flight was against what it proved.",
+        "concept": "first-powered-flight", "definition": "The first time a heavier-than-air machine with an engine carried a person into the air under control and landed.",
+        "facts": ["The first flight on December 17, 1903 lasted 12 seconds.", "It covered about 120 feet.", "The longest flight that day went 852 feet in 59 seconds.", "It took place near Kitty Hawk, North Carolina."],
+        "misconceptions": ["The first flight crossed a long distance.", "Everyone celebrated the flight right away."] },
+      { "key": "flight-changed-world", "title": "Weigh how the airplane changed the world", "description": "Chooses the most important change airplanes brought and explains it.",
+        "concept": "impact-of-flight", "definition": "The ways airplanes changed travel, trade, war and how people connect around the world.",
+        "facts": ["The Wrights showed their airplanes in public in 1908.", "Airplanes made it possible to cross oceans in hours instead of days.", "A piece of the 1903 Flyer was carried to the Moon on Apollo 11.", "Few newspapers reported the first flight at the time."],
+        "misconceptions": ["Airplanes only changed things for rich people.", "Flight changed the world overnight."] }
+    ],
+    "translations": {
+      "ko": { "title": "라이트 형제의 첫 비행", "description": "오하이오의 두 자전거 가게 주인이 1903년에 최초의 비행기를 날린 이야기를 다룹니다. 다른 사람들이 실패한 곳에서 그들이 성공한 이유를 판단하고, 12초 비행이 대단한 일이었는지 정하고, 비행이 세상을 어떻게 바꾸었는지 따져 봅니다.",
+        "objectives": { "why-they-succeeded": "라이트 형제가 다른 사람들과 달리 성공한 이유 판단하기", "twelve-seconds": "12초 비행이 대단한 일이었는지 정하기", "flight-changed-world": "비행기가 세상을 어떻게 바꾸었는지 따져 보기" } },
+      "es": { "title": "El primer vuelo de los hermanos Wright", "description": "Cómo dos fabricantes de bicicletas de Ohio volaron el primer avión en 1903. Usted juzgará qué los hizo triunfar donde otros fallaron, decidirá si su primer vuelo de 12 segundos fue algo importante y evaluará cómo el vuelo cambió el mundo.",
+        "objectives": { "why-they-succeeded": "Juzgar qué hizo triunfar a los hermanos Wright donde otros fallaron", "twelve-seconds": "Decidir si un vuelo de 12 segundos fue algo importante", "flight-changed-world": "Evaluar cómo el avión cambió el mundo" } }
+    }
+  },
+  {
+    "title": "Thomas Edison and the Light Bulb",
+    "description": "How Thomas Edison and his team made electric light practical for homes. You'll decide whether Edison deserves credit as the inventor of the light bulb, judge what his thousands of failed tries teach us, and weigh which of his inventions mattered most.",
+    "category": "grade-school",
+    "subject": "History",
+    "topic": "Thomas Edison",
+    "passage": [
+      "Thomas Edison was an American inventor who lived from 1847 to 1931. He had very little schooling and was partly deaf, but he loved to experiment. He set up a laboratory in Menlo Park, New Jersey, where a team of workers helped him invent new things. People called him the Wizard of Menlo Park.",
+      "Edison did not invent the very first electric light. Other inventors had made electric lights before him, and in England Joseph Swan was making light bulbs at about the same time. The problem was that early bulbs burned out quickly or cost too much. Edison's team tested thousands of materials for the thin glowing thread inside, called the filament.",
+      "In 1879 they made a bulb with a carbon filament that glowed for many hours. Later they used carbonized bamboo, which could last more than a thousand hours. Edison also built a whole system to bring electricity into homes, with power stations, wires and meters. His Pearl Street Station in New York City began lighting buildings in 1882.",
+      "Edison earned more than a thousand patents. He also invented the phonograph, which could record and play back sound, and worked on early movie cameras. He is often quoted as saying that genius is one percent inspiration and ninety-nine percent perspiration, meaning hard work."
+    ],
+    "objectives": [
+      { "key": "edison-credit", "title": "Decide whether Edison deserves credit for the light bulb", "description": "Weighs the earlier inventors and Joseph Swan against what Edison's team achieved.",
+        "concept": "invention-and-credit", "definition": "The question of who deserves credit when many people work on the same idea and one person makes it practical.",
+        "facts": ["Other inventors made electric lights before Edison.", "Joseph Swan made light bulbs in England around the same time.", "Edison's team made a long-lasting carbon filament bulb in 1879.", "Edison also built a system to bring electricity into homes."],
+        "misconceptions": ["Edison invented the first electric light all by himself.", "An invention only counts if it is completely new."] },
+      { "key": "learning-from-failure", "title": "Judge what Edison's thousands of tries teach us", "description": "Explains whether failed experiments were wasted work or a step toward success.",
+        "concept": "trial-and-error", "definition": "Solving a problem by trying many possibilities and learning from the ones that do not work.",
+        "facts": ["Edison's team tested thousands of materials for the filament.", "Carbonized bamboo filaments could last more than a thousand hours.", "Edison worked with a large team, not alone.", "He is quoted saying genius is mostly hard work."],
+        "misconceptions": ["Great inventors get it right the first time.", "A failed experiment teaches you nothing."] },
+      { "key": "best-invention", "title": "Weigh which of Edison's inventions mattered most", "description": "Picks the light bulb system, the phonograph or movie cameras and defends the choice.",
+        "concept": "impact-of-inventions", "definition": "How much an invention changed the way people live, work and have fun.",
+        "facts": ["Edison earned more than a thousand patents.", "The phonograph could record and play back sound.", "Pearl Street Station began lighting buildings in New York in 1882.", "Electric light let people work and read safely after dark."],
+        "misconceptions": ["Edison only invented the light bulb.", "People had no light at night before electric bulbs."] }
+    ],
+    "translations": {
+      "ko": { "title": "토머스 에디슨과 전구", "description": "토머스 에디슨과 그의 팀이 전기 조명을 가정에서 쓸 수 있게 만든 과정을 다룹니다. 에디슨을 전구의 발명가로 인정해야 하는지 정하고, 수천 번의 실패가 무엇을 가르쳐 주는지 판단하고, 그의 발명품 중 무엇이 가장 중요했는지 따져 봅니다.",
+        "objectives": { "edison-credit": "에디슨을 전구의 발명가로 인정해야 하는지 정하기", "learning-from-failure": "에디슨의 수천 번의 시도가 주는 교훈 판단하기", "best-invention": "에디슨의 발명품 중 가장 중요했던 것 따져 보기" } },
+      "es": { "title": "Thomas Edison y la bombilla", "description": "Cómo Thomas Edison y su equipo hicieron práctica la luz eléctrica para los hogares. Usted decidirá si Edison merece el crédito como inventor de la bombilla, juzgará qué nos enseñan sus miles de intentos fallidos y evaluará cuál de sus inventos importó más.",
+        "objectives": { "edison-credit": "Decidir si Edison merece el crédito por la bombilla", "learning-from-failure": "Juzgar qué nos enseñan los miles de intentos de Edison", "best-invention": "Evaluar cuál de los inventos de Edison importó más" } }
+    }
+  },
+  {
+    "title": "Apollo 11: The First Steps on the Moon",
+    "description": "How three astronauts flew to the Moon in July 1969 and two walked on it. You'll decide whether going to the Moon was worth it, judge whose job on the mission was hardest, and explain how we know the landing really happened.",
+    "category": "grade-school",
+    "subject": "History",
+    "topic": "The Apollo 11 Moon landing",
+    "passage": [
+      "In 1961 President John F. Kennedy set a goal for the United States to land a person on the Moon and bring them home safely before the decade was over. The United States and the Soviet Union were in a contest called the Space Race, and the Soviets had already sent the first person into space.",
+      "On July 16, 1969, a giant Saturn V rocket launched Apollo 11 with three astronauts: Neil Armstrong, Buzz Aldrin and Michael Collins. On July 20, Armstrong and Aldrin landed on the Moon in a small spacecraft called the Eagle, while Collins circled above in the Columbia, waiting to bring them home.",
+      "Armstrong stepped onto the Moon first and said, \"That's one small step for man, one giant leap for mankind.\" He and Aldrin walked on the Moon for about two and a half hours. They collected rocks, took photographs, set up experiments and planted an American flag. Hundreds of millions of people around the world watched on television.",
+      "Some people claim the landing was faked, but the evidence is very strong. The astronauts brought back Moon rocks that scientists around the world have studied, and they left mirrors on the Moon that scientists still bounce lasers off today. The crew splashed down safely in the Pacific Ocean on July 24, 1969."
+    ],
+    "objectives": [
+      { "key": "worth-it", "title": "Decide whether going to the Moon was worth it", "description": "Weighs the cost and danger of Apollo against what it achieved and gives a view.",
+        "concept": "space-race", "definition": "The contest between the United States and the Soviet Union to achieve firsts in space exploration.",
+        "facts": ["In 1961 President Kennedy set the goal of landing a person on the Moon.", "The Soviet Union sent the first person into space.", "Apollo 11 landed on the Moon on July 20, 1969.", "The landing was watched by hundreds of millions of people."],
+        "misconceptions": ["The Moon landing was only about science.", "The Soviet Union was always behind in space."] },
+      { "key": "hardest-job", "title": "Judge whose job on Apollo 11 was hardest", "description": "Compares Armstrong, Aldrin and Collins and defends whose role was most difficult.",
+        "concept": "apollo-11-crew", "definition": "The three astronauts and their roles: Armstrong and Aldrin landed and walked on the Moon while Collins orbited in the command module.",
+        "facts": ["Neil Armstrong was the first person to walk on the Moon.", "Buzz Aldrin was the second person to walk on the Moon.", "Michael Collins stayed in orbit alone in the Columbia.", "The Eagle was the small spacecraft that landed on the Moon."],
+        "misconceptions": ["All three astronauts walked on the Moon.", "Collins had the easy job because he stayed behind."] },
+      { "key": "how-we-know", "title": "Explain how we know the Moon landing really happened", "description": "Uses evidence such as Moon rocks and mirrors to answer the claim that it was faked.",
+        "concept": "evidence-for-the-landing", "definition": "The physical proof that astronauts reached the Moon, which scientists around the world can still check.",
+        "facts": ["The astronauts brought Moon rocks back to Earth.", "Scientists in many countries have studied the Moon rocks.", "Apollo astronauts left mirrors on the Moon that scientists still hit with lasers.", "The crew returned safely on July 24, 1969."],
+        "misconceptions": ["There is no way to check that the landing happened.", "The flag waving proves the landing was filmed on Earth."] }
+    ],
+    "translations": {
+      "ko": { "title": "아폴로 11호: 달 위의 첫걸음", "description": "1969년 7월 세 명의 우주비행사가 달에 가서 두 명이 달 위를 걸은 이야기를 다룹니다. 달에 간 것이 그만한 가치가 있었는지 정하고, 임무에서 누구의 일이 가장 어려웠는지 판단하고, 착륙이 실제로 있었다는 것을 어떻게 아는지 설명합니다.",
+        "objectives": { "worth-it": "달에 간 것이 그만한 가치가 있었는지 정하기", "hardest-job": "아폴로 11호에서 누구의 일이 가장 어려웠는지 판단하기", "how-we-know": "달 착륙이 실제로 있었다는 것을 어떻게 아는지 설명하기" } },
+      "es": { "title": "Apolo 11: los primeros pasos en la Luna", "description": "Cómo tres astronautas viajaron a la Luna en julio de 1969 y dos caminaron sobre ella. Usted decidirá si ir a la Luna valió la pena, juzgará qué tarea de la misión fue la más difícil y explicará cómo sabemos que el alunizaje ocurrió de verdad.",
+        "objectives": { "worth-it": "Decidir si ir a la Luna valió la pena", "hardest-job": "Juzgar qué tarea del Apolo 11 fue la más difícil", "how-we-know": "Explicar cómo sabemos que el alunizaje ocurrió de verdad" } }
+    }
+  }
+]

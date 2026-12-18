@@ -1,0 +1,334 @@
+// Grade-school exams, set C (GAD-T1123): easy exams on things nearly everyone learned by fifth grade. Format: see the CatalogExam records in Demo/CatalogSeeder.cs (GAD-T659).
+// Each objective is a gentle judgment a child could hold a view on and give a reason for; each exam carries Korean and Spanish texts (title, description, objective titles).
+[
+  {
+    "title": "The Tortoise and the Hare: Slow and Steady",
+    "description": "Aesop's fable about a boastful hare and a patient tortoise. You'll decide why the hare really lost, whether the tortoise was wise to race, and whether slow and steady wins in real life.",
+    "category": "grade-school",
+    "subject": "Literature",
+    "topic": "Aesop's Fables",
+    "passage": [
+      "Aesop is remembered as a storyteller from ancient Greece who lived about 2,500 years ago. We know very little about his life for sure. His fables are short stories, often with talking animals, that end with a lesson called a moral.",
+      "In The Tortoise and the Hare, a fast hare makes fun of a slow tortoise. The tortoise calmly offers to race him. The hare laughs, but agrees, sure that he cannot lose.",
+      "When the race begins, the hare dashes far ahead. Feeling certain of winning, he stops to rest and falls asleep by the road. The tortoise keeps walking, one step at a time, without stopping. When the hare wakes up, he runs as fast as he can, but the tortoise is already crossing the finish line.",
+      "The moral is usually given as \"slow and steady wins the race.\" Some people think the story says being slow is better than being fast. That is not quite right: the hare was much faster, and he lost because he was careless and too sure of himself, while the tortoise kept going."
+    ],
+    "objectives": [
+      { "key": "pride-or-luck", "title": "Decide whether the hare lost because of pride or bad luck", "description": "Gives a reason for why the hare lost a race he should have won easily.",
+        "concept": "overconfidence", "definition": "Being so sure you will succeed that you stop trying your best.",
+        "facts": ["The hare was much faster than the tortoise.", "The hare chose to stop and rest in the middle of the race.", "He fell asleep because he felt sure he would win.", "The tortoise never stopped walking."],
+        "misconceptions": ["The hare lost only because of bad luck.", "The tortoise won because he was secretly faster."] },
+      { "key": "tortoise-choice", "title": "Judge whether the tortoise was brave or foolish to race", "description": "Weighs whether challenging a much faster animal was a smart or risky choice.",
+        "concept": "perseverance", "definition": "Keeping on with a task steadily, even when it is hard or slow.",
+        "facts": ["The tortoise offered to race even though the hare was faster.", "The hare had been making fun of him.", "The tortoise could only win if he kept going the whole way.", "A strong answer says what the tortoise risked and what he hoped to show."],
+        "misconceptions": ["The tortoise knew for certain the hare would fall asleep.", "Accepting a hard challenge is always foolish."] },
+      { "key": "moral-true", "title": "Decide whether slow and steady really wins in real life", "description": "Tests the fable's moral against examples from school, sports or everyday life.",
+        "concept": "moral-of-a-fable", "definition": "The lesson a fable is meant to teach, usually stated at the end.",
+        "facts": ["Fables are short stories that teach a lesson.", "The moral is often said as \"slow and steady wins the race.\"", "The lesson is about steady effort, not about being slow.", "A strong answer gives a real example where steady work did or did not win."],
+        "misconceptions": ["The story says being fast is bad.", "A moral must be true in every single situation."] }
+    ],
+    "translations": {
+      "ko": { "title": "토끼와 거북이: 느리지만 꾸준하게", "description": "잘난 체하는 토끼와 참을성 있는 거북이에 관한 이솝 우화입니다. 토끼가 진짜 왜 졌는지, 거북이가 경주를 한 것이 현명했는지, 그리고 실제 삶에서도 느리고 꾸준한 쪽이 이기는지 판단합니다.",
+        "objectives": { "pride-or-luck": "토끼가 자만심 때문에 졌는지 운이 나빠서 졌는지 판단하기", "tortoise-choice": "거북이가 경주한 것이 용감했는지 어리석었는지 판단하기", "moral-true": "실제 삶에서도 느리고 꾸준한 쪽이 이기는지 판단하기" } },
+      "es": { "title": "La liebre y la tortuga: lento pero seguro", "description": "La fábula de Esopo sobre una liebre presumida y una tortuga paciente. Usted decidirá por qué perdió realmente la liebre, si la tortuga fue sabia al competir y si lo lento y constante gana en la vida real.",
+        "objectives": { "pride-or-luck": "Decidir si la liebre perdió por orgullo o por mala suerte", "tortoise-choice": "Juzgar si la tortuga fue valiente o tonta al competir", "moral-true": "Decidir si lo lento y constante gana en la vida real" } }
+    }
+  },
+  {
+    "title": "Charlotte's Web: Friendship on the Farm",
+    "description": "E. B. White's story of Wilbur the pig and Charlotte the spider. You'll judge whether Wilbur could have been saved without Charlotte, whether Templeton was a real friend, and whether the ending is more sad or hopeful.",
+    "category": "grade-school",
+    "subject": "Literature",
+    "topic": "Children's Novels",
+    "passage": [
+      "Charlotte's Web is a children's novel by E. B. White, published in 1952 with drawings by Garth Williams. It begins when a girl named Fern Arable stops her father from killing a tiny runt pig. She names him Wilbur and raises him, and later he goes to live in the barn on her uncle Homer Zuckerman's farm.",
+      "In the barn Wilbur is lonely until a gray spider named Charlotte becomes his friend. Then an old sheep tells Wilbur that the farmer plans to kill him for meat around Christmas. Wilbur is terrified, and Charlotte promises to save him.",
+      "Charlotte spins words into her web, such as \"Some Pig\" and \"Terrific,\" and people come from all around to see the amazing pig. Templeton, a greedy rat, helps by bringing back words from scraps of paper, though usually only after he is promised food. At the county fair Wilbur wins a special prize, and now the Zuckermans will keep him. Many people remember Wilbur winning first prize, but in the book the blue ribbon goes to a different pig.",
+      "Charlotte is near the end of her life. She makes an egg sac at the fair and dies there, alone, after the others have gone home. Wilbur carries her egg sac back to the barn. In spring her babies hatch; most float away, but three stay, and Wilbur is never without friends again."
+    ],
+    "objectives": [
+      { "key": "saved-without-charlotte", "title": "Judge whether Wilbur could have been saved without Charlotte", "description": "Weighs Charlotte's plan against what Fern, Templeton and Wilbur himself did.",
+        "concept": "friendship-and-help", "definition": "How one friend's help can change what happens to another.",
+        "facts": ["Fern saved Wilbur once, when he was a runt.", "The farmer planned to kill Wilbur for meat around Christmas.", "Charlotte's words in the web made Wilbur famous.", "Templeton brought back words Charlotte used."],
+        "misconceptions": ["Wilbur saved himself by winning first prize at the fair.", "Charlotte used magic to save Wilbur."] },
+      { "key": "templeton", "title": "Decide whether Templeton was a real friend", "description": "Judges whether the rat helped out of friendship or only for food.",
+        "concept": "true-friendship", "definition": "Caring about someone and helping them without needing a reward.",
+        "facts": ["Templeton is greedy and mostly thinks about food.", "He fetched words for the web when asked.", "He usually helped after being promised food.", "He brought Charlotte's egg sac down for Wilbur after Wilbur promised him first pick of his food."],
+        "misconceptions": ["Anyone who helps must be a true friend.", "Templeton never helped at all."] },
+      { "key": "ending", "title": "Decide whether the ending is more sad or more hopeful", "description": "Gives a reason for how the ending feels, using Charlotte's death and her babies.",
+        "concept": "cycle-of-life", "definition": "The idea that living things are born, grow, die, and are followed by new life.",
+        "facts": ["Charlotte dies at the fair after making her egg sac.", "Wilbur takes the egg sac home to the barn.", "Three of Charlotte's babies stay with Wilbur.", "Wilbur is safe and will live a long life."],
+        "misconceptions": ["Charlotte dies because Wilbur did something wrong.", "Because a character dies, a story can only be sad."] }
+    ],
+    "translations": {
+      "ko": { "title": "샬롯의 거미줄: 농장의 우정", "description": "돼지 윌버와 거미 샬롯에 관한 E. B. 화이트의 이야기입니다. 샬롯 없이도 윌버를 구할 수 있었는지, 템플턴이 진짜 친구였는지, 결말이 더 슬픈지 희망적인지 판단합니다.",
+        "objectives": { "saved-without-charlotte": "샬롯 없이도 윌버를 구할 수 있었는지 판단하기", "templeton": "템플턴이 진짜 친구였는지 판단하기", "ending": "결말이 더 슬픈지 더 희망적인지 판단하기" } },
+      "es": { "title": "La telaraña de Carlota: amistad en la granja", "description": "La historia de E. B. White sobre el cerdito Wilbur y la araña Carlota. Usted juzgará si Wilbur podría haberse salvado sin Carlota, si Templeton fue un verdadero amigo y si el final es más triste o esperanzador.",
+        "objectives": { "saved-without-charlotte": "Juzgar si Wilbur podría haberse salvado sin Carlota", "templeton": "Decidir si Templeton fue un verdadero amigo", "ending": "Decidir si el final es más triste o más esperanzador" } }
+    }
+  },
+  {
+    "title": "Johnny Appleseed: The Man and the Legend",
+    "description": "John Chapman, the real man behind the folk hero who planted apple trees across the frontier. You'll decide whether he was more a businessman or a kind wanderer, why his legend grew, and whether the legend is fine to tell.",
+    "category": "grade-school",
+    "subject": "History",
+    "topic": "American Folk Heroes",
+    "passage": [
+      "Johnny Appleseed was a real person named John Chapman. He was born in Leominster, Massachusetts, in 1774 and died near Fort Wayne, Indiana, in 1845. For about fifty years he traveled the frontier in Pennsylvania, Ohio and Indiana.",
+      "Many stories say he wandered around tossing apple seeds everywhere he went. That is a myth. Chapman planted fenced nurseries of young apple trees on land in places where he expected settlers to arrive. When they came, he sold or traded them the young trees, and then he moved farther west to start new nurseries.",
+      "Apples grown from seed are usually small and sour, so many of Chapman's apples were used for cider and apple butter rather than eaten fresh. Settlers wanted orchards, and in some areas planting fruit trees helped show that they were improving the land they claimed.",
+      "Chapman was also a religious man who shared pages of books about his faith. People remembered him as gentle, kind to animals, and happy to live simply, often barefoot. Over time storytellers added details, like a cooking pot worn as a hat, that may never have been true."
+    ],
+    "objectives": [
+      { "key": "businessman-or-wanderer", "title": "Decide whether Johnny Appleseed was more a businessman or a kind wanderer", "description": "Uses what Chapman actually did to judge what kind of person he was.",
+        "concept": "frontier-nurseries", "definition": "Fenced plots where young apple trees were grown to sell to settlers.",
+        "facts": ["Chapman planted nurseries ahead of where settlers would arrive.", "He sold or traded young trees to settlers.", "He owned pieces of land in several places.", "He lived simply and was known for kindness."],
+        "misconceptions": ["He scattered seeds randomly wherever he walked.", "He gave every tree away for free."] },
+      { "key": "why-legend", "title": "Judge why the legend grew bigger than the man", "description": "Explains why people kept adding to the stories about Chapman.",
+        "concept": "folk-hero", "definition": "A real or imagined person whose story is retold and made larger over time.",
+        "facts": ["John Chapman was a real man who lived from 1774 to 1845.", "Stories about him spread after he died.", "Some details, like the pot for a hat, may not be true.", "Apple trees mattered to frontier families."],
+        "misconceptions": ["Johnny Appleseed was completely made up.", "Every story about him is a true fact."] },
+      { "key": "tell-legend", "title": "Decide whether it is fine to tell children the legend version", "description": "Weighs the value of a fun, kind story against telling what really happened.",
+        "concept": "legend-and-history", "definition": "The difference between a story people love to tell and what historians can show happened.",
+        "facts": ["The legend shows Chapman as generous and kind to nature.", "The real Chapman was also a careful planter and land owner.", "Historians use records to check stories.", "A strong answer says what is gained and lost by each version."],
+        "misconceptions": ["A legend and a lie are the same thing.", "The true story is always less interesting."] }
+    ],
+    "translations": {
+      "ko": { "title": "조니 애플시드: 실제 인물과 전설", "description": "개척지 곳곳에 사과나무를 심은 민중 영웅 뒤의 실제 인물 존 채프먼을 다룹니다. 그가 장사꾼에 더 가까웠는지 친절한 방랑자에 더 가까웠는지, 전설이 왜 커졌는지, 전설을 그대로 들려줘도 괜찮은지 판단합니다.",
+        "objectives": { "businessman-or-wanderer": "조니 애플시드가 장사꾼이었는지 친절한 방랑자였는지 판단하기", "why-legend": "전설이 실제 인물보다 커진 이유 판단하기", "tell-legend": "아이들에게 전설 버전을 들려줘도 괜찮은지 판단하기" } },
+      "es": { "title": "Johnny Appleseed: el hombre y la leyenda", "description": "John Chapman, el hombre real detrás del héroe popular que plantó manzanos en la frontera. Usted decidirá si fue más un comerciante o un viajero bondadoso, por qué creció su leyenda y si está bien contarla.",
+        "objectives": { "businessman-or-wanderer": "Decidir si Johnny Appleseed fue más un comerciante o un viajero bondadoso", "why-legend": "Juzgar por qué la leyenda creció más que el hombre", "tell-legend": "Decidir si está bien contar a los niños la versión de la leyenda" } }
+    }
+  },
+  {
+    "title": "The Statue of Liberty: A Gift and a Welcome",
+    "description": "The copper statue France gave the United States in 1886. You'll decide what she stands for most, why she has broken chains at her feet, and whether she should have stayed copper-colored.",
+    "category": "grade-school",
+    "subject": "History",
+    "topic": "American Symbols",
+    "passage": [
+      "The Statue of Liberty stands on an island in New York Harbor. It was a gift from the people of France to the people of the United States, celebrating freedom and the friendship between the two countries. The French sculptor Frédéric Auguste Bartholdi designed it, and Gustave Eiffel, who later built the Eiffel Tower, designed the iron frame inside. It was dedicated in 1886.",
+      "The statue shows a robed woman holding a torch high in her right hand. In her left arm she holds a tablet marked with the date July 4, 1776, in Roman numerals, the day the Declaration of Independence was adopted. At her feet lies a broken chain, a sign of breaking free.",
+      "Many people think the statue was always green or was painted green. It was not. Its thin copper skin was a shiny reddish-brown at first. Over about thirty years, air and rain slowly turned the copper green, and that green coating now protects the metal underneath.",
+      "Many ships carrying immigrants passed the statue on their way to Ellis Island, which opened nearby in 1892. In 1903 a plaque with Emma Lazarus's poem \"The New Colossus\" was placed inside the pedestal. Its famous lines speak of welcoming the tired and the poor, and the statue became a symbol of welcome to newcomers."
+    ],
+    "objectives": [
+      { "key": "what-it-means", "title": "Decide what the statue stands for most: freedom, friendship or welcome", "description": "Picks one meaning as the most important and defends it with details of the statue.",
+        "concept": "national-symbol", "definition": "An object that stands for an idea or a country's values.",
+        "facts": ["The statue was a gift from the people of France.", "It celebrates freedom and the friendship of France and the United States.", "It holds a tablet dated July 4, 1776.", "Immigrants arriving by ship often saw it first."],
+        "misconceptions": ["The statue was built by the United States government.", "A symbol can only have one meaning."] },
+      { "key": "broken-chains", "title": "Judge why the sculptor put a broken chain at her feet", "description": "Interprets the broken chain and why it is easy to miss.",
+        "concept": "symbolism", "definition": "Using an object or picture to stand for a bigger idea.",
+        "facts": ["A broken chain lies at the statue's feet.", "Broken chains are a common sign of freedom from slavery or tyranny.", "The chain is hard to see from the ground or from a boat.", "France and the United States both had revolutions for liberty."],
+        "misconceptions": ["Every part of a statue means exactly one thing everyone agrees on.", "Details people cannot easily see do not matter."] },
+      { "key": "keep-green", "title": "Decide whether the statue should have stayed copper-colored", "description": "Weighs cleaning it back to shiny copper against keeping the green everyone knows.",
+        "concept": "patina", "definition": "A thin coating that forms on copper as it reacts with air and water.",
+        "facts": ["The statue was reddish-brown copper when new.", "It turned green over about thirty years.", "The green layer protects the copper underneath.", "Today the green color is part of how people recognize it."],
+        "misconceptions": ["The statue was painted green.", "The green color means the statue is rotting away."] }
+    ],
+    "translations": {
+      "ko": { "title": "자유의 여신상: 선물이자 환영", "description": "1886년 프랑스가 미국에 선물한 구리 조각상입니다. 여신상이 무엇을 가장 상징하는지, 발밑에 왜 끊어진 사슬이 있는지, 구리색 그대로 남았어야 했는지 판단합니다.",
+        "objectives": { "what-it-means": "여신상이 자유, 우정, 환영 중 무엇을 가장 상징하는지 판단하기", "broken-chains": "조각가가 발밑에 끊어진 사슬을 둔 이유 판단하기", "keep-green": "여신상이 구리색 그대로 남았어야 했는지 판단하기" } },
+      "es": { "title": "La Estatua de la Libertad: un regalo y una bienvenida", "description": "La estatua de cobre que Francia regaló a Estados Unidos en 1886. Usted decidirá qué representa más, por qué tiene una cadena rota a sus pies y si debió quedarse color cobre.",
+        "objectives": { "what-it-means": "Decidir qué representa más la estatua: libertad, amistad o bienvenida", "broken-chains": "Juzgar por qué el escultor puso una cadena rota a sus pies", "keep-green": "Decidir si la estatua debió quedarse color cobre" } }
+    }
+  },
+  {
+    "title": "Rosa Parks and the Montgomery Bus Boycott",
+    "description": "How one woman's refusal to give up her bus seat in 1955 led a whole city to stop riding the buses. You'll judge why her choice mattered, what really ended bus segregation, and why the 'just tired' story is told.",
+    "category": "grade-school",
+    "subject": "History",
+    "topic": "Civil Rights",
+    "passage": [
+      "In 1955, buses in Montgomery, Alabama, were segregated. Black riders had to sit in the back, and if the white section filled up, they could be ordered to give up their seats. On December 1, 1955, a bus driver told Rosa Parks to stand so a white man could sit. She refused, and she was arrested.",
+      "People often say Rosa Parks was just an old woman whose feet were tired. That is a myth. She was 42 years old and had worked for years with the NAACP, a group fighting for equal rights. She later wrote that the only tired she was, was tired of giving in. She was not the first to refuse; a teenager named Claudette Colvin had done the same earlier that year.",
+      "After her arrest, Black leaders in Montgomery called for a bus boycott: people stopped riding the city buses. A young minister, Martin Luther King Jr., was chosen to lead it. For 381 days people walked, shared rides and organized carpools, even in bad weather, and the bus company lost a great deal of money.",
+      "Meanwhile a court case challenged the bus law. In 1956 the courts ruled that segregation on the buses was against the Constitution, and the U.S. Supreme Court agreed. The boycott ended in December 1956. Rosa Parks became known as the mother of the civil rights movement."
+    ],
+    "objectives": [
+      { "key": "one-choice", "title": "Judge why one person's choice mattered so much", "description": "Explains how a single refusal on one bus grew into a large movement.",
+        "concept": "civil-disobedience", "definition": "Peacefully refusing to obey a law you believe is unfair.",
+        "facts": ["Rosa Parks refused to give up her seat on December 1, 1955.", "She was arrested for breaking the bus law.", "Local leaders used her arrest to start a boycott.", "She had worked with the NAACP for years."],
+        "misconceptions": ["Rosa Parks was the first person ever to refuse.", "She acted completely alone with no one supporting her."] },
+      { "key": "boycott-or-court", "title": "Decide whether the boycott or the court ruling did more to end bus segregation", "description": "Weighs the people who walked for 381 days against the court case.",
+        "concept": "boycott", "definition": "Refusing to buy or use something as a way to protest.",
+        "facts": ["The boycott lasted 381 days.", "The bus company lost money while people walked and carpooled.", "Courts ruled bus segregation unconstitutional in 1956.", "The boycott ended after the ruling took effect."],
+        "misconceptions": ["The boycott lasted only a few days.", "Only one of the two things mattered."] },
+      { "key": "tired-myth", "title": "Decide why people tell the 'she was just tired' story", "description": "Explains why the myth spread and why the true story matters.",
+        "concept": "historical-myth", "definition": "A popular story about the past that is not accurate.",
+        "facts": ["Rosa Parks was 42 when she was arrested.", "She said she was tired of giving in, not physically tired.", "She was an experienced civil rights worker.", "A strong answer says what the myth leaves out about her choice."],
+        "misconceptions": ["Rosa Parks was an elderly woman.", "She refused only because her feet hurt."] }
+    ],
+    "translations": {
+      "ko": { "title": "로자 파크스와 몽고메리 버스 보이콧", "description": "1955년 버스 좌석 양보를 거부한 한 여성의 행동이 어떻게 도시 전체가 버스 타기를 멈추게 했는지 다룹니다. 그녀의 선택이 왜 중요했는지, 버스 분리를 실제로 끝낸 것은 무엇인지, 왜 '그냥 피곤했다'는 이야기가 전해지는지 판단합니다.",
+        "objectives": { "one-choice": "한 사람의 선택이 왜 그렇게 중요했는지 판단하기", "boycott-or-court": "보이콧과 법원 판결 중 무엇이 버스 분리를 끝내는 데 더 큰 역할을 했는지 판단하기", "tired-myth": "사람들이 왜 '그냥 피곤했다'는 이야기를 하는지 판단하기" } },
+      "es": { "title": "Rosa Parks y el boicot de autobuses de Montgomery", "description": "Cómo la negativa de una mujer a ceder su asiento en 1955 llevó a toda una ciudad a dejar de usar los autobuses. Usted juzgará por qué importó su decisión, qué acabó realmente con la segregación en los autobuses y por qué se cuenta la historia de que 'solo estaba cansada'.",
+        "objectives": { "one-choice": "Juzgar por qué la decisión de una sola persona importó tanto", "boycott-or-court": "Decidir si el boicot o el fallo judicial hizo más para acabar con la segregación en los autobuses", "tired-myth": "Decidir por qué se cuenta la historia de que 'solo estaba cansada'" } }
+    }
+  },
+  {
+    "title": "Martin Luther King Jr. and the March on Washington",
+    "description": "Dr. King, peaceful protest and the 1963 \"I Have a Dream\" speech. You'll decide whether peaceful protest was the right way, why that speech is remembered, and why King was less popular in his own time than today.",
+    "category": "grade-school",
+    "subject": "History",
+    "topic": "Civil Rights",
+    "passage": [
+      "Martin Luther King Jr. was born in Atlanta, Georgia, on January 15, 1929. Like his father, he became a Baptist minister. He believed in nonviolence: protesting unfair laws peacefully, without fighting back, even when protesters were attacked. He learned from the example of Mahatma Gandhi in India.",
+      "On August 28, 1963, about 250,000 people gathered in Washington, D.C., for the March on Washington for Jobs and Freedom. They asked for equal rights and fair jobs for Black Americans. Standing at the Lincoln Memorial, King gave his \"I Have a Dream\" speech, describing a future where his children would be judged by their character, not the color of their skin. Part of the speech was not in his notes; he spoke from the heart after the singer Mahalia Jackson called out, \"Tell them about the dream, Martin!\"",
+      "The next years brought big changes. The Civil Rights Act of 1964 outlawed segregation in public places and many kinds of discrimination, and the Voting Rights Act of 1965 protected Black citizens' right to vote. In 1964 King won the Nobel Peace Prize.",
+      "Today almost everyone admires King, but that was not true while he lived. Many Americans disapproved of him, and he was arrested many times. On April 4, 1968, he was assassinated in Memphis, Tennessee. Since 1986 the United States has honored him with a national holiday in January."
+    ],
+    "objectives": [
+      { "key": "nonviolence", "title": "Decide whether peaceful protest was the right way to fight unfair laws", "description": "Gives reasons for or against King's choice of nonviolence.",
+        "concept": "nonviolence", "definition": "Protesting peacefully and refusing to use violence, even when treated badly.",
+        "facts": ["King learned about nonviolence from Gandhi's example.", "Peaceful protesters were sometimes attacked.", "Pictures of attacks on peaceful marchers shocked many Americans.", "Major civil rights laws passed in 1964 and 1965."],
+        "misconceptions": ["Nonviolence means doing nothing.", "Peaceful protest never faces danger."] },
+      { "key": "dream-speech", "title": "Judge why the 'I Have a Dream' speech is remembered more than others", "description": "Explains what made this speech stand out from the many given that day.",
+        "concept": "persuasive-speech", "definition": "A speech meant to move listeners to believe or do something.",
+        "facts": ["King spoke at the Lincoln Memorial in 1963.", "About 250,000 people were at the march.", "Part of the speech was spoken without notes.", "He described judging people by their character, not their skin color."],
+        "misconceptions": ["King read every word from a written page.", "The march was only about the dream, not about jobs."] },
+      { "key": "popular-then", "title": "Decide why King was less popular in his own time than today", "description": "Explains why people's view of a leader can change over time.",
+        "concept": "changing-reputation", "definition": "How the way people think about someone can change after they are gone.",
+        "facts": ["Many Americans disapproved of King while he was alive.", "He was arrested many times.", "He was assassinated in 1968.", "He has been honored with a national holiday since 1986."],
+        "misconceptions": ["Everyone agreed with King while he was alive.", "Popular people are always right, and unpopular people are always wrong."] }
+    ],
+    "translations": {
+      "ko": { "title": "마틴 루서 킹 주니어와 워싱턴 대행진", "description": "킹 목사, 평화적 시위, 그리고 1963년 「나에게는 꿈이 있습니다」 연설을 다룹니다. 평화적 시위가 옳은 방법이었는지, 그 연설이 왜 기억되는지, 킹이 오늘날보다 당시에 덜 인기 있었던 이유를 판단합니다.",
+        "objectives": { "nonviolence": "평화적 시위가 부당한 법에 맞서는 옳은 방법이었는지 판단하기", "dream-speech": "「나에게는 꿈이 있습니다」 연설이 다른 연설보다 더 기억되는 이유 판단하기", "popular-then": "킹이 오늘날보다 당시에 덜 인기 있었던 이유 판단하기" } },
+      "es": { "title": "Martin Luther King Jr. y la Marcha sobre Washington", "description": "El Dr. King, la protesta pacífica y el discurso \"Tengo un sueño\" de 1963. Usted decidirá si la protesta pacífica fue el camino correcto, por qué se recuerda ese discurso y por qué King era menos popular en su tiempo que hoy.",
+        "objectives": { "nonviolence": "Decidir si la protesta pacífica fue la forma correcta de luchar contra leyes injustas", "dream-speech": "Juzgar por qué el discurso \"Tengo un sueño\" se recuerda más que otros", "popular-then": "Decidir por qué King era menos popular en su tiempo que hoy" } }
+    }
+  },
+  {
+    "title": "Helen Keller and Anne Sullivan",
+    "description": "How a deaf and blind girl learned to communicate with the help of a determined teacher. You'll decide who deserves more credit, whether Anne was right to be strict, and why the water pump moment mattered.",
+    "category": "grade-school",
+    "subject": "History",
+    "topic": "Famous Americans",
+    "passage": [
+      "Helen Keller was born in Tuscumbia, Alabama, in 1880. When she was about nineteen months old, an illness left her unable to see or hear. Growing up, she could not understand language, and she often had wild tantrums because she could not tell anyone what she wanted.",
+      "In 1887 her family hired Anne Sullivan, a twenty-year-old teacher from the Perkins Institution for the Blind in Boston. Anne had poor eyesight herself. She was firm with Helen, insisting on manners and patience, and she spelled words into Helen's hand with her fingers, letter by letter.",
+      "Many people think Helen learned everything in one magic moment. That is not quite right. For weeks Helen copied finger spellings without knowing they were words. Then one day Anne held Helen's hand under a water pump and spelled w-a-t-e-r. Helen suddenly understood that the letters named the cool thing flowing over her hand. That day she learned many new words, but it took years of hard work to learn to read, write and speak.",
+      "Anne stayed with Helen for almost fifty years. In 1904 Helen graduated from Radcliffe College, becoming the first deaf and blind person to earn a college degree. She wrote books, including The Story of My Life, and traveled the world speaking up for people with disabilities."
+    ],
+    "objectives": [
+      { "key": "who-deserves-credit", "title": "Decide who deserves more credit, Helen or Anne", "description": "Weighs Helen's own effort against Anne's teaching.",
+        "concept": "teacher-and-learner", "definition": "How a good teacher and a hard-working student each help learning happen.",
+        "facts": ["Anne spelled words into Helen's hand with her fingers.", "Helen worked for years to learn to read, write and speak.", "Anne stayed with Helen for almost fifty years.", "Helen graduated from college in 1904."],
+        "misconceptions": ["Helen learned everything in a single day.", "Only one of them did the real work."] },
+      { "key": "strict-teaching", "title": "Judge whether Anne Sullivan was right to be so strict", "description": "Decides whether Anne's firmness helped or was too hard on a young child.",
+        "concept": "discipline", "definition": "Teaching someone to follow rules and control their behavior.",
+        "facts": ["Helen often had tantrums before Anne came.", "Anne insisted on manners and patience.", "Helen's family had let her do as she pleased.", "Helen later became a loving friend of Anne's."],
+        "misconceptions": ["Being strict always means being unkind.", "Helen's family had no reason to give in to her."] },
+      { "key": "pump-moment", "title": "Decide why the water pump moment mattered so much", "description": "Explains what Helen understood at the pump that she had not understood before.",
+        "concept": "language", "definition": "A system of words or signs that stand for things and ideas.",
+        "facts": ["Helen had copied finger spellings for weeks before the pump.", "At the pump she understood that w-a-t-e-r named the water.", "She learned many words that same day.", "Learning to read, write and speak still took years."],
+        "misconceptions": ["Helen learned her first finger spellings at the pump.", "After the pump, Helen needed no more teaching."] }
+    ],
+    "translations": {
+      "ko": { "title": "헬렌 켈러와 앤 설리번", "description": "듣지도 보지도 못하는 소녀가 끈기 있는 선생님의 도움으로 소통하는 법을 배운 이야기입니다. 누가 더 큰 공을 세웠는지, 앤이 엄격했던 것이 옳았는지, 펌프에서의 순간이 왜 중요했는지 판단합니다.",
+        "objectives": { "who-deserves-credit": "헬렌과 앤 중 누가 더 큰 공을 세웠는지 판단하기", "strict-teaching": "앤 설리번이 그렇게 엄격했던 것이 옳았는지 판단하기", "pump-moment": "물 펌프에서의 순간이 왜 그렇게 중요했는지 판단하기" } },
+      "es": { "title": "Helen Keller y Anne Sullivan", "description": "Cómo una niña sorda y ciega aprendió a comunicarse con la ayuda de una maestra decidida. Usted decidirá quién merece más mérito, si Anne hizo bien en ser estricta y por qué importó el momento de la bomba de agua.",
+        "objectives": { "who-deserves-credit": "Decidir quién merece más mérito, Helen o Anne", "strict-teaching": "Juzgar si Anne Sullivan hizo bien en ser tan estricta", "pump-moment": "Decidir por qué importó tanto el momento de la bomba de agua" } }
+    }
+  },
+  {
+    "title": "The Pyramids of Ancient Egypt",
+    "description": "The giant stone tombs built for Egypt's pharaohs more than 4,000 years ago. You'll decide why pharaohs wanted such huge tombs, what the workers' graves tell us about who built them, and whether the pyramids were worth all the work.",
+    "category": "grade-school",
+    "subject": "History",
+    "topic": "Ancient Egypt",
+    "passage": [
+      "The ancient Egyptians built pyramids as tombs for their kings, called pharaohs. The most famous is the Great Pyramid at Giza, built for the pharaoh Khufu around 2560 BCE. It was made from more than two million stone blocks and stood about 146 meters (481 feet) tall. For almost 4,000 years it was the tallest building made by people.",
+      "Egyptians believed in a life after death. They preserved the pharaoh's body as a mummy and filled the tomb with things he might need, such as food, furniture and treasure. The pyramid's shape may have stood for the rays of the sun or a stairway to the sky, helping the king join the gods.",
+      "Many people believe the pyramids were built by slaves. Archaeologists now think that is a myth. They found a village where the workers lived, with bakeries and breweries, and the workers' own tombs near the pyramids. Being buried so close to the king was an honor. Many workers were skilled builders, and farmers likely helped in shifts, especially when the Nile flooded their fields.",
+      "Without modern machines, workers cut stone with copper tools, dragged blocks on wooden sledges, and probably used ramps to raise them. The Great Pyramid is the only one of the Seven Wonders of the Ancient World still standing."
+    ],
+    "objectives": [
+      { "key": "why-tombs", "title": "Decide why pharaohs wanted such huge tombs", "description": "Gives the most important reason, using Egyptian beliefs and the pharaoh's power.",
+        "concept": "afterlife", "definition": "A life that some people believe continues after death.",
+        "facts": ["The pyramids were tombs for pharaohs.", "Egyptians believed in a life after death.", "Tombs were filled with things the pharaoh might need.", "A huge tomb also showed the pharaoh's power."],
+        "misconceptions": ["The pyramids were built as grain storehouses.", "Pharaohs were buried there only to show off."] },
+      { "key": "who-built", "title": "Judge what the workers' graves tell us about who built the pyramids", "description": "Uses the workers' village and tombs to decide how the builders were treated.",
+        "concept": "archaeological-evidence", "definition": "Objects and places from the past that help us learn what really happened.",
+        "facts": ["Archaeologists found a workers' village near the pyramids.", "Workers were buried in tombs near the pyramids, which was an honor.", "The village had bakeries and breweries to feed workers.", "Farmers likely worked in shifts during the Nile flood."],
+        "misconceptions": ["The pyramids were built by slaves.", "Aliens or lost machines built the pyramids."] },
+      { "key": "worth-it", "title": "Decide whether the pyramids were worth all the work", "description": "Weighs the cost in labor and resources against what the pyramids gave Egypt and the world.",
+        "concept": "cost-and-benefit", "definition": "Comparing what something takes against what it gives.",
+        "facts": ["The Great Pyramid used more than two million stone blocks.", "Building it took many years and thousands of workers.", "It is the only Ancient Wonder still standing.", "People still visit and study the pyramids today."],
+        "misconceptions": ["The pyramids were built quickly and easily.", "Something is only worth it if it is useful today."] }
+    ],
+    "translations": {
+      "ko": { "title": "고대 이집트의 피라미드", "description": "4,000여 년 전 이집트 파라오를 위해 지은 거대한 돌무덤입니다. 파라오가 왜 그토록 거대한 무덤을 원했는지, 일꾼들의 무덤이 건축자에 대해 무엇을 알려 주는지, 피라미드가 그 모든 노력의 가치가 있었는지 판단합니다.",
+        "objectives": { "why-tombs": "파라오가 왜 그토록 거대한 무덤을 원했는지 판단하기", "who-built": "일꾼들의 무덤이 피라미드 건축자에 대해 알려 주는 것 판단하기", "worth-it": "피라미드가 그 모든 노력의 가치가 있었는지 판단하기" } },
+      "es": { "title": "Las pirámides del antiguo Egipto", "description": "Las enormes tumbas de piedra construidas para los faraones de Egipto hace más de 4.000 años. Usted decidirá por qué los faraones querían tumbas tan grandes, qué nos dicen las tumbas de los trabajadores sobre quién las construyó y si valieron todo el esfuerzo.",
+        "objectives": { "why-tombs": "Decidir por qué los faraones querían tumbas tan grandes", "who-built": "Juzgar qué nos dicen las tumbas de los trabajadores sobre quién construyó las pirámides", "worth-it": "Decidir si las pirámides valieron todo el esfuerzo" } }
+    }
+  },
+  {
+    "title": "The Sinking of the Titanic",
+    "description": "The great ocean liner that hit an iceberg on its first voyage in 1912. You'll decide what was most to blame, whether 'women and children first' was fair, and whether the disaster made ships safer in the end.",
+    "category": "grade-school",
+    "subject": "History",
+    "topic": "Disasters and Safety",
+    "passage": [
+      "The Titanic was a huge British passenger ship, one of the largest ever built at the time. On April 10, 1912, it left Southampton, England, on its first voyage, headed for New York. About 2,200 passengers and crew were on board, from rich travelers to families moving to America.",
+      "Late on the night of April 14, the ship struck an iceberg in the cold North Atlantic. Other ships had sent warnings about ice, but the Titanic kept up a fast speed. The iceberg opened the side of the hull, water poured in, and early on April 15, less than three hours later, the ship broke apart and sank. More than 1,500 people died.",
+      "The Titanic had only twenty lifeboats, enough for about half the people on board, and the old rules did not require more. The crew followed the custom of \"women and children first,\" and some early lifeboats left only partly full. Passengers in third class, lower in the ship, were less likely to survive. A ship called the Carpathia rescued about 700 survivors.",
+      "Many people think the builders bragged that the ship was \"unsinkable.\" Newspapers and others did call it nearly unsinkable, but that idea grew much bigger after the disaster. Afterward new rules required enough lifeboats for everyone and radio watch day and night, and an ice patrol began watching the ocean. The wreck was found on the ocean floor in 1985."
+    ],
+    "objectives": [
+      { "key": "who-to-blame", "title": "Decide what was most to blame for the disaster", "description": "Chooses among the speed, the ignored warnings and the lack of lifeboats, with a reason.",
+        "concept": "cause-and-effect", "definition": "How one event or choice leads to another.",
+        "facts": ["The Titanic received warnings about ice.", "It kept up a fast speed at night.", "It hit an iceberg on April 14, 1912.", "It had lifeboats for only about half the people on board."],
+        "misconceptions": ["The iceberg alone was to blame and no one made mistakes.", "The ship broke the lifeboat rules of its time."] },
+      { "key": "women-children-first", "title": "Judge whether 'women and children first' was fair", "description": "Weighs the custom against other ways to fill lifeboats, such as first come first served.",
+        "concept": "fairness", "definition": "Treating people in a way that is right and reasonable.",
+        "facts": ["The crew loaded women and children first.", "Some early lifeboats left only partly full.", "Third-class passengers were less likely to survive.", "There were not enough lifeboats for everyone."],
+        "misconceptions": ["Everyone had an equal chance to reach a lifeboat.", "The rule saved every woman and child."] },
+      { "key": "safer-after", "title": "Decide whether the disaster made ships safer in the end", "description": "Weighs the safety changes that followed against the lives lost.",
+        "concept": "learning-from-disaster", "definition": "Making new rules or changes after something goes wrong so it does not happen again.",
+        "facts": ["New rules required lifeboats for everyone on board.", "Ships had to keep a radio watch day and night.", "An ice patrol began watching for icebergs.", "More than 1,500 people died in the sinking."],
+        "misconceptions": ["Nothing changed after the Titanic sank.", "The builders officially promised the ship was unsinkable."] }
+    ],
+    "translations": {
+      "ko": { "title": "타이타닉호의 침몰", "description": "1912년 첫 항해에서 빙산에 부딪친 거대한 여객선입니다. 무엇이 가장 큰 책임이 있었는지, '여성과 어린이 먼저'가 공정했는지, 이 참사가 결국 배를 더 안전하게 만들었는지 판단합니다.",
+        "objectives": { "who-to-blame": "참사의 가장 큰 원인이 무엇이었는지 판단하기", "women-children-first": "'여성과 어린이 먼저'가 공정했는지 판단하기", "safer-after": "이 참사가 결국 배를 더 안전하게 만들었는지 판단하기" } },
+      "es": { "title": "El hundimiento del Titanic", "description": "El gran transatlántico que chocó con un iceberg en su primer viaje en 1912. Usted decidirá qué tuvo más culpa, si 'mujeres y niños primero' fue justo y si el desastre hizo más seguros los barcos al final.",
+        "objectives": { "who-to-blame": "Decidir qué tuvo más culpa del desastre", "women-children-first": "Juzgar si 'mujeres y niños primero' fue justo", "safer-after": "Decidir si el desastre hizo más seguros los barcos al final" } }
+    }
+  },
+  {
+    "title": "The Olympic Games: Ancient and Modern",
+    "description": "From footraces at Olympia in ancient Greece to today's worldwide Games. You'll decide whether winning or taking part matters more, whether the modern Games are fairer than the ancient ones, and whether the Olympics help countries get along.",
+    "category": "grade-school",
+    "subject": "History",
+    "topic": "Ancient Greece and Sports",
+    "passage": [
+      "The first recorded Olympic Games were held in 776 BCE at Olympia, in ancient Greece, as part of a festival honoring the god Zeus. They took place every four years. The earliest event was a short footrace, and later came wrestling, boxing, chariot racing and other contests. During the Games a truce let athletes and visitors travel safely.",
+      "Only free Greek men could compete, and married women were not allowed to watch. Winners received a crown made of olive leaves. People often say ancient athletes competed only for that simple wreath, but that is not the whole story: their home cities often gave champions money, free meals and statues. The ancient Games went on for more than a thousand years before they ended in the late 300s CE.",
+      "In the 1890s a Frenchman named Pierre de Coubertin worked to bring the Games back. The first modern Olympics were held in Athens, Greece, in 1896. Women first competed in 1900, and the Winter Olympics began in 1924. Coubertin hoped sport would bring young people of all nations together in friendship.",
+      "The Olympic flag shows five linked rings on a white background, standing for the joining of the world's continents. Today athletes from more than 200 nations take part. The Games have also seen boycotts and arguments between countries, so people still debate whether they truly bring the world closer."
+    ],
+    "objectives": [
+      { "key": "winning-or-taking-part", "title": "Decide whether winning or taking part matters more at the Olympics", "description": "Gives a reason for which matters more, using the ancient and modern Games.",
+        "concept": "sportsmanship", "definition": "Playing fairly and respecting others, whether you win or lose.",
+        "facts": ["Ancient winners received an olive crown.", "Home cities often rewarded ancient champions with gifts.", "Coubertin hoped the Games would build friendship.", "Today athletes from more than 200 nations take part."],
+        "misconceptions": ["Ancient athletes received nothing but a wreath.", "Only gold medal winners matter at the Olympics."] },
+      { "key": "fairer-now", "title": "Judge whether the modern Games are fairer than the ancient ones", "description": "Compares who could compete and watch then and now.",
+        "concept": "inclusion", "definition": "Making sure many different kinds of people are allowed to take part.",
+        "facts": ["In ancient times only free Greek men could compete.", "Married women could not watch the ancient Games.", "Women first competed in the modern Games in 1900.", "Athletes now come from more than 200 nations."],
+        "misconceptions": ["The modern Games have always included everyone equally.", "Nothing about the ancient Games was fair."] },
+      { "key": "bring-peace", "title": "Decide whether the Olympics really help countries get along", "description": "Weighs the hopes of friendship against boycotts and arguments.",
+        "concept": "olympic-ideal", "definition": "The hope that sport can bring people of all nations together in peace.",
+        "facts": ["The ancient Games had a truce for safe travel.", "The five rings stand for the joining of the continents.", "Coubertin hoped sport would bring nations together.", "Some modern Games have faced boycotts between countries."],
+        "misconceptions": ["The Olympics have stopped wars.", "Sports have nothing to do with how countries get along."] }
+    ],
+    "translations": {
+      "ko": { "title": "올림픽 경기: 고대와 현대", "description": "고대 그리스 올림피아의 달리기 경주부터 오늘날의 세계적인 경기까지 다룹니다. 이기는 것과 참가하는 것 중 무엇이 더 중요한지, 현대 올림픽이 고대보다 더 공정한지, 올림픽이 나라들 사이를 가깝게 하는지 판단합니다.",
+        "objectives": { "winning-or-taking-part": "올림픽에서 이기는 것과 참가하는 것 중 무엇이 더 중요한지 판단하기", "fairer-now": "현대 올림픽이 고대 올림픽보다 더 공정한지 판단하기", "bring-peace": "올림픽이 정말 나라들 사이를 가깝게 하는지 판단하기" } },
+      "es": { "title": "Los Juegos Olímpicos: antiguos y modernos", "description": "Desde las carreras a pie en Olimpia, en la antigua Grecia, hasta los Juegos mundiales de hoy. Usted decidirá si importa más ganar o participar, si los Juegos modernos son más justos que los antiguos y si los Juegos Olímpicos ayudan a que los países se lleven bien.",
+        "objectives": { "winning-or-taking-part": "Decidir si en los Juegos Olímpicos importa más ganar o participar", "fairer-now": "Juzgar si los Juegos modernos son más justos que los antiguos", "bring-peace": "Decidir si los Juegos Olímpicos realmente ayudan a que los países se lleven bien" } }
+    }
+  }
+]
