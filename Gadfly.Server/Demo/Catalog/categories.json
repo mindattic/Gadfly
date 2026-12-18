@@ -1,6 +1,8 @@
 // Exam catalog categories (GAD-T659). slug is the stable key exams name in "category"; displayNames holds other languages.
 // GAD-T871: the popular categories people already know about sort first (Literature, Video Games, Science, Technology).
+// GAD-T1123: Grade School sorts before them all: easy exams on what nearly everyone learned by fifth grade.
 [
+  { "slug": "grade-school", "name": "Grade School", "sortOrder": 5, "displayNames": { "ko": "초등 과정", "es": "Escuela primaria" } },
   { "slug": "literature", "name": "Literature", "sortOrder": 10, "displayNames": { "ko": "문학", "es": "Literatura" } },
   { "slug": "video-games", "name": "Video Games", "sortOrder": 20, "displayNames": { "ko": "비디오 게임", "es": "Videojuegos" } },
   { "slug": "science", "name": "Science", "sortOrder": 30, "displayNames": { "ko": "과학", "es": "Ciencia" } },
