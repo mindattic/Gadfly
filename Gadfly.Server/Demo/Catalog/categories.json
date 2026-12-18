@@ -4,6 +4,7 @@
 [
   { "slug": "grade-school", "name": "Grade School", "sortOrder": 5, "displayNames": { "ko": "초등 과정", "es": "Escuela primaria" } },
   { "slug": "literature", "name": "Literature", "sortOrder": 10, "displayNames": { "ko": "문학", "es": "Literatura" } },
+  { "slug": "movies", "name": "Movies", "sortOrder": 15, "displayNames": { "ko": "영화", "es": "Películas" } },
   { "slug": "video-games", "name": "Video Games", "sortOrder": 20, "displayNames": { "ko": "비디오 게임", "es": "Videojuegos" } },
   { "slug": "science", "name": "Science", "sortOrder": 30, "displayNames": { "ko": "과학", "es": "Ciencia" } },
   { "slug": "technology", "name": "Technology", "sortOrder": 40, "displayNames": { "ko": "기술", "es": "Tecnología" } },

@@ -1,0 +1,412 @@
+// Disney animated films of the 1990s (GAD-T1124). Format: see the CatalogExam records in Demo/CatalogSeeder.cs (GAD-T659).
+// Easy exams anyone who has seen the film can pass, but every objective is still a judgment about the story the student must defend.
+[
+  {
+    "title": "The Rescuers Down Under: Courage, Cody and the Quiet Hero",
+    "description": "Disney's The Rescuers Down Under (1990), where two mouse agents fly to Australia to save a boy from a poacher. You'll judge whether timid Bernard or bold Jake is the real hero, whether Cody was brave or reckless, and what the film says about people who take from the wild.",
+    "category": "movies",
+    "subject": "Film",
+    "topic": "Disney animation",
+    "passage": [
+      "The Rescuers Down Under, released by Disney in 1990, is a sequel to The Rescuers (1977) and the first Disney animated feature made entirely with the studio's new digital ink-and-paint system. It takes place in the Australian outback.",
+      "A boy named Cody frees Marahute, a rare golden eagle caught in a trap. Soon after, he is kidnapped by Percival McLeach, a poacher who wants to sell the eagle and is breaking the law to catch her. McLeach keeps Cody prisoner to make him reveal where the eagle's nest is.",
+      "In New York, the Rescue Aid Society, a secret league of mice, sends its agents Bernard and Bianca to help. Bernard is nervous and keeps trying, and failing, to ask Bianca to marry him. In Australia they meet Jake, a confident kangaroo mouse who flirts with Bianca and takes charge of the search.",
+      "McLeach lets Cody go and follows him to the nest. He captures the eagle, and Cody and Bianca are caught too. Bernard, separated from the others, keeps going alone, outwits McLeach's pet goanna Joanna and helps free Cody and the eagle at a river gorge, where McLeach is swept over a waterfall.",
+      "At the end Bernard finally proposes and Bianca accepts. The film earned less than Disney hoped at the time, but many viewers now remember it for its flying scenes and for Bernard's quiet kind of courage."
+    ],
+    "objectives": [
+      { "key": "bernard-or-jake", "title": "Judge whether Bernard or Jake is the real hero", "description": "Defends a view on whether nervous, steady Bernard or bold, confident Jake shows more of what a hero needs, using what each actually does.",
+        "concept": "quiet-courage", "definition": "Courage that shows in acting despite fear rather than in looking fearless.",
+        "facts": ["Bernard is afraid through much of the film but keeps going.", "Jake is confident, knows the outback and leads the search.", "Bernard, alone, outwits Joanna and helps free Cody and the eagle.", "Jake openly flirts with Bianca while Bernard struggles to propose."],
+        "misconceptions": ["Whoever looks most confident must be the bravest.", "Being scared means you are not a hero."] },
+      { "key": "cody-brave-or-reckless", "title": "Decide whether Cody was brave or reckless", "description": "Argues whether Cody's choice to go off alone to free the eagle was brave, reckless, or both, and what he could have done instead.",
+        "concept": "bravery-and-recklessness", "definition": "The line between taking a risk for something worth it and taking a risk without thinking.",
+        "facts": ["Cody frees Marahute from a trap on his own.", "He is then caught by McLeach and held prisoner.", "McLeach uses Cody to find the eagle's nest.", "Cody refuses to tell McLeach where the nest is."],
+        "misconceptions": ["A good result always proves the choice was wise.", "Children are never responsible for their choices in a story."] },
+      { "key": "taking-from-the-wild", "title": "Judge what the film says about taking from the wild", "description": "Explains what McLeach stands for and whether the film's message about poaching and protecting animals comes through, or gets lost in the adventure.",
+        "concept": "stewardship", "definition": "The idea that people should protect wild animals and places rather than use them up for profit.",
+        "facts": ["McLeach is a poacher who wants to sell a rare eagle.", "Catching the eagle is against the law in the film.", "Cody risks himself to keep the eagle free.", "McLeach is defeated by his own greed and recklessness at the waterfall."],
+        "misconceptions": ["A cartoon villain cannot carry a real message.", "The film is only about the mice and has nothing to say about nature."] }
+    ],
+    "translations": {
+      "ko": { "title": "코디와 생쥐 구조대: 용기, 코디, 그리고 조용한 영웅", "description": "두 생쥐 요원이 밀렵꾼에게서 소년을 구하러 호주로 날아가는 디즈니의 『코디와 생쥐 구조대』(1990)를 다룹니다. 소심한 버나드와 대담한 제이크 중 누가 진짜 영웅인지, 코디가 용감했는지 무모했는지, 그리고 영화가 야생에서 빼앗는 사람들에 대해 무엇을 말하는지 판단합니다.",
+        "objectives": { "bernard-or-jake": "버나드와 제이크 중 누가 진짜 영웅인지 판단하기", "cody-brave-or-reckless": "코디가 용감했는지 무모했는지 결정하기", "taking-from-the-wild": "야생에서 빼앗는 일에 대해 영화가 말하는 바 판단하기" } },
+      "es": { "title": "Los rescatadores en Cangurolandia: valor, Cody y el héroe callado", "description": "Los rescatadores en Cangurolandia (1990) de Disney, donde dos ratones agentes vuelan a Australia para salvar a un niño de un cazador furtivo. Usted juzgará si el tímido Bernardo o el audaz Jake es el verdadero héroe, si Cody fue valiente o imprudente y qué dice la película sobre quienes saquean la naturaleza.",
+        "objectives": { "bernard-or-jake": "Juzgar si Bernardo o Jake es el verdadero héroe", "cody-brave-or-reckless": "Decidir si Cody fue valiente o imprudente", "taking-from-the-wild": "Juzgar lo que dice la película sobre saquear la naturaleza" } }
+    }
+  },
+  {
+    "title": "Beauty and the Beast: Who Changes, Who Is the Monster",
+    "description": "Disney's Beauty and the Beast (1991), where a bookish young woman trades her freedom for her father's. You'll judge whether the Beast changes because of Belle or because of himself, decide who the real monster is, and weigh whether Belle's choice to stay was brave or a trap.",
+    "category": "movies",
+    "subject": "Film",
+    "topic": "Disney animation",
+    "passage": [
+      "Disney's Beauty and the Beast (1991) is based on the French fairy tale best known in the version by Jeanne-Marie Leprince de Beaumont, published in 1756. It became the first animated film nominated for the Academy Award for Best Picture.",
+      "A selfish young prince turns away an old beggar woman who asks for shelter. She is really an enchantress, and she turns him into a beast and his servants into household objects. The spell will become permanent unless he learns to love and is loved in return before the last petal falls from an enchanted rose.",
+      "Belle is a smart, book-loving young woman in a small village, where people think she is odd. Gaston, the vain and popular hunter, wants to marry her, and she refuses him. When her father Maurice is locked up in the Beast's castle, Belle takes his place as prisoner.",
+      "At first the Beast is rude and angry. After he saves Belle from wolves and she tends his wounds, the two slowly grow close; he gives her his library and learns to be gentle. When Belle sees in a magic mirror that her father is sick, the Beast lets her go to him, even though it may cost him his chance to break the spell.",
+      "Gaston learns about the Beast and leads the villagers to the castle to kill him. The Beast spares Gaston's life, but Gaston stabs him and then falls to his death. Belle tells the dying Beast she loves him before the last petal falls, and he becomes human again."
+    ],
+    "objectives": [
+      { "key": "why-the-beast-changes", "title": "Judge whether the Beast changes because of Belle or because of himself", "description": "Defends a view on what really changes the Beast: Belle's influence, his own choices, or both, pointing to the moments where he changes.",
+        "concept": "transformation", "definition": "A character's change of heart, and the question of whether it comes from outside or from within.",
+        "facts": ["The Beast is angry and rude when Belle arrives.", "He saves her from wolves, and she cares for his wounds.", "He gives her his library and learns gentler manners.", "He lets her leave to help her father even though it may doom him."],
+        "misconceptions": ["The Beast only changes because the spell forces him to.", "Belle alone is responsible for fixing him."] },
+      { "key": "real-monster", "title": "Decide who the real monster is, Gaston or the Beast", "description": "Argues whether Gaston or the Beast is the true monster of the story, and what the film means by a monster.",
+        "concept": "inner-and-outer-beauty", "definition": "The idea that what a person looks like on the outside may not match who they are inside.",
+        "facts": ["The Beast looks frightening but slowly becomes kind.", "Gaston is handsome and admired by the village.", "Gaston leads a mob to kill the Beast.", "The Beast spares Gaston, and Gaston stabs him anyway."],
+        "misconceptions": ["The one who looks scary must be the villain.", "Gaston is harmless because the town likes him."] },
+      { "key": "brave-or-trap", "title": "Judge whether Belle's choice to stay was brave or a trap", "description": "Weighs whether Belle staying at the castle was a brave, free choice or a situation she was trapped in, and whether the love that grows there is healthy.",
+        "concept": "choice-and-captivity", "definition": "The question of whether a choice made under pressure, or inside captivity, can still be free.",
+        "facts": ["Belle offers to take her father's place as prisoner.", "The Beast at first keeps her locked in and yells at her.", "She tries to leave once and is attacked by wolves.", "Some critics call the story a captive falling for her captor; others say Belle chooses freely and the Beast must change first."],
+        "misconceptions": ["If she chose it, it cannot have been a trap.", "Any love story that starts badly is automatically unhealthy."] }
+    ],
+    "translations": {
+      "ko": { "title": "미녀와 야수: 누가 변하고, 누가 괴물인가", "description": "책을 좋아하는 젊은 여인이 아버지 대신 자유를 내어주는 디즈니의 『미녀와 야수』(1991)를 다룹니다. 야수가 벨 때문에 변하는지 스스로 변하는지, 진짜 괴물이 누구인지, 그리고 벨이 남기로 한 선택이 용기였는지 덫이었는지 판단합니다.",
+        "objectives": { "why-the-beast-changes": "야수가 벨 때문에 변하는지 스스로 변하는지 판단하기", "real-monster": "개스톤과 야수 중 진짜 괴물이 누구인지 결정하기", "brave-or-trap": "벨이 남기로 한 선택이 용기였는지 덫이었는지 판단하기" } },
+      "es": { "title": "La bella y la bestia: quién cambia y quién es el monstruo", "description": "La bella y la bestia (1991) de Disney, donde una joven amante de los libros cambia su libertad por la de su padre. Usted juzgará si la Bestia cambia por Bella o por sí misma, decidirá quién es el verdadero monstruo y sopesará si la decisión de Bella de quedarse fue valiente o una trampa.",
+        "objectives": { "why-the-beast-changes": "Juzgar si la Bestia cambia por Bella o por sí misma", "real-monster": "Decidir quién es el verdadero monstruo, Gastón o la Bestia", "brave-or-trap": "Juzgar si la decisión de Bella de quedarse fue valiente o una trampa" } }
+    }
+  },
+  {
+    "title": "Aladdin: Lies, Wishes and Freedom",
+    "description": "Disney's Aladdin (1992), where a street thief finds a magic lamp. You'll judge whether Aladdin was wrong to pretend to be a prince, decide whether freeing the Genie is what makes him worthy, and argue who in the film is least free.",
+    "category": "movies",
+    "subject": "Film",
+    "topic": "Disney animation",
+    "passage": [
+      "Disney's Aladdin (1992) draws on the tale of Aladdin from the One Thousand and One Nights collection. It is set in the desert city of Agrabah, and Robin Williams's fast, improvised voice work as the Genie became one of the most famous parts of the film.",
+      "Aladdin is a poor young thief who lives on the streets with his monkey Abu. Princess Jasmine is unhappy because the law says she must marry a prince by her next birthday, and she sneaks out of the palace, where she meets Aladdin. Jafar, the Sultan's scheming advisor, tricks Aladdin into entering the Cave of Wonders to fetch a magic lamp.",
+      "Trapped in the cave, Aladdin rubs the lamp and frees the Genie, who can grant three wishes but cannot kill, make anyone fall in love, or bring back the dead. Aladdin promises to use his last wish to set the Genie free. He uses his first real wish to become Prince Ali so he can court Jasmine, and he keeps lying to her about who he is.",
+      "As Prince Ali, Aladdin worries he will lose everything if he frees the Genie, and he goes back on his promise. Jafar steals the lamp and becomes sultan and then a powerful sorcerer. Aladdin tricks him into wishing to become a genie, which traps Jafar in a lamp of his own.",
+      "Aladdin uses his last wish to free the Genie instead of making himself a prince again. The Sultan changes the law so Jasmine can marry whomever she chooses, and she chooses Aladdin."
+    ],
+    "objectives": [
+      { "key": "prince-ali-lie", "title": "Judge whether Aladdin was wrong to pretend to be a prince", "description": "Defends a view on whether Aladdin's disguise as Prince Ali was a harmless way to get a chance with Jasmine or a real wrong, and why.",
+        "concept": "honesty-and-identity", "definition": "The question of whether pretending to be someone else can be justified, and what it costs.",
+        "facts": ["The law says Jasmine must marry a prince.", "Aladdin wishes to become Prince Ali to court her.", "He keeps lying to Jasmine about who he is.", "The Genie tells him to just be himself."],
+        "misconceptions": ["A lie told for love does not count.", "Aladdin had no other choice but to lie."] },
+      { "key": "freeing-the-genie", "title": "Decide whether freeing the Genie is what makes Aladdin worthy", "description": "Argues whether Aladdin's choice to keep his promise and free the Genie is the real turning point that proves his character.",
+        "concept": "keeping-promises", "definition": "Doing what you said you would do even when it costs you something you want.",
+        "facts": ["Aladdin promises to use his last wish to free the Genie.", "He goes back on that promise because he fears losing Jasmine.", "In the end he uses his last wish to free the Genie anyway.", "The Sultan then changes the law so Jasmine can marry Aladdin."],
+        "misconceptions": ["Aladdin was always good, so the promise does not matter.", "Defeating Jafar is the only thing that proves he is a hero."] },
+      { "key": "least-free", "title": "Argue who in the film is least free", "description": "Compares Aladdin, Jasmine and the Genie and argues who is most trapped, and what kind of freedom each one wants.",
+        "concept": "freedom", "definition": "Being able to choose your own life rather than having it chosen for you by law, poverty or power.",
+        "facts": ["Aladdin is trapped by poverty and steals to eat.", "Jasmine is kept in the palace and must marry by law.", "The Genie must obey whoever holds the lamp.", "Jafar ends up trapped in a lamp after wishing for power."],
+        "misconceptions": ["A princess in a palace cannot be trapped.", "The Genie is free because he is so powerful."] }
+    ],
+    "translations": {
+      "ko": { "title": "알라딘: 거짓말, 소원, 그리고 자유", "description": "거리의 도둑이 마법 램프를 찾는 디즈니의 『알라딘』(1992)을 다룹니다. 알라딘이 왕자인 척한 것이 잘못이었는지, 지니를 풀어 준 것이 그를 자격 있는 사람으로 만드는지, 그리고 영화 속에서 누가 가장 자유롭지 못한지 논증합니다.",
+        "objectives": { "prince-ali-lie": "알라딘이 왕자인 척한 것이 잘못이었는지 판단하기", "freeing-the-genie": "지니를 풀어 준 것이 알라딘을 자격 있게 만드는지 결정하기", "least-free": "영화 속에서 누가 가장 자유롭지 못한지 논증하기" } },
+      "es": { "title": "Aladdín: mentiras, deseos y libertad", "description": "Aladdín (1992) de Disney, donde un ladrón callejero encuentra una lámpara mágica. Usted juzgará si Aladdín hizo mal en fingir ser un príncipe, decidirá si liberar al Genio es lo que lo hace digno y argumentará quién es el menos libre de la película.",
+        "objectives": { "prince-ali-lie": "Juzgar si Aladdín hizo mal en fingir ser un príncipe", "freeing-the-genie": "Decidir si liberar al Genio es lo que hace digno a Aladdín", "least-free": "Argumentar quién es el menos libre de la película" } }
+    }
+  },
+  {
+    "title": "The Lion King: Running Away, Hakuna Matata and Scar",
+    "description": "Disney's The Lion King (1994), where a young lion runs from his father's death and must decide whether to come home. You'll judge whether Simba was right to run away, decide whether Hakuna Matata is wisdom or escape, and weigh whether Scar had any case at all.",
+    "category": "movies",
+    "subject": "Film",
+    "topic": "Disney animation",
+    "passage": [
+      "Disney's The Lion King (1994) was an original story rather than an adaptation, though many viewers have noticed how much it echoes Shakespeare's Hamlet: a king murdered by his brother, and a son who must decide whether to take back the throne. It was one of the most successful animated films ever made.",
+      "Mufasa is king of the Pride Lands, and his young son Simba will rule after him. Mufasa's younger brother Scar resents being passed over. Scar lures Simba into a gorge and has hyenas start a wildebeest stampede; Mufasa saves Simba but Scar throws Mufasa to his death.",
+      "Scar convinces Simba that his father's death was his fault and tells him to run away and never return. Simba flees, and Scar takes the throne with the hyenas. Far away, Simba is found by Timon, a meerkat, and Pumbaa, a warthog, who teach him their carefree motto, Hakuna Matata, meaning no worries, and he grows up with them.",
+      "Years later his childhood friend Nala finds him and tells him the Pride Lands are starving under Scar. Simba refuses to go back at first. The baboon Rafiki leads him to a vision of Mufasa, who tells him to remember who he is.",
+      "Simba returns and confronts Scar, who admits he killed Mufasa. Scar tries to blame the hyenas, Simba spares him and tells him to leave, and the hyenas, having heard him betray them, turn on him. Simba becomes king and the land recovers."
+    ],
+    "objectives": [
+      { "key": "right-to-run", "title": "Judge whether Simba was right to run away", "description": "Defends a view on whether Simba's running away was understandable, wrong, or both, given what he believed and what it cost the Pride Lands.",
+        "concept": "responsibility", "definition": "The duty a person has to others because of who they are or what they owe, even when they would rather avoid it.",
+        "facts": ["Scar tells Simba his father's death was his fault.", "Scar tells Simba to run away and never return.", "Simba is only a cub when he flees.", "While he is gone, the Pride Lands starve under Scar."],
+        "misconceptions": ["A child is never responsible for anything.", "Simba ran away only because he was lazy."] },
+      { "key": "hakuna-matata", "title": "Decide whether Hakuna Matata is wisdom or escape", "description": "Argues whether Timon and Pumbaa's no-worries way of life is real wisdom about letting go of the past, a way of hiding from it, or both.",
+        "concept": "facing-the-past", "definition": "Whether healing comes from putting the past behind you or from going back to deal with it.",
+        "facts": ["Timon and Pumbaa teach Simba to put his past behind him.", "Simba grows up happy but avoids his home and family.", "Nala and Rafiki push him to face what happened.", "Rafiki argues you can run from the past or learn from it."],
+        "misconceptions": ["Hakuna Matata is just a silly song with no idea behind it.", "Forgetting the past is always the same as healing."] },
+      { "key": "scars-case", "title": "Weigh whether Scar had any case at all", "description": "Judges whether Scar had any fair complaint about being passed over, and whether that matters given what he did.",
+        "concept": "grievance-and-guilt", "definition": "The difference between having a real complaint and being justified in what you do about it.",
+        "facts": ["Scar is the king's younger brother and is passed over by birth.", "Scar murders Mufasa and blames Simba.", "Under Scar the Pride Lands are ruined.", "Scar betrays the hyenas when he is caught."],
+        "misconceptions": ["A villain cannot have any real complaint.", "Having a complaint excuses what Scar did."] }
+    ],
+    "translations": {
+      "ko": { "title": "라이온 킹: 도망, 하쿠나 마타타, 그리고 스카", "description": "어린 사자가 아버지의 죽음에서 도망쳤다가 돌아갈지를 결정해야 하는 디즈니의 『라이온 킹』(1994)을 다룹니다. 심바가 도망친 것이 옳았는지, 하쿠나 마타타가 지혜인지 도피인지, 그리고 스카에게 조금이라도 정당한 사정이 있었는지 판단합니다.",
+        "objectives": { "right-to-run": "심바가 도망친 것이 옳았는지 판단하기", "hakuna-matata": "하쿠나 마타타가 지혜인지 도피인지 결정하기", "scars-case": "스카에게 정당한 사정이 있었는지 따져 보기" } },
+      "es": { "title": "El rey león: huir, Hakuna Matata y Scar", "description": "El rey león (1994) de Disney, donde un joven león huye tras la muerte de su padre y debe decidir si volver a casa. Usted juzgará si Simba hizo bien en huir, decidirá si Hakuna Matata es sabiduría o evasión y sopesará si Scar tenía alguna razón.",
+        "objectives": { "right-to-run": "Juzgar si Simba hizo bien en huir", "hakuna-matata": "Decidir si Hakuna Matata es sabiduría o evasión", "scars-case": "Sopesar si Scar tenía alguna razón" } }
+    }
+  },
+  {
+    "title": "Pocahontas: Two Worlds, Blame and the Choice to Stay",
+    "description": "Disney's Pocahontas (1995), where a Powhatan woman and an English settler meet as their peoples head toward war. You'll judge whether Pocahontas was right to stay, decide who is most to blame for the conflict, and weigh whether softening real history is fair in a family film.",
+    "category": "movies",
+    "subject": "Film",
+    "topic": "Disney animation",
+    "passage": [
+      "Disney's Pocahontas (1995) is loosely based on the real Pocahontas, daughter of the Powhatan leader in Virginia, and the English colony founded at Jamestown in 1607. It was Disney's first animated feature based on a real person.",
+      "English settlers arrive led by Governor Ratcliffe, who is sure the land is full of gold and wants it for himself. Among them is John Smith, an adventurer. Pocahontas, the chief's daughter, is expected to marry Kocoum, a serious warrior, but she longs for something else.",
+      "Pocahontas and John Smith meet and slowly come to understand each other. She shows him that her people are not savages and that the land is not just something to take. Both sides grow afraid of the other. Kocoum attacks Smith after seeing him with Pocahontas and is shot dead by a young settler, and Smith is captured and sentenced to death.",
+      "As the two sides gather for battle, Pocahontas throws herself over Smith and stops the execution, and her father calls off the attack. Ratcliffe fires at the chief; Smith takes the bullet. Ratcliffe is arrested, and Smith must sail home to England for treatment. Pocahontas chooses to stay with her people.",
+      "The film was praised for its look and music but criticized for its history. The real Pocahontas was a child of about ten or eleven when the English arrived, there is no evidence of a romance with Smith, and she later married another settler, John Rolfe, and died in England."
+    ],
+    "objectives": [
+      { "key": "choice-to-stay", "title": "Judge whether Pocahontas was right to stay", "description": "Defends a view on whether Pocahontas made the right choice in staying with her people instead of going with John Smith, and what the choice says about her.",
+        "concept": "love-and-duty", "definition": "The pull between following personal love and staying with the people who need you.",
+        "facts": ["Smith is wounded and must go to England for treatment.", "Pocahontas chooses to stay with her people.", "Her father has just called off a war because of her.", "The film ends with them parting rather than together."],
+        "misconceptions": ["A love story must end with the couple together to be happy.", "Staying means she did not really love Smith."] },
+      { "key": "who-is-to-blame", "title": "Decide who is most to blame for the conflict", "description": "Argues whether Ratcliffe's greed, fear on both sides, or something else is most to blame for bringing the two peoples to the edge of war.",
+        "concept": "fear-of-the-other", "definition": "How fear and ignorance about another group can push people into violence.",
+        "facts": ["Ratcliffe wants gold and calls the Native people savages.", "Many settlers and many of the Powhatan come to fear each other.", "Kocoum attacks Smith and is shot by a settler.", "Pocahontas's act stops the fighting on both sides."],
+        "misconceptions": ["Only one side was afraid.", "If one villain is removed, the deeper problem disappears."] },
+      { "key": "softened-history", "title": "Weigh whether softening real history is fair in a family film", "description": "Judges whether turning the real Pocahontas's story into a romance is acceptable storytelling for children or unfair to the real people and their history.",
+        "concept": "history-and-storytelling", "definition": "The tension between telling an appealing story and being faithful to what really happened to real people.",
+        "facts": ["The real Pocahontas was about ten or eleven in 1607.", "There is no evidence of a romance between her and Smith.", "She later married John Rolfe and died in England.", "Critics, including some Native viewers, objected to the changes."],
+        "misconceptions": ["A cartoon does not have to care about the truth at all.", "Any change to history makes a film worthless."] }
+    ],
+    "translations": {
+      "ko": { "title": "포카혼타스: 두 세계, 책임, 그리고 남기로 한 선택", "description": "포우하탄 여인과 영국인 정착민이 두 민족이 전쟁으로 치닫는 가운데 만나는 디즈니의 『포카혼타스』(1995)를 다룹니다. 포카혼타스가 남은 것이 옳았는지, 갈등의 책임이 누구에게 가장 큰지, 그리고 가족 영화에서 실제 역사를 부드럽게 바꾸는 것이 공정한지 판단합니다.",
+        "objectives": { "choice-to-stay": "포카혼타스가 남은 것이 옳았는지 판단하기", "who-is-to-blame": "갈등의 책임이 누구에게 가장 큰지 결정하기", "softened-history": "가족 영화에서 실제 역사를 부드럽게 바꾸는 것이 공정한지 따져 보기" } },
+      "es": { "title": "Pocahontas: dos mundos, la culpa y la decisión de quedarse", "description": "Pocahontas (1995) de Disney, donde una mujer powhatan y un colono inglés se conocen mientras sus pueblos se encaminan a la guerra. Usted juzgará si Pocahontas hizo bien en quedarse, decidirá quién tiene más culpa del conflicto y sopesará si suavizar la historia real es justo en una película familiar.",
+        "objectives": { "choice-to-stay": "Juzgar si Pocahontas hizo bien en quedarse", "who-is-to-blame": "Decidir quién tiene más culpa del conflicto", "softened-history": "Sopesar si suavizar la historia real es justo en una película familiar" } }
+    }
+  },
+  {
+    "title": "The Hunchback of Notre Dame: Frollo, Quasimodo and a Kinder Ending",
+    "description": "Disney's The Hunchback of Notre Dame (1996), where a bell-ringer hidden away by a cruel judge steps out into Paris. You'll judge whether Quasimodo was right to defy Frollo, decide whether Frollo believes his own righteousness, and weigh the film's kinder ending against Hugo's.",
+    "category": "movies",
+    "subject": "Film",
+    "topic": "Disney animation",
+    "passage": [
+      "Disney's The Hunchback of Notre Dame (1996) is based on Victor Hugo's 1831 novel Notre-Dame de Paris. It is one of Disney's darkest animated films, dealing with cruelty, prejudice and religious hypocrisy.",
+      "Judge Claude Frollo, a powerful and self-righteous official, chases down a Romani woman on the steps of Notre Dame cathedral and causes her death. He is about to drown her deformed baby when the archdeacon stops him, and Frollo agrees to raise the child, whom he names Quasimodo, hidden in the cathedral's bell tower. He teaches Quasimodo that the world outside would hate him.",
+      "Years later Quasimodo, encouraged by three gargoyle friends, sneaks out to the Festival of Fools. He is crowned King of Fools and then mocked and tied down by the crowd while Frollo watches and does nothing. Esmeralda, a Romani dancer, stands up for him, defies Frollo, and takes shelter in the cathedral.",
+      "Frollo, torn by his desire for Esmeralda, hunts her and burns houses across Paris. Phoebus, his captain, refuses an order to burn a family alive and joins the fight against him. Frollo captures Esmeralda and prepares to burn her; Quasimodo rescues her and claims sanctuary in the cathedral. In the final struggle Frollo falls to his death.",
+      "Esmeralda chooses Phoebus, and Quasimodo gives them his blessing. He walks out into the square and the crowd cheers him. In Hugo's novel, by contrast, Esmeralda is hanged and Quasimodo dies beside her body."
+    ],
+    "objectives": [
+      { "key": "defying-frollo", "title": "Judge whether Quasimodo was right to defy Frollo", "description": "Defends a view on whether Quasimodo was right to leave the bell tower and later fight the man who raised him, and what he owed Frollo.",
+        "concept": "obedience-and-conscience", "definition": "The question of when someone should stop obeying a person who has power over them.",
+        "facts": ["Frollo raised Quasimodo and kept him in the bell tower.", "Frollo told him the world would hate him.", "Frollo did nothing while the crowd humiliated Quasimodo.", "Quasimodo rescues Esmeralda against Frollo's will."],
+        "misconceptions": ["Because Frollo raised him, Quasimodo owed him obedience no matter what.", "Quasimodo only rebels because he loves Esmeralda."] },
+      { "key": "frollos-righteousness", "title": "Decide whether Frollo believes his own righteousness", "description": "Argues whether Frollo truly believes he is good and blames others for his sins, or knows he is a hypocrite, and which makes him more frightening.",
+        "concept": "self-deception", "definition": "Hiding the truth about yourself from yourself, often by blaming others.",
+        "facts": ["Frollo sees himself as a righteous man of justice.", "He blames Esmeralda for his own desire for her.", "He burns houses across Paris to find her.", "The archdeacon tells him he cannot hide his deeds from God."],
+        "misconceptions": ["Villains always know they are villains.", "Being religious makes Frollo's actions sincere and therefore excusable."] },
+      { "key": "kinder-ending", "title": "Weigh the film's kinder ending against Hugo's", "description": "Judges whether Disney's hopeful ending is fair to Quasimodo and true to the story, or whether Hugo's tragic ending tells the truth better.",
+        "concept": "adaptation", "definition": "Retelling a story in a new form, and the choices about what to keep and what to change.",
+        "facts": ["In the film Esmeralda lives and chooses Phoebus.", "Quasimodo is accepted and cheered by the crowd.", "In Hugo's novel Esmeralda is hanged and Quasimodo dies beside her.", "Quasimodo does not end up with the person he loves in either version."],
+        "misconceptions": ["A happy ending is always the better ending.", "Changing the ending means the film has no serious point."] }
+    ],
+    "translations": {
+      "ko": { "title": "노트르담의 꼽추: 프롤로, 콰지모도, 그리고 더 다정한 결말", "description": "잔인한 판사에게 숨겨져 자란 종지기가 파리로 걸어 나오는 디즈니의 『노트르담의 꼽추』(1996)를 다룹니다. 콰지모도가 프롤로에게 맞선 것이 옳았는지, 프롤로가 자신의 정의를 진심으로 믿는지, 그리고 영화의 더 다정한 결말을 위고의 결말과 견주어 판단합니다.",
+        "objectives": { "defying-frollo": "콰지모도가 프롤로에게 맞선 것이 옳았는지 판단하기", "frollos-righteousness": "프롤로가 자신의 정의를 믿는지 결정하기", "kinder-ending": "영화의 다정한 결말을 위고의 결말과 견주어 보기" } },
+      "es": { "title": "El jorobado de Notre Dame: Frollo, Cuasimodo y un final más amable", "description": "El jorobado de Notre Dame (1996) de Disney, donde un campanero escondido por un juez cruel sale a París. Usted juzgará si Cuasimodo hizo bien en desafiar a Frollo, decidirá si Frollo cree en su propia rectitud y sopesará el final más amable de la película frente al de Hugo.",
+        "objectives": { "defying-frollo": "Juzgar si Cuasimodo hizo bien en desafiar a Frollo", "frollos-righteousness": "Decidir si Frollo cree en su propia rectitud", "kinder-ending": "Sopesar el final más amable de la película frente al de Hugo" } }
+    }
+  },
+  {
+    "title": "Hercules: Fame, Heroism and Choosing Earth",
+    "description": "Disney's Hercules (1997), where the strong son of Zeus tries to earn his way back to Mount Olympus. You'll judge whether fame made Hercules a hero, decide whether Meg is a villain, a victim or a hero, and weigh whether he was right to give up godhood.",
+    "category": "movies",
+    "subject": "Film",
+    "topic": "Disney animation",
+    "passage": [
+      "Disney's Hercules (1997) is loosely based on the Greek myths of Heracles, whom the Romans called Hercules. It changes a great deal: in the myths Hercules is the son of Zeus and a mortal woman, and the goddess Hera hates him, while in the film Hera is his loving mother.",
+      "Hades, lord of the underworld, learns that baby Hercules could ruin his plan to take over Mount Olympus. His helpers Pain and Panic make the baby mortal, but they fail to finish the job and Hercules keeps his godlike strength. He grows up on Earth with human parents, clumsy and lonely, until Zeus tells him he can return to Olympus if he proves himself a true hero.",
+      "Hercules trains with the satyr Philoctetes, called Phil, and becomes a hugely famous monster-fighter with his face on everything. But Zeus tells him that fame is not the same as being a true hero. Meanwhile Megara, called Meg, secretly works for Hades because she once sold her soul to him, yet she starts to fall for Hercules.",
+      "Hades makes Hercules give up his strength for a day in exchange for Meg's safety, then attacks Olympus. Meg is badly hurt saving Hercules, which breaks the deal and restores his strength, but she dies. Hercules goes into the underworld and dives into the river of souls to bring her back, willing to give his own life.",
+      "That sacrifice makes him a true hero and a god again. Offered a place on Olympus, he chooses to stay on Earth with Meg."
+    ],
+    "objectives": [
+      { "key": "fame-vs-heroism", "title": "Judge whether fame made Hercules a hero", "description": "Defends a view on why Hercules's fame and monster-fighting were not enough, and what the film says a true hero really is.",
+        "concept": "true-heroism", "definition": "The idea that a hero is measured by sacrifice and character rather than strength or fame.",
+        "facts": ["Hercules becomes famous for fighting monsters.", "Zeus tells him fame is not the same as being a true hero.", "He becomes a god again only when he risks his life for Meg.", "Phil trains him in fighting but not in what makes a hero."],
+        "misconceptions": ["The strongest person is automatically the hero.", "Being admired by everyone proves you are good."] },
+      { "key": "meg", "title": "Decide whether Meg is a villain, a victim or a hero", "description": "Argues how to judge Meg, who works for Hades against Hercules but ends up saving him, and what earns her a happy ending.",
+        "concept": "redemption", "definition": "Making up for past wrongs through later choices.",
+        "facts": ["Meg sold her soul to Hades and works for him.", "She helps Hades find Hercules's weakness.", "She is badly hurt pushing Hercules out of danger.", "She sold her soul to save a man who then left her for someone else."],
+        "misconceptions": ["Anyone who helps the villain is simply evil.", "Meg has no choices of her own in the story."] },
+      { "key": "choosing-earth", "title": "Weigh whether Hercules was right to give up godhood", "description": "Judges whether staying on Earth with Meg instead of living on Olympus was the right choice, and what he gained and lost.",
+        "concept": "belonging", "definition": "Feeling at home with the people you love rather than the place you were born to.",
+        "facts": ["Hercules spent the film trying to get back to Olympus.", "Zeus offers him a place among the gods at the end.", "Meg is mortal and cannot join him on Olympus.", "Hercules chooses to stay on Earth with her."],
+        "misconceptions": ["Getting what you always wanted is always the right choice.", "Hercules gives up being a hero when he gives up Olympus."] }
+    ],
+    "translations": {
+      "ko": { "title": "헤라클레스: 명성, 영웅다움, 그리고 지상을 택하기", "description": "제우스의 힘센 아들이 올림포스로 돌아가는 길을 스스로 얻어 내려 하는 디즈니의 『헤라클레스』(1997)를 다룹니다. 명성이 헤라클레스를 영웅으로 만들었는지, 메그가 악당인지 희생자인지 영웅인지, 그리고 신의 자리를 포기한 것이 옳았는지 판단합니다.",
+        "objectives": { "fame-vs-heroism": "명성이 헤라클레스를 영웅으로 만들었는지 판단하기", "meg": "메그가 악당인지 희생자인지 영웅인지 결정하기", "choosing-earth": "헤라클레스가 신의 자리를 포기한 것이 옳았는지 따져 보기" } },
+      "es": { "title": "Hércules: fama, heroísmo y elegir la Tierra", "description": "Hércules (1997) de Disney, donde el fuerte hijo de Zeus intenta ganarse el regreso al Olimpo. Usted juzgará si la fama hizo de Hércules un héroe, decidirá si Meg es villana, víctima o heroína y sopesará si hizo bien en renunciar a ser dios.",
+        "objectives": { "fame-vs-heroism": "Juzgar si la fama hizo de Hércules un héroe", "meg": "Decidir si Meg es villana, víctima o heroína", "choosing-earth": "Sopesar si Hércules hizo bien en renunciar a ser dios" } }
+    }
+  },
+  {
+    "title": "Mulan: Why She Went, Shang's Choice and Honor",
+    "description": "Disney's Mulan (1998), where a young woman disguises herself as a man to take her father's place in the army. You'll decide whether Mulan went for her father or for herself, judge Shang's choice to spare and abandon her, and weigh what the film means by honor.",
+    "category": "movies",
+    "subject": "Film",
+    "topic": "Disney animation",
+    "passage": [
+      "Disney's Mulan (1998) is based on the Chinese Ballad of Mulan, a poem more than a thousand years old about a young woman who takes her aging father's place in the army and serves for years without her comrades learning she is a woman.",
+      "In the film, the Huns, led by Shan Yu, invade China, and the Emperor orders one man from every family to join the army. Mulan's father Fa Zhou is old and walks with a limp. Mulan, who has just failed a meeting with the matchmaker meant to show she would make a good bride, cuts her hair, takes his armor and sword, and leaves in secret disguised as a young man called Ping.",
+      "Her family's ancestors send a small dragon, Mushu, to bring her home, but he decides to help her instead. In training under Captain Li Shang she struggles at first, then outdoes everyone. In battle she fires a rocket that causes an avalanche and buries most of the Hun army, and she saves Shang's life.",
+      "When she is wounded, the army learns she is a woman. The penalty is death, but Shang spares her because she saved his life, and the army leaves her behind on the mountain. Mulan sees that Shan Yu survived, rides to the Imperial City to warn them, and, when no one listens, leads her friends in rescuing the Emperor and defeating Shan Yu.",
+      "The Emperor bows to her and offers her a place on his council; she politely declines and goes home. She gives her father Shan Yu's sword and the Emperor's crest, and he tells her the greatest gift and honor is having her as his daughter."
+    ],
+    "objectives": [
+      { "key": "why-she-went", "title": "Decide whether Mulan went for her father or for herself", "description": "Defends a view on whether Mulan joined the army mainly to protect her father, to prove something about herself, or both.",
+        "concept": "motive", "definition": "The real reason a person acts, which can be more than one reason at once.",
+        "facts": ["Mulan's father is old and injured but ordered to serve.", "Just before, Mulan failed the matchmaker's test and felt she had shamed her family.", "She leaves in secret without telling her family.", "Later she admits she may have done it to prove she could do things right."],
+        "misconceptions": ["A selfless act cannot also be about yourself.", "Mulan went only for adventure."] },
+      { "key": "shangs-choice", "title": "Judge Shang's choice to spare and abandon Mulan", "description": "Argues whether Shang did right by sparing Mulan's life but leaving her behind, and what he owed her and the law.",
+        "concept": "law-and-mercy", "definition": "The pull between following the rules exactly and showing mercy to a person.",
+        "facts": ["The penalty for a woman in the army is death.", "Mulan had saved Shang's life in battle.", "Shang spares her life but leaves her on the mountain.", "Later he stands with her in the Imperial City."],
+        "misconceptions": ["Shang had to choose between killing her and fully forgiving her.", "Following the law is always the same as doing right."] },
+      { "key": "meaning-of-honor", "title": "Weigh what the film means by honor", "description": "Judges whether the film shows honor as following tradition, as doing what is right even when it breaks tradition, or something else, using how the story ends.",
+        "concept": "honor", "definition": "Being worthy of respect, whether by meeting others' expectations or by living by your own principles.",
+        "facts": ["Mulan's family expects her to bring honor by marrying well.", "She breaks the law and custom by joining the army.", "The Emperor bows to her after she saves China.", "Her father says having her as a daughter is the greatest honor."],
+        "misconceptions": ["Honor only means obeying the rules.", "The ending shows Mulan gave up on honor by going home."] }
+    ],
+    "translations": {
+      "ko": { "title": "뮬란: 떠난 이유, 샹의 선택, 그리고 명예", "description": "젊은 여인이 남장을 하고 아버지 대신 군대에 가는 디즈니의 『뮬란』(1998)을 다룹니다. 뮬란이 아버지를 위해 갔는지 자신을 위해 갔는지, 그녀를 살려 주되 버려두고 간 샹의 선택이 옳았는지, 그리고 영화가 말하는 명예가 무엇인지 판단합니다.",
+        "objectives": { "why-she-went": "뮬란이 아버지를 위해 갔는지 자신을 위해 갔는지 결정하기", "shangs-choice": "뮬란을 살려 주되 버려둔 샹의 선택 판단하기", "meaning-of-honor": "영화가 말하는 명예의 의미 따져 보기" } },
+      "es": { "title": "Mulán: por qué fue, la decisión de Shang y el honor", "description": "Mulán (1998) de Disney, donde una joven se disfraza de hombre para ocupar el lugar de su padre en el ejército. Usted decidirá si Mulán fue por su padre o por sí misma, juzgará la decisión de Shang de perdonarla y abandonarla y sopesará qué entiende la película por honor.",
+        "objectives": { "why-she-went": "Decidir si Mulán fue por su padre o por sí misma", "shangs-choice": "Juzgar la decisión de Shang de perdonar y abandonar a Mulán", "meaning-of-honor": "Sopesar qué entiende la película por honor" } }
+    }
+  },
+  {
+    "title": "Tarzan: Family, Betrayal and Where He Belongs",
+    "description": "Disney's Tarzan (1999), where a boy raised by gorillas meets humans for the first time. You'll judge whether Kerchak was right to distrust Tarzan, decide whether Tarzan betrayed his family by bringing the humans to them, and argue where he truly belongs.",
+    "category": "movies",
+    "subject": "Film",
+    "topic": "Disney animation",
+    "passage": [
+      "Disney's Tarzan (1999) is based on Edgar Rice Burroughs's 1912 novel Tarzan of the Apes. Its songs were written and performed by Phil Collins, and its jungle scenes used new techniques that let the camera swoop through painted 3D backgrounds.",
+      "A baby boy survives a shipwreck off the coast of Africa, but his parents are killed by a leopard. Kala, a gorilla who has lost her own baby, adopts him and names him Tarzan. Kerchak, the leader of the gorilla family, never accepts him as his son. Tarzan grows up trying hard to prove he belongs, and as a young man he kills the leopard.",
+      "An English expedition arrives: Professor Porter, his daughter Jane, and Clayton, a hunter they hired as a guide. Tarzan saves Jane from baboons, and through her he learns about the human world and discovers he is human too. Clayton, pretending to help, wants Tarzan to lead him to the gorillas.",
+      "When Jane is about to leave, Tarzan lures Kerchak away and brings the humans to meet the gorilla family. Kerchak returns and attacks Clayton, and Tarzan holds him back, which Kerchak sees as betrayal. Kala then shows Tarzan where he came from and tells him to choose for himself.",
+      "Tarzan leaves with the humans, but Clayton reveals his plan to capture the gorillas and sell them. Tarzan escapes, comes back, and fights Clayton, who shoots Kerchak and then dies tangled in the vines. The dying Kerchak finally accepts Tarzan as his son and leaves him to lead the family. Jane and her father stay in the jungle with him."
+    ],
+    "objectives": [
+      { "key": "kerchak", "title": "Judge whether Kerchak was right to distrust Tarzan", "description": "Defends a view on whether Kerchak's refusal to accept Tarzan was cruel prejudice, sensible caution as a leader, or both.",
+        "concept": "protecting-the-group", "definition": "A leader's duty to keep the group safe, and how that can turn into fear of outsiders.",
+        "facts": ["Kerchak never fully accepts Tarzan while he grows up.", "Tarzan does bring humans to the family.", "A human, Clayton, does try to capture the gorillas.", "Kerchak accepts Tarzan as his son only as he dies."],
+        "misconceptions": ["Kerchak was simply mean.", "Because humans turned out dangerous, Kerchak was right about everything."] },
+      { "key": "betrayal", "title": "Decide whether Tarzan betrayed his family", "description": "Argues whether bringing the humans to the gorillas was a betrayal, an innocent mistake, or something he had every right to do.",
+        "concept": "loyalty", "definition": "Staying faithful to the people you belong to, and what counts as breaking that.",
+        "facts": ["Tarzan lures Kerchak away so the humans can meet the gorillas.", "He holds Kerchak back when Kerchak attacks Clayton.", "He did not know Clayton planned to capture them.", "He returns to save the gorillas when Clayton's plan is revealed."],
+        "misconceptions": ["If you meant well, you cannot have done wrong.", "Wanting to know other people is itself disloyal."] },
+      { "key": "where-he-belongs", "title": "Argue where Tarzan truly belongs", "description": "Judges whether Tarzan belongs with the humans or the gorillas, and whether family is about birth, upbringing, or choice.",
+        "concept": "family-and-identity", "definition": "What makes someone part of a family or a people: blood, how they were raised, or whom they choose.",
+        "facts": ["Tarzan was born human and raised by Kala.", "Kala tells him to choose for himself.", "He first leaves with the humans, then returns.", "He stays in the jungle, and Jane chooses to stay with him."],
+        "misconceptions": ["You belong only where you were born.", "Choosing one family means rejecting the other completely."] }
+    ],
+    "translations": {
+      "ko": { "title": "타잔: 가족, 배신, 그리고 그가 속한 곳", "description": "고릴라에게 길러진 소년이 처음으로 인간을 만나는 디즈니의 『타잔』(1999)을 다룹니다. 커책이 타잔을 믿지 않은 것이 옳았는지, 타잔이 인간들을 데려온 것이 가족에 대한 배신이었는지, 그리고 그가 진정 속한 곳이 어디인지 논증합니다.",
+        "objectives": { "kerchak": "커책이 타잔을 믿지 않은 것이 옳았는지 판단하기", "betrayal": "타잔이 가족을 배신했는지 결정하기", "where-he-belongs": "타잔이 진정 속한 곳이 어디인지 논증하기" } },
+      "es": { "title": "Tarzán: familia, traición y adónde pertenece", "description": "Tarzán (1999) de Disney, donde un niño criado por gorilas conoce a los humanos por primera vez. Usted juzgará si Kerchak hizo bien en desconfiar de Tarzán, decidirá si Tarzán traicionó a su familia al llevarles a los humanos y argumentará adónde pertenece de verdad.",
+        "objectives": { "kerchak": "Juzgar si Kerchak hizo bien en desconfiar de Tarzán", "betrayal": "Decidir si Tarzán traicionó a su familia", "where-he-belongs": "Argumentar adónde pertenece Tarzán de verdad" } }
+    }
+  },
+  {
+    "title": "Toy Story: Jealousy, Sid and Being a Toy",
+    "description": "Pixar and Disney's Toy Story (1995), where a cowboy doll's place as favorite is threatened by a new space ranger. You'll judge whether Woody is to blame for Buzz's fall, decide whether Sid is a villain or just a kid, and weigh whether learning he is a toy is a loss or a gift for Buzz.",
+    "category": "movies",
+    "subject": "Film",
+    "topic": "Pixar animation",
+    "passage": [
+      "Toy Story (1995), made by Pixar and released by Disney, was the first feature film made entirely with computer animation. Its world rests on one idea: toys are alive when people are not looking, and what they want most is to be played with and loved by their kid.",
+      "Woody, a pull-string cowboy doll, is the leader of the toys and the favorite of a boy named Andy. On Andy's birthday he gets Buzz Lightyear, a space ranger action figure who does not realize he is a toy and believes he is on a real mission. The other toys admire Buzz, and Andy starts to prefer him.",
+      "Jealous, Woody tries to knock Buzz behind a desk so Andy will pick Woody for a trip, but Buzz falls out the window instead. The other toys believe Woody did it on purpose. Woody and Buzz end up lost and then captured by Sid, the boy next door, who blows up and takes apart toys for fun.",
+      "In Sid's house Buzz sees a television commercial for Buzz Lightyear toys and realizes he is just a toy. He tries to fly anyway, falls and breaks his arm, and sinks into despair. Woody tells him that being loved by a kid like Andy matters more than being a space ranger.",
+      "With help from Sid's rebuilt toys, Woody scares Sid by revealing that toys are alive, and he and Buzz escape. They chase Andy's moving van and, with the help of a rocket, land back with Andy, now friends."
+    ],
+    "objectives": [
+      { "key": "woodys-blame", "title": "Judge whether Woody is to blame for Buzz's fall", "description": "Defends a view on how much Woody is responsible for Buzz falling out the window, given that he meant to hide Buzz but not to hurt him.",
+        "concept": "intent-and-responsibility", "definition": "Whether you are responsible for harm you did not mean to cause but did cause through a wrong choice.",
+        "facts": ["Woody is jealous that Andy prefers Buzz.", "He tries to knock Buzz behind the desk, not out the window.", "Buzz falls out the window by accident.", "Woody then works to bring Buzz back home."],
+        "misconceptions": ["If it was an accident, Woody did nothing wrong.", "Woody meant to get rid of Buzz forever."] },
+      { "key": "sid", "title": "Decide whether Sid is a villain or just a kid", "description": "Argues whether Sid is truly a villain or just a destructive kid who does not know his toys are alive, and whether the toys were right to scare him.",
+        "concept": "point-of-view", "definition": "How the same person can look very different depending on whose side of the story you see.",
+        "facts": ["Sid takes apart and blows up toys for fun.", "He also builds odd new toys out of the parts.", "He does not know toys are alive.", "Woody and the toys terrify him to stop him."],
+        "misconceptions": ["Anyone who breaks toys must be evil.", "Sid's toys are monsters because they look strange."] },
+      { "key": "being-a-toy", "title": "Weigh whether learning he is a toy is a loss or a gift for Buzz", "description": "Judges whether Buzz's discovery that he is only a toy is a tragedy, a kind of freedom, or both, and what replaces his old belief.",
+        "concept": "purpose", "definition": "What gives a life meaning, and whether it can be found again after a belief is shattered.",
+        "facts": ["Buzz believes he is a real space ranger.", "A commercial shows him he is a mass-produced toy.", "He falls trying to fly and gives up for a while.", "Woody convinces him that being loved by Andy matters."],
+        "misconceptions": ["Finding out the truth can only make you unhappy.", "Buzz was simply stupid not to know he was a toy."] }
+    ],
+    "translations": {
+      "ko": { "title": "토이 스토리: 질투, 시드, 그리고 장난감이라는 것", "description": "카우보이 인형이 새로 온 우주 전사 때문에 가장 아끼는 장난감 자리를 위협받는 픽사와 디즈니의 『토이 스토리』(1995)를 다룹니다. 버즈가 떨어진 것이 우디의 책임인지, 시드가 악당인지 그냥 아이인지, 그리고 자신이 장난감임을 알게 된 것이 버즈에게 상실인지 선물인지 판단합니다.",
+        "objectives": { "woodys-blame": "버즈가 떨어진 것이 우디의 책임인지 판단하기", "sid": "시드가 악당인지 그냥 아이인지 결정하기", "being-a-toy": "장난감임을 알게 된 것이 버즈에게 상실인지 선물인지 따져 보기" } },
+      "es": { "title": "Toy Story: celos, Sid y ser un juguete", "description": "Toy Story (1995) de Pixar y Disney, donde un muñeco vaquero ve amenazado su lugar de favorito por un nuevo guardián espacial. Usted juzgará si Woody tiene la culpa de la caída de Buzz, decidirá si Sid es un villano o solo un niño y sopesará si descubrir que es un juguete es una pérdida o un regalo para Buzz.",
+        "objectives": { "woodys-blame": "Juzgar si Woody tiene la culpa de la caída de Buzz", "sid": "Decidir si Sid es un villano o solo un niño", "being-a-toy": "Sopesar si descubrir que es un juguete es una pérdida o un regalo para Buzz" } }
+    }
+  },
+  {
+    "title": "A Bug's Life: Flik's Lie and What Beat the Grasshoppers",
+    "description": "Pixar and Disney's A Bug's Life (1998), where a clumsy inventor ant hires circus bugs he thinks are warriors. You'll judge whether Flik is a hero or a troublemaker, decide whether his lie to the colony was forgivable, and argue what really defeated Hopper.",
+    "category": "movies",
+    "subject": "Film",
+    "topic": "Pixar animation",
+    "passage": [
+      "A Bug's Life (1998) was Pixar's second feature, released by Disney. It plays on Aesop's fable of the ant and the grasshopper, and its plot, in which a village hires defenders against bandits, recalls Akira Kurosawa's film Seven Samurai.",
+      "On Ant Island, every year the ants must gather food as an offering for a gang of grasshoppers led by Hopper. Flik is an inventive but clumsy ant whose gadgets keep causing trouble. While testing one, he knocks the whole offering into the water. Hopper is furious and demands twice as much food by the end of the season.",
+      "Flik volunteers to go find bigger bugs to fight the grasshoppers, partly to get him out of the way. In the city he meets a troupe of circus bugs who have just been fired, and each side mistakes the other: Flik thinks they are warriors, and they think he wants to hire them as performers. He brings them home, and the colony celebrates.",
+      "When the mix-up comes out, Flik keeps it from the colony and the circus bugs play along. He comes up with a plan to scare off the grasshoppers with a fake bird, since birds eat grasshoppers. When the truth comes out, Princess Atta and the colony send Flik away in disgrace.",
+      "Hopper returns and takes over the island. Flik comes back, the fake bird plan nearly works, and when it fails Flik stands up to Hopper and tells the ants they outnumber the grasshoppers. The ants rise up together, and Hopper is carried off by a real bird."
+    ],
+    "objectives": [
+      { "key": "hero-or-troublemaker", "title": "Judge whether Flik is a hero or a troublemaker", "description": "Defends a view on whether Flik is a hero, a troublemaker, or both, given that his own mistake caused the colony's danger in the first place.",
+        "concept": "innovation-and-risk", "definition": "The question of whether people who try new things deserve credit when their failures also cause harm.",
+        "facts": ["Flik's invention knocks the offering into the water.", "Hopper then doubles his demand.", "Flik volunteers to find help against the grasshoppers.", "His fake bird plan nearly drives Hopper off."],
+        "misconceptions": ["Someone who causes a problem can never be the hero.", "Good intentions cancel out the damage Flik caused."] },
+      { "key": "flik-lie", "title": "Decide whether Flik's lie to the colony was forgivable", "description": "Argues whether hiding the truth about the circus bugs was a forgivable mistake, a real betrayal, or a necessary step, and whether the colony was right to exile him.",
+        "concept": "honesty-and-trust", "definition": "How keeping a truth from people who rely on you affects their trust.",
+        "facts": ["Flik learns the circus bugs are not warriors.", "He keeps it from the colony and the circus bugs play along.", "The colony exiles him when the truth comes out.", "Dot, a young ant, brings him back to help."],
+        "misconceptions": ["A lie is fine if it was going to work out.", "Once someone lies, they can never be trusted again."] },
+      { "key": "what-beat-hopper", "title": "Argue what really defeated Hopper", "description": "Judges whether Hopper was beaten by Flik's cleverness, by the ants finally standing together, or by luck, and what the film wants us to learn.",
+        "concept": "collective-action", "definition": "The power a group gains when its members act together instead of alone.",
+        "facts": ["Hopper fears that the ants will realize they outnumber the grasshoppers.", "The fake bird fails when its trick is discovered.", "Flik stands up to Hopper in front of the colony.", "A real bird finally carries Hopper away."],
+        "misconceptions": ["One brave individual won the battle alone.", "The ending is just luck and has no lesson."] }
+    ],
+    "translations": {
+      "ko": { "title": "벅스 라이프: 플릭의 거짓말과 메뚜기를 물리친 것", "description": "서툰 발명가 개미가 전사인 줄 알고 서커스 곤충들을 데려오는 픽사와 디즈니의 『벅스 라이프』(1998)를 다룹니다. 플릭이 영웅인지 말썽꾼인지, 개미 군락에 한 거짓말이 용서받을 만했는지, 그리고 무엇이 정말로 호퍼를 물리쳤는지 논증합니다.",
+        "objectives": { "hero-or-troublemaker": "플릭이 영웅인지 말썽꾼인지 판단하기", "flik-lie": "플릭의 거짓말이 용서받을 만했는지 결정하기", "what-beat-hopper": "무엇이 정말로 호퍼를 물리쳤는지 논증하기" } },
+      "es": { "title": "Bichos: la mentira de Flik y lo que venció a los saltamontes", "description": "Bichos (1998) de Pixar y Disney, donde una hormiga inventora y torpe contrata a unos insectos de circo creyendo que son guerreros. Usted juzgará si Flik es un héroe o un alborotador, decidirá si su mentira a la colonia fue perdonable y argumentará qué venció realmente a Hopper.",
+        "objectives": { "hero-or-troublemaker": "Juzgar si Flik es un héroe o un alborotador", "flik-lie": "Decidir si la mentira de Flik a la colonia fue perdonable", "what-beat-hopper": "Argumentar qué venció realmente a Hopper" } }
+    }
+  },
+  {
+    "title": "Toy Story 2: Forever, Andy and the Prospector",
+    "description": "Pixar and Disney's Toy Story 2 (1999), where Woody learns he is a valuable collectible and must choose between a museum and his kid. You'll judge whether Woody was wrong to consider the museum, decide whether the Prospector has a point, and weigh whether love is worth it if it cannot last.",
+    "category": "movies",
+    "subject": "Film",
+    "topic": "Pixar animation",
+    "passage": [
+      "Toy Story 2 (1999), made by Pixar and released by Disney, was first planned as a direct-to-video sequel before being made for theaters. It continues the story of Woody, Buzz and Andy's other toys.",
+      "Woody's arm is torn, and Andy leaves him behind when he goes to cowboy camp. While rescuing another toy from a yard sale, Woody is stolen by Al, a greedy toy store owner. Woody learns he was the star of an old television show, Woody's Roundup, and that he is a rare collectible.",
+      "At Al's apartment Woody meets the rest of the Roundup set: Jessie the cowgirl, Bullseye the horse, and Stinky Pete the Prospector, still in his box. Al plans to sell them all to a toy museum in Japan, but only as a complete set. Jessie tells Woody how her owner, a girl named Emily, loved her and then outgrew her and gave her away.",
+      "Afraid that Andy will one day outgrow him too, Woody decides to go to the museum, where he will be admired forever but never played with. Buzz and the other toys arrive to rescue him, and he refuses at first. Then he changes his mind and invites the Roundup gang to come home with him. The Prospector, who has never been loved by a child, blocks him.",
+      "Buzz and the toys chase Al to the airport, Woody saves Jessie from the plane, and the Prospector ends up in a little girl's backpack. Woody brings Jessie and Bullseye home to Andy, accepting that Andy will grow up but deciding the time together is worth it."
+    ],
+    "objectives": [
+      { "key": "museum-or-andy", "title": "Judge whether Woody was wrong to consider the museum", "description": "Defends a view on whether Woody's choice to go to the museum, before he changed his mind, was selfish, understandable, or wise.",
+        "concept": "security-and-love", "definition": "The pull between something safe that lasts forever and something loving that will end.",
+        "facts": ["Woody's arm was torn and Andy left him behind.", "The museum would keep him safe and admired forever.", "Jessie tells him how Emily outgrew her.", "He refuses Buzz at first, then decides to go home."],
+        "misconceptions": ["Woody never really considered leaving.", "Wanting to be safe is always selfish."] },
+      { "key": "prospector", "title": "Decide whether the Prospector has a point", "description": "Argues whether the Prospector's view that toys are better off preserved forever than loved and abandoned has any truth to it, even though he acts as a villain.",
+        "concept": "bitterness", "definition": "Anger that grows from being left out or hurt for a long time.",
+        "facts": ["The Prospector sat on a store shelf and was never played with.", "He says children always grow up and abandon their toys.", "He traps Woody to keep the set together for the museum.", "He ends up in a little girl's backpack."],
+        "misconceptions": ["The Prospector is wrong about everything.", "Because he has a point, his actions are justified."] },
+      { "key": "love-that-ends", "title": "Weigh whether love is worth it if it cannot last", "description": "Judges whether Woody is right that being loved by Andy for a while is better than being kept forever, and what Jessie's story adds.",
+        "concept": "impermanence", "definition": "The idea that good things end, and the question of whether that makes them less worth having.",
+        "facts": ["Jessie was loved by Emily and then given away.", "Woody knows Andy will grow up someday.", "He chooses to go home anyway.", "Jessie comes with him and gets a new kid to love her."],
+        "misconceptions": ["If something will end, it was not worth it.", "Andy will never grow up, so Woody has nothing to fear."] }
+    ],
+    "translations": {
+      "ko": { "title": "토이 스토리 2: 영원, 앤디, 그리고 광부 피트", "description": "우디가 자신이 값비싼 수집품임을 알고 박물관과 자기 아이 사이에서 선택해야 하는 픽사와 디즈니의 『토이 스토리 2』(1999)를 다룹니다. 우디가 박물관을 고려한 것이 잘못이었는지, 광부 피트의 말에 일리가 있는지, 그리고 오래가지 못할 사랑도 가치가 있는지 판단합니다.",
+        "objectives": { "museum-or-andy": "우디가 박물관을 고려한 것이 잘못이었는지 판단하기", "prospector": "광부 피트의 말에 일리가 있는지 결정하기", "love-that-ends": "오래가지 못할 사랑도 가치가 있는지 따져 보기" } },
+      "es": { "title": "Toy Story 2: para siempre, Andy y el Minero", "description": "Toy Story 2 (1999) de Pixar y Disney, donde Woody descubre que es un valioso objeto de colección y debe elegir entre un museo y su niño. Usted juzgará si Woody hizo mal en considerar el museo, decidirá si el Minero tiene algo de razón y sopesará si vale la pena un amor que no puede durar.",
+        "objectives": { "museum-or-andy": "Juzgar si Woody hizo mal en considerar el museo", "prospector": "Decidir si el Minero tiene algo de razón", "love-that-ends": "Sopesar si vale la pena un amor que no puede durar" } }
+    }
+  }
+]
