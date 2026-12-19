@@ -202,7 +202,8 @@ public sealed class LtiUserProvisioner(GadflyDbContext db, IUserAdminService use
 /// </summary>
 public static class LtiSignIn
 {
-    public static async Task SignInAsync(HttpContext http, GadflyDbContext db, Guid userId, Guid organizationId, TimeProvider clock, CancellationToken ct)
+    public static async Task SignInAsync(HttpContext http, GadflyDbContext db, Guid userId, Guid organizationId, TimeProvider clock, CancellationToken ct,
+        string amr = "lti")
     {
         var user = await db.AuthUsers.AsNoTracking().FirstOrDefaultAsync(u => u.Id == userId && u.IsActive, ct)
             ?? throw new InvalidOperationException("The account no longer exists or is turned off.");
@@ -213,7 +214,7 @@ public static class LtiSignIn
             new(ClaimTypes.Name, user.UserName),
             new(ClaimTypes.Role, user.Role),
             new(MaClaims.SecurityStamp, user.SecurityStamp),
-            new(MaClaims.Amr, "lti"),
+            new(MaClaims.Amr, amr),
         };
         var identity = new ClaimsIdentity(claims, MaSchemes.Cookie);
         foreach (var augmentor in http.RequestServices.GetServices<IMaClaimsAugmentor>())

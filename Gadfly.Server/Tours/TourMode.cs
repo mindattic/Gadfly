@@ -17,6 +17,10 @@ public sealed class TourSettings
     public bool Enabled { get; init; }
     /// <summary>The harmless public topic the tour exam is about.</summary>
     public string Topic { get; init; } = "Photosynthesis";
+    /// <summary>The source notes the tour exam is built from, a file under <c>Demo/Material</c>.</summary>
+    public string Material { get; init; } = "photosynthesis.md";
+    /// <summary>The tour's own throwaway database on the same server (GAD-T1129): recreated on every start, so its name must say "tour".</summary>
+    public string Database { get; init; } = "GadflyTour";
     /// <summary>Who the simulated examinee is, in a sentence: the system prompt of every answer.</summary>
     public string Persona { get; init; } =
         "You are a curious high-school student sitting an oral exam. You know the basics well, are hazy on some details, "
@@ -26,10 +30,24 @@ public sealed class TourSettings
     /// <summary>The longest answer the examinee may give, in tokens: keeps each call cheap.</summary>
     public int MaxAnswerTokens { get; init; } = 220;
 
-    /// <summary><c>--tour</c> on the command line switches the tour on, as <c>Gadfly:Tour=true</c> would.</summary>
+    /// <summary><c>--tour</c> on the command line switches the tour on, as <c>Gadfly:Tour=true</c> would.
+    /// In tour mode the connection string is pointed at the tour's own database, so nothing the tour does reaches real data.</summary>
     public static void Apply(IConfigurationManager config, string[] args)
     {
         if (args.Contains(Argument, StringComparer.OrdinalIgnoreCase)) config[Section] = "true";
+        var settings = From(config);
+        if (settings.Enabled)
+            config["ConnectionStrings:" + Data.GadflyDatabase.ConnectionStringName] = TourConnectionString(Data.GadflyDatabase.Resolve(config), settings.Database);
+    }
+
+    /// <summary>The real connection string with its database swapped for the tour's; refused unless the tour's name says "tour" and differs.</summary>
+    public static string TourConnectionString(string connectionString, string database)
+    {
+        var builder = new Microsoft.Data.SqlClient.SqlConnectionStringBuilder(connectionString);
+        if (!database.Contains("tour", StringComparison.OrdinalIgnoreCase) || string.Equals(builder.InitialCatalog, database, StringComparison.OrdinalIgnoreCase))
+            throw new InvalidOperationException($"{Section}:Database must name a database of its own with \"tour\" in its name (got \"{database}\").");
+        builder.InitialCatalog = database;
+        return builder.ConnectionString;
     }
 
     /// <summary><c>Gadfly:Tour</c> is either <c>true</c> or a section with <c>Enabled</c> and the settings above.</summary>
@@ -42,6 +60,8 @@ public sealed class TourSettings
         {
             Enabled = on,
             Topic = section["Topic"] is { Length: > 0 } topic ? topic : defaults.Topic,
+            Material = section["Material"] is { Length: > 0 } material ? material : defaults.Material,
+            Database = section["Database"] is { Length: > 0 } database ? database : defaults.Database,
             Persona = section["Persona"] is { Length: > 0 } persona ? persona : defaults.Persona,
             MaxTurns = Math.Clamp(section.GetValue("MaxTurns", defaults.MaxTurns), 1, 30),
             CharsPerSecond = Math.Clamp(section.GetValue("CharsPerSecond", defaults.CharsPerSecond), 2, 200),

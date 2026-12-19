@@ -257,7 +257,7 @@ public static class DemoSeeder
         }
     }
 
-    private static async Task<bool> WaitForJobAsync(IServiceScopeFactory scopes, Guid jobId, ILogger log, CancellationToken ct)
+    internal static async Task<bool> WaitForJobAsync(IServiceScopeFactory scopes, Guid jobId, ILogger log, CancellationToken ct)
     {
         var until = DateTimeOffset.UtcNow.AddMinutes(20);
         while (DateTimeOffset.UtcNow < until)

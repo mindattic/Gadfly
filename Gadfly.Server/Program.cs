@@ -30,13 +30,16 @@ using MindAttic.Vault.Configuration;
 
 // Gadfly.Server — the hosted Socratic platform and the Gadfly Exams web app (docs/SOCRATIC_PLATFORM.md).
 var builder = WebApplication.CreateBuilder(args);
+// The recorded tour (GAD-T1128): --tour switches Gadfly:Tour on and points the connection string at the tour's own database (GAD-T1129).
+Gadfly.Server.Tours.TourSettings.Apply(builder.Configuration, args);
+var tour = Gadfly.Server.Tours.TourSettings.From(builder.Configuration);
 // The services the grading worker shares (GadflyServices, GAD-T700). Gadfly:Jobs:RunInWeb=false leaves the job queue and its
 // sweepers to Gadfly.Worker, its own process beside the site, and this process only enqueues (docs/DEPLOY.md "The worker").
 builder.AddGadflyServices(runBackgroundWork: builder.Configuration.GetValue(GadflyServices.RunJobsInWebSetting, true));
-// The recorded tour's simulated examinee (GAD-T1128): --tour switches Gadfly:Tour on.
-Gadfly.Server.Tours.TourSettings.Apply(builder.Configuration, args);
-builder.Services.AddSingleton(Gadfly.Server.Tours.TourSettings.From(builder.Configuration));
+// The recorded tour's simulated examinee (GAD-T1128) and what its seeding made (GAD-T1129).
+builder.Services.AddSingleton(tour);
 builder.Services.AddSingleton<Gadfly.Server.Tours.TourExaminee>();
+builder.Services.AddSingleton<Gadfly.Server.Tours.TourState>();
 
 // A circuit pins its tenant when it opens and never falls back to the (often absent) HttpContext (GAD-T73).
 builder.Services.TryAddEnumerable(ServiceDescriptor.Scoped<Microsoft.AspNetCore.Components.Server.Circuits.CircuitHandler, TenantCircuitHandler>());
@@ -81,7 +84,9 @@ var app = builder.Build();
 using (var scope = app.Services.GetRequiredService<IServiceScopeFactory>().CreateSystemScope())
 {
     var sp = scope.ServiceProvider;
-    if (app.Environment.IsDevelopment() || args.Contains("--migrate"))
+    if (tour.Enabled)
+        await Gadfly.Server.Tours.TourSeeder.ResetDatabaseAsync(sp.GetRequiredService<GadflyDbContext>(), tour, app.Logger);
+    else if (app.Environment.IsDevelopment() || args.Contains("--migrate"))
         await sp.GetRequiredService<GadflyDbContext>().Database.MigrateAsync();
     // The first database touch of a cold start: a serverless Azure SQL database that auto-paused takes up to a
     // minute to resume and resets or drops the first logins (SqlException 35 on Linux), which EF's short
@@ -99,6 +104,8 @@ using (var scope = app.Services.GetRequiredService<IServiceScopeFactory>().Creat
 }
 
 _ = app.Services.GetRequiredService<IPanelInfo>();   // decide live/mock at startup (GAD-T100)
+// The tour's throwaway organization, student and open exam (GAD-T1129), in the tour's own database.
+if (tour.Enabled) await Gadfly.Server.Tours.TourSeeder.RunAsync(app);
 // Demo institution for pilots and the tour (GAD-T103); --seed-demo must be the last argument.
 if (args.Contains(Gadfly.Server.Demo.DemoSeeder.SeedArgument)) await Gadfly.Server.Demo.DemoSeeder.RunAsync(app);
 // Pilot accounts: Erin's own organization (Erin owner, Ryan student), GAD-T226; one-shot with --then-exit.
@@ -182,6 +189,7 @@ app.MapVoiceExam();
 app.MapGrading();
 app.MapGradingActions();   // HTTP grading workflow for integrators and the demo tour (GAD-T105)
 app.MapExamAssignmentActions();   // HTTP accommodation grants for integrators and the demo tour (GAD-T858)
+if (tour.Enabled) Gadfly.Server.Tours.TourSeeder.MapTourEntry(app);   // /tour signs the tour student in and opens the exam (GAD-T1129)
 
 app.Run();
 
