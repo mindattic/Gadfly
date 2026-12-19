@@ -2,7 +2,7 @@
 # Gadfly
 
 <!-- mindattic:showcase -->
-**[&#9654; Watch the tour and see screenshots on mindattic.com](https://mindattic.com/projects/gadfly/)**
+[![Gadfly tour](https://mindattic.com/projects/gadfly/shots/gadfly-shot-00.jpg)](https://mindattic.com/projects/gadfly/)
 <!-- /mindattic:showcase -->
 
 Gadfly Exams: Socratic oral exams with a talking AI examiner that follows up on the student's own words. Conversational voice, exams in English and Korean, ESL-aware recognition and grading, evidence-based attention (no penalty for looking away to think), human-approved grades, WCAG 2.2 AA target.
