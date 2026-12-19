@@ -1,0 +1,334 @@
+// Everyday Life exams, set A (GAD-T1126): honesty, kindness and friendship. Format: see the CatalogExam records in Demo/CatalogSeeder.cs (GAD-T659).
+// No study needed: each passage sets out an everyday situation and the strongest considerations on each side, and every objective is a judgment the student must take and defend.
+[
+  {
+    "title": "White Lies: Praising a Friend's Bad Haircut",
+    "description": "Your friend loves a new haircut you think looks bad, and asks what you think. You'll decide whether a kind white lie is ever right, whether you can be honest and kind at once, and which circumstances change the answer.",
+    "category": "everyday-life",
+    "subject": "Ethics",
+    "topic": "Honesty and white lies",
+    "passage": [
+      "Your friend comes back from the salon with a haircut that, to you, looks bad. She is beaming and asks, \"Do you love it?\" The cut is done and cannot be undone until it grows out. You have about a second to answer.",
+      "Many people would say \"It looks great!\" without thinking. A small lie here seems to cost nothing and spares her feelings, and she may feel confident at a big event tomorrow. On this view, kindness matters more than accuracy about something so minor.",
+      "Others say even small lies have costs. If you always praise, your praise stops meaning anything, and she may later wonder whether you ever tell her the truth. She might go back for the same cut, or hear the truth from someone less gentle. And there is often a third path: saying something true and kind, such as \"You look really happy with it\", or praising what you do like.",
+      "Almost everyone thinks honesty and kindness both matter. The question is what to do when they seem to pull apart, and whether the answer changes if the problem can still be fixed, if she asks you directly, or if she is a stranger rather than a close friend."
+    ],
+    "objectives": [
+      { "key": "white-lie-right", "title": "Decide whether a white lie to spare a friend's feelings is ever right", "description": "Takes a position on whether the haircut lie is acceptable and gives the reason that decides it.",
+        "concept": "white-lies", "definition": "Whether a small, kindly meant falsehood can be the right thing to say.",
+        "facts": ["A white lie is told to spare feelings, not to gain anything for the person telling it.", "The haircut cannot be changed right away, so the truth may only hurt.", "Praise that is not meant can make all praise from that person harder to believe.", "A strong answer says when, if ever, a white lie is acceptable and gives a reason that would also hold in other cases."],
+        "misconceptions": ["A lie is harmless as long as the other person never finds out.", "Because the lie is small, there is nothing to weigh."] },
+      { "key": "kind-and-true", "title": "Judge whether you can be both honest and kind", "description": "Considers whether a true but gentle answer solves the problem or only dodges it.",
+        "concept": "tactful-honesty", "definition": "The difference between lying, telling the blunt truth, and choosing which true things to say.",
+        "facts": ["Saying \"You look happy with it\" is true but avoids judging the cut.", "Choosing what to emphasise is different from saying something false.", "A friend who asks directly \"Do you love it?\" may notice a dodge.", "A strong answer says whether a careful, true answer is honest or just a softer way of misleading."],
+        "misconceptions": ["The only choices are a flattering lie or brutal honesty.", "Anything that is not technically false is automatically honest."] },
+      { "key": "does-it-change", "title": "Judge which circumstances change the answer", "description": "Tests whether the view holds when the problem can be fixed, the person is a stranger, or more is at stake.",
+        "concept": "consistency-of-principle", "definition": "Whether a person applies the same standard of honesty across similar cases, and which differences really matter.",
+        "facts": ["If the problem can still be fixed, like an outfit before leaving the house, the truth may help.", "Closeness can make honesty more expected, or make kindness more important.", "Many people want the truth told to them but prefer to tell white lies to others.", "A strong answer names which difference matters and why."],
+        "misconceptions": ["Whatever feels kind in the moment is kind.", "A rule that works for haircuts must work the same way for every lie."] }
+    ],
+    "translations": {
+      "ko": { "title": "선의의 거짓말: 친구의 이상한 머리를 칭찬하기", "description": "친구가 새로 한 머리를 무척 마음에 들어 하며 어떠냐고 묻지만, 당신 눈에는 별로입니다. 친절한 선의의 거짓말이 옳을 때가 있는지, 정직하면서도 친절할 수 있는지, 어떤 상황에서 답이 달라지는지 판단합니다.",
+        "objectives": { "white-lie-right": "친구의 마음을 지키려는 선의의 거짓말이 옳을 때가 있는지 판단하기", "kind-and-true": "정직하면서 동시에 친절할 수 있는지 판단하기", "does-it-change": "어떤 상황에서 답이 달라지는지 판단하기" } },
+      "es": { "title": "Mentiras piadosas: elogiar el mal corte de pelo de una amiga", "description": "Su amiga está encantada con un corte de pelo que a usted le parece feo, y le pregunta qué opina. Usted decidirá si una mentira piadosa es correcta alguna vez, si se puede ser sincero y amable a la vez y qué circunstancias cambian la respuesta.",
+        "objectives": { "white-lie-right": "Decidir si una mentira piadosa para no herir a una amiga es correcta alguna vez", "kind-and-true": "Juzgar si se puede ser sincero y amable a la vez", "does-it-change": "Juzgar qué circunstancias cambian la respuesta" } }
+    }
+  },
+  {
+    "title": "Should You Tell a Friend Their Partner Is Cheating?",
+    "description": "You see your close friend's partner kissing someone else, a month before they move in together. You'll decide whether to tell, how sure you need to be first, and whether to go to the partner before your friend.",
+    "category": "everyday-life",
+    "subject": "Relationships",
+    "topic": "Loyalty and hard news",
+    "passage": [
+      "At a restaurant across town you see your close friend's partner of three years holding hands with and kissing someone else. They do not see you. Your friend has never mentioned any problems, and the couple plan to move in together next month.",
+      "Many people feel they must tell. A friend would want to know before making a big decision, and staying silent can feel like taking part in the lie. If your friend later learns that you knew, the friendship may suffer more than it would have from the news.",
+      "Others urge caution. You saw one moment, not the whole story: perhaps the couple have an arrangement, or perhaps it was not what it looked like. Bad news often lands on the messenger, and some people, when told, defend their partner and drop the friend. Some suggest speaking to the partner first and giving them the chance to tell.",
+      "Whatever you choose, there is also the question of how: what to say, how much to claim, and whether to describe only what you saw or say what you think it means."
+    ],
+    "objectives": [
+      { "key": "tell-or-not", "title": "Decide whether you should tell your friend", "description": "Takes a position and defends it against the strongest reason on the other side.",
+        "concept": "duty-to-tell", "definition": "Whether friendship creates a duty to share painful news that affects someone's choices.",
+        "facts": ["Your friend is about to make a big decision, moving in, without this information.", "Silence can feel like keeping a secret alongside the partner.", "Telling risks the friendship and causes pain even if it helps.", "A strong answer names what the friend is owed and weighs it against the risks."],
+        "misconceptions": ["It is none of your business, so there is nothing to decide.", "If telling might cost you the friendship, that settles it."] },
+      { "key": "how-sure", "title": "Judge how sure you need to be before saying anything", "description": "Weighs what one sighting shows against what it does not.",
+        "concept": "evidence-and-certainty", "definition": "How much certainty is needed before passing on something this serious, and how to say only what you know.",
+        "facts": ["You saw a single moment, not the whole relationship.", "There may be explanations you do not know, though some sights leave little doubt.", "Describing exactly what you saw is different from declaring \"your partner is cheating\".", "A strong answer matches what it would say to what was actually seen."],
+        "misconceptions": ["Either you are completely certain or you must say nothing.", "A strong gut feeling about what happened is the same as knowing."] },
+      { "key": "who-first", "title": "Judge whether to go to the partner first", "description": "Considers giving the partner a chance to come clean, and what that does to your friend's trust in you.",
+        "concept": "loyalty-and-fairness", "definition": "What you owe to each person involved: your friend, the partner, and yourself.",
+        "facts": ["Going to the partner gives them a chance to tell the truth themselves.", "It also gives them time to hide things or turn the story against you.", "Your closest loyalty is to your friend, not the partner.", "A strong answer explains whose interests the chosen route protects."],
+        "misconceptions": ["Being fair to the partner means treating them exactly as you would your friend.", "The choice that avoids an awkward conversation is probably the kind one."] }
+    ],
+    "translations": {
+      "ko": { "title": "친구의 연인이 바람을 피운다면 말해야 할까?", "description": "가까운 친구가 연인과 동거를 시작하기 한 달 전, 그 연인이 다른 사람과 입맞추는 모습을 봅니다. 친구에게 말할지, 그 전에 얼마나 확신해야 하는지, 친구보다 연인에게 먼저 말할지 판단합니다.",
+        "objectives": { "tell-or-not": "친구에게 말해야 하는지 판단하기", "how-sure": "무언가 말하기 전에 얼마나 확신해야 하는지 판단하기", "who-first": "연인에게 먼저 말할지 판단하기" } },
+      "es": { "title": "¿Debe decirle a un amigo que su pareja lo engaña?", "description": "Usted ve a la pareja de su mejor amiga besando a otra persona, un mes antes de que se vayan a vivir juntas. Usted decidirá si contárselo, qué tan seguro debe estar antes y si hablar primero con la pareja.",
+        "objectives": { "tell-or-not": "Decidir si debe contárselo a su amiga", "how-sure": "Juzgar qué tan seguro debe estar antes de decir algo", "who-first": "Juzgar si conviene hablar primero con la pareja" } }
+    }
+  },
+  {
+    "title": "Keeping a Promise That Has Become a Burden",
+    "description": "You promised to help a friend move, and now the day has come at the worst time. You'll decide whether to keep the promise, what kind of change can release you from one, and what you owe if you break it.",
+    "category": "everyday-life",
+    "subject": "Ethics",
+    "topic": "Promises",
+    "passage": [
+      "Months ago you promised to help a friend move house on a Saturday. Now the day has come, and it is the only free day you have had in weeks. You are exhausted, and another friend has invited you to a birthday party you would really like to go to. The friend who is moving has counted on you and has few other helpers.",
+      "One view says a promise is a promise. Its whole point is that the other person can rely on it even when keeping it becomes inconvenient. If promises held only when they were convenient, they would be worthless.",
+      "Another view says that when circumstances change enough, breaking a promise can be right, especially if you warn the person early, help find someone to replace you, or make it up to them later. Few people think you must keep a promise to help someone move if your child suddenly falls ill.",
+      "Between those cases lies the hard ground: tiredness, a better offer, a promise made too easily. The question is where the line falls, and what you owe the person if you cross it."
+    ],
+    "objectives": [
+      { "key": "keep-or-break", "title": "Decide whether you should keep this promise", "description": "Takes a position on the Saturday move and gives the reason that decides it.",
+        "concept": "binding-force-of-promises", "definition": "Why a promise creates an obligation that does not disappear when it becomes inconvenient.",
+        "facts": ["Your friend relied on the promise and has few other helpers.", "Being tired and having a better offer are changes in your situation, not theirs.", "The point of a promise is to be relied on when keeping it is no longer easy.", "A strong answer says whether these reasons are strong enough and why."],
+        "misconceptions": ["If I no longer want to do it, the promise no longer counts.", "A promise must be kept no matter what happens."] },
+      { "key": "where-the-line", "title": "Judge what kind of change can release you from a promise", "description": "Compares a sick child, exhaustion and a better invitation, and explains the difference.",
+        "concept": "excusing-conditions", "definition": "Which kinds of changed circumstances can justify breaking a promise.",
+        "facts": ["Most people accept a real emergency as a reason to break a promise.", "A better offer is usually seen as a weak reason.", "How much the other person loses matters as well as how much you lose.", "A strong answer gives a test that sorts the cases, not just a list."],
+        "misconceptions": ["Any reason that feels strong to me is a good reason.", "Either every reason counts or none does."] },
+      { "key": "what-you-owe", "title": "Judge what you owe someone if you do break a promise", "description": "Weighs warning early, finding a replacement and making amends.",
+        "concept": "repair-after-breaking", "definition": "The duties that remain after a promise is broken.",
+        "facts": ["Telling someone early gives them time to find other help.", "Finding a replacement or making it up later can reduce the harm.", "Cancelling on the morning itself leaves the person stranded.", "A strong answer explains whether making amends makes breaking the promise acceptable or only less bad."],
+        "misconceptions": ["Once you have said sorry, nothing more is owed.", "If you are going to break it anyway, how you do it does not matter."] }
+    ],
+    "translations": {
+      "ko": { "title": "부담이 되어 버린 약속 지키기", "description": "친구의 이사를 돕겠다고 약속했는데, 하필 가장 곤란한 때에 그날이 왔습니다. 약속을 지킬지, 어떤 변화가 약속에서 벗어날 이유가 되는지, 약속을 어긴다면 무엇을 해 주어야 하는지 판단합니다.",
+        "objectives": { "keep-or-break": "이 약속을 지켜야 하는지 판단하기", "where-the-line": "어떤 변화가 약속에서 벗어날 이유가 되는지 판단하기", "what-you-owe": "약속을 어긴다면 상대에게 무엇을 해 주어야 하는지 판단하기" } },
+      "es": { "title": "Cumplir una promesa que se ha vuelto una carga", "description": "Usted prometió ayudar a un amigo con la mudanza, y ahora el día llega en el peor momento. Usted decidirá si cumplir la promesa, qué tipo de cambio puede liberarle de ella y qué debe si la rompe.",
+        "objectives": { "keep-or-break": "Decidir si debe cumplir esta promesa", "where-the-line": "Juzgar qué tipo de cambio puede liberarle de una promesa", "what-you-owe": "Juzgar qué le debe a alguien si rompe una promesa" } }
+    }
+  },
+  {
+    "title": "The Cashier Gave You Too Much Change",
+    "description": "A cashier gives you $30 too much change and you notice in the parking lot. You'll decide whether you must go back, whether it matters who bears the loss, and whether keeping it is like stealing.",
+    "category": "everyday-life",
+    "subject": "Ethics",
+    "topic": "Honesty with strangers",
+    "passage": [
+      "You buy groceries at a busy supermarket and pay with a $20 bill. The cashier hands back change as if you had paid with a $50, so you get $30 too much. You only notice once you are out in the parking lot. Going back means waiting in line again.",
+      "Many people would go back without a second thought. The money is not yours, and keeping it seems close to taking it. The cashier may also have to make up the difference or be told off when the till comes up short.",
+      "Others feel differently, especially at a large chain. The mistake was not yours, you did nothing to get the money, and the company makes large profits. Some people would return a large sum but not a small one, or would return it at a small local shop but not at a big chain.",
+      "People who would never take $30 from a store shelf sometimes feel quite differently about money that simply lands in their hand. The question is whether that difference is real."
+    ],
+    "objectives": [
+      { "key": "return-it", "title": "Decide whether you must go back and return the money", "description": "Takes a position and defends it, including whether the trouble of going back matters.",
+        "concept": "keeping-what-is-not-yours", "definition": "Whether keeping money you received by someone else's mistake is different from taking it.",
+        "facts": ["The money was given by mistake; nobody meant you to have it.", "You did nothing dishonest to receive it.", "Going back costs you some time and trouble.", "A strong answer says what makes the money yours or not yours."],
+        "misconceptions": ["If I did not take it on purpose, it is mine to keep.", "\"Finders keepers\" is a moral rule."] },
+      { "key": "who-loses", "title": "Judge whether it matters who bears the loss", "description": "Weighs the cashier, a big chain and a small local shop.",
+        "concept": "harm-and-victims", "definition": "Whether the wrongness of keeping the money depends on who ends up paying for the mistake.",
+        "facts": ["A cashier may have to cover a short till or be disciplined.", "A large chain will hardly notice $30.", "A small shop owner may feel the loss directly.", "A strong answer says whether \"they can afford it\" changes what is right."],
+        "misconceptions": ["Taking from a big company harms no one.", "A company's high prices give customers the right to even the score."] },
+      { "key": "like-stealing", "title": "Judge whether keeping the change is like stealing", "description": "Compares keeping the change with taking $30 from a shelf, and with keeping a few coins.",
+        "concept": "acts-and-omissions", "definition": "Whether failing to give something back is morally different from actively taking it, and whether the amount matters.",
+        "facts": ["Stealing takes an action; keeping the change only takes doing nothing.", "Most people judge actively taking more harshly than quietly keeping.", "Many people would return a large sum but not a few coins.", "A strong answer explains whether the difference is a real moral one or just a comfortable feeling."],
+        "misconceptions": ["If I did not do anything, I cannot have done wrong.", "A small amount cannot be a moral matter at all."] }
+    ],
+    "translations": {
+      "ko": { "title": "계산원이 거스름돈을 너무 많이 주었다", "description": "계산원이 거스름돈을 30달러나 더 주었고, 당신은 주차장에 나와서야 알아챕니다. 돌아가서 돌려줘야 하는지, 손해를 누가 보는지가 중요한지, 그냥 가지는 것이 훔치는 것과 같은지 판단합니다.",
+        "objectives": { "return-it": "돌아가서 돈을 돌려줘야 하는지 판단하기", "who-loses": "손해를 누가 보는지가 중요한지 판단하기", "like-stealing": "거스름돈을 그냥 가지는 것이 훔치는 것과 같은지 판단하기" } },
+      "es": { "title": "El cajero le dio demasiado cambio", "description": "Un cajero le da 30 dólares de más en el cambio y usted se da cuenta en el estacionamiento. Usted decidirá si debe volver, si importa quién sufre la pérdida y si quedárselo es como robar.",
+        "objectives": { "return-it": "Decidir si debe volver a devolver el dinero", "who-loses": "Juzgar si importa quién sufre la pérdida", "like-stealing": "Juzgar si quedarse con el cambio es como robar" } }
+    }
+  },
+  {
+    "title": "Ghosting: Is Silence an Answer?",
+    "description": "After two dates you know you don't want a third, and they've just texted. You'll decide whether it's OK to simply stop answering, when silence is acceptable, and how you would want to be treated yourself.",
+    "category": "everyday-life",
+    "subject": "Relationships",
+    "topic": "Saying no",
+    "passage": [
+      "You have been on two dates with someone you met online. They were pleasant, but you are sure you do not want to see this person again. They have just texted: \"Had a great time! Free this weekend?\" You could reply honestly, or you could simply stop answering, which many people call ghosting.",
+      "Ghosting has its defenders. After only two dates, they say, nobody is owed a formal explanation. A rejection message can feel cruel, or invite an argument or pleading, and these days silence is widely understood. For someone who has felt unsafe, silence can be the safest choice.",
+      "Critics say ghosting is cowardly. The other person is left wondering whether something happened, whether they did something wrong, or whether to keep waiting. A short, kind message such as \"I enjoyed meeting you, but I don't feel a connection\" takes a minute and ends the uncertainty.",
+      "The same question comes up when friends drift apart without a word, when job applicants are never told the result, and when someone quietly leaves a group chat. What do you owe someone when you want to end something?"
+    ],
+    "objectives": [
+      { "key": "ghost-or-reply", "title": "Decide whether it is OK to ghost after two dates", "description": "Takes a position and answers the strongest point on the other side.",
+        "concept": "duty-to-respond", "definition": "Whether a short acquaintance creates a duty to say no clearly rather than fall silent.",
+        "facts": ["After two dates the connection is new but real.", "Silence leaves the other person unsure what happened.", "A short message takes little time but can feel awkward to send.", "A strong answer says what, if anything, the other person is owed and why."],
+        "misconceptions": ["Ghosting is kinder because it avoids saying anything hurtful.", "If there is no rule against it, it cannot be wrong."] },
+      { "key": "when-allowed", "title": "Judge when silence is acceptable", "description": "Separates cases such as feeling unsafe or receiving rude messages from simple discomfort.",
+        "concept": "exceptions-and-reasons", "definition": "Which circumstances really excuse not answering, and which are just convenient.",
+        "facts": ["Someone who feels unsafe may reasonably cut contact without explanation.", "A person who has been rude or pushy may have lost any claim to a reply.", "Wanting to avoid an awkward moment is a weaker reason.", "A strong answer draws a line and explains why it falls there."],
+        "misconceptions": ["Because ghosting is sometimes justified, it is always fine.", "Feeling uncomfortable is the same as being in danger."] },
+      { "key": "how-you-would-want", "title": "Judge how you would want to be treated yourself", "description": "Applies the same standard to being ghosted as to ghosting.",
+        "concept": "reciprocity", "definition": "Whether you would accept the same treatment yourself, and what that shows.",
+        "facts": ["Many people who ghost dislike being ghosted.", "Some people say they would honestly prefer silence to a rejection message.", "What one person prefers is not necessarily what the other prefers.", "A strong answer either applies the same standard both ways or explains the difference."],
+        "misconceptions": ["Everyone wants to be treated exactly as I would.", "Having been ghosted before makes it fair for me to ghost others."] }
+    ],
+    "translations": {
+      "ko": { "title": "잠수 이별: 침묵도 대답일까?", "description": "두 번 만나 보고 세 번째는 없다는 걸 알았는데, 상대에게서 막 문자가 왔습니다. 그냥 답장을 안 해도 되는지, 언제 침묵이 괜찮은지, 나라면 어떤 대우를 받고 싶은지 판단합니다.",
+        "objectives": { "ghost-or-reply": "두 번 만난 뒤 연락을 끊어도 되는지 판단하기", "when-allowed": "언제 침묵이 괜찮은지 판단하기", "how-you-would-want": "나라면 어떤 대우를 받고 싶은지 판단하기" } },
+      "es": { "title": "Desaparecer sin avisar: ¿el silencio es una respuesta?", "description": "Después de dos citas usted sabe que no quiere una tercera, y la otra persona acaba de escribirle. Usted decidirá si está bien simplemente dejar de responder, cuándo es aceptable el silencio y cómo querría que lo trataran a usted.",
+        "objectives": { "ghost-or-reply": "Decidir si está bien desaparecer después de dos citas", "when-allowed": "Juzgar cuándo es aceptable el silencio", "how-you-would-want": "Juzgar cómo querría que lo trataran a usted" } }
+    }
+  },
+  {
+    "title": "Lending Money to Friends and Family",
+    "description": "Your cousin asks to borrow $800 for rent, and he only half repaid the last loan. You'll decide whether to lend it, whether a gift is better than a loan, and how to say no well if you do.",
+    "category": "everyday-life",
+    "subject": "Money",
+    "topic": "Lending to people you know",
+    "passage": [
+      "Your cousin asks to borrow $800 to cover this month's rent and promises to pay you back within three months. You could afford it, but it would mean putting off something you have been saving for. Two years ago he borrowed $200 and paid back only half before it was quietly forgotten.",
+      "Many people say helping family is what family is for. He is in real need, the amount will not ruin you, and refusing might leave him in serious trouble and hurt the relationship. A common rule is to lend only what you could afford to lose.",
+      "Others warn that lending money to people you love is how relationships go sour. Unpaid debts breed resentment on one side and shame or avoidance on the other. A familiar piece of advice is: never lend; give if you can, and if you cannot give, say no.",
+      "There are options in between: giving a smaller amount as a gift, helping him make a budget, or lending with a written plan for paying it back. Each one changes how the two of you will feel about each other afterwards."
+    ],
+    "objectives": [
+      { "key": "lend-or-not", "title": "Decide whether to lend your cousin the money", "description": "Takes a position and weighs his need against the history and the risk.",
+        "concept": "help-and-prudence", "definition": "How to balance helping someone close against protecting yourself and the relationship.",
+        "facts": ["Your cousin is in real need: the rent is due.", "You can afford it, but it would delay your own plans.", "He paid back only half of an earlier loan.", "A strong answer weighs need, risk and the past, and says what tips the balance."],
+        "misconceptions": ["Family must always say yes.", "Because he failed to repay once, he can never be trusted again."] },
+      { "key": "loan-or-gift", "title": "Judge whether a gift is better than a loan", "description": "Considers the advice to give only what you can afford to lose.",
+        "concept": "loans-and-relationships", "definition": "How a debt between people who are close changes the relationship.",
+        "facts": ["A debt can cause resentment for the lender and shame for the borrower.", "A gift asks nothing back but may have to be smaller.", "A loan treats the borrower as able to repay, which some people find more respectful.", "A strong answer explains what a debt does to a relationship."],
+        "misconceptions": ["Money and relationships never affect each other.", "A gift is always kinder than a loan."] },
+      { "key": "saying-no", "title": "Judge how to say no if you decide to", "description": "Considers whether refusing makes you a bad relative, and how to refuse well.",
+        "concept": "refusing-well", "definition": "Whether and how a person can turn down a request for help without failing the relationship.",
+        "facts": ["Saying no protects your own plans and avoids a repeat of the last loan.", "A refusal can come with other help, such as time or advice.", "Being honest about the reason may help or may hurt.", "A strong answer separates the decision to refuse from the way of refusing."],
+        "misconceptions": ["Saying no means you do not care.", "If you refuse, you owe no explanation or other help at all."] }
+    ],
+    "translations": {
+      "ko": { "title": "친구와 가족에게 돈 빌려주기", "description": "사촌이 월세를 내려고 800달러를 빌려 달라고 하는데, 지난번에 빌린 돈은 절반만 갚았습니다. 빌려줄지, 빌려주기보다 그냥 주는 게 나은지, 거절한다면 어떻게 잘 거절할지 판단합니다.",
+        "objectives": { "lend-or-not": "사촌에게 돈을 빌려줄지 판단하기", "loan-or-gift": "빌려주기보다 그냥 주는 게 나은지 판단하기", "saying-no": "거절하기로 한다면 어떻게 거절할지 판단하기" } },
+      "es": { "title": "Prestar dinero a amigos y familiares", "description": "Su primo le pide 800 dólares prestados para el alquiler, y del último préstamo solo devolvió la mitad. Usted decidirá si prestárselo, si es mejor regalar que prestar y cómo decir que no de buena manera si lo hace.",
+        "objectives": { "lend-or-not": "Decidir si prestarle el dinero a su primo", "loan-or-gift": "Juzgar si es mejor regalar que prestar", "saying-no": "Juzgar cómo decir que no si así lo decide" } }
+    }
+  },
+  {
+    "title": "Forgiving Someone Who Never Apologised",
+    "description": "A friend betrayed your trust years ago and has never apologised. You'll decide whether you can forgive someone who hasn't said sorry, whether forgiving means trusting again, and whether others are right to urge you to move on.",
+    "category": "everyday-life",
+    "subject": "Relationships",
+    "topic": "Forgiveness",
+    "passage": [
+      "Years ago a close friend spread an embarrassing secret you had told her in confidence. The friendship ended. She has never apologised, and now she acts as if nothing happened when you meet at mutual friends' gatherings. People around you say, \"You should just forgive her and move on.\"",
+      "Some believe forgiveness is mainly for the person who was hurt. Holding a grudge keeps the pain alive; letting go frees you, whether or not she ever admits anything. On this view, forgiveness does not need to wait for an apology.",
+      "Others say forgiveness is a response to someone's change of heart. Forgiving a person who does not think she did anything wrong can look like saying that what she did was acceptable. They separate letting go of anger, which you can do alone, from forgiving, which takes two.",
+      "There is also the question of what forgiving involves: being friends again, being polite at parties, or simply no longer wishing her harm. Forgiving someone and trusting them again may not be the same thing."
+    ],
+    "objectives": [
+      { "key": "forgive-without-apology", "title": "Decide whether you can forgive someone who has not apologised", "description": "Takes a position on whether forgiveness needs an apology.",
+        "concept": "nature-of-forgiveness", "definition": "Whether forgiveness is something one person does alone or a response to the wrongdoer's regret.",
+        "facts": ["She has never apologised or admitted the wrong.", "Letting go of anger can happen without the other person taking part.", "Some think forgiveness answers regret and makes less sense without it.", "A strong answer says what forgiveness is before deciding whether it needs an apology."],
+        "misconceptions": ["Forgiving means pretending it did not happen.", "If you still feel hurt, you have not forgiven."] },
+      { "key": "forgive-and-trust", "title": "Judge whether forgiving means trusting her again", "description": "Separates forgiveness from a restored friendship and renewed trust.",
+        "concept": "forgiveness-and-trust", "definition": "The difference between forgiving a wrong, making up with the person, and trusting them again.",
+        "facts": ["You can stop wishing someone harm without ever telling her a secret again.", "Making up takes both people; forgiving may not.", "Trust is usually rebuilt by the other person's actions over time.", "A strong answer explains which of these it means by \"forgive\"."],
+        "misconceptions": ["If you forgive, you must be friends again.", "Not trusting someone shows you have not really forgiven them."] },
+      { "key": "pressure-to-forgive", "title": "Judge whether others are right to urge you to forgive", "description": "Weighs \"just move on\" advice against the hurt person's right to decide.",
+        "concept": "pressure-and-choice", "definition": "Whether forgiveness can be owed or demanded, and who gets to decide.",
+        "facts": ["Friends may want peace at gatherings more than fairness.", "Forgiveness pushed on someone may not be real.", "Holding a grudge for years can cost the person who holds it.", "A strong answer says whether forgiveness is a duty, a gift, or something else."],
+        "misconceptions": ["Refusing to forgive is always bitterness.", "Forgiving is always the better choice, whatever the situation."] }
+    ],
+    "translations": {
+      "ko": { "title": "끝내 사과하지 않은 사람을 용서하기", "description": "몇 년 전 친구가 당신의 믿음을 저버렸고, 한 번도 사과하지 않았습니다. 사과하지 않은 사람을 용서할 수 있는지, 용서가 다시 믿는다는 뜻인지, 그만 잊으라는 주변의 말이 옳은지 판단합니다.",
+        "objectives": { "forgive-without-apology": "사과하지 않은 사람을 용서할 수 있는지 판단하기", "forgive-and-trust": "용서가 그녀를 다시 믿는다는 뜻인지 판단하기", "pressure-to-forgive": "용서하라고 권하는 주변 사람들이 옳은지 판단하기" } },
+      "es": { "title": "Perdonar a alguien que nunca pidió perdón", "description": "Hace años una amiga traicionó su confianza y nunca se ha disculpado. Usted decidirá si se puede perdonar a quien no ha pedido perdón, si perdonar significa volver a confiar y si los demás tienen razón al pedirle que pase la página.",
+        "objectives": { "forgive-without-apology": "Decidir si se puede perdonar a alguien que no se ha disculpado", "forgive-and-trust": "Juzgar si perdonar significa volver a confiar en ella", "pressure-to-forgive": "Juzgar si los demás tienen razón al insistirle en que perdone" } }
+    }
+  },
+  {
+    "title": "Gossip: Harmless Bonding or a Quiet Wrong?",
+    "description": "Coworkers talk at lunch about a colleague's troubles while she is away, and you laugh along. You'll decide whether that was wrong, when talking about someone absent is useful, and how good the \"say it to her face\" test is.",
+    "category": "everyday-life",
+    "subject": "Work",
+    "topic": "Talking about others",
+    "passage": [
+      "At lunch, your coworkers start talking about a colleague who is not there: how she seems to be having trouble at home, how her work has slipped, and a rumour that she is looking for another job. You laugh along. It feels like what everyone does, and it brings the group closer.",
+      "Some people argue that gossip is natural and even useful. It helps groups share who can be trusted, warns people about bad behaviour, and builds bonds. Much of it is not unkind at all: people pass on good news as well as bad.",
+      "Critics point out that the person being discussed cannot explain or defend herself. Rumours get twisted as they pass along, and private troubles become entertainment. Many people would be hurt to learn what was said about them while they were out of the room.",
+      "A familiar test is to ask whether you would say it if the person were standing there. But people say many things in private that they would not say to someone's face, and not all of them are wrong."
+    ],
+    "objectives": [
+      { "key": "harmless-or-wrong", "title": "Decide whether this lunchtime gossip was wrong", "description": "Takes a position on this conversation and defends it.",
+        "concept": "ethics-of-gossip", "definition": "When talking about someone who is not there becomes unfair to them.",
+        "facts": ["The colleague's home troubles and job plans are private matters.", "She cannot answer or correct what is said.", "Talk like this can bring a group closer.", "A strong answer says what, specifically, makes it harmless or wrong."],
+        "misconceptions": ["If everyone does it, it is not wrong.", "Gossip is only wrong if it is false."] },
+      { "key": "useful-talk", "title": "Judge when talking about someone absent is useful", "description": "Separates warning others or sharing good news from spreading private troubles.",
+        "concept": "purpose-and-content", "definition": "How the purpose and content of talk about others changes whether it is fair.",
+        "facts": ["Warning a coworker about someone who takes credit for others' work can protect them.", "Passing on good news about someone is rarely hurtful.", "Rumours change as they pass from person to person.", "A strong answer gives a test that sorts useful talk from harmful talk."],
+        "misconceptions": ["All talk about people who are not present is gossip.", "If my intentions are good, the effect does not matter."] },
+      { "key": "face-test", "title": "Judge the \"would you say it to her face?\" test", "description": "Decides whether that test sorts gossip well, and where it fails.",
+        "concept": "tests-for-fairness", "definition": "Whether imagining the person present is a reliable guide to what is fair to say about them.",
+        "facts": ["The test catches remarks you would be ashamed to have overheard.", "Some honest concerns are hard to say face to face but are still fair to raise.", "Laughing along is a way of taking part, even without speaking.", "A strong answer finds a case the test gets right and one it gets wrong."],
+        "misconceptions": ["Just listening is completely different from gossiping.", "Anything I would be too shy to say to someone's face must be wrong."] }
+    ],
+    "translations": {
+      "ko": { "title": "뒷담화: 가벼운 친목일까, 조용한 잘못일까?", "description": "점심시간에 동료들이 자리에 없는 동료의 사정을 이야기하고, 당신도 따라 웃습니다. 그것이 잘못이었는지, 자리에 없는 사람 이야기가 언제 쓸모 있는지, '그 사람 앞에서도 할 수 있나' 기준이 얼마나 좋은지 판단합니다.",
+        "objectives": { "harmless-or-wrong": "이번 점심시간의 뒷담화가 잘못이었는지 판단하기", "useful-talk": "자리에 없는 사람 이야기가 언제 쓸모 있는지 판단하기", "face-test": "'그 사람 앞에서도 할 수 있나' 기준 판단하기" } },
+      "es": { "title": "El chisme: ¿lazo inofensivo o una falta silenciosa?", "description": "En el almuerzo sus compañeros hablan de los problemas de una colega que no está, y usted se ríe con ellos. Usted decidirá si eso estuvo mal, cuándo es útil hablar de alguien ausente y qué tan buena es la prueba de \"¿se lo diría en la cara?\".",
+        "objectives": { "harmless-or-wrong": "Decidir si este chisme del almuerzo estuvo mal", "useful-talk": "Juzgar cuándo es útil hablar de alguien ausente", "face-test": "Juzgar la prueba de \"¿se lo diría en la cara?\"" } }
+    }
+  },
+  {
+    "title": "Telling Children Santa Claus Is Real",
+    "description": "Many parents tell young children Santa Claus brings their presents. You'll decide whether that is a harmless tradition or a lie that matters, where pretend ends and deception begins, and what to say when a child asks directly.",
+    "category": "everyday-life",
+    "subject": "Ethics",
+    "topic": "Honesty with children",
+    "passage": [
+      "Many parents tell their young children that Santa Claus brings presents on Christmas Eve. They leave out cookies, help write letters to the North Pole, and sign gift tags \"From Santa\". Usually somewhere around the age of seven or eight, children work out the truth.",
+      "Supporters say the Santa story is a gift of childhood magic. It encourages imagination and wonder, it is a shared family tradition, and most adults remember it fondly. Few grown-ups say they felt betrayed; many say finding out was simply a step in growing up.",
+      "Critics say it is still a lie, told on purpose and repeated for years, to someone who trusts you completely. Some children feel hurt or foolish when they find out and wonder what else they have been told that is not true. Parents who teach children never to lie are keeping up an elaborate story of their own. Some families tell Santa as a game that everyone knows is pretend.",
+      "The question reaches beyond Santa: the tooth fairy, telling a child that an old pet went to live on a farm, and how much truth children are owed at each age."
+    ],
+    "objectives": [
+      { "key": "santa-lie", "title": "Decide whether telling a child Santa is real is wrong", "description": "Takes a position on whether the Santa story is a harmless tradition or a lie that matters.",
+        "concept": "lies-to-children", "definition": "Whether a loving, playful falsehood told to a child counts as a wrongful lie.",
+        "facts": ["The story is told on purpose and kept up for years.", "Most children work it out around seven or eight.", "Most adults remember Santa fondly; some remember feeling hurt or foolish.", "A strong answer explains why this case is or is not like other lies."],
+        "misconceptions": ["It is not a lie because it is a tradition.", "Because I turned out fine, it cannot be wrong."] },
+      { "key": "pretend-or-deceive", "title": "Judge the difference between pretend play and deception", "description": "Compares telling Santa as a game everyone knows is pretend with insisting it is true.",
+        "concept": "play-versus-deception", "definition": "The line between shared make-believe and getting someone to believe something false.",
+        "facts": ["Children enjoy pretend games they know are not real.", "Deceiving someone means getting them to believe something false.", "Some parents answer \"What do you think?\" instead of yes or no.", "A strong answer says where make-believe ends and deception begins."],
+        "misconceptions": ["Children cannot enjoy a story unless they believe it is literally true.", "Any made-up story told to a child is a lie."] },
+      { "key": "child-asks", "title": "Judge what to say when a child asks directly", "description": "Decides what a parent owes a child who sincerely asks, \"Is Santa real?\"",
+        "concept": "honesty-and-readiness", "definition": "How a direct, sincere question changes what a parent owes a child.",
+        "facts": ["A direct question often shows the child is starting to doubt.", "Lying in answer to a direct question is different from letting a story run.", "The same parents usually teach that lying is wrong.", "A strong answer considers the child's age and what the child is really asking."],
+        "misconceptions": ["If the child is happy believing, it does not matter what they asked.", "The truth must be told in exactly the same way at every age."] }
+    ],
+    "translations": {
+      "ko": { "title": "아이에게 산타클로스가 진짜라고 말하기", "description": "많은 부모가 어린 자녀에게 산타클로스가 선물을 가져온다고 말합니다. 그것이 해롭지 않은 전통인지 문제가 되는 거짓말인지, 놀이와 속임의 경계가 어디인지, 아이가 직접 물을 때 무엇이라고 답할지 판단합니다.",
+        "objectives": { "santa-lie": "아이에게 산타가 진짜라고 말하는 것이 잘못인지 판단하기", "pretend-or-deceive": "상상 놀이와 속임의 차이 판단하기", "child-asks": "아이가 직접 물을 때 무엇이라고 답할지 판단하기" } },
+      "es": { "title": "Decirles a los niños que Santa Claus existe", "description": "Muchos padres les dicen a sus hijos pequeños que Santa Claus les trae los regalos. Usted decidirá si es una tradición inofensiva o una mentira que importa, dónde termina el juego y empieza el engaño, y qué decir cuando un niño lo pregunta directamente.",
+        "objectives": { "santa-lie": "Decidir si está mal decirle a un niño que Santa existe", "pretend-or-deceive": "Juzgar la diferencia entre el juego de fantasía y el engaño", "child-asks": "Juzgar qué decir cuando un niño lo pregunta directamente" } }
+    }
+  },
+  {
+    "title": "Covering for a Friend: Loyalty or Doing What's Right?",
+    "description": "Your manager asks whether your friend was really at a client meeting, and you know she wasn't. You'll decide whether to cover for her, whether the in-between answers are honest, and what a good friend really owes her.",
+    "category": "everyday-life",
+    "subject": "Work",
+    "topic": "Loyalty",
+    "passage": [
+      "Your close friend at work has been leaving early several times a week while saying she was at client meetings. Your manager asks you directly: \"Was she with the client on Thursday afternoon?\" You know she was not. She has been going through a hard time at home, and losing this job would hit her hard.",
+      "Loyalty pulls one way. Friends stand by each other, especially in hard times, and few people admire someone who reports a friend. Many feel that a manager's question about a friend is not theirs to answer.",
+      "Honesty and fairness pull the other way. Lying to the manager makes you part of the deception. Others on the team may be picking up her work. And if the truth comes out later, both of you could be in trouble.",
+      "There may be paths in between: saying you don't know, declining to answer, or talking to your friend first and urging her to go to the manager herself. Whether those are honest, or just a quieter way of covering, is part of the question."
+    ],
+    "objectives": [
+      { "key": "cover-or-not", "title": "Decide whether you should cover for your friend", "description": "Takes a position on what to tell the manager and defends it.",
+        "concept": "loyalty-versus-honesty", "definition": "How to weigh loyalty to a friend against honesty and fairness to others.",
+        "facts": ["The manager asked a direct question you know the answer to.", "Your friend is going through a hard time and could lose her job.", "Teammates may be doing extra work because of her absences.", "A strong answer weighs both loyalty and honesty and says which wins here and why."],
+        "misconceptions": ["A real friend always covers for you, no matter what.", "Loyalty carries no moral weight at all."] },
+      { "key": "middle-paths", "title": "Judge whether the in-between answers are honest", "description": "Weighs saying \"I don't know\", declining to answer, and talking to the friend first.",
+        "concept": "evasion-and-honesty", "definition": "Whether avoiding a question is morally different from lying in answer to it.",
+        "facts": ["Saying \"I don't know\" when you do know is a lie.", "Declining to answer is not a lie, but it may reveal the truth anyway.", "Talking to your friend first gives her a chance to put things right herself.", "A strong answer says which in-between answers are honest and which are lies in disguise."],
+        "misconceptions": ["Anything short of a direct lie is honest.", "There are only two choices: betray her or lie for her."] },
+      { "key": "what-friends-owe", "title": "Judge what a good friend really owes her", "description": "Considers whether true loyalty means protecting her or helping her face the problem.",
+        "concept": "meaning-of-loyalty", "definition": "Whether being loyal means shielding a friend from consequences or acting in her real interest.",
+        "facts": ["Covering may protect her now but let the problem grow.", "Encouraging her to be honest may serve her better in the long run.", "A friend might later resent being covered for, or being reported.", "A strong answer says what loyalty requires, not just what it feels like."],
+        "misconceptions": ["Being loyal means doing whatever your friend would want right now.", "If you tell the truth, you were never a real friend."] }
+    ],
+    "translations": {
+      "ko": { "title": "친구 감싸 주기: 의리인가, 옳은 일인가?", "description": "상사가 친구가 정말 고객 미팅에 있었는지 묻는데, 당신은 아니었다는 걸 압니다. 친구를 감싸 줄지, 그 중간쯤의 대답들이 정직한지, 좋은 친구라면 그녀에게 정말 무엇을 해 주어야 하는지 판단합니다.",
+        "objectives": { "cover-or-not": "친구를 감싸 줘야 하는지 판단하기", "middle-paths": "중간쯤의 대답들이 정직한지 판단하기", "what-friends-owe": "좋은 친구라면 정말 무엇을 해 주어야 하는지 판단하기" } },
+      "es": { "title": "Encubrir a una amiga: ¿lealtad o hacer lo correcto?", "description": "Su jefe le pregunta si su amiga de verdad estaba en una reunión con un cliente, y usted sabe que no. Usted decidirá si encubrirla, si las respuestas intermedias son honestas y qué le debe de verdad una buena amiga.",
+        "objectives": { "cover-or-not": "Decidir si debe encubrir a su amiga", "middle-paths": "Juzgar si las respuestas intermedias son honestas", "what-friends-owe": "Juzgar qué le debe de verdad una buena amiga" } }
+    }
+  }
+]
