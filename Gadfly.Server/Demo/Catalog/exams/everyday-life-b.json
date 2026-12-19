@@ -1,0 +1,334 @@
+// Everyday Life exams, set B (GAD-T1126): money, work and fairness. Format: see the CatalogExam records in Demo/CatalogSeeder.cs (GAD-T659).
+// Each exam is a question ordinary adults already hold views on from daily life; each objective is a judgment to take and defend, and each exam carries Korean and Spanish texts (title, description, objective titles).
+[
+  {
+    "title": "Tipping: Expected, Earned or Optional?",
+    "description": "In many places a tip is added for servers, drivers and delivery workers, and the screens asking for one keep spreading. You'll judge whether tipping should be expected, what a fair amount is, and where the line should be drawn.",
+    "category": "everyday-life",
+    "subject": "Money",
+    "topic": "Tipping",
+    "passage": [
+      "Dana and her friend finish dinner at a busy restaurant. The service was fine but slow, the bill is $60, and the card reader offers buttons for 18, 20 and 25 percent. Her friend says a tip is part of the price because servers are paid a low wage and count on tips to live. Dana says a tip should be a thank-you for good service, not a bill in disguise.",
+      "Those who think tipping should be expected point out that in some places restaurants pay servers less than the usual minimum wage on the understanding that tips make up the rest. Skipping the tip does not punish the restaurant; it takes money out of the pocket of the person who carried the plates. Slow service is often the kitchen's fault or a short-staffed night, not the server's.",
+      "Those who think tipping should stay optional say a reward that is always given stops being a reward. They point out that tipping screens now appear at coffee counters, self-checkout kiosks and takeout windows where nobody served anyone, and that the suggested amounts keep creeping upward. They ask why customers, rather than employers, should be responsible for paying workers fairly.",
+      "In many other countries, tipping is small or not expected at all, and prices simply include fair wages. Some people say that is better; others say tipping gives workers a chance to earn more than a flat wage would."
+    ],
+    "objectives": [
+      { "key": "tip-expected", "title": "Judge whether a tip should be expected or truly optional", "description": "Takes a position on whether customers owe a tip as part of the price or give it freely as a reward.",
+        "concept": "obligation-versus-gift", "definition": "The difference between something you owe because of an understood arrangement and something you give freely.",
+        "facts": ["In some places servers are paid a lower base wage because tips are expected to make up the rest.", "Skipping a tip mainly affects the worker, not the business.", "A reward that is always expected may stop working as a reward.", "A strong answer says who should bear the cost of fair pay and why, and stays consistent across different situations."],
+        "misconceptions": ["If something is called optional, there can never be any duty to do it.", "Leaving no tip is a way of punishing the restaurant."] },
+      { "key": "fair-amount", "title": "Judge what makes a tip amount fair", "description": "Decides whether the amount should depend on the quality of service, the price of the meal, the effort involved or something else.",
+        "concept": "fair-reward", "definition": "What a tip should be measured against: the bill, the work done, or how well it was done.",
+        "facts": ["A percentage tip pays more for an expensive bottle of wine than for the same work on a cheap meal.", "Slow service can come from the kitchen or a short-staffed shift rather than the server.", "Suggested tip amounts on card readers have risen in recent years.", "A strong answer names what a tip is paying for and lets that decide the amount."],
+        "misconceptions": ["Whatever amount the screen suggests must be the fair amount.", "A bad meal is always the server's fault and should always lower the tip."] },
+      { "key": "where-to-stop", "title": "Judge where tipping should and should not be asked for", "description": "Draws a line between jobs where a tip makes sense and places, such as self-checkout or takeout counters, where it may not.",
+        "concept": "tipping-creep", "definition": "The spread of tip requests to more and more kinds of purchases and services.",
+        "facts": ["Tip screens now appear at counters and kiosks where little or no personal service is given.", "Some workers at counters are paid a regular wage, while others rely on tips.", "Feeling pressured by a screen is different from having a reason to tip.", "A strong answer gives a test that sorts the cases and applies it the same way to each."],
+        "misconceptions": ["Feeling awkward about pressing 'no tip' proves you ought to tip.", "Either every worker should be tipped or no worker should be."] }
+    ],
+    "translations": {
+      "ko": { "title": "팁: 의무인가, 보상인가, 선택인가?", "description": "많은 곳에서 서버, 기사, 배달원에게 팁을 주며, 팁을 요구하는 화면도 점점 늘고 있습니다. 팁이 당연히 기대되어야 하는지, 공정한 금액은 얼마인지, 어디까지 팁을 요구해도 되는지 판단합니다.",
+        "objectives": { "tip-expected": "팁이 당연히 기대되어야 하는지 정말 선택인지 판단하기", "fair-amount": "어떤 팁 금액이 공정한지 판단하기", "where-to-stop": "팁을 요구해도 되는 곳과 그렇지 않은 곳 판단하기" } },
+      "es": { "title": "La propina: ¿obligatoria, merecida u opcional?", "description": "En muchos lugares se deja propina a meseros, conductores y repartidores, y las pantallas que la piden se multiplican. Usted juzgará si la propina debe darse por sentada, qué cantidad es justa y dónde debería trazarse el límite.",
+        "objectives": { "tip-expected": "Juzgar si la propina debe darse por sentada o ser de verdad opcional", "fair-amount": "Juzgar qué hace justa una cantidad de propina", "where-to-stop": "Juzgar dónde se debería pedir propina y dónde no" } }
+    }
+  },
+  {
+    "title": "Calling in Sick When You Just Need a Rest Day",
+    "description": "Marcus isn't sick, but he is worn out and wants a day off without asking for one. You'll judge whether calling in sick is honest enough, whether exhaustion counts as illness, and what a workplace owes tired workers.",
+    "category": "everyday-life",
+    "subject": "Work",
+    "topic": "Sick days and honesty",
+    "passage": [
+      "Marcus has worked long weeks for two months. On Monday morning he wakes up feeling drained and dreading the day, but he has no fever or cold. His job gives him a few paid sick days a year, and vacation days must be requested two weeks ahead. He thinks about calling in sick.",
+      "Some people say this is fine. Being exhausted and burned out affects your health just as a cold does, and a worker who rests for one day may do better work for weeks. They add that many workplaces make it hard to ask for a day off honestly, so a small white lie only gets around a rigid rule. The sick days are part of his pay, so he is only using what he earned.",
+      "Others say it is a lie, however small. His coworkers may have to cover for him, and if everyone treats sick days this way, managers may start demanding doctor's notes, which hurts people who are truly ill. They suggest that if he needs rest, he should say so honestly, even if the answer might be no.",
+      "Some workplaces now offer 'personal days' or 'mental health days' that can be used for any reason. Supporters say this removes the need to pretend; critics say it can be abused and is hard to plan around."
+    ],
+    "objectives": [
+      { "key": "is-it-a-lie", "title": "Judge whether calling in sick for a rest day is dishonest", "description": "Decides whether saying 'I'm sick' when you are exhausted is a lie, a stretch or simply true.",
+        "concept": "honesty-and-white-lies", "definition": "When a small untrue statement counts as a real lie, and whether its purpose can excuse it.",
+        "facts": ["Marcus has no fever or cold but feels drained after weeks of long hours.", "Burnout can affect health, sleep and concentration.", "Words like 'sick' can be stretched or used precisely.", "A strong answer says what Marcus would actually be telling his boss and whether that is true."],
+        "misconceptions": ["A lie that nobody finds out about is not really a lie.", "If a rule is unfair, anything you do to get around it is honest."] },
+      { "key": "who-pays", "title": "Judge who bears the cost of an unplanned day off", "description": "Weighs Marcus's need for rest against the effect on coworkers, customers and trust at work.",
+        "concept": "costs-to-others", "definition": "How one person's choice to take a day off shifts work and trust onto others.",
+        "facts": ["Coworkers may have to cover his work without warning.", "Frequent misuse of sick days can lead to stricter rules such as doctor's notes.", "A rested worker may do better work afterward.", "A strong answer counts both the costs to others and the cost of Marcus working while worn out."],
+        "misconceptions": ["Because the sick days are part of his pay, how he uses them affects nobody else.", "One person's choice can never change the rules for everyone."] },
+      { "key": "workplace-duty", "title": "Judge what a workplace owes workers who need rest", "description": "Decides whether the honest fix is for workers to ask openly or for employers to offer days that need no excuse.",
+        "concept": "fair-rules-for-rest", "definition": "Whether rules about time off should make honesty easy, and whose job that is.",
+        "facts": ["Vacation days at Marcus's job must be requested two weeks ahead.", "Some employers offer personal days that can be used for any reason.", "Rigid rules can push people toward small lies.", "A strong answer says what should change, and whether Marcus may lie while the rule stays as it is."],
+        "misconceptions": ["If the employer's rules are too strict, the worker bears no responsibility for lying.", "Any day off without a reason will always be abused."] }
+    ],
+    "translations": {
+      "ko": { "title": "그저 쉬고 싶을 때 병가를 내는 것", "description": "마커스는 아프지 않지만 지쳐 있고, 따로 요청하지 않고 하루 쉬고 싶어 합니다. 병가를 내는 것이 충분히 정직한지, 탈진도 아픈 것에 해당하는지, 직장이 지친 직원에게 무엇을 해 줘야 하는지 판단합니다.",
+        "objectives": { "is-it-a-lie": "쉬려고 병가를 내는 것이 부정직한지 판단하기", "who-pays": "갑작스러운 휴가의 부담을 누가 지는지 판단하기", "workplace-duty": "직장이 쉼이 필요한 직원에게 무엇을 해 줘야 하는지 판단하기" } },
+      "es": { "title": "Reportarse enfermo cuando solo necesita un día de descanso", "description": "Marcus no está enfermo, pero está agotado y quiere un día libre sin pedirlo. Usted juzgará si reportarse enfermo es lo bastante honesto, si el agotamiento cuenta como enfermedad y qué les debe un lugar de trabajo a sus empleados cansados.",
+        "objectives": { "is-it-a-lie": "Juzgar si reportarse enfermo para descansar es deshonesto", "who-pays": "Juzgar quién carga con el costo de un día libre imprevisto", "workplace-duty": "Juzgar qué les debe un lugar de trabajo a quienes necesitan descansar" } }
+    }
+  },
+  {
+    "title": "Should Coworkers Share Their Salaries?",
+    "description": "Priya learns that a new hire doing the same job may earn more than she does, and a coworker suggests everyone compare pay. You'll judge whether salaries should be shared, whether keeping pay private is fair, and what sharing could change.",
+    "category": "everyday-life",
+    "subject": "Work",
+    "topic": "Pay transparency",
+    "passage": [
+      "Priya has worked at the same company for four years. Over lunch, a newer coworker hints that she was offered more than Priya earns for the same job. Another coworker suggests that everyone on the team write down their salaries so they can see where they stand. Some on the team like the idea; others find it uncomfortable.",
+      "People in favor say secrecy mostly helps employers. When no one knows what others earn, it is easy to pay some people less for the same work, and those people may never find out. Knowing the numbers lets workers ask for raises with real evidence and can reveal unfairness that nobody intended.",
+      "People against it say pay is a private matter, like your bank balance. Comparing numbers can cause jealousy and resentment, especially when differences have good reasons, such as experience, extra duties or a strong negotiation. Some worry that a team that knows everyone's pay will stop getting along.",
+      "Some people also say there is a middle path: companies could publish pay ranges for each job without naming anyone's exact salary."
+    ],
+    "objectives": [
+      { "key": "share-or-not", "title": "Judge whether coworkers should share their salaries", "description": "Takes a position on whether Priya's team should compare pay openly.",
+        "concept": "openness-and-privacy", "definition": "How to weigh the benefits of shared information against a person's wish to keep money matters private.",
+        "facts": ["Without shared numbers, a worker may never learn she is paid less for the same job.", "Some people feel pay is as private as their bank balance.", "Nobody can be fairly forced to reveal their own pay.", "A strong answer separates whether sharing is allowed, encouraged or expected."],
+        "misconceptions": ["If you have nothing to hide, you should be happy to share everything.", "Wanting privacy about pay means you must be hiding something unfair."] },
+      { "key": "who-secrecy-helps", "title": "Judge who benefits when pay is kept secret", "description": "Weighs whether secrecy protects workers, employers or both.",
+        "concept": "information-and-bargaining", "definition": "How knowing or not knowing what others earn changes a worker's position when asking for pay.",
+        "facts": ["Employers know what everyone earns; workers usually do not.", "Evidence of what others earn can strengthen a request for a raise.", "Secrecy can also protect a worker who negotiated well from resentment.", "A strong answer considers who holds the information and what each side can do with it."],
+        "misconceptions": ["Pay secrecy is just good manners and benefits nobody in particular.", "Every pay difference between two people in the same job is unfair."] },
+      { "key": "what-changes", "title": "Judge what would happen to a team that shares salaries", "description": "Decides whether open pay would make a workplace fairer, more bitter or both, and whether a middle path is better.",
+        "concept": "consequences-of-transparency", "definition": "The good and bad effects that openness about pay may have on fairness and on relationships at work.",
+        "facts": ["Differences in pay can reflect experience, extra duties or negotiation.", "Learning of a pay gap can cause resentment even when there are reasons for it.", "Published pay ranges reveal the spread without naming anyone.", "A strong answer weighs the discomfort of knowing against the harm of not knowing."],
+        "misconceptions": ["If people feel jealous, the information must have been harmful to share.", "The only choices are total secrecy or everyone posting their exact pay."] }
+    ],
+    "translations": {
+      "ko": { "title": "동료끼리 연봉을 공유해야 할까?", "description": "프리야는 같은 일을 하는 신입이 자신보다 더 많이 받을 수도 있다는 사실을 알게 되고, 한 동료는 모두 연봉을 비교하자고 제안합니다. 연봉을 공유해야 하는지, 급여를 비밀로 하는 것이 공정한지, 공유하면 무엇이 달라지는지 판단합니다.",
+        "objectives": { "share-or-not": "동료끼리 연봉을 공유해야 하는지 판단하기", "who-secrecy-helps": "급여를 비밀로 할 때 누가 이득을 보는지 판단하기", "what-changes": "연봉을 공유하는 팀에 어떤 일이 생길지 판단하기" } },
+      "es": { "title": "¿Deberían los compañeros de trabajo compartir sus sueldos?", "description": "Priya se entera de que una nueva empleada que hace el mismo trabajo quizá gane más que ella, y un compañero propone que todos comparen su sueldo. Usted juzgará si los sueldos deberían compartirse, si mantenerlos en secreto es justo y qué podría cambiar al compartirlos.",
+        "objectives": { "share-or-not": "Juzgar si los compañeros de trabajo deberían compartir sus sueldos", "who-secrecy-helps": "Juzgar a quién beneficia que los sueldos sean secretos", "what-changes": "Juzgar qué le pasaría a un equipo que comparte sus sueldos" } }
+    }
+  },
+  {
+    "title": "Splitting the Bill Evenly When You Ordered Less",
+    "description": "Sam ordered a salad and water; friends ordered steaks and drinks, and someone says to split the bill evenly. You'll judge whether an even split is fair, whether speaking up is petty, and what a good rule for shared bills would be.",
+    "category": "everyday-life",
+    "subject": "Money",
+    "topic": "Sharing costs with friends",
+    "passage": [
+      "Six friends go out for a birthday dinner. Sam, who is saving money, orders a $14 salad and water. Others order steaks, desserts and a couple of bottles of wine. The bill comes to $360, and someone says, 'Let's just split it six ways.' That would make Sam's share $60.",
+      "Some say an even split is the friendly way. Working out who had what is slow and awkward, it can make a pleasant night feel like an audit, and over many dinners things tend to even out. Splitting evenly says 'we're in this together,' and fussing over a few dollars can seem stingy.",
+      "Others say an even split quietly makes the person who spent least pay for everyone else. Things do not always even out: some people always order modestly because they have less money, and the even split falls hardest on them. Speaking up, they say, is not stingy but honest.",
+      "Some groups use simple rules, such as splitting food evenly but paying for drinks separately, or letting anyone who ordered much less pay their own share without explanation."
+    ],
+    "objectives": [
+      { "key": "even-split-fair", "title": "Judge whether splitting the bill evenly is fair to Sam", "description": "Takes a position on whether Sam should pay $60 for a $14 meal.",
+        "concept": "fair-shares", "definition": "Whether fairness means everyone paying the same or everyone paying for what they had.",
+        "facts": ["Sam's meal cost $14 but an even share is $60.", "Others ordered steaks, desserts and wine.", "Over many dinners, costs may or may not even out.", "A strong answer explains what 'fair' means here and applies it to the actual numbers."],
+        "misconceptions": ["Equal shares are always the same thing as fair shares.", "Because it's only one dinner, fairness doesn't apply."] },
+      { "key": "speaking-up", "title": "Judge whether Sam speaking up would be petty or reasonable", "description": "Weighs the awkwardness of objecting against the cost of staying quiet.",
+        "concept": "friendship-and-money", "definition": "How to raise a money question among friends without treating friendship as a transaction or letting it become unfair.",
+        "facts": ["Sam is saving money and ordered modestly on purpose.", "Itemizing a bill can feel awkward at a celebration.", "People with less money often order less and are hit hardest by even splits.", "A strong answer considers how Sam could speak up and how his friends ought to respond."],
+        "misconceptions": ["A true friend would never mention money.", "Feeling awkward about something proves it is wrong to do."] },
+      { "key": "good-rule", "title": "Judge what a good rule for shared bills would be", "description": "Proposes a rule for group meals and tests it against cases like Sam's.",
+        "concept": "fair-procedures", "definition": "A simple rule that a group can agree on in advance so that each bill doesn't have to be argued over.",
+        "facts": ["Some groups split food evenly but pay for drinks separately.", "Some let anyone who ordered much less pay their own share.", "A rule agreed beforehand avoids awkwardness at the table.", "A strong answer shows how its rule would treat both Sam and the friends who ordered more."],
+        "misconceptions": ["Any rule is fine as long as it's quick.", "The only choices are an even split or counting every cent."] }
+    ],
+    "translations": {
+      "ko": { "title": "적게 먹었는데 계산서를 똑같이 나누기", "description": "샘은 샐러드와 물을 주문했고 친구들은 스테이크와 술을 주문했는데, 누군가 계산서를 똑같이 나누자고 합니다. 똑같이 나누는 것이 공정한지, 이의를 제기하는 것이 쩨쩨한지, 함께 내는 계산서에 좋은 규칙은 무엇인지 판단합니다.",
+        "objectives": { "even-split-fair": "계산서를 똑같이 나누는 것이 샘에게 공정한지 판단하기", "speaking-up": "샘이 이의를 제기하는 것이 쩨쩨한지 합리적인지 판단하기", "good-rule": "함께 내는 계산서에 좋은 규칙이 무엇인지 판단하기" } },
+      "es": { "title": "Dividir la cuenta en partes iguales cuando usted pidió menos", "description": "Sam pidió una ensalada y agua; sus amigos pidieron filetes y bebidas, y alguien propone dividir la cuenta en partes iguales. Usted juzgará si dividirla así es justo, si protestar es mezquino y cuál sería una buena regla para las cuentas compartidas.",
+        "objectives": { "even-split-fair": "Juzgar si dividir la cuenta en partes iguales es justo para Sam", "speaking-up": "Juzgar si sería mezquino o razonable que Sam dijera algo", "good-rule": "Juzgar cuál sería una buena regla para las cuentas compartidas" } }
+    }
+  },
+  {
+    "title": "Returning a Lost Wallet but Keeping the Cash",
+    "description": "Jordan finds a wallet with $200 and an ID, and plans to mail it back without the money. You'll judge whether keeping the cash is wrong, whether a reward can be taken for yourself, and what we owe a stranger who loses something.",
+    "category": "everyday-life",
+    "subject": "Ethics",
+    "topic": "Finding lost property",
+    "passage": [
+      "Walking through a parking lot, Jordan finds a wallet. Inside are a driver's license, two credit cards, a photo of a child and $200 in cash. Jordan is short on rent this month. Jordan thinks: 'I'll mail the wallet back with the license and cards. The owner will be relieved to get the important things back. The cash can be my reward.'",
+      "Some people find this reasonable. Replacing a license and cards is a huge hassle, and Jordan is saving the owner from it. Many people who find wallets keep everything, so returning most of it is better than average. And people often do offer a reward to whoever returns their wallet.",
+      "Others say the cash was never Jordan's to take. A reward is something the owner chooses to give; taking it yourself is just taking. The owner might need that money as badly as Jordan does. Doing a good thing does not give you permission to do a bad thing at the same time.",
+      "Jordan also wonders whether it would be any different if the wallet held $5 instead of $200, or if there were no ID and no way to find the owner at all."
+    ],
+    "objectives": [
+      { "key": "keep-the-cash", "title": "Judge whether keeping the cash is wrong when the wallet is returned", "description": "Takes a position on Jordan's plan to return the wallet but keep the $200.",
+        "concept": "ownership-and-finding", "definition": "Whether finding something lost gives you any claim to it, and what returning part of it means.",
+        "facts": ["The wallet has an ID, so the owner can be found.", "Returning the license and cards saves the owner real trouble.", "The owner never agreed to give Jordan the cash.", "A strong answer says whose money it is and why returning the rest does or does not change that."],
+        "misconceptions": ["Doing more good than harm overall makes each part of what you did right.", "Because many people would keep everything, keeping only the cash is fine."] },
+      { "key": "self-reward", "title": "Judge whether you can give yourself a reward", "description": "Decides whether a reward that is taken rather than offered still counts as a reward.",
+        "concept": "consent-and-gifts", "definition": "The difference between a reward the owner chooses to give and one the finder decides to take.",
+        "facts": ["People often offer a reward when their wallet is returned.", "A reward is normally the owner's choice.", "The owner might have needed the money as much as Jordan.", "A strong answer explains what makes something a reward and tests it on Jordan's plan."],
+        "misconceptions": ["If the owner would probably have offered a reward, taking it yourself is the same thing.", "Needing money gives you a right to someone else's."] },
+      { "key": "does-amount-matter", "title": "Judge whether the amount or a missing ID changes the answer", "description": "Tests the reasoning on $5 instead of $200, and on a wallet with no way to find the owner.",
+        "concept": "consistent-principles", "definition": "Whether a rule about lost property should give the same answer when the amount or the circumstances change.",
+        "facts": ["Jordan asks whether $5 would be different from $200.", "Without an ID, the owner may be impossible to find.", "Many places have rules for turning in lost property.", "A strong answer either applies the same principle to each case or explains exactly what makes them different."],
+        "misconceptions": ["Small amounts don't count, so keeping them is never wrong.", "If you can't find the owner, the question of right and wrong disappears."] }
+    ],
+    "translations": {
+      "ko": { "title": "잃어버린 지갑은 돌려주고 현금은 갖기", "description": "조던은 200달러와 신분증이 든 지갑을 주웠고, 돈만 빼고 지갑을 우편으로 돌려보내려 합니다. 현금을 갖는 것이 잘못인지, 보상을 스스로 챙겨도 되는지, 물건을 잃어버린 낯선 사람에게 우리가 무엇을 해야 하는지 판단합니다.",
+        "objectives": { "keep-the-cash": "지갑을 돌려준다면 현금을 갖는 것이 잘못인지 판단하기", "self-reward": "스스로 보상을 챙겨도 되는지 판단하기", "does-amount-matter": "금액이나 신분증 유무가 답을 바꾸는지 판단하기" } },
+      "es": { "title": "Devolver una cartera perdida pero quedarse con el efectivo", "description": "Jordan encuentra una cartera con 200 dólares y una identificación, y piensa devolverla por correo sin el dinero. Usted juzgará si quedarse con el efectivo está mal, si uno puede darse a sí mismo una recompensa y qué le debemos a un desconocido que pierde algo.",
+        "objectives": { "keep-the-cash": "Juzgar si quedarse con el efectivo está mal cuando se devuelve la cartera", "self-reward": "Juzgar si uno puede darse a sí mismo una recompensa", "does-amount-matter": "Juzgar si la cantidad o la falta de identificación cambian la respuesta" } }
+    }
+  },
+  {
+    "title": "Buying the Cheapest Product When Workers Were Treated Badly",
+    "description": "Lena needs new shoes and the cheapest pair comes from a factory reported to treat its workers badly. You'll judge how much responsibility a shopper bears, whether a tight budget changes the answer, and whether refusing to buy actually helps.",
+    "category": "everyday-life",
+    "subject": "Ethics",
+    "topic": "Ethical shopping",
+    "passage": [
+      "Lena needs new work shoes. One pair costs $25; a similar pair from a company known for paying and treating its workers well costs $90. Lena has read news reports that the factory making the $25 shoes has long hours, low pay and unsafe conditions. Money is tight for her this month.",
+      "Some people say shoppers share responsibility. Every purchase sends money to the company that made the product, and companies change only when customers stop buying. If you know how something was made and buy it anyway, you are part of the chain that keeps it going.",
+      "Others say this asks too much of ordinary people. Lena did not set the wages or run the factory, and she cannot check the story behind everything she buys. Expensive 'ethical' products are often out of reach for people with little money. Some also argue that refusing to buy can backfire: if a factory loses orders, its workers may lose their jobs entirely.",
+      "Many people end up somewhere in between: they do what they can afford, such as buying fewer, longer-lasting things, choosing better options when the price gap is small, or supporting laws and groups that push for better working conditions."
+    ],
+    "objectives": [
+      { "key": "shopper-responsibility", "title": "Judge how much responsibility a shopper bears for how products are made", "description": "Takes a position on whether buying the $25 shoes makes Lena partly responsible for the factory's conditions.",
+        "concept": "shared-responsibility", "definition": "How blame or responsibility is shared among a buyer, a seller and a maker when harm happens far down a chain.",
+        "facts": ["Lena knows of reports about long hours, low pay and unsafe conditions.", "She did not set wages or run the factory.", "Companies respond to what customers buy.", "A strong answer says how responsible Lena is, not just whether she is, and explains why."],
+        "misconceptions": ["If you didn't cause a harm directly, you can have no part in it.", "One person's purchase makes no difference, so no single purchase can matter morally."] },
+      { "key": "budget-matters", "title": "Judge whether a tight budget changes the answer", "description": "Decides whether what is right to buy depends on what a person can afford.",
+        "concept": "ought-and-can", "definition": "The idea that a duty must be something a person is actually able to do.",
+        "facts": ["The ethical pair costs $90 versus $25.", "Money is tight for Lena this month.", "Small price gaps are easier to choose ethically than large ones.", "A strong answer says whether the duty shrinks with a budget or only the way of meeting it changes."],
+        "misconceptions": ["Anyone who can't afford the ethical option has no responsibility at all.", "Anyone who truly cared would pay any price."] },
+      { "key": "does-boycott-help", "title": "Judge whether refusing to buy actually helps the workers", "description": "Weighs the chance that a boycott improves conditions against the chance it costs workers their jobs.",
+        "concept": "intentions-and-effects", "definition": "The difference between a choice that feels right and a choice that actually helps the people it is meant to help.",
+        "facts": ["Companies may change when customers stop buying.", "A factory that loses orders may cut jobs.", "Other actions include buying less, choosing better when prices are close, and supporting labor laws.", "A strong answer compares what each option would likely do for the workers themselves."],
+        "misconceptions": ["If an action makes you feel clean, it must be helping.", "The only choices are buying the cheapest thing or refusing to buy anything."] }
+    ],
+    "translations": {
+      "ko": { "title": "노동자가 부당하게 대우받은 것을 알면서 가장 싼 제품 사기", "description": "레나는 새 신발이 필요한데, 가장 싼 신발은 노동자를 부당하게 대우한다고 보도된 공장에서 만들어졌습니다. 소비자에게 얼마나 책임이 있는지, 빠듯한 예산이 답을 바꾸는지, 구매 거부가 실제로 도움이 되는지 판단합니다.",
+        "objectives": { "shopper-responsibility": "제품이 만들어지는 방식에 소비자가 얼마나 책임이 있는지 판단하기", "budget-matters": "빠듯한 예산이 답을 바꾸는지 판단하기", "does-boycott-help": "구매 거부가 실제로 노동자에게 도움이 되는지 판단하기" } },
+      "es": { "title": "Comprar el producto más barato sabiendo que los trabajadores fueron maltratados", "description": "Lena necesita zapatos nuevos y el par más barato viene de una fábrica que, según se informa, trata mal a sus trabajadores. Usted juzgará cuánta responsabilidad tiene quien compra, si un presupuesto ajustado cambia la respuesta y si negarse a comprar realmente ayuda.",
+        "objectives": { "shopper-responsibility": "Juzgar cuánta responsabilidad tiene un comprador por cómo se fabrican los productos", "budget-matters": "Juzgar si un presupuesto ajustado cambia la respuesta", "does-boycott-help": "Juzgar si negarse a comprar realmente ayuda a los trabajadores" } }
+    }
+  },
+  {
+    "title": "Taking Office Supplies Home",
+    "description": "Pens, sticky notes and a printer cartridge go home with workers every day. You'll judge whether taking office supplies is stealing, whether 'everyone does it' changes anything, and where a reasonable line falls.",
+    "category": "everyday-life",
+    "subject": "Work",
+    "topic": "Workplace honesty",
+    "passage": [
+      "At Theo's office, supply cabinets are open to everyone. Theo often ends up with company pens in his bag, and last week he took a pack of printer paper home for his kid's school project. A coworker regularly takes home ink cartridges for her own printer. Nobody has ever said anything.",
+      "Some people say this is harmless. The company buys supplies in bulk, the cost is tiny compared with its budget, and workers often answer emails or finish tasks at home without extra pay. A few pens are a fair trade for that. Many workplaces quietly expect a bit of this and never check.",
+      "Others say taking something that isn't yours is stealing, whatever its size. 'Everyone does it' doesn't make it right, and small habits can grow: a pen becomes paper, and paper becomes ink cartridges worth real money. If it were truly fine, they ask, why not simply ask permission?",
+      "Many people draw a line somewhere: a pen accidentally carried home is different from deliberately stocking a home office, and using a supply partly for work at home is different from using it only for personal things."
+    ],
+    "objectives": [
+      { "key": "is-it-stealing", "title": "Judge whether taking office supplies home is stealing", "description": "Takes a position on whether Theo's paper and his coworker's ink cartridges count as theft.",
+        "concept": "what-counts-as-stealing", "definition": "Whether taking something small without permission is stealing, and whether size or intent changes that.",
+        "facts": ["The supplies belong to the company.", "Nobody has given permission, but nobody has objected either.", "An ink cartridge can cost much more than a pen.", "A strong answer gives a test for stealing and applies it to each item in the passage."],
+        "misconceptions": ["If something is small and cheap, taking it can't be stealing.", "If nobody objects, permission has been given."] },
+      { "key": "everyone-does-it", "title": "Judge whether 'everyone does it' or unpaid extra work excuses it", "description": "Weighs common practice and unpaid work at home as reasons for taking supplies.",
+        "concept": "excuses-and-reasons", "definition": "The difference between a real reason that justifies an act and an excuse that only makes it feel normal.",
+        "facts": ["Many workplaces never check what supplies go home.", "Some workers answer emails or finish tasks at home without extra pay.", "A fair trade normally requires both sides to agree to it.", "A strong answer says whether these reasons would still hold if the employer disagreed."],
+        "misconceptions": ["If something is common, it must be acceptable.", "Being underpaid gives a worker the right to decide on his own what to take as payment."] },
+      { "key": "where-the-line-is", "title": "Judge where a reasonable line falls", "description": "Draws a line between acceptable and unacceptable cases, such as an accidental pen versus stocking a home office.",
+        "concept": "intent-and-degree", "definition": "How intent, value and purpose can separate acceptable cases from unacceptable ones.",
+        "facts": ["A pen carried home by accident differs from paper taken on purpose.", "Using supplies for work done at home differs from using them for personal tasks.", "Small habits can grow into larger ones.", "A strong answer states its line clearly and shows that it sorts the cases consistently."],
+        "misconceptions": ["Either everything is allowed or nothing is.", "Asking permission would ruin the point, so it isn't worth considering."] }
+    ],
+    "translations": {
+      "ko": { "title": "사무용품을 집에 가져가는 것", "description": "펜, 포스트잇, 프린터 카트리지가 매일 직원들과 함께 집으로 갑니다. 사무용품을 가져가는 것이 도둑질인지, '다들 그런다'는 것이 무언가를 바꾸는지, 합리적인 선은 어디인지 판단합니다.",
+        "objectives": { "is-it-stealing": "사무용품을 집에 가져가는 것이 도둑질인지 판단하기", "everyone-does-it": "'다들 그런다'나 무급 추가 업무가 핑계가 되는지 판단하기", "where-the-line-is": "합리적인 선이 어디인지 판단하기" } },
+      "es": { "title": "Llevarse a casa material de oficina", "description": "Bolígrafos, notas adhesivas y cartuchos de impresora se van a casa con los empleados todos los días. Usted juzgará si llevarse material de oficina es robar, si 'todos lo hacen' cambia algo y dónde está un límite razonable.",
+        "objectives": { "is-it-stealing": "Juzgar si llevarse a casa material de oficina es robar", "everyone-does-it": "Juzgar si 'todos lo hacen' o el trabajo extra sin pago lo justifican", "where-the-line-is": "Juzgar dónde está un límite razonable" } }
+    }
+  },
+  {
+    "title": "Working Hard at a Job You Don't Care About",
+    "description": "Ava's job pays the bills but means little to her, and she wonders why she should give it more than the minimum. You'll judge whether she owes her employer real effort, whether doing the minimum is honest, and what working hard does for the worker herself.",
+    "category": "everyday-life",
+    "subject": "Work",
+    "topic": "Effort and meaning at work",
+    "passage": [
+      "Ava works at a warehouse office entering orders into a computer. The pay is decent, the work is dull and she has no plans to stay forever. Lately she has been doing exactly what is required and nothing more: no extra effort, no staying late, no suggestions. She asks herself why she should care more than that.",
+      "Some people say she owes more. She agreed to do the job, and an honest day's work means real effort, not the least you can get away with. Coworkers depend on her, and a job done carelessly makes their days harder. Some also say that how you work shapes who you become: habits of effort carry over into the rest of life.",
+      "Others say doing what the job requires is exactly what she agreed to. The company pays for the work described, not for her passion, and companies rarely reward extra effort anyway. Saving her energy for family, health and the things she cares about is not lazy but wise. Giving everything to a job that would replace her in a week, they say, is a poor trade.",
+      "Some point to a middle view: Ava need not love the job, but doing it well, even when it is dull, may bring its own kind of satisfaction and open doors she cannot see yet."
+    ],
+    "objectives": [
+      { "key": "owes-effort", "title": "Judge whether Ava owes her employer more than the minimum", "description": "Takes a position on whether doing exactly what is required is enough.",
+        "concept": "fair-exchange-at-work", "definition": "What a worker and an employer owe each other under an agreement to trade work for pay.",
+        "facts": ["Ava does what is required and nothing more.", "The pay is decent but the work is dull.", "Employers rarely reward extra effort, some say.", "A strong answer defines 'the job' Ava agreed to and judges her effort against it."],
+        "misconceptions": ["Any effort beyond the bare minimum is being exploited.", "If you are paid, you must love your work."] },
+      { "key": "coworkers", "title": "Judge whether Ava's effort matters to her coworkers", "description": "Weighs how a minimal approach affects the people who work alongside her.",
+        "concept": "duties-to-coworkers", "definition": "What we owe the people we work beside, apart from what we owe the company.",
+        "facts": ["Coworkers depend on Ava's orders being entered correctly.", "Careless work can shift extra work onto others.", "Doing the required work well is different from doing extra work.", "A strong answer separates duties to the company from duties to the people beside her."],
+        "misconceptions": ["Not caring about the company means not owing anything to anyone at work.", "Doing the minimum always means doing sloppy work."] },
+      { "key": "good-for-her", "title": "Judge what working hard does for the worker herself", "description": "Decides whether effort in a dull job is a waste of energy or shapes character and opportunity.",
+        "concept": "work-and-character", "definition": "The idea that the way we work, not just what we earn, can shape who we become.",
+        "facts": ["Some say habits of effort carry over into the rest of life.", "Others say energy saved for family and health is well spent.", "Doing a dull job well can open unexpected opportunities.", "A strong answer weighs what Ava gains and loses either way, not just what the company gains."],
+        "misconceptions": ["Hard work always pays off in the end.", "If a job doesn't matter to you, how you do it can't affect you."] }
+    ],
+    "translations": {
+      "ko": { "title": "관심 없는 일을 열심히 해야 할까?", "description": "에바의 일은 생활비를 벌어 주지만 그녀에게 별 의미가 없고, 그녀는 왜 최소한 이상을 해야 하는지 궁금해합니다. 그녀가 고용주에게 진짜 노력을 해야 하는지, 최소한만 하는 것이 정직한지, 열심히 일하는 것이 일하는 사람 자신에게 무엇을 주는지 판단합니다.",
+        "objectives": { "owes-effort": "에바가 고용주에게 최소한 이상을 해야 하는지 판단하기", "coworkers": "에바의 노력이 동료들에게 중요한지 판단하기", "good-for-her": "열심히 일하는 것이 일하는 사람 자신에게 무엇을 주는지 판단하기" } },
+      "es": { "title": "Trabajar duro en un empleo que no le importa", "description": "El empleo de Ava paga las cuentas pero significa poco para ella, y se pregunta por qué debería dar más que lo mínimo. Usted juzgará si le debe a su empleador un esfuerzo real, si hacer lo mínimo es honesto y qué le aporta el trabajo duro a la propia trabajadora.",
+        "objectives": { "owes-effort": "Juzgar si Ava le debe a su empleador más que lo mínimo", "coworkers": "Juzgar si el esfuerzo de Ava importa a sus compañeros", "good-for-her": "Juzgar qué le aporta el trabajo duro a la propia trabajadora" } }
+    }
+  },
+  {
+    "title": "Does a Lottery Winner Owe Anything to Others?",
+    "description": "Rosa wins a large lottery prize, and family, friends and strangers start asking for help. You'll judge whether a winner owes anyone a share, whether luck makes money less deserved, and how to decide who to help.",
+    "category": "everyday-life",
+    "subject": "Money",
+    "topic": "Luck and generosity",
+    "passage": [
+      "Rosa, a school bus driver, buys a lottery ticket every week. One week she wins two million dollars after taxes. Within days, her cousins ask for help with debts, an old friend asks her to fund a business, a local charity asks for a donation, and strangers send messages about medical bills.",
+      "Some say a big win brings real obligations. Rosa did nothing to earn the money; it was pure luck. When you suddenly have far more than you need and people close to you are struggling, keeping it all looks selfish. Some add that her family and friends supported her through hard years and deserve a share now.",
+      "Others say the money is legally and fairly hers. She bought the ticket with her own money and took the risk, as did millions of others who lost. Nobody would say a person who stayed poor owes anything to a lottery winner. Generosity is good, but a gift that is demanded stops being a gift, and many lottery winners who gave freely to everyone ended up broke.",
+      "Rosa's sister suggests a middle path: decide privately what she can give, help the people closest to her in ways that last, and say no to the rest without guilt."
+    ],
+    "objectives": [
+      { "key": "owes-anything", "title": "Judge whether a lottery winner owes anyone a share", "description": "Takes a position on whether Rosa has any duty to give, or only a choice.",
+        "concept": "duty-versus-generosity", "definition": "The difference between what a person must give and what it would be good, but optional, to give.",
+        "facts": ["Rosa bought the ticket with her own money.", "Her cousins, a friend, a charity and strangers have all asked for help.", "Two million dollars is far more than she needs for daily life.", "A strong answer says clearly whether giving is a duty or a choice, and why."],
+        "misconceptions": ["If someone asks you for money, you owe it to them.", "Because the money is legally hers, there is nothing more to say about what she should do with it."] },
+      { "key": "luck-and-deserving", "title": "Judge whether luck makes money less deserved", "description": "Weighs whether money won by chance carries different duties than money earned by work.",
+        "concept": "desert-and-luck", "definition": "Whether a person deserves what comes to them by chance in the same way as what they earn.",
+        "facts": ["Rosa did no work to win the prize.", "Millions of other people bought tickets and lost.", "Inheritance and natural talent are also forms of luck.", "A strong answer says whether its view of lottery money also applies to other kinds of luck."],
+        "misconceptions": ["Only money you work for is really yours.", "Luck has nothing to do with how anyone's money is earned."] },
+      { "key": "who-to-help", "title": "Judge how Rosa should decide whom to help", "description": "Proposes a fair way to choose among family, friends, causes and strangers.",
+        "concept": "fair-giving", "definition": "How to choose who should receive help when you cannot or will not help everyone.",
+        "facts": ["Family and friends supported Rosa through hard years.", "Strangers with medical bills may be in the greatest need.", "Many lottery winners who gave freely to everyone ended up broke.", "A strong answer explains why closeness, need or something else should come first."],
+        "misconceptions": ["Saying no to anyone means being selfish.", "Being fair means giving everyone who asks the same amount."] }
+    ],
+    "translations": {
+      "ko": { "title": "복권 당첨자는 다른 사람들에게 빚진 것이 있을까?", "description": "로사가 큰 복권에 당첨되자 가족, 친구, 낯선 사람들까지 도움을 요청하기 시작합니다. 당첨자가 누군가에게 몫을 나눠 줄 의무가 있는지, 운으로 얻은 돈은 덜 마땅한지, 누구를 도울지 어떻게 정해야 하는지 판단합니다.",
+        "objectives": { "owes-anything": "복권 당첨자가 누군가에게 몫을 나눠 줄 의무가 있는지 판단하기", "luck-and-deserving": "운으로 얻은 돈이 덜 마땅한지 판단하기", "who-to-help": "로사가 누구를 도울지 어떻게 정해야 하는지 판단하기" } },
+      "es": { "title": "¿Le debe algo a los demás quien gana la lotería?", "description": "Rosa gana un gran premio de lotería, y familiares, amigos y desconocidos empiezan a pedirle ayuda. Usted juzgará si quien gana le debe una parte a alguien, si la suerte hace que el dinero sea menos merecido y cómo decidir a quién ayudar.",
+        "objectives": { "owes-anything": "Juzgar si quien gana la lotería le debe una parte a alguien", "luck-and-deserving": "Juzgar si la suerte hace que el dinero sea menos merecido", "who-to-help": "Juzgar cómo debería decidir Rosa a quién ayudar" } }
+    }
+  },
+  {
+    "title": "Is Cutting in Line Ever Fair?",
+    "description": "Someone in a hurry asks to go ahead of you, and an airline sells boarding priority for a fee. You'll judge when an emergency justifies jumping a queue, whether paying for priority is fair, and what makes a line fair in the first place.",
+    "category": "everyday-life",
+    "subject": "Ethics",
+    "topic": "Fairness in lines",
+    "passage": [
+      "At the grocery store, a long line has formed. A man with one item says his child is waiting alone in the car and asks to go first. A few minutes later, another woman says she is late for work and asks too. Some in line let them through; others grumble.",
+      "A line works on a simple rule: first come, first served. It treats everyone the same, no matter who they are, and it is easy to see when someone breaks it. Many people feel that cutting in line, even politely, is a small insult to everyone who waited.",
+      "Yet most people accept some exceptions. Hospital emergency rooms treat the sickest patients first, not the earliest arrivals. Many would let someone go ahead in a true emergency. The harder cases are those where the urgency is smaller, or can't be checked, or where the person simply asks nicely.",
+      "Then there is paying to skip. Airlines, theme parks and concerts sell priority passes. Supporters say it is a fair trade that customers choose freely and that it helps pay for the service. Critics say it turns waiting into something only people with less money have to do."
+    ],
+    "objectives": [
+      { "key": "emergency-exception", "title": "Judge when an emergency justifies jumping the line", "description": "Decides whether the man with a child in the car, or the woman late for work, should be let through.",
+        "concept": "need-and-fairness", "definition": "Whether a greater need can override the rule of first come, first served.",
+        "facts": ["Emergency rooms treat the sickest first, not the earliest.", "A child alone in a car may be at risk.", "Being late for work is a smaller and more common problem.", "A strong answer gives a test for which needs count and applies it to both requests."],
+        "misconceptions": ["Rules must always be followed exactly, whatever happens.", "Anyone who asks politely has a good enough reason."] },
+      { "key": "paying-for-priority", "title": "Judge whether paying for priority is fair", "description": "Weighs priority passes as a free trade against the worry that they make waiting a burden for those with less money.",
+        "concept": "markets-and-fairness", "definition": "Whether some things, like a place in line, should be bought and sold or shared equally.",
+        "facts": ["Airlines, theme parks and concerts sell priority passes.", "Customers choose freely whether to buy them.", "Those who cannot pay wait longer.", "A strong answer says whether paid priority is different from cutting in line, and why."],
+        "misconceptions": ["If something is for sale, buying it must be fair.", "Any difference between rich and poor customers is automatically unfair."] },
+      { "key": "what-makes-a-line-fair", "title": "Judge what makes a line fair in the first place", "description": "Explains why 'first come, first served' is fair, and whether it is the only fair rule.",
+        "concept": "fair-procedures", "definition": "What makes a way of deciding who goes first acceptable to everyone involved.",
+        "facts": ["First come, first served treats everyone the same.", "It is easy to see when someone breaks it.", "Other rules, such as need or payment, are used in hospitals and airports.", "A strong answer names what a fair line is meant to protect and checks each exception against it."],
+        "misconceptions": ["Whatever rule a line uses is fair because it is the rule.", "Fair always means treating everyone exactly the same."] }
+    ],
+    "translations": {
+      "ko": { "title": "새치기가 공정할 때도 있을까?", "description": "급한 사람이 먼저 가게 해 달라고 부탁하고, 항공사는 우선 탑승권을 돈을 받고 팝니다. 어떤 긴급 상황이 새치기를 정당화하는지, 돈을 내고 우선권을 사는 것이 공정한지, 애초에 줄을 공정하게 만드는 것이 무엇인지 판단합니다.",
+        "objectives": { "emergency-exception": "어떤 긴급 상황이 새치기를 정당화하는지 판단하기", "paying-for-priority": "돈을 내고 우선권을 사는 것이 공정한지 판단하기", "what-makes-a-line-fair": "애초에 줄을 공정하게 만드는 것이 무엇인지 판단하기" } },
+      "es": { "title": "¿Es justo alguna vez colarse en una fila?", "description": "Alguien con prisa pide pasar delante de usted, y una aerolínea vende embarque prioritario por un cargo extra. Usted juzgará cuándo una emergencia justifica colarse, si pagar por prioridad es justo y qué hace justa una fila en primer lugar.",
+        "objectives": { "emergency-exception": "Juzgar cuándo una emergencia justifica colarse en la fila", "paying-for-priority": "Juzgar si pagar por prioridad es justo", "what-makes-a-line-fair": "Juzgar qué hace justa una fila en primer lugar" } }
+    }
+  }
+]
