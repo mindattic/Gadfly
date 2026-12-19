@@ -1,0 +1,31 @@
+@using Gadfly.Server.Tours
+@implements IDisposable
+@inject TourSettings TourConfig
+@inject TourState TourState
+@inject ITenantContext Tenant
+@inject NavigationManager Nav
+
+@code {
+    /// <summary>
+    /// The recorded tour (GAD-T1130): for the tour's simulated examinee only, the page stays on screen for
+    /// <see cref="TourSettings.PageSeconds"/> and then the tour moves on to <see cref="Href"/>. Renders nothing, and does nothing for
+    /// anyone else.
+    /// </summary>
+    [Parameter, EditorRequired] public string Href { get; set; } = "";
+
+    private readonly CancellationTokenSource stop = new();
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender || !TourConfig.IsTourStudent(TourState, Tenant.UserId)) return;
+        try { await Task.Delay(TimeSpan.FromSeconds(TourConfig.PageSeconds), stop.Token); }
+        catch (OperationCanceledException) { return; }
+        Nav.NavigateTo(Href);
+    }
+
+    public void Dispose()
+    {
+        stop.Cancel();
+        stop.Dispose();
+    }
+}

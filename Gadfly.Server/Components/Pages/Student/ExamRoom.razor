@@ -65,7 +65,11 @@
 
     @if (phase is Phase.Answering or Phase.Thinking or Phase.Reflecting)
     {
-        if (voiceAvailable)
+        if (tourMode)
+        {
+            @* The recorded tour (GAD-T1130): the simulated examinee types, with no microphone, camera or examiner connection. *@
+        }
+        else if (voiceAvailable)
         {
             @* The talking examiner (GAD-T53, mandatory since GAD-T239): kept outside the phase switch so the microphone, the camera and
                the examiner persist from question to question, and on to the closing reflection (GAD-T818). *@
@@ -336,6 +340,7 @@
         case Phase.Ended:
             <section class="panel wide exam-card">
                 <h2>@T["examRoom.ended.title"]</h2>
+                <TourNext Href="@($"my-results/{SessionId}")" />
                 @if (endNote is not null)
                 {
                     <p>@endNote</p>
@@ -401,7 +406,8 @@
             await LoadAsync();
             StateHasChanged();
             WatchReconnect();
-            _ = StartWindowWatchAsync();   // leaving the exam window pauses it (GAD-T511)
+            if (tourMode) _ = RunTourAsync();   // the recorded tour answers by itself (GAD-T1130)
+            else _ = StartWindowWatchAsync();   // leaving the exam window pauses it (GAD-T511)
         }
         // The "Finish the exam now?" prompt (GAD-T365): focus moves to it the moment it opens, once, so a screen
         // reader user is told it's there instead of having to find it; it resets so the next opening focuses again.
@@ -433,8 +439,13 @@
         examTitle = s.ExamTitle;
         LoadVoice();   // every exam is spoken (GAD-T239)
         await LoadTypedAnswersAsync(org, user);   // unless typing was granted as an accommodation (GAD-T260)
+        LoadTour();   // the recorded tour types, with no devices (GAD-T1130)
         switch (s.State)
         {
+            case SessionState.Created when tourMode:
+                // The tour's simulated examinee never sees the get-ready page (GAD-T1130).
+                await Sessions.RecordConsentAsync(org, SessionId, user, Gadfly.Server.Tours.TourSettings.ConsentSha256);
+                break;
             case SessionState.Created:
                 // Consent first.
                 Nav.NavigateTo($"my-exams/{s.AssignmentId}/start");
@@ -454,7 +465,7 @@
                 error = T["examRoom.error.cantContinue"];
                 return;
         }
-        if (!integrityStarted)
+        if (!integrityStarted && !tourMode)
         {
             integrityStarted = true;
             _ = StartIntegrityAsync(org, user);

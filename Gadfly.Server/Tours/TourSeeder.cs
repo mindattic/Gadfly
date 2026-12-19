@@ -147,6 +147,21 @@ public static class TourSeeder
         return new DemoSeeder.SeedPlan(org, ids[TeacherName], ids[StudentName], [(a, course.Id, collection.Id, jobId)]);
     }
 
+    /// <summary>In tour mode the site's root opens the tour, so whoever records it only has to open the site.</summary>
+    public static void UseTourRoot(this WebApplication app) =>
+        app.Use((context, next) =>
+        {
+            if (IsRootRequest(context.Request.Method, context.Request.Path))
+            {
+                context.Response.Redirect(EntryPath);
+                return Task.CompletedTask;
+            }
+            return next(context);
+        });
+
+    public static bool IsRootRequest(string method, PathString path) =>
+        (HttpMethods.IsGet(method) || HttpMethods.IsHead(method)) && (!path.HasValue || path.Value == "/");
+
     /// <summary>
     /// <c>/tour</c>, mapped only in tour mode: signs the tour student in and starts (or resumes) their attempt at the tour exam, landing in
     /// the exam room. Until the exam exists it answers 503 with Retry-After, and the page refreshes itself.

@@ -173,6 +173,7 @@ app.UseStaticFiles(VoiceServices.StaticFiles());   // adds .glb (the examiner av
 // Fingerprinted, precompressed, long-cached URLs for assets referenced via @Assets[...] (GAD-T317). These are endpoints, so
 // the default-deny fallback policy would send every stylesheet and image to the login page without AllowAnonymous (GAD-T492).
 app.MapStaticAssets().AllowAnonymous();
+if (tour.Enabled) Gadfly.Server.Tours.TourSeeder.UseTourRoot(app);   // / opens /tour in tour mode (GAD-T1130)
 Gadfly.Server.Localization.LocalizationSetup.UseGadflyLocalization(app);   // the request's UI language from the language cookie (GAD-T543)
 Gadfly.Server.Bridge.GadflyBridge.UseGadflyBridgeAccess(app);   // the socket signs in by launch token, not cookie (GAD-T1049)
 app.UseMindAtticAuthentication();   // authn + authz + forced steps (change password, enroll MFA) + CSP

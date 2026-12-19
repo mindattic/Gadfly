@@ -29,6 +29,17 @@ public sealed class TourSettings
     public double CharsPerSecond { get; init; } = 18;
     /// <summary>The longest answer the examinee may give, in tokens: keeps each call cheap.</summary>
     public int MaxAnswerTokens { get; init; } = 220;
+    /// <summary>How long a question stays on screen before the examinee starts answering it, in seconds.</summary>
+    public double ReadSeconds { get; init; } = 2;
+    /// <summary>How long the ended card, the results page and the history page each stay on screen before the tour moves on, in seconds.</summary>
+    public double PageSeconds { get; init; } = 6;
+
+    /// <summary>The consent the tour records for its simulated examinee, who never sees the get-ready page: a hash of this text.</summary>
+    public const string ConsentText = "Gadfly tour: a simulated examinee sits this exam; no person, microphone or camera is involved.";
+    public static string ConsentSha256 => Convert.ToHexStringLower(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(ConsentText)));
+
+    /// <summary>The signed-in user is the tour's simulated examinee: tour mode is on and the user is the student it seeded.</summary>
+    public bool IsTourStudent(TourState state, Guid? userId) => Enabled && userId is { } id && id != Guid.Empty && id == state.StudentId;
 
     /// <summary><c>--tour</c> on the command line switches the tour on, as <c>Gadfly:Tour=true</c> would.
     /// In tour mode the connection string is pointed at the tour's own database, so nothing the tour does reaches real data.</summary>
@@ -66,6 +77,8 @@ public sealed class TourSettings
             MaxTurns = Math.Clamp(section.GetValue("MaxTurns", defaults.MaxTurns), 1, 30),
             CharsPerSecond = Math.Clamp(section.GetValue("CharsPerSecond", defaults.CharsPerSecond), 2, 200),
             MaxAnswerTokens = Math.Clamp(section.GetValue("MaxAnswerTokens", defaults.MaxAnswerTokens), 40, 1000),
+            ReadSeconds = Math.Clamp(section.GetValue("ReadSeconds", defaults.ReadSeconds), 0, 30),
+            PageSeconds = Math.Clamp(section.GetValue("PageSeconds", defaults.PageSeconds), 1, 60),
         };
     }
 }
