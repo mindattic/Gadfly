@@ -89,7 +89,9 @@ public sealed record TourExchange(string Question, string Answer);
 
 /// <summary>
 /// The simulated examinee (GAD-T1128): writes the next answer to Gadfly's question in character. Live, one call to the first keyed trusted
-/// provider on <see cref="ModelTier.Low"/>; on the mock panel (or when the call fails) a short canned answer, so the tour never stalls.
+/// provider on the panel's own model for it (GAD-T1135: Legion's Low tier, claude-haiku-5-5, was refused with a 400 over its thinking
+/// setting, so every answer fell back); on the mock panel (or when the call fails) the next line of a scripted Photosynthesis student, so the
+/// tour never stalls.
 /// </summary>
 public sealed class TourExaminee(TourSettings settings, IPanelInfo panel, LegionVotingClient legion, ILogger<TourExaminee> log)
 {
@@ -101,17 +103,16 @@ public sealed class TourExaminee(TourSettings settings, IPanelInfo panel, Legion
         {
             try
             {
-                var model = LlmProviderCatalog.GetTieredModel(provider, ModelTier.Low) ?? "";
-                var text = await legion.CallOneAsync(provider, model, SystemPrompt(settings), UserMessage(settings.Topic, question, earlier),
+                var text = await legion.CallOneAsync(provider, "", SystemPrompt(settings), UserMessage(settings.Topic, question, earlier),
                     settings.MaxAnswerTokens, 0.7, ct);
                 if (Clean(text) is { Length: > 0 } answer) return answer;
             }
             catch (Exception ex) when (ex is not OperationCanceledException)
             {
-                log.LogWarning(ex, "The tour examinee's {Provider} call failed; answering with a canned line.", provider);
+                log.LogWarning(ex, "The tour examinee's {Provider} call failed; answering from the script.", provider);
             }
         }
-        return CannedAnswer(earlier.Count);
+        return ScriptedAnswer(question, earlier);
     }
 
     /// <summary>The first keyed provider Gadfly trusts, in the trusted order; null when none is keyed.</summary>
@@ -142,16 +143,36 @@ public sealed class TourExaminee(TourSettings settings, IPanelInfo panel, Legion
         return text.Trim('"', '\u201C', '\u201D', ' ');
     }
 
-    private static readonly string[] Canned =
+    /// <summary>A plausible student on Photosynthesis: the cue words that fit a question, then the answer (one is a partial misconception).</summary>
+    private static readonly (string[] Cues, string Answer)[] Script =
     [
-        "I think it is about how the parts fit together: each step feeds the next, so if one changes, what comes out changes too.",
-        "I'm not completely sure, but I remember it depends on light and water, and the result is stored energy the plant can use later.",
-        "An example would be a leaf in shade compared with one in sunlight: the sunny one makes more, up to a point.",
-        "I would check it by changing one thing at a time and seeing what happens, because otherwise you can't tell which cause mattered.",
-        "Honestly I don't know that detail. I could guess, but I would rather say I'm unsure.",
+        (["what is", "define", "describe", "explain"], "Photosynthesis is how plants make their own food. They take in light, water and carbon dioxide and turn them into glucose, and oxygen comes out as a by-product."),
+        (["equation", "inputs", "outputs", "reactant", "product"], "Six carbon dioxide plus six water, with light energy, gives one glucose and six oxygen. I always have to count the sixes twice to be sure."),
+        (["chlorophyll", "green", "pigment", "colour", "color"], "Chlorophyll is the green pigment in the chloroplasts. It absorbs mostly red and blue light and reflects green, which is why leaves look green to us."),
+        (["where", "chloroplast", "organelle", "leaf", "cell"], "It happens in the chloroplasts, mostly in the palisade cells near the top of the leaf, because that is where the most light reaches."),
+        (["oxygen", "come from", "source"], "I think the oxygen comes from the carbon dioxide, because the carbon goes into the sugar and the oxygen is left over. Actually, I'm not completely sure about that part."),
+        (["light-dependent", "light dependent", "stage", "step", "thylakoid"], "There are two stages. The light-dependent reactions happen in the thylakoids and make ATP and NADPH, and the Calvin cycle in the stroma uses them to build sugar."),
+        (["calvin", "dark", "night", "carbon fixation", "stroma"], "The Calvin cycle fixes carbon dioxide into sugar using the ATP and NADPH. People call it the dark reactions, but it doesn't actually need darkness, it just doesn't use light directly."),
+        (["rate", "factor", "limit", "increase", "temperature", "intensity"], "More light, more carbon dioxide or a warmer temperature speeds it up, but only up to a point. Then something else becomes the limiting factor, and if it gets too hot the enzymes stop working well."),
+        (["respiration", "opposite", "difference", "compare"], "Respiration is kind of the reverse: it breaks glucose down with oxygen to release energy. Plants do both, all the time, not only at night."),
+        (["glucose", "sugar", "use", "store", "starch"], "The plant uses the glucose for energy in respiration, turns some into cellulose for cell walls, and stores the rest as starch, which is why leaves test positive with iodine."),
+        (["experiment", "test", "evidence", "measure", "investigate", "how would you"], "I would put pondweed under a lamp, move the lamp to different distances and count the oxygen bubbles per minute, keeping everything else the same."),
+        (["why", "important", "matter", "life", "ecosystem"], "Almost every food chain starts with it, and it puts the oxygen in the air we breathe. It also takes carbon dioxide out of the atmosphere."),
+        (["reflect", "learn", "differently", "unsure", "struggle", "confident"], "I was confident on the basics and the equation, but I realised I was shaky on where the oxygen comes from and on the Calvin cycle. I would go back over those two."),
     ];
 
-    public static string CannedAnswer(int turn) => Canned[Math.Abs(turn) % Canned.Length];
+    /// <summary>
+    /// The scripted answer to <paramref name="question"/>: the first line not yet given whose cue words appear in the question, else the next
+    /// line not yet given, so the dialogue reads as varied and in order even with no LLM.
+    /// </summary>
+    public static string ScriptedAnswer(string question, IReadOnlyList<TourExchange> earlier)
+    {
+        var given = earlier.Select(e => e.Answer).ToHashSet(StringComparer.Ordinal);
+        var unused = Script.Where(line => !given.Contains(line.Answer)).ToList();
+        if (unused.Count == 0) return Script[earlier.Count % Script.Length].Answer;
+        return (unused.FirstOrDefault(line => line.Cues.Any(c => question.Contains(c, StringComparison.OrdinalIgnoreCase))).Answer
+            ?? unused[0].Answer);
+    }
 }
 
 /// <summary>Typing at a visible pace (GAD-T1128): the answer box fills a few characters at a time, word by word.</summary>
