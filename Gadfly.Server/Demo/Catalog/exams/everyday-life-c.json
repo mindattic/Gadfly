@@ -1,0 +1,334 @@
+// Everyday Life exams, set C (GAD-T1126): family, technology and community questions ordinary adults already hold views on. Format: see the CatalogExam records in Demo/CatalogSeeder.cs (GAD-T659).
+// Each passage sets out a concrete situation and the strongest considerations on more than one side, without a verdict; each objective is a judgment the student takes and defends; each exam carries Korean and Spanish texts (title, description, objective titles).
+[
+  {
+    "title": "Should Parents Read Their Teenager's Messages?",
+    "description": "A mother worries about her fifteen-year-old and wonders whether to look through his phone. You'll judge when, if ever, reading a teen's messages is right, whether to do it openly or secretly, and how trust and safety should be balanced.",
+    "category": "everyday-life",
+    "subject": "Relationships",
+    "topic": "Parenting and privacy",
+    "passage": [
+      "Dana's son Leo is fifteen. Lately he stays in his room, snaps at dinner and keeps his phone face down. Dana knows the passcode. One evening, while he showers, the phone lights up on the kitchen counter, and she wonders whether she should read his messages.",
+      "Parents who check say that a teenager is still a child in their care. Phones can bring in bullying, strangers and pressure that a fifteen-year-old may not know how to handle, and a parent who never looks may only find out about trouble when it is too late. The parent paid for the phone and is responsible for what happens.",
+      "Parents who do not check say that teenagers need private space to grow into adults who can judge for themselves. Reading private conversations also exposes the friends who wrote them. If the teen finds out, trust can break, and he may simply move his real conversations somewhere his parents cannot see.",
+      "Many families look for a middle path: rules agreed in advance, checking only when there is a specific worry, or telling the teen openly that the phone may be looked at. People disagree about which of these is fair, and about whether the answer changes with the child's age or with what the parent fears."
+    ],
+    "objectives": [
+      { "key": "when-justified", "title": "Judge when, if ever, a parent is right to read a teen's messages", "description": "Takes a position on what kind of worry, if any, justifies reading a teenager's private messages.",
+        "concept": "privacy-and-protection", "definition": "How a parent's duty to protect a child weighs against the child's growing claim to a private life.",
+        "facts": ["A vague bad mood is different from a specific sign of danger.", "A fifteen-year-old is not yet an adult but is close to becoming one.", "Messages also contain other people's words, not just the teen's.", "A strong answer names what would or would not justify looking and explains why."],
+        "misconceptions": ["Paying for the phone settles who may read everything on it.", "Feeling worried is by itself enough reason to do anything to ease the worry."] },
+      { "key": "open-or-secret", "title": "Judge whether checking should be done openly or in secret", "description": "Weighs telling the teen in advance against looking without their knowledge.",
+        "concept": "honesty-and-trust", "definition": "Whether the way a parent checks matters as much as whether they check at all.",
+        "facts": ["Secret checking may catch problems the teen would hide.", "A teen who discovers secret checking may stop trusting the parent.", "Open rules let the teen know the limits in advance.", "A strong answer considers what each approach does to the relationship over time."],
+        "misconceptions": ["If the teen never finds out, no harm is done.", "Being honest about checking makes checking pointless."] },
+      { "key": "trust-and-safety", "title": "Judge how trust and safety should be balanced as a child grows", "description": "Decides how a parent's approach should change between a younger child and an older teen.",
+        "concept": "growing-independence", "definition": "How the right amount of oversight changes as a child becomes able to make their own judgments.",
+        "facts": ["Young children cannot spot many online dangers.", "Teenagers learn judgment partly by making their own choices.", "A teen who moves conversations elsewhere may end up less protected.", "A strong answer explains how the balance should shift with age and why."],
+        "misconceptions": ["Either a parent trusts a teen completely or not at all.", "The same rule should apply at eight and at seventeen."] }
+    ],
+    "translations": {
+      "ko": { "title": "부모는 십대 자녀의 메시지를 읽어야 할까?", "description": "한 어머니가 열다섯 살 아들을 걱정하며 휴대폰을 살펴볼지 고민합니다. 십대의 메시지를 읽는 것이 언제 옳은지(옳은 때가 있다면), 공개적으로 할지 몰래 할지, 신뢰와 안전을 어떻게 조화시킬지 판단합니다.",
+        "objectives": { "when-justified": "부모가 십대의 메시지를 읽는 것이 언제 옳은지(옳은 때가 있다면) 판단하기", "open-or-secret": "확인을 공개적으로 해야 하는지 몰래 해야 하는지 판단하기", "trust-and-safety": "아이가 자라면서 신뢰와 안전을 어떻게 조화시켜야 하는지 판단하기" } },
+      "es": { "title": "¿Deben los padres leer los mensajes de su hijo adolescente?", "description": "Una madre se preocupa por su hijo de quince años y se pregunta si debe revisar su teléfono. Usted juzgará cuándo, si es que alguna vez, está bien leer los mensajes de un adolescente, si hacerlo abiertamente o en secreto, y cómo equilibrar la confianza y la seguridad.",
+        "objectives": { "when-justified": "Juzgar cuándo, si es que alguna vez, un padre tiene razón al leer los mensajes de un adolescente", "open-or-secret": "Juzgar si la revisión debe hacerse abiertamente o en secreto", "trust-and-safety": "Juzgar cómo equilibrar la confianza y la seguridad a medida que el hijo crece" } }
+    }
+  },
+  {
+    "title": "How Much Screen Time Is Too Much for Kids?",
+    "description": "Two parents disagree about how long their children should spend on tablets, games and videos. You'll judge whether the amount of time or the kind of use matters more, who should set the limits, and whether adults hold themselves to the same standard.",
+    "category": "everyday-life",
+    "subject": "Technology",
+    "topic": "Children and screens",
+    "passage": [
+      "Sam and Priya have two children, aged seven and eleven. Sam thinks an hour a day of screens is plenty. Priya points out that the eleven-year-old does homework on a laptop, video-calls her grandmother and builds whole worlds in a game with her friends, and asks whether all of that should count as 'screen time'.",
+      "People who favour firm limits say that hours on a screen are hours not spent playing outside, reading, sleeping or talking face to face. Many apps and videos are designed to be hard to put down, and children are not good at stopping on their own. A clear number is easy to understand and easy to enforce.",
+      "People who favour looser rules say that a screen is only a tool, and an hour of video chat with a grandparent is nothing like an hour of autoplay clips. Children also need to learn to manage technology themselves, which they cannot do if every minute is decided for them. Strict rules can turn screens into forbidden fruit.",
+      "There is also the question of who decides: parents alone, parents together with the child, or advice from schools and doctors. Children often notice that the adults who set the limits spend their own evenings on their phones."
+    ],
+    "objectives": [
+      { "key": "time-or-kind", "title": "Judge whether the amount of time or the kind of use matters more", "description": "Takes a position on whether a simple hour count is a good way to think about children's screen use.",
+        "concept": "quantity-and-quality", "definition": "Whether what a child does on a screen matters more than how long they spend on it.",
+        "facts": ["Homework, video calls and endless short videos are very different activities.", "Time on screens can crowd out sleep, play and conversation.", "Some apps are built to keep users watching as long as possible.", "A strong answer says how both time and kind of use should count, with reasons."],
+        "misconceptions": ["All screen time is equally bad.", "If an activity is educational, there is no such thing as too much of it."] },
+      { "key": "who-decides", "title": "Judge who should set a child's screen limits", "description": "Weighs parents deciding alone against involving the child or outside advice.",
+        "concept": "authority-and-self-control", "definition": "How limits should be set so that children both stay safe and learn to manage themselves.",
+        "facts": ["Young children find it hard to stop an enjoyable activity on their own.", "Children who help make a rule may be more willing to follow it.", "An eleven-year-old and a seven-year-old may need different arrangements.", "A strong answer explains who should decide and how that should change with age."],
+        "misconceptions": ["Whoever pays for the device should decide everything.", "Children will learn self-control only if adults control everything for them."] },
+      { "key": "same-standard", "title": "Judge whether adults should follow the limits they set for children", "description": "Considers whether parents' own phone habits affect the fairness and success of children's rules.",
+        "concept": "consistency-and-example", "definition": "Whether a rule is weakened when the people who set it do not live by anything similar.",
+        "facts": ["Children often copy what adults do more than what they say.", "Adults may use screens for work in ways children do not.", "A rule seen as hypocritical may be resented and resisted.", "A strong answer distinguishes fair differences between adults and children from unfair double standards."],
+        "misconceptions": ["Because adults are in charge, their own habits are irrelevant.", "Any difference between rules for adults and children is hypocrisy."] }
+    ],
+    "translations": {
+      "ko": { "title": "아이들에게 화면 시간은 얼마나 많아야 지나친 걸까?", "description": "두 부모가 아이들이 태블릿, 게임, 동영상에 얼마나 시간을 써야 하는지를 두고 의견이 다릅니다. 시간의 양과 사용의 종류 중 무엇이 더 중요한지, 누가 한도를 정해야 하는지, 어른도 같은 기준을 지켜야 하는지 판단합니다.",
+        "objectives": { "time-or-kind": "시간의 양과 사용의 종류 중 무엇이 더 중요한지 판단하기", "who-decides": "아이의 화면 시간 한도를 누가 정해야 하는지 판단하기", "same-standard": "어른도 아이에게 정한 한도를 따라야 하는지 판단하기" } },
+      "es": { "title": "¿Cuánto tiempo frente a la pantalla es demasiado para los niños?", "description": "Dos padres no se ponen de acuerdo sobre cuánto tiempo deben pasar sus hijos con tabletas, juegos y videos. Usted juzgará si importa más la cantidad de tiempo o el tipo de uso, quién debe poner los límites y si los adultos se exigen lo mismo.",
+        "objectives": { "time-or-kind": "Juzgar si importa más la cantidad de tiempo o el tipo de uso", "who-decides": "Juzgar quién debe poner los límites de pantalla de un niño", "same-standard": "Juzgar si los adultos deben cumplir los límites que ponen a los niños" } }
+    }
+  },
+  {
+    "title": "Is Posting Photos of Your Children Online Fair to Them?",
+    "description": "A proud father shares his daughter's milestones online, and his sister questions whether the girl would want that. You'll judge whose story a child's photos are, what kinds of posts cross a line, and how a child's wishes should count as they grow.",
+    "category": "everyday-life",
+    "subject": "Technology",
+    "topic": "Sharing children's lives online",
+    "passage": [
+      "Marco posts photos of his daughter Ava almost every week: her first steps, her first day of school, a tantrum in a supermarket that made his friends laugh. Relatives far away love seeing her grow up. His sister asks him whether Ava, at sixteen, will be glad that all of this is out there.",
+      "Parents who share say that these are their own memories too, and that sharing family life has always been normal, from photo albums to holiday letters. Posting keeps distant grandparents and friends close. Most posts are harmless and loving, and a parent is entitled to be proud.",
+      "Others say that a child cannot agree to having their life made public, and that photos online are hard to take back. An embarrassing moment that is funny today may follow a teenager to school. Details such as a school uniform or a home address can reveal more than the parent intends, and the child has no say in the picture of themselves that the world sees first.",
+      "Many families draw lines: private albums instead of public pages, no bath or tantrum photos, or asking the child once they are old enough to answer. People disagree about where those lines belong and at what age a child's 'no' should settle the matter."
+    ],
+    "objectives": [
+      { "key": "whose-story", "title": "Judge whose story a child's photos belong to", "description": "Takes a position on how much a parent's own memories entitle them to share moments from a child's life.",
+        "concept": "shared-stories", "definition": "Whether moments in a child's life belong to the parent, the child, or both, when deciding what to make public.",
+        "facts": ["A parent lives these moments too and has real memories of them.", "A young child cannot agree or refuse in any meaningful way.", "Photos shared online can be copied and are hard to remove.", "A strong answer explains how both the parent's and the child's claims should count."],
+        "misconceptions": ["Because a parent is responsible for a child, the child's image is simply the parent's to use.", "Sharing family photos was always done, so doing it online is no different."] },
+      { "key": "crossing-a-line", "title": "Judge which kinds of posts cross a line", "description": "Distinguishes posts that are fair to share from ones that are unfair to the child.",
+        "concept": "dignity-and-embarrassment", "definition": "What makes some photos of a child respectful to share and others unfair or risky.",
+        "facts": ["Embarrassing moments may be remembered by classmates years later.", "Public posts reach strangers as well as relatives.", "School names or locations in photos can reveal where a child can be found.", "A strong answer gives a test for telling acceptable posts from unacceptable ones."],
+        "misconceptions": ["If the parent meant it lovingly, the post cannot be unfair.", "Only photos that are obviously dangerous can be wrong to post."] },
+      { "key": "childs-say", "title": "Judge how much a child's wishes should count as they grow", "description": "Decides when and how a child should get a say in what is posted about them.",
+        "concept": "growing-consent", "definition": "How a child's right to decide about their own image grows with age.",
+        "facts": ["Young children cannot understand what posting online means.", "Older children often have strong views about how they are seen.", "Asking a child shows respect even when the parent keeps the final say.", "A strong answer says at what point and in what way the child's view should decide."],
+        "misconceptions": ["A child's wishes do not matter until they are an adult.", "If a child agrees once, every later post is fine too."] }
+    ],
+    "translations": {
+      "ko": { "title": "아이의 사진을 온라인에 올리는 것은 아이에게 공정할까?", "description": "딸의 성장 순간을 온라인에 올리는 자랑스러운 아버지에게 그의 누나가 딸이 그것을 원할지 묻습니다. 아이의 사진은 누구의 이야기인지, 어떤 게시물이 선을 넘는지, 아이가 자라면서 아이의 뜻이 얼마나 중요해져야 하는지 판단합니다.",
+        "objectives": { "whose-story": "아이의 사진이 누구의 이야기인지 판단하기", "crossing-a-line": "어떤 종류의 게시물이 선을 넘는지 판단하기", "childs-say": "아이가 자라면서 아이의 뜻이 얼마나 중요해져야 하는지 판단하기" } },
+      "es": { "title": "¿Es justo para los hijos publicar sus fotos en internet?", "description": "Un padre orgulloso comparte en internet los logros de su hija, y su hermana le pregunta si la niña querría eso. Usted juzgará de quién es la historia que cuentan las fotos de un niño, qué tipo de publicaciones cruzan un límite y cuánto deben contar los deseos del niño a medida que crece.",
+        "objectives": { "whose-story": "Juzgar de quién es la historia que cuentan las fotos de un niño", "crossing-a-line": "Juzgar qué tipo de publicaciones cruzan un límite", "childs-say": "Juzgar cuánto deben contar los deseos del niño a medida que crece" } }
+    }
+  },
+  {
+    "title": "Do Adult Children Owe Care to Aging Parents?",
+    "description": "A woman's father can no longer live safely on his own, and she must decide how much of her life to give to his care. You'll judge whether grown children owe their parents care, how far that duty reaches, and how it should be shared among siblings.",
+    "category": "everyday-life",
+    "subject": "Relationships",
+    "topic": "Family duty",
+    "passage": [
+      "Grace's father is eighty-two. Since he fell last winter he forgets his pills and struggles with stairs. Grace lives nearby, works full time and has two teenagers. Her brother lives across the country and sends money now and then. Her father says he does not want to be a burden, but he also says he would hate to leave his home.",
+      "Many people feel that children owe their parents care in return for the years their parents spent raising them. In many cultures looking after one's elders is simply what family means, and a stranger in a care home cannot give the love a daughter can. Walking away can feel like abandonment.",
+      "Others say that children did not ask to be born, so raising them was the parents' choice and not a loan to be repaid. Grace also has duties to her own children, her marriage and her health. Caring for a parent can take years and wear a person down, and paid help or a good care home may give better care than an exhausted relative.",
+      "There is also the question of fairness between siblings. The child who lives closest often ends up doing most of the work, and money from far away may or may not feel like an equal share. The relationship matters too: some parents were loving, and some were not."
+    ],
+    "objectives": [
+      { "key": "is-there-a-duty", "title": "Judge whether grown children owe care to their parents", "description": "Takes a position on whether adult children have a real duty of care and on what it rests.",
+        "concept": "family-obligation", "definition": "Whether, and why, grown children are obliged to look after parents who need help.",
+        "facts": ["Parents usually spend many years and much effort raising a child.", "Children do not choose to be born.", "Many cultures treat caring for elders as a core part of family life.", "A strong answer explains what the duty, if any, is based on: gratitude, love, repayment or something else."],
+        "misconceptions": ["If something is expected by tradition, it must be a duty.", "A duty either covers everything or nothing at all."] },
+      { "key": "how-far", "title": "Judge how far that duty reaches", "description": "Weighs care for a parent against a person's other duties to their own children, work and health.",
+        "concept": "limits-of-duty", "definition": "How much a person can fairly be asked to give up to care for a parent.",
+        "facts": ["Caring for an aging parent can last many years.", "Carers can become exhausted, and exhausted carers give worse care.", "Paid help or a care home can sometimes give care a relative cannot.", "A strong answer says where the limits lie and whether arranging care can count as caring."],
+        "misconceptions": ["Choosing a care home always means abandoning a parent.", "Only doing the care yourself counts as fulfilling the duty."] },
+      { "key": "sharing-the-load", "title": "Judge how care should be shared among siblings", "description": "Considers whether the nearby child should carry most of the load and whether money can stand in for time.",
+        "concept": "fairness-among-siblings", "definition": "What a fair division of a parent's care looks like when siblings live in different situations.",
+        "facts": ["The sibling who lives closest often ends up doing most of the hands-on care.", "Money can pay for help but does not replace presence.", "Siblings' circumstances, such as distance and money, can differ a lot.", "A strong answer proposes a fair way to share and explains what counts as an equal contribution."],
+        "misconceptions": ["Sending money always counts the same as giving time.", "Whoever lives nearest has simply volunteered for the job."] }
+    ],
+    "translations": {
+      "ko": { "title": "성인 자녀는 늙은 부모를 돌볼 의무가 있을까?", "description": "한 여성의 아버지가 더 이상 혼자 안전하게 살 수 없게 되어, 그녀는 아버지를 돌보는 데 자신의 삶을 얼마나 내어줄지 정해야 합니다. 성인 자녀가 부모를 돌볼 의무가 있는지, 그 의무가 어디까지인지, 형제자매가 어떻게 나눠야 하는지 판단합니다.",
+        "objectives": { "is-there-a-duty": "성인 자녀가 부모를 돌볼 의무가 있는지 판단하기", "how-far": "그 의무가 어디까지 미치는지 판단하기", "sharing-the-load": "형제자매가 돌봄을 어떻게 나눠야 하는지 판단하기" } },
+      "es": { "title": "¿Deben los hijos adultos cuidar de sus padres mayores?", "description": "El padre de una mujer ya no puede vivir solo con seguridad, y ella debe decidir cuánto de su vida dedicar a cuidarlo. Usted juzgará si los hijos adultos deben cuidar de sus padres, hasta dónde llega ese deber y cómo deben repartirlo los hermanos.",
+        "objectives": { "is-there-a-duty": "Juzgar si los hijos adultos deben cuidar de sus padres", "how-far": "Juzgar hasta dónde llega ese deber", "sharing-the-load": "Juzgar cómo deben repartirse el cuidado los hermanos" } }
+    }
+  },
+  {
+    "title": "The Noisy Neighbour: Speak Up or Let It Go?",
+    "description": "A dog next door barks for hours and music thumps through the wall late at night. You'll judge whether to speak up or put up with it, how to raise a complaint fairly, and when it is right to go over a neighbour's head.",
+    "category": "everyday-life",
+    "subject": "Ethics",
+    "topic": "Living with neighbours",
+    "passage": [
+      "Jamal moved into a terraced house six months ago. The dog next door barks for hours while its owners are at work, and on weekends their music thumps through the wall until past midnight. Jamal works early shifts and is tired. He has never spoken to the neighbours beyond a wave.",
+      "One view is that he should simply knock and say something. The neighbours may have no idea the dog barks or how far the music carries. A polite word is a sign of respect, and staying silent while growing resentful helps no one. Problems that are not raised cannot be fixed.",
+      "Another view is that living close to others means putting up with some noise. A complaint can sour a relationship that will last for years, and the neighbours may be dealing with things Jamal knows nothing about. Some people also feel it is easier and safer to write a note, ask the landlord or call the local council than to face the neighbour.",
+      "People disagree about how much noise is reasonable, about whether a note is polite or cowardly, and about when it is fair to involve a landlord or the authorities instead of sorting it out face to face."
+    ],
+    "objectives": [
+      { "key": "speak-or-tolerate", "title": "Judge whether Jamal should speak up or put up with the noise", "description": "Takes a position on when tolerating a neighbour's noise is generous and when it is a mistake.",
+        "concept": "tolerance-and-complaint", "definition": "How much inconvenience neighbours should accept from one another before raising it.",
+        "facts": ["The neighbours may not know the dog barks while they are away.", "Some everyday noise is part of living near other people.", "Losing sleep before early shifts is a real harm, not just an annoyance.", "A strong answer says what makes noise worth raising and why."],
+        "misconceptions": ["Saying nothing is always the kind option.", "Any noise you dislike gives you the right to complain."] },
+      { "key": "how-to-raise", "title": "Judge the fairest way to raise a complaint", "description": "Weighs knocking on the door, leaving a note and other ways of bringing up the problem.",
+        "concept": "respectful-confrontation", "definition": "How the way a complaint is made affects whether it is fair and whether it works.",
+        "facts": ["A face-to-face talk lets both sides explain and suggest fixes.", "A note avoids awkwardness but can read as cold or anonymous.", "Raising a problem calmly and early is usually easier than after months of anger.", "A strong answer compares the options and explains which is fairest here."],
+        "misconceptions": ["A note is always rude and a conversation always polite.", "Being right about the noise means the tone of the complaint does not matter."] },
+      { "key": "going-over-heads", "title": "Judge when it is fair to involve a landlord or the authorities", "description": "Decides whether and when Jamal should go to a third party instead of, or after, talking to the neighbours.",
+        "concept": "escalation", "definition": "When bringing in someone with power over a neighbour is fair rather than an unfriendly shortcut.",
+        "facts": ["Going to a landlord or council first can surprise and anger a neighbour.", "Sometimes talking directly does not work or does not feel safe.", "Relationships with neighbours can last for many years.", "A strong answer sets out what should happen before escalating and why."],
+        "misconceptions": ["Involving an authority is always better because it avoids conflict.", "Going over someone's head is never acceptable between neighbours."] }
+    ],
+    "translations": {
+      "ko": { "title": "시끄러운 이웃: 말할까, 참을까?", "description": "옆집 개는 몇 시간씩 짖고 밤늦게 음악 소리가 벽을 타고 울립니다. 말을 꺼낼지 참을지, 불만을 어떻게 공정하게 전할지, 언제 이웃을 건너뛰어 다른 곳에 알리는 것이 옳은지 판단합니다.",
+        "objectives": { "speak-or-tolerate": "자말이 말을 꺼내야 할지 소음을 참아야 할지 판단하기", "how-to-raise": "불만을 전하는 가장 공정한 방법 판단하기", "going-over-heads": "집주인이나 당국에 알리는 것이 언제 공정한지 판단하기" } },
+      "es": { "title": "El vecino ruidoso: ¿hablar o dejarlo pasar?", "description": "El perro de al lado ladra durante horas y la música retumba a través de la pared tarde en la noche. Usted juzgará si conviene hablar o aguantarse, cómo presentar una queja de forma justa y cuándo es correcto acudir a alguien por encima del vecino.",
+        "objectives": { "speak-or-tolerate": "Juzgar si Jamal debe hablar o aguantar el ruido", "how-to-raise": "Juzgar la forma más justa de presentar una queja", "going-over-heads": "Juzgar cuándo es justo acudir al casero o a las autoridades" } }
+    }
+  },
+  {
+    "title": "Finders Keepers? Keeping Something Nobody Claims",
+    "description": "A woman finds a nice jacket on a park bench and nobody comes back for it. You'll judge how hard a finder must try to return something, whether the value of the item changes the answer, and when, if ever, it becomes fair to keep it.",
+    "category": "everyday-life",
+    "subject": "Ethics",
+    "topic": "Lost and found",
+    "passage": [
+      "Rosa finds a good wool jacket on a park bench on a cold evening. There is no name in it, only a set of keys in one pocket and a bus ticket. She waits twenty minutes and nobody comes. It is her size, and she has been needing a warm coat.",
+      "Some people say 'finders keepers': if the owner left it and cannot be found, the finder has done nothing wrong by keeping it, and leaving it to be taken by someone else or ruined by rain helps nobody. A small item, such as a coin on the pavement, is not worth anyone's time to return.",
+      "Others say that losing something does not stop it belonging to its owner. The keys suggest someone may be searching right now. The finder could hand it to the park office, put up a notice or post in a local group, and keeping it before trying such steps is close to taking it. Many places also have rules about found property, and they differ from place to place.",
+      "People disagree about how much effort is enough, whether a coin and a wallet call for different answers, and whether there is ever a point at which an unclaimed item fairly becomes the finder's."
+    ],
+    "objectives": [
+      { "key": "effort-owed", "title": "Judge how hard a finder must try to return something", "description": "Takes a position on what steps a finder owes the owner before keeping anything.",
+        "concept": "duty-to-return", "definition": "What effort a person who finds lost property owes to its owner.",
+        "facts": ["Losing an item does not end the owner's claim to it.", "Clues such as keys or a ticket can show someone may be searching.", "Park offices, notices and local groups are easy ways to reach an owner.", "A strong answer says what effort is reasonable and why."],
+        "misconceptions": ["If the owner is not right there, the item is up for grabs.", "Waiting a few minutes is enough to settle the matter."] },
+      { "key": "value-matters", "title": "Judge whether the value of the item changes the answer", "description": "Compares a coin on the pavement with a jacket, a phone or a wallet.",
+        "concept": "proportionality", "definition": "Whether the effort owed to return something should depend on what it is worth to the owner.",
+        "facts": ["A lost coin is almost impossible to return and matters little to its owner.", "Some items, like keys or photos, matter far more than their price.", "Valuable items are more likely to be searched for.", "A strong answer explains whether value, cost of returning, or both should count."],
+        "misconceptions": ["Only an item's price decides how much it matters.", "If small things can be kept, any thing can be kept."] },
+      { "key": "when-to-keep", "title": "Judge when, if ever, it becomes fair to keep an unclaimed item", "description": "Decides whether there is a point at which a finder may fairly treat the item as their own.",
+        "concept": "unclaimed-property", "definition": "Whether time and real effort to find the owner can turn a found item into the finder's.",
+        "facts": ["Items left unclaimed for a long time may never be collected.", "Handing an item in gives the owner the best chance of getting it back.", "Rules about found property differ from place to place.", "A strong answer sets out conditions under which keeping would or would not be fair."],
+        "misconceptions": ["Needing something makes it fair to keep it.", "If keeping it is not fair today, it can never become fair."] }
+    ],
+    "translations": {
+      "ko": { "title": "주운 사람이 임자? 아무도 찾지 않는 물건 갖기", "description": "한 여성이 공원 벤치에서 좋은 재킷을 발견했지만 아무도 찾으러 오지 않습니다. 습득한 사람이 돌려주기 위해 얼마나 애써야 하는지, 물건의 가치가 답을 바꾸는지, 그리고 갖는 것이 언제 공정해지는지(그런 때가 있다면) 판단합니다.",
+        "objectives": { "effort-owed": "습득한 사람이 물건을 돌려주기 위해 얼마나 애써야 하는지 판단하기", "value-matters": "물건의 가치가 답을 바꾸는지 판단하기", "when-to-keep": "아무도 찾지 않는 물건을 갖는 것이 언제 공정해지는지(그런 때가 있다면) 판단하기" } },
+      "es": { "title": "¿El que lo encuentra se lo queda? Quedarse con algo que nadie reclama", "description": "Una mujer encuentra una buena chaqueta en el banco de un parque y nadie vuelve a buscarla. Usted juzgará cuánto debe esforzarse quien encuentra algo para devolverlo, si el valor del objeto cambia la respuesta y cuándo, si es que alguna vez, es justo quedárselo.",
+        "objectives": { "effort-owed": "Juzgar cuánto debe esforzarse quien encuentra algo para devolverlo", "value-matters": "Juzgar si el valor del objeto cambia la respuesta", "when-to-keep": "Juzgar cuándo, si es que alguna vez, es justo quedarse con un objeto que nadie reclama" } }
+    }
+  },
+  {
+    "title": "Should You Give Money to Someone Begging on the Street?",
+    "description": "A man asks for spare change outside a train station on a cold morning. You'll judge whether giving is the right thing to do, whether worry about how the money is spent should change the answer, and whether other ways of helping are better.",
+    "category": "everyday-life",
+    "subject": "Money",
+    "topic": "Everyday generosity",
+    "passage": [
+      "Every morning Nina walks past the same man sitting by the train station with a paper cup. He says good morning and asks if she can spare some change. Sometimes she gives a coin; more often she hurries past and feels a little guilty for the rest of the walk.",
+      "Those who give say that the person asking is right in front of you and in need now. A coin costs little and may buy a hot drink or a meal. Treating someone as a person who can decide for themselves means trusting them with the money, and walking past someone in need just because you cannot be sure how it will be used can be an excuse.",
+      "Those who do not give say that cash may not help in the long run, and some worry it could be spent on things that make the person's life harder. They prefer to give to shelters or food banks that can help many people, or to buy food directly. Some also say that nobody can give to everyone who asks, so a rule is needed.",
+      "Many people also feel that a smile, a hello or a few words matter, whether or not money changes hands. People disagree about whether giving is a duty, a kindness or neither, and about which kind of help does the most good."
+    ],
+    "objectives": [
+      { "key": "give-or-not", "title": "Judge whether Nina should give when asked", "description": "Takes a position on whether giving to someone begging is a duty, a kindness or neither.",
+        "concept": "duty-and-charity", "definition": "Whether we owe help to a person in need in front of us, or whether helping is generous but optional.",
+        "facts": ["A small coin costs the giver little but may matter to the receiver.", "Nobody can give to everyone who asks every day.", "Feeling guilty is a sign that something seems important, but it is not itself an argument.", "A strong answer says whether giving is required, kind or optional, and why."],
+        "misconceptions": ["If you cannot help everyone, you have no reason to help anyone.", "Feeling guilty proves you did something wrong."] },
+      { "key": "how-its-spent", "title": "Judge whether worry about how the money is spent should change the answer", "description": "Weighs respect for the person's own choices against concern about what the money might be used for.",
+        "concept": "respect-and-paternalism", "definition": "Whether a giver should try to control how a gift is used, or trust the receiver to decide.",
+        "facts": ["Giving cash leaves the choice to the person receiving it.", "Buying food directly controls the gift but may not meet the person's real need.", "Givers rarely know the person's situation.", "A strong answer balances respect for the person with concern for their wellbeing."],
+        "misconceptions": ["Everyone who begs will misuse money.", "Once money is given, how it is used can never matter to the giver."] },
+      { "key": "better-ways", "title": "Judge whether other ways of helping are better", "description": "Compares cash in the cup with giving to shelters, buying food or simply offering kind words.",
+        "concept": "effective-kindness", "definition": "Which kinds of help do the most good for people living on the street, and whether a direct personal gift has its own value.",
+        "facts": ["Shelters and food banks can help many people with the same money.", "A direct gift reaches the person in front of you immediately.", "Kind words and attention can matter to someone who is often ignored.", "A strong answer compares at least two kinds of help and explains which is better here."],
+        "misconceptions": ["Giving to a charity elsewhere means you never need to respond to the person in front of you.", "Only money counts as help."] }
+    ],
+    "translations": {
+      "ko": { "title": "길에서 구걸하는 사람에게 돈을 줘야 할까?", "description": "추운 아침 기차역 앞에서 한 남자가 잔돈을 부탁합니다. 돈을 주는 것이 옳은지, 돈이 어떻게 쓰일지에 대한 걱정이 답을 바꿔야 하는지, 다른 방식의 도움이 더 나은지 판단합니다.",
+        "objectives": { "give-or-not": "부탁을 받았을 때 니나가 돈을 줘야 하는지 판단하기", "how-its-spent": "돈이 어떻게 쓰일지에 대한 걱정이 답을 바꿔야 하는지 판단하기", "better-ways": "다른 방식의 도움이 더 나은지 판단하기" } },
+      "es": { "title": "¿Hay que dar dinero a alguien que pide en la calle?", "description": "Un hombre pide algo de cambio a la salida de una estación de tren en una mañana fría. Usted juzgará si dar es lo correcto, si la preocupación por cómo se gastará el dinero debe cambiar la respuesta y si otras formas de ayudar son mejores.",
+        "objectives": { "give-or-not": "Juzgar si Nina debe dar cuando le piden", "how-its-spent": "Juzgar si la preocupación por cómo se gastará el dinero debe cambiar la respuesta", "better-ways": "Juzgar si otras formas de ayudar son mejores" } }
+    }
+  },
+  {
+    "title": "Phones at the Dinner Table: Rude or Just Normal?",
+    "description": "Friends meet for dinner, and one of them keeps checking her phone. You'll judge whether looking at a phone during a shared meal is rude, whether some reasons make it acceptable, and whether table manners should change as habits change.",
+    "category": "everyday-life",
+    "subject": "Relationships",
+    "topic": "Manners and attention",
+    "passage": [
+      "Four old friends meet for dinner for the first time in months. Throughout the meal Kim glances at her phone, answers a few messages and at one point shows everyone a funny video. Tom says nothing but feels hurt. Later he wonders whether he is being old-fashioned.",
+      "Some say that checking a phone at the table is plainly rude. A meal together is a time to give people your attention, and turning to a screen tells the people in front of you that someone elsewhere matters more. Even a glance can break the flow of a conversation.",
+      "Others say that phones are simply part of life now. Kim may be waiting to hear from a babysitter or a sick parent, and sharing a video can bring the group together. Manners have always changed: things once thought rude are now normal, and insisting on old rules can be its own kind of unkindness.",
+      "Many people say it depends: on the reason, on how often, on whether you explain, and on what the group expects. Some groups stack their phones in the middle of the table; others think that would be silly."
+    ],
+    "objectives": [
+      { "key": "is-it-rude", "title": "Judge whether checking a phone during a shared meal is rude", "description": "Takes a position on what, if anything, makes phone use at the table disrespectful.",
+        "concept": "attention-as-respect", "definition": "Whether giving people your attention is part of what it means to share a meal with them.",
+        "facts": ["Attention is one of the main things people give each other at a meal.", "Even brief glances can interrupt a conversation.", "Tom felt hurt but said nothing, so Kim may not know.", "A strong answer explains what makes the behaviour rude or not, beyond how it feels."],
+        "misconceptions": ["If someone feels hurt, the other person must have been rude.", "If nobody complains, nothing rude happened."] },
+      { "key": "good-reasons", "title": "Judge whether some reasons make it acceptable", "description": "Weighs waiting on an important message or sharing something with the group against idle scrolling.",
+        "concept": "reasons-and-excuses", "definition": "How the purpose and the way of using a phone change whether it is acceptable at the table.",
+        "facts": ["Waiting for news about a child or a sick relative is a serious reason.", "Saying why you need to check can change how it is received.", "Sharing something with everyone is different from turning away from them.", "A strong answer distinguishes good reasons from excuses and explains the difference."],
+        "misconceptions": ["Any reason at all makes phone use acceptable.", "No reason could ever justify looking at a phone during a meal."] },
+      { "key": "changing-manners", "title": "Judge whether table manners should change as habits change", "description": "Considers whether rules about phones are lasting good sense or old-fashioned habits.",
+        "concept": "custom-and-principle", "definition": "Whether a rule of manners expresses a lasting principle or only the custom of a particular time.",
+        "facts": ["Many manners have changed over time.", "Some manners protect something lasting, such as showing others they matter.", "Different groups may agree on different rules.", "A strong answer separates the lasting principle from the particular custom."],
+        "misconceptions": ["If most people do something now, it cannot be rude.", "Any rule that is old must be outdated."] }
+    ],
+    "translations": {
+      "ko": { "title": "식사 자리의 휴대폰: 무례한 걸까, 그냥 평범한 걸까?", "description": "친구들이 저녁을 먹으러 모였는데 그중 한 명이 계속 휴대폰을 확인합니다. 함께하는 식사 중에 휴대폰을 보는 것이 무례한지, 어떤 이유라면 괜찮은지, 습관이 바뀌면 식사 예절도 바뀌어야 하는지 판단합니다.",
+        "objectives": { "is-it-rude": "함께하는 식사 중에 휴대폰을 보는 것이 무례한지 판단하기", "good-reasons": "어떤 이유라면 괜찮아지는지 판단하기", "changing-manners": "습관이 바뀌면 식사 예절도 바뀌어야 하는지 판단하기" } },
+      "es": { "title": "El teléfono en la mesa: ¿grosería o simple costumbre?", "description": "Unos amigos se reúnen a cenar y una de ellas no deja de mirar el teléfono. Usted juzgará si mirar el teléfono durante una comida compartida es de mala educación, si algunas razones lo hacen aceptable y si los modales en la mesa deben cambiar a medida que cambian los hábitos.",
+        "objectives": { "is-it-rude": "Juzgar si mirar el teléfono durante una comida compartida es de mala educación", "good-reasons": "Juzgar si algunas razones lo hacen aceptable", "changing-manners": "Juzgar si los modales en la mesa deben cambiar a medida que cambian los hábitos" } }
+    }
+  },
+  {
+    "title": "Should Everyone Get a Participation Trophy?",
+    "description": "At the end of a children's football season, every player gets a trophy, and some parents object. You'll judge what trophies are for, whether rewarding everyone helps or harms children, and whether the answer should depend on age.",
+    "category": "everyday-life",
+    "subject": "Ethics",
+    "topic": "Rewards and fairness",
+    "passage": [
+      "At the end-of-season party for a children's football league, every player gets the same small trophy, whether their team won every match or lost them all. Eight-year-old Mia, who rarely got the ball, is thrilled. Her teammate's father mutters that if everyone gets a trophy, the trophy means nothing.",
+      "Supporters of participation trophies say that most children will never be stars, and the point of youth sport is to show up, try, learn and enjoy being part of a team. A small reward for sticking with it all season encourages children to keep playing, and young children compare themselves enough already.",
+      "Critics say that rewards should mean something. If effort and results are treated the same, children may not learn that skill comes from practice or that losing is a normal part of life. Children who worked hardest or played best may feel their achievement has been brushed aside, and children often know perfectly well who won.",
+      "Many leagues mix both: a small token for everyone and special awards for winners or for the most improved. People disagree about whether that is a sensible balance, and about whether the right answer is different for a five-year-old and a fifteen-year-old."
+    ],
+    "objectives": [
+      { "key": "what-trophies-are-for", "title": "Judge what a trophy is for", "description": "Takes a position on whether trophies should mark winning, effort, taking part or something else.",
+        "concept": "purpose-of-rewards", "definition": "What a reward is meant to recognise, and how that purpose decides who should get one.",
+        "facts": ["A trophy can mark winning, effort, improvement or simply finishing the season.", "If everyone gets the same trophy, it cannot single anyone out.", "Children often know which team won regardless of trophies.", "A strong answer says what the trophy is for and draws a conclusion about who should get it."],
+        "misconceptions": ["A reward can mean only one thing.", "If a trophy does not mark winning, it is worthless."] },
+      { "key": "help-or-harm", "title": "Judge whether rewarding everyone helps or harms children", "description": "Weighs encouragement and belonging against learning about effort, skill and losing.",
+        "concept": "encouragement-and-resilience", "definition": "How rewards shape children's motivation and their ability to deal with losing.",
+        "facts": ["Encouragement can keep children playing and enjoying sport.", "Children also need to learn that practice builds skill and that losing happens.", "Hard-working or talented players may feel their efforts are overlooked.", "A strong answer weighs both effects and says which matters more and why."],
+        "misconceptions": ["Children will be harmed by any experience of losing.", "Giving a small trophy to everyone will make children lazy for life."] },
+      { "key": "depends-on-age", "title": "Judge whether the answer should depend on age", "description": "Considers whether participation trophies suit young children but not older ones, or the other way round.",
+        "concept": "age-and-development", "definition": "How the right kind of reward may change as children grow and competition becomes more serious.",
+        "facts": ["Very young children mostly play for fun and to be with friends.", "Older children often care more about winning and fair recognition.", "Many leagues give tokens to everyone and special awards to some.", "A strong answer explains whether and how the rule should change with age."],
+        "misconceptions": ["One rule must apply to children of every age.", "A mixed approach is just a weak compromise and cannot be the best answer."] }
+    ],
+    "translations": {
+      "ko": { "title": "모두가 참가 트로피를 받아야 할까?", "description": "어린이 축구 시즌이 끝나고 모든 선수가 트로피를 받자 일부 부모가 반대합니다. 트로피가 무엇을 위한 것인지, 모두에게 상을 주는 것이 아이들에게 도움이 되는지 해가 되는지, 답이 나이에 따라 달라져야 하는지 판단합니다.",
+        "objectives": { "what-trophies-are-for": "트로피가 무엇을 위한 것인지 판단하기", "help-or-harm": "모두에게 상을 주는 것이 아이들에게 도움이 되는지 해가 되는지 판단하기", "depends-on-age": "답이 나이에 따라 달라져야 하는지 판단하기" } },
+      "es": { "title": "¿Todos deberían recibir un trofeo por participar?", "description": "Al final de una temporada de fútbol infantil, todos los jugadores reciben un trofeo, y algunos padres se oponen. Usted juzgará para qué sirven los trofeos, si premiar a todos ayuda o perjudica a los niños y si la respuesta debería depender de la edad.",
+        "objectives": { "what-trophies-are-for": "Juzgar para qué sirve un trofeo", "help-or-harm": "Juzgar si premiar a todos ayuda o perjudica a los niños", "depends-on-age": "Juzgar si la respuesta debería depender de la edad" } }
+    }
+  },
+  {
+    "title": "Is It Fair to Leave a Harsh Review of a Small Business?",
+    "description": "After a disappointing meal at a family-run café, a customer is about to post a one-star review. You'll judge what a fair review owes readers and the business, whether a small business deserves gentler treatment, and whether the owner should hear the complaint first.",
+    "category": "everyday-life",
+    "subject": "Ethics",
+    "topic": "Online reviews",
+    "passage": [
+      "Ben takes his parents to a small family-run café for his mother's birthday. The food arrives cold after a forty-minute wait, and when he mentions it the waiter shrugs. At home he opens a review site and starts typing a one-star review with the words 'Avoid this place'.",
+      "Some say an honest review is a service to other customers. People rely on reviews to decide where to spend their money and their special occasions, and a review that hides a bad experience misleads them. A business that serves the public should expect public judgment, big or small.",
+      "Others point out that a single harsh review can hurt a small business far more than a large chain, where one bad star is lost among thousands. The café may have been short-staffed that night, and the owner never got a chance to put things right. A review written in anger may also exaggerate.",
+      "People disagree about whether one bad visit is enough to judge a place, whether the size of a business should change how we review it, and whether customers should tell the owner before they tell the internet."
+    ],
+    "objectives": [
+      { "key": "fair-review", "title": "Judge what makes a review fair", "description": "Takes a position on what an honest and fair review owes both readers and the business.",
+        "concept": "honesty-and-fairness", "definition": "How a review can be truthful to readers while being fair to the people it judges.",
+        "facts": ["Readers rely on reviews to decide where to go.", "One bad visit may or may not be typical of a place.", "Describing what happened is different from telling others to 'avoid' a place.", "A strong answer sets out what a fair review includes and leaves out."],
+        "misconceptions": ["Anything that really happened is automatically fair to write.", "Being kind means leaving out the bad parts."] },
+      { "key": "small-business", "title": "Judge whether a small business deserves gentler treatment", "description": "Weighs the larger harm a bad review can do to a small business against the duty to be honest with readers.",
+        "concept": "consistent-standards", "definition": "Whether the same standard of judgment should apply to a family café and a large chain.",
+        "facts": ["A single review matters more to a business with few reviews.", "Customers of small businesses pay the same prices and deserve the same honesty.", "Kindness and honesty can sometimes pull in different directions.", "A strong answer explains whether the size of the business should change the review, and how."],
+        "misconceptions": ["Small businesses should never get bad reviews.", "The effect of a review on the business is not the reviewer's concern at all."] },
+      { "key": "tell-owner-first", "title": "Judge whether the owner should hear the complaint first", "description": "Considers whether customers owe a business a chance to fix a problem before reviewing it publicly.",
+        "concept": "chance-to-make-amends", "definition": "Whether giving someone a chance to put things right is part of treating them fairly.",
+        "facts": ["The waiter shrugged, but the owner may not know what happened.", "An owner who hears a complaint can sometimes fix it or explain.", "A public review warns others even if the owner never responds.", "A strong answer says whether talking to the owner first is owed, polite or optional, and why."],
+        "misconceptions": ["If you were not treated well, you owe the business nothing.", "A private complaint and a public review cannot both be fair."] }
+    ],
+    "translations": {
+      "ko": { "title": "작은 가게에 혹독한 리뷰를 남기는 것은 공정할까?", "description": "가족이 운영하는 카페에서 실망스러운 식사를 한 손님이 별점 하나짜리 리뷰를 올리려 합니다. 공정한 리뷰가 읽는 사람과 가게에 무엇을 지켜야 하는지, 작은 가게는 더 너그럽게 대해야 하는지, 주인이 먼저 불만을 들어야 하는지 판단합니다.",
+        "objectives": { "fair-review": "무엇이 리뷰를 공정하게 만드는지 판단하기", "small-business": "작은 가게를 더 너그럽게 대해야 하는지 판단하기", "tell-owner-first": "주인이 먼저 불만을 들어야 하는지 판단하기" } },
+      "es": { "title": "¿Es justo dejar una reseña dura a un pequeño negocio?", "description": "Tras una comida decepcionante en una cafetería familiar, un cliente está a punto de publicar una reseña de una estrella. Usted juzgará qué debe una reseña justa a los lectores y al negocio, si un pequeño negocio merece un trato más suave y si el dueño debería escuchar la queja primero.",
+        "objectives": { "fair-review": "Juzgar qué hace que una reseña sea justa", "small-business": "Juzgar si un pequeño negocio merece un trato más suave", "tell-owner-first": "Juzgar si el dueño debería escuchar la queja primero" } }
+    }
+  }
+]
