@@ -1,0 +1,142 @@
+using Gadfly.Socrates;
+using Gadfly.Socrates.Mock;
+using MindAttic.Legion;
+
+namespace Gadfly.Server.Tours;
+
+/// <summary>
+/// The recorded tour (GAD-T1128): started with <c>--tour</c> (<c>Gadfly:Tour=true</c>), a simulated examinee answers Gadfly's questions so a
+/// screen recording shows a whole cross-examination with nobody at the keyboard. The examinee is one LLM call per question through Legion,
+/// on the cheapest tier, for at most <see cref="MaxTurns"/> questions; it types its answers into the exam room at <see cref="CharsPerSecond"/>.
+/// </summary>
+public sealed class TourSettings
+{
+    public const string Argument = "--tour";
+    public const string Section = "Gadfly:Tour";
+
+    public bool Enabled { get; init; }
+    /// <summary>The harmless public topic the tour exam is about.</summary>
+    public string Topic { get; init; } = "Photosynthesis";
+    /// <summary>Who the simulated examinee is, in a sentence: the system prompt of every answer.</summary>
+    public string Persona { get; init; } =
+        "You are a curious high-school student sitting an oral exam. You know the basics well, are hazy on some details, "
+        + "and answer in your own words in two to four plain sentences, sometimes admitting what you are unsure of.";
+    public int MaxTurns { get; init; } = 8;
+    public double CharsPerSecond { get; init; } = 18;
+    /// <summary>The longest answer the examinee may give, in tokens: keeps each call cheap.</summary>
+    public int MaxAnswerTokens { get; init; } = 220;
+
+    /// <summary><c>--tour</c> on the command line switches the tour on, as <c>Gadfly:Tour=true</c> would.</summary>
+    public static void Apply(IConfigurationManager config, string[] args)
+    {
+        if (args.Contains(Argument, StringComparer.OrdinalIgnoreCase)) config[Section] = "true";
+    }
+
+    /// <summary><c>Gadfly:Tour</c> is either <c>true</c> or a section with <c>Enabled</c> and the settings above.</summary>
+    public static TourSettings From(IConfiguration config)
+    {
+        var section = config.GetSection(Section);
+        var on = bool.TryParse(section.Value, out var flag) ? flag : section.GetValue("Enabled", false);
+        var defaults = new TourSettings();
+        return new TourSettings
+        {
+            Enabled = on,
+            Topic = section["Topic"] is { Length: > 0 } topic ? topic : defaults.Topic,
+            Persona = section["Persona"] is { Length: > 0 } persona ? persona : defaults.Persona,
+            MaxTurns = Math.Clamp(section.GetValue("MaxTurns", defaults.MaxTurns), 1, 30),
+            CharsPerSecond = Math.Clamp(section.GetValue("CharsPerSecond", defaults.CharsPerSecond), 2, 200),
+            MaxAnswerTokens = Math.Clamp(section.GetValue("MaxAnswerTokens", defaults.MaxAnswerTokens), 40, 1000),
+        };
+    }
+}
+
+/// <summary>One question the examinee was asked and what it answered, oldest first.</summary>
+public sealed record TourExchange(string Question, string Answer);
+
+/// <summary>
+/// The simulated examinee (GAD-T1128): writes the next answer to Gadfly's question in character. Live, one call to the first keyed trusted
+/// provider on <see cref="ModelTier.Low"/>; on the mock panel (or when the call fails) a short canned answer, so the tour never stalls.
+/// </summary>
+public sealed class TourExaminee(TourSettings settings, IPanelInfo panel, LegionVotingClient legion, ILogger<TourExaminee> log)
+{
+    public TourSettings Settings => settings;
+
+    public async Task<string> AnswerAsync(string question, IReadOnlyList<TourExchange> earlier, CancellationToken ct)
+    {
+        if (!panel.IsMock && PickProvider(legion.KeyedProviders) is { } provider)
+        {
+            try
+            {
+                var model = LlmProviderCatalog.GetTieredModel(provider, ModelTier.Low) ?? "";
+                var text = await legion.CallOneAsync(provider, model, SystemPrompt(settings), UserMessage(settings.Topic, question, earlier),
+                    settings.MaxAnswerTokens, 0.7, ct);
+                if (Clean(text) is { Length: > 0 } answer) return answer;
+            }
+            catch (Exception ex) when (ex is not OperationCanceledException)
+            {
+                log.LogWarning(ex, "The tour examinee's {Provider} call failed; answering with a canned line.", provider);
+            }
+        }
+        return CannedAnswer(earlier.Count);
+    }
+
+    /// <summary>The first keyed provider Gadfly trusts, in the trusted order; null when none is keyed.</summary>
+    public static string? PickProvider(IEnumerable<string> keyed) =>
+        LegionTierResolver.TrustedProviderIds.FirstOrDefault(t => keyed.Contains(t, StringComparer.OrdinalIgnoreCase));
+
+    public static string SystemPrompt(TourSettings s) =>
+        s.Persona + " Reply with the answer only: no greeting, no stage directions, no markdown, no quotation marks.";
+
+    public static string UserMessage(string topic, string question, IReadOnlyList<TourExchange> earlier)
+    {
+        var lines = new List<string> { $"The exam is about: {topic}." };
+        if (earlier.Count > 0)
+        {
+            lines.Add("Earlier in the exam:");
+            foreach (var e in earlier) lines.Add($"Examiner: {e.Question}\nYou: {e.Answer}");
+        }
+        lines.Add($"The examiner now asks: {question}");
+        lines.Add("Your answer:");
+        return string.Join("\n", lines);
+    }
+
+    /// <summary>The reply as one paragraph without wrapping quotes or a leading speaker label.</summary>
+    public static string Clean(string? reply)
+    {
+        var text = string.Join(" ", (reply ?? "").Split((char[])['\r', '\n'], StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries));
+        if (text.StartsWith("You:", StringComparison.OrdinalIgnoreCase)) text = text[4..].TrimStart();
+        return text.Trim('"', '\u201C', '\u201D', ' ');
+    }
+
+    private static readonly string[] Canned =
+    [
+        "I think it is about how the parts fit together: each step feeds the next, so if one changes, what comes out changes too.",
+        "I'm not completely sure, but I remember it depends on light and water, and the result is stored energy the plant can use later.",
+        "An example would be a leaf in shade compared with one in sunlight: the sunny one makes more, up to a point.",
+        "I would check it by changing one thing at a time and seeing what happens, because otherwise you can't tell which cause mattered.",
+        "Honestly I don't know that detail. I could guess, but I would rather say I'm unsure.",
+    ];
+
+    public static string CannedAnswer(int turn) => Canned[Math.Abs(turn) % Canned.Length];
+}
+
+/// <summary>Typing at a visible pace (GAD-T1128): the answer box fills a few characters at a time, word by word.</summary>
+public static class TypingPace
+{
+    /// <summary>The text typed so far after each keystroke group, with how long to wait before showing it.</summary>
+    public static IEnumerable<(string Shown, TimeSpan Delay)> Frames(string text, double charsPerSecond)
+    {
+        if (string.IsNullOrEmpty(text)) yield break;
+        var perChar = 1.0 / Math.Max(1, charsPerSecond);
+        var start = 0;
+        while (start < text.Length)
+        {
+            // Up to and including the next space (a word at a time), at most six characters.
+            var end = Math.Min(text.Length, start + 6);
+            var space = text.IndexOf(' ', start, end - start);
+            if (space >= 0) end = space + 1;
+            yield return (text[..end], TimeSpan.FromSeconds(perChar * (end - start)));
+            start = end;
+        }
+    }
+}

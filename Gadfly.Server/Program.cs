@@ -33,6 +33,10 @@ var builder = WebApplication.CreateBuilder(args);
 // The services the grading worker shares (GadflyServices, GAD-T700). Gadfly:Jobs:RunInWeb=false leaves the job queue and its
 // sweepers to Gadfly.Worker, its own process beside the site, and this process only enqueues (docs/DEPLOY.md "The worker").
 builder.AddGadflyServices(runBackgroundWork: builder.Configuration.GetValue(GadflyServices.RunJobsInWebSetting, true));
+// The recorded tour's simulated examinee (GAD-T1128): --tour switches Gadfly:Tour on.
+Gadfly.Server.Tours.TourSettings.Apply(builder.Configuration, args);
+builder.Services.AddSingleton(Gadfly.Server.Tours.TourSettings.From(builder.Configuration));
+builder.Services.AddSingleton<Gadfly.Server.Tours.TourExaminee>();
 
 // A circuit pins its tenant when it opens and never falls back to the (often absent) HttpContext (GAD-T73).
 builder.Services.TryAddEnumerable(ServiceDescriptor.Scoped<Microsoft.AspNetCore.Components.Server.Circuits.CircuitHandler, TenantCircuitHandler>());
