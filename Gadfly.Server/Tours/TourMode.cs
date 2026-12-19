@@ -25,7 +25,8 @@ public sealed class TourSettings
     public string Persona { get; init; } =
         "You are a curious high-school student sitting an oral exam. You know the basics well, are hazy on some details, "
         + "and answer in your own words in two to four plain sentences, sometimes admitting what you are unsure of.";
-    public int MaxTurns { get; init; } = 8;
+    /// <summary>How many questions the examinee answers before the tour ends the exam: about 30 s each, so twelve fill most of a seven-minute recording.</summary>
+    public int MaxTurns { get; init; } = 12;
     public double CharsPerSecond { get; init; } = 18;
     /// <summary>The longest answer the examinee may give, in tokens: keeps each call cheap.</summary>
     public int MaxAnswerTokens { get; init; } = 220;

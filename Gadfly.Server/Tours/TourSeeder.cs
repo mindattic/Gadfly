@@ -85,7 +85,11 @@ public static class TourSeeder
         }));
     }
 
-    /// <summary>The tour exam: one objective on the topic, from the tour's notes.</summary>
+    /// <summary>
+    /// The tour exam, from the tour's notes. On the default photosynthesis notes it has one objective per idea in them (GAD-T1134), so the
+    /// planner cannot close every line with sufficient evidence before <see cref="TourSettings.MaxTurns"/> questions; on other notes, one
+    /// objective on the topic.
+    /// </summary>
     public static DemoAssessment Assessment(TourSettings s) => new(
         Title: $"Tour: {s.Topic}",
         Course: $"Tour: {s.Topic}",
@@ -94,8 +98,29 @@ public static class TourSeeder
         Collection: $"Tour notes: {s.Topic}",
         MaterialFile: s.Material,
         Instructions: "Answer in your own words and explain why, not only what. Say \"I don't know\" if you don't.",
-        Objectives: [new DemoObjective("topic", $"Explain {s.Topic}", $"Explains {s.Topic} accurately in their own words and reasons about it.", s.Topic, 10m)],
+        Objectives: string.Equals(s.Material, PhotosynthesisMaterial, StringComparison.OrdinalIgnoreCase)
+            ? PhotosynthesisObjectives
+            : [new DemoObjective("topic", $"Explain {s.Topic}", $"Explains {s.Topic} accurately in their own words and reasons about it.", s.Topic, 10m)],
         Mode: ExamMode.Text);
+
+    public const string PhotosynthesisMaterial = "photosynthesis.md";
+
+    /// <summary>Six lines of inquiry over the photosynthesis notes: each needs two corroborating answers, so at least twelve questions.</summary>
+    public static readonly IReadOnlyList<DemoObjective> PhotosynthesisObjectives =
+    [
+        new("overall", "Explain what photosynthesis makes and from what",
+            "States the inputs and outputs of photosynthesis and where the energy is stored.", "Photosynthesis", 10m),
+        new("oxygen-source", "Explain where the released oxygen comes from",
+            "Traces the oxygen released to the splitting of water, not to carbon dioxide.", "Photolysis splitting water oxygen", 10m),
+        new("chlorophyll", "Explain why leaves look green",
+            "Relates the colour of leaves to the wavelengths chlorophyll absorbs and reflects.", "Chlorophyll light absorption", 10m),
+        new("light-reactions", "Explain what the light-dependent reactions produce",
+            "Explains how absorbed light becomes ATP and NADPH in the thylakoid membranes.", "Light-dependent reactions", 10m),
+        new("calvin-cycle", "Explain how the Calvin cycle depends on the light reactions",
+            "Explains carbon fixation in the stroma and why the cycle stops soon after dark.", "Calvin cycle", 10m),
+        new("limiting-factors", "Reason about the factors that limit the rate",
+            "Predicts the effect of raising light, carbon dioxide or temperature when each is or is not limiting.", "Limiting factors", 10m),
+    ];
 
     private static async Task<DemoSeeder.SeedPlan> SeedPeopleAndSourcesAsync(IServiceScopeFactory scopes, DemoAssessment a, string contentRoot,
         CancellationToken ct)
