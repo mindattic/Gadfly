@@ -6,6 +6,8 @@
 @implements IAsyncDisposable
 @inject IJSRuntime JS
 @inject ITenantContext Tenant
+@inject TourSettings TourConfig
+@inject TourState TourState
 
 @if (tour is not null)
 {
@@ -35,7 +37,9 @@
             module = await JS.InvokeAsync<IJSObjectReference>("import", "./js/tour.js");
             if (disposed) { await module.DisposeAsync(); module = null; return; }
             var userKey = Tenant.UserId?.ToString("N") ?? "anonymous";
-            await module.InvokeVoidAsync("register", TourCatalog.ToClient(tour, userKey, AutoStart));
+            // The recorded tour (GAD-T1136): for its simulated examinee the steps move on by themselves every PageSeconds.
+            var advanceMs = TourConfig.IsTourStudent(TourState, Tenant.UserId) ? (int)(TourConfig.PageSeconds * 1000) : 0;
+            await module.InvokeVoidAsync("register", TourCatalog.ToClient(tour, userKey, AutoStart), advanceMs);
             StateHasChanged();
         }
         catch (JSDisconnectedException) { }

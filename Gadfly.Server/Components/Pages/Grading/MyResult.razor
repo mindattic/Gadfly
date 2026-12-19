@@ -4,6 +4,8 @@
 @using Gadfly.Server.Grading
 @inject IServiceScopeFactory Scopes
 @inject ITenantContext Tenant
+@inject Gadfly.Server.Tours.TourSettings TourConfig
+@inject Gadfly.Server.Tours.TourState TourState
 @inject Gadfly.Server.Localization.UiText T
 
 <PageTitle>@T["result.pageTitle"]</PageTitle>
@@ -135,7 +137,9 @@ else
 
     private async Task LoadAsync()
     {
-        w = await GradingDb.RunAsync(Scopes, Tenant, g => g.StudentWorkspaceAsync(SessionId));
+        // GAD-T1136: the recorded tour shows its examinee the graded attempt straight away, before anyone publishes it.
+        var tour = TourConfig.IsTourStudent(TourState, Tenant.UserId);
+        w = await GradingDb.RunAsync(Scopes, Tenant, g => tour ? g.TourWorkspaceAsync(SessionId) : g.StudentWorkspaceAsync(SessionId));
         report = w is null ? null : AssessmentReport.Build(w, forStudent: true);
         // GAD-T630: the exam and objective titles in the attempt's language (approved texts only), else the English.
         if (report is not null && Tenant.OrganizationId is { } org)

@@ -49,9 +49,11 @@ function ensureStylesheet() {
     } catch { /* the tour still works, unstyled */ }
 }
 
-/** Registers a page's tour (called by Tour.razor once the page has rendered) and starts it when it should. */
-export function register(def) {
+/** Registers a page's tour (called by Tour.razor once the page has rendered) and starts it when it should. A positive
+ *  `advanceMs` (the recorded tour's simulated examinee) steps the tour on by itself after that long on each step. */
+export function register(def, advanceMs) {
     if (!def || !def.id || !Array.isArray(def.steps)) return;
+    def.advance = Math.max(0, Number(advanceMs) || 0);
     ensureStylesheet();
     tours.set(def.id, def);
     if (forbiddenHere()) return;
@@ -88,7 +90,7 @@ export function start(id) {
 
     const returnFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const ui = build(def);
-    active = { def, ui, index: -1, returnFocus, raf: 0 };
+    active = { def, ui, index: -1, returnFocus, raf: 0, advance: 0 };
 
     window.addEventListener("resize", onViewportChange);
     window.addEventListener("scroll", onViewportChange, true);
@@ -231,6 +233,8 @@ function show(index) {
     // Smooth scrolling moves the element after this; place again once it has settled.
     window.setTimeout(() => active && active.index === index && place(), reducedMotion() ? 0 : 350);
     ui.next.focus({ preventScroll: true });
+    if (active.advance) window.clearTimeout(active.advance);
+    active.advance = def.advance ? window.setTimeout(() => active && active.index === index && step(1), def.advance) : 0;
 }
 
 function place() {
@@ -306,8 +310,9 @@ function onFocusIn(e) {
 
 function close(finished) {
     if (!active) return;
-    const { ui, returnFocus, raf, def } = active;
+    const { ui, returnFocus, raf, def, advance } = active;
     if (raf) window.cancelAnimationFrame(raf);
+    if (advance) window.clearTimeout(advance);
     window.removeEventListener("resize", onViewportChange);
     window.removeEventListener("scroll", onViewportChange, true);
     document.removeEventListener("keydown", onKeyDown, true);

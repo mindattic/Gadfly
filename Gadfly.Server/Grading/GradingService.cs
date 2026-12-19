@@ -941,6 +941,17 @@ public sealed class GradingService(GadflyDbContext db, ITenantContext tenant, Ti
         return await LoadAsync(sessionId, ct, forStudent: true);
     }
 
+    /// <summary>
+    /// The recorded tour (GAD-T1136): the caller's own attempt as the student would see it once published, whether or not it is yet.
+    /// Only for the tour's simulated examinee in its throwaway database (MyResult checks); null when the attempt isn't the caller's.
+    /// </summary>
+    public async Task<GradingWorkspace?> TourWorkspaceAsync(Guid sessionId, CancellationToken ct = default)
+    {
+        if (tenant.OrganizationId is not { } org || tenant.UserId is not { } me) return null;
+        if (!await db.ExamSessions.AsNoTracking().AnyAsync(s => s.Id == sessionId && s.OrganizationId == org && s.StudentUserId == me, ct)) return null;
+        return await LoadAsync(sessionId, ct, forStudent: true);
+    }
+
     // ================================================================== helpers
 
     private void AddApproval(Guid sessionId, ApprovalAction action, string? note) =>
